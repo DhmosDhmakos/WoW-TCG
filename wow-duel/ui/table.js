@@ -229,6 +229,16 @@ function zone(i) {
     row.append(card(a.name,a.id,"ABILITY",a.host?"On "+label(a.host):"Ongoing"));
   for(const e of [...p.armor,...p.weapons,...p.items||[]]) gearRow.append(stack(card(e.name,e.id,catalog[e.name].type.toUpperCase(),e.ready?"Ready":"Exhausted",e.ready?"":"exhausted"),e.id));
   resources.append(el("span",p.available+" / "+p.resources+" ready","meta"));
+  if(own){
+    const placements=state.moves.filter(m=>m.startsWith("resource|") || m.startsWith("place quest|"));
+    if(placements.length)resources.append(button("Place resource",()=>{
+      const d=modal("Place a resource");d.classList.add("move-choice");
+      for(const m of placements){
+        const [op,name]=m.split("|");
+        d.append(button(name+(op==="resource"?" · Face down":" · Face-up quest"),()=>{d.close();submit(m);}));
+      }
+    }));
+  }
   for(const q of p.quests) resources.append(card(q,q,"QUEST","Face up"));
   if(own && state.resources.length){
     const d=el("details");d.append(el("summary","Resource identities"),el("p",state.resources.join(" · ")));resources.append(d);
@@ -252,7 +262,7 @@ function animateChanges(old,next,oldRects) {
   for(const event of (next.plays||[]).filter(e=>e.revision>old.revision)){
     const mat=app.querySelector('[data-seat="'+event.seat+'"]');
     const from=(event.seat===next.seat && oldRects.get(event.name))||mat.querySelector(".hand").getBoundingClientRect();
-    const to=mat.querySelector(event.quest?".resources":".battlefield").getBoundingClientRect();
+    const to=mat.querySelector(".battlefield").getBoundingClientRect();
     const ghost=el("div",undefined,"played-card");
     if(scans.get(event.name)){const img=el("img");img.src=scans.get(event.name);img.alt="";ghost.append(img);}
     ghost.append(el("strong",event.name));document.body.append(ghost);
@@ -380,17 +390,18 @@ function actions() {
     for(const op of new Set(moves.filter(m=>!sourceNode(m)).map(m=>m[0])))
       buttons.append(button(label(op),()=>selectToken(op),op==="pass"?"primary":""));
   }
-  box.append(buttons);return box;
+  box.append(buttons,button("Exit game",confirmExit,"exit-control"));return box;
 }
 function turnTitle(){
   if(state.active==null || !state.turn)return "Match setup";
   return (state.active===state.seat?"Your turn":"Opponent’s turn")+" · "+state.turn;
 }
-document.querySelector("#exit-game").onclick=()=>{
+function confirmExit(){
     const d=modal("Exit this game?");d.classList.add("leave-dialog");
     d.append(el("p","This ends the current match and returns both seats to the lobby."),
       button("Keep playing",()=>d.close()),button("Exit game",()=>{d.close();send({action:"leave",match:state.match});}));
-  };
+  }
+document.querySelector("#exit-game").onclick=confirmExit;
 function render(){
   document.querySelector("#exit-game").hidden=!!state.lobby;
   hidePreview();

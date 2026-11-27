@@ -216,9 +216,10 @@ class Duel
       @placed = true
       if op == 'place quest'
         mine[:quests] << x
-        record_play(seat,x,quest:true)
+        @log << "P#{seat+1} placed #{x} face up in the resource row."
+      else
+        @log << "P#{seat+1} placed a face-down resource."
       end
-      @log << "P#{seat+1}: #{public_link([op,seat,x,nil])}"
     when 'recover pet'
       mine[:hand] << mine[:grave].take(x)
       window(@pet_resume)
@@ -397,8 +398,8 @@ class Duel
     @log.shift while @log.size > 40
   end
 
-  def record_play(seat,name,quest:false)
-    @plays << {revision:@revision,seat:seat,name:name,quest:quest}
+  def record_play(seat,name)
+    @plays << {revision:@revision,seat:seat,name:name}
     @plays.shift if @plays.size>48
   end
 
