@@ -92,7 +92,7 @@ function inspect(token) {
 function card(name,token,kicker,stats,cls="",caption="") {
   const b=button("",()=>inspect(token),"card "+cls+(focus===token?" selected":""));
   const scan = scans.get(name);
-  if (scan) { const img=el("img"); img.src=scan; img.draggable=false; img.alt=""; img.loading="lazy"; b.append(img); }
+  if (scan) { b.classList.add("scan-face"); const img=el("img"); img.onerror=()=>{b.classList.remove("scan-face");img.remove();}; img.src=scan; img.draggable=false; img.alt=""; img.loading="lazy"; b.append(img); }
   b.append(el("small",kicker),el("strong",name));
   if(caption) b.append(el("span",caption,"muted"));
   b.append(el("span",stats,"stats")); b.dataset.token=token;
@@ -130,7 +130,7 @@ function showPreview(b,name) {
   if (drag) return;
   preview=el("aside",undefined,"card-preview");
   if (scans.get(name)) {
-    const img=el("img"); img.src=scans.get(name); img.alt=name; preview.append(img);
+    const img=el("img"); img.width=312;img.height=440;img.src=scans.get(name); img.alt=name; preview.append(img);
   } else preview.append(el("strong",name),el("p",info(name)));
   document.body.append(preview);
   const r=b.getBoundingClientRect(), w=preview.offsetWidth;
@@ -330,6 +330,7 @@ function turnTitle(){
 }
 function render(){
   hidePreview();
+  document.body.classList.toggle("in-duel",!state.lobby);
   app.replaceChildren();
   if(state.lobby){statusLine.textContent="Private table";app.append(setup());return;}
   statusLine.textContent=state.mode==="bot"?"Practice · Bot opponent":"Private · Two players";
@@ -337,10 +338,10 @@ function render(){
   head.append(el("h2",turnTitle()+" · "+title(state.phase)),el("span",decks[state.decks[state.seat]]+" · Seat "+(state.seat+1),"meta"));const toggle=button("Auto-pass "+(auto?"on":"off"),()=>{auto=!auto;sessionStorage.setItem("autoPass",auto?"on":"off");render();schedulePass();});
   toggle.setAttribute("aria-pressed",String(auto));toggle.title="Pass only when passing is your sole legal move";
   head.append(el("strong",state.result?"Match complete":state.actor===state.seat?"You have priority":"Opponent has priority"),toggle);app.append(head);
-  const layout=el("div",undefined,"layout"), board=el("div",undefined,"board"),rail=el("aside",undefined,"rail");
+  const layout=el("div",undefined,"layout"), board=el("div",undefined,"board");
   board.append(zone(1-state.seat),zone(state.seat));
   const log=el("section",undefined,"panel history");log.append(el("h3","Table log"));const list=el("ol");state.log.forEach(t=>list.append(el("li",t)));log.append(list);
-  layout.append(board);app.append(layout);board.children[0].after(actions());bindCards();app.append(log);
+  layout.append(board,log);app.append(layout);board.children[0].after(actions());bindCards();
 }
 let polling=false;
 async function poll(){

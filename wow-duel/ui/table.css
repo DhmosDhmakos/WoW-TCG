@@ -14,3 +14,31 @@
 @media(max-width:600px){.mat{grid-template-columns:74px minmax(0,1fr) 65px}.mat .row{overflow-x:auto;flex-wrap:nowrap}.mat .card{width:74px}.mat .deck,.mat .grave{padding:4px}.card-preview{display:none}}
 .layout{display:block}.turn-controls{border:1px solid #93784a;border-left:5px solid var(--gold);padding:10px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#25332a}.turn-controls .buttons{margin:0}.turn-controls h3{font-size:18px}.history{margin-top:14px}.turn-tag,.action-badge{border-radius:3px;background:#244739;color:#c6ffe5;font:600 11px system-ui;padding:2px 5px}.mat .card.actionable{border-color:#84dbad;box-shadow:0 0 0 1px #84dbad}.mat .card.actionable:focus-visible{outline:3px solid white}.action-badge{font-size:10px}.played-card{position:fixed;z-index:27;pointer-events:none;left:0;top:0;width:90px;overflow:hidden;background:#1a2e24;border:2px solid var(--gold);border-radius:6px;box-shadow:0 8px 22px #0009;text-align:center}.played-card img{width:100%;display:block}.played-card strong{font:13px Georgia;color:#ffdfaa}
 .mat .hero-zone .card{max-width:100px}.mat .hero-zone{align-self:center}.turn-controls .buttons:empty{display:none}
+
+/* The playmat uses the available viewport. Crowded zones keep their own overflow. */
+body.in-duel{height:100dvh;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.in-duel header{padding:4px 14px;flex:none}.in-duel header .crest{width:32px;height:32px;font-size:22px}.in-duel header h1{font-size:19px}.in-duel header small{display:none}
+.in-duel main{width:100%;min-height:0;flex:1;display:flex;flex-direction:column;padding:4px 10px 8px}
+.in-duel .tablehead{margin:0;align-items:center;padding:3px 0}.in-duel .tablehead h2{font-size:clamp(16px,2vw,23px)}.in-duel button:not(.card){padding:4px 9px}
+.in-duel .layout{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) clamp(130px,16vw,240px);gap:8px}
+.in-duel .board{height:100%;min-height:0;grid-template-rows:minmax(0,.8fr) auto minmax(0,1.2fr);gap:4px}
+.in-duel .mat{min-height:0;padding:4px;gap:3px;grid-template-columns:clamp(66px,9vw,120px) minmax(0,1fr) clamp(65px,7vw,100px);grid-template-rows:auto minmax(0,1fr) auto minmax(0,1fr)}
+.in-duel .mat.foe{grid-template-rows:auto auto auto minmax(0,1fr)}
+.in-duel .mat-zone,.in-duel .mat .hand{min-height:0;padding:3px 5px;overflow:auto}
+.in-duel .hero-zone,.in-duel .battlefield,.in-duel .own .hand{align-self:stretch;display:flex;flex-direction:column}
+.in-duel .mat .row{flex:1;min-height:0;display:flex;align-items:center;flex-wrap:nowrap;overflow:auto;padding:2px;gap:5px}
+.in-duel .resources{display:flex;align-items:center;gap:8px;max-height:clamp(30px,6vh,55px);white-space:nowrap}
+.in-duel .resources details[open]{overflow:auto;max-height:100%;white-space:normal}
+.in-duel .piles{min-height:0;grid-template-rows:1fr 1fr;align-content:stretch}.in-duel .piles h4{margin:0}
+.in-duel .turn-controls{max-height:18dvh;overflow:auto;padding:4px 10px;gap:7px}.in-duel .turn-controls p,.in-duel .buttons{margin:0}
+.in-duel .history{display:block;margin:0;min-height:0;overflow:auto;padding:10px}.in-duel .history li{padding-bottom:8px;overflow-wrap:anywhere}
+.in-duel .mat .card{flex:none;max-height:100%;overflow:hidden}
+.in-duel .mat .card.scan-face{display:block;height:min(100%,155px);width:auto;aspect-ratio:312/440;background:#151914;padding:0;border:0;border-radius:4px}
+.in-duel .hero-zone .card.scan-face{align-self:center;min-height:0;max-width:100%;flex:0 1 auto}
+.in-duel .mat .card.scan-face img{display:block;height:100%;width:100%;aspect-ratio:312/440;object-fit:contain}
+.scan-face>strong,.scan-face>small,.scan-face>.muted,.hand .scan-face>.stats{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.scan-face .stats,.scan-face .resting,.scan-face .action-badge{position:absolute;bottom:1px;left:1px;background:#132019ed;padding:1px 3px;font:600 9px system-ui;border-radius:2px}
+.scan-face .action-badge{bottom:auto;top:1px;max-width:100%}.scan-face .resting{bottom:15px}
+.in-duel .resources .card.scan-face{height:clamp(22px,4vh,38px);margin:0}
+.card-preview{width:min(316px,45vw,55vh)}.card-preview img{width:100%;height:auto;max-height:none}
+@media(max-width:650px){.in-duel header{gap:5px;padding:2px 6px}.in-duel main{padding:2px}.in-duel .layout{grid-template-columns:minmax(0,1fr) 65px;gap:3px}.in-duel .history{padding:4px}.history h3{font-size:15px}.history ol{padding-left:13px;font-size:10px}.in-duel .mat{grid-template-columns:54px minmax(0,1fr) 50px}.in-duel .tablehead .meta{display:none}.in-duel .mat-bar,.in-duel .tablehead{font-size:12px;gap:3px}.in-duel .mat h4{font-size:9px}.in-duel .resources{gap:4px}.in-duel .tablehead h2{font-size:15px}}
