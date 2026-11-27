@@ -340,12 +340,19 @@ function actions() {
     const candidates=moves.filter(matches);
     const tokens=candidates.map(m=>m[prefix.length]).filter(Boolean);
     const kind=tokens.every(v=>/^A\d+$/.test(v))?"an ally":tokens.every(v=>/^H\d+$/.test(v))?"a hero":tokens.every(v=>/^[AH]\d+$/.test(v))?"a hero or ally":"an option";
-    box.append(el("p",prefix.map(label).join(" → ")+" · Choose "+kind,"notice"));
+    const lightning=prefix[0]==="play" && prefix[1]==="Chain Lightning";
+    const chosen=prefix.slice(2);
+    const prompt=lightning
+      ? "Chain Lightning · Choose target "+(chosen.length+1)+" of 3 ("+(3-chosen.length)+" damage)"
+      : prefix.map(label).join(" → ")+" · Choose "+kind;
+    box.append(el("p",prompt,"notice"));
+    if(lightning && chosen.length)
+      box.append(el("span",chosen.map((id,i)=>label(id)+" ("+(3-i)+")").join(" → "),"meta"));
     const complete=state.moves.find(m=>moveSteps(m).length===prefix.length && matches(moveSteps(m)));
     if(complete)buttons.append(button("Finish targeting",()=>submit(complete),"primary"));
     buttons.append(button("Back",()=>{prefix=prefix.length>2?prefix.slice(0,-1):[];render();}));
     for(const token of new Set(tokens)){
-      if(![...app.querySelectorAll(".mat .card")].some(b=>b.dataset.token===token))
+      if(lightning || ![...app.querySelectorAll(".mat .card")].some(b=>b.dataset.token===token))
         buttons.append(button(label(token),()=>selectToken(token)));
     }
   }else{
