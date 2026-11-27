@@ -95,6 +95,10 @@ class Duel
   def characters = field(0) + field(1)
   def find(id) = characters.find { |c| c[:id] == id }
   def funds(i) = mine(i)[:resources].size - mine(i)[:spent]
+  def hand_limit(seat)
+    7 + @attachments.select { |a| a[:host]==mine(seat)[:hero][:id] }.sum { |a| CARDS[a[:name]].fetch('hand_bonus',0) }
+  end
+
   def play_cost(card)
     return card['cost'] unless card['elemental']
     reduction = @attachments.count { |a| a[:owner]==@actor && a[:name]=='Elemental Focus' }
@@ -311,7 +315,7 @@ class Duel
     when 'discard'
       remove_from_hand(x)
       mine[:grave] << x
-      finish_turn if mine[:hand].size <= 7
+      finish_turn if mine[:hand].size <= hand_limit(@actor)
     when 'decline', 'protect'
       if op == 'protect'
         find(x)[:ready] = false
@@ -468,7 +472,7 @@ class Duel
     when :action
       window(:end)
       collect_triggers(:end)
-    when :end then mine[:hand].size > 7 ? window(:discard) : finish_turn
+    when :end then mine[:hand].size > hand_limit(@actor) ? window(:discard) : finish_turn
     when :attack
       return end_combat unless @combat.all? { |id| find(id) }
       if protectors.empty?

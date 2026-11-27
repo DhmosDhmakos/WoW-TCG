@@ -79,13 +79,21 @@ function label(token) {
   return obj ? obj.name+" · "+token : verbs[token] || token;
 }
 function matches(parts) {return prefix.every((v,i)=>parts[i]===v);}
+function moveSteps(move){
+  const parts=move.split("|");
+  if(parts.length===3 && /^(?:[AH]\d+|damage|heal)(?::(?:[AH]\d+|\d+))+$/.test(parts[2]))
+    return [...parts.slice(0,2),...parts[2].split(":")];
+  return parts;
+}
 function selectToken(token) {
-  const next = [...prefix,token], move=next.join("|");
-  if (state.moves.includes(move)) { send({action:"move",match:state.match,revision:state.revision,move}); return; }
-  prefix=next; focus=""; render();
+  const next=[...prefix,token];
+  const options=state.moves.filter(m=>next.every((v,i)=>v===moveSteps(m)[i]));
+  if(!options.length)return;
+  if(options.length===1 && moveSteps(options[0]).length===next.length)return submit(options[0]);
+  prefix=next;focus="";render();
 }
 function inspect(token) {
-  if (prefix.length && state.moves.some(m=>{const a=m.split("|");return matches(a)&&a[prefix.length]===token;})) {selectToken(token); return;}
+  if (prefix.length && state.moves.some(m=>{const a=moveSteps(m);return matches(a)&&a[prefix.length]===token;})) {selectToken(token); return;}
   const obj=objects().find(c=>c.id===token); const name=obj?.name||token;
   if(scans.has(name))zoom(name);
 }
@@ -116,7 +124,7 @@ function schedulePass() {
   if (!auto || !state || state.result || state.actor!==state.seat ||
       state.moves?.length!==1 || state.moves[0]!=="pass" || lastAuto===stamp) return;
   passTimer=setTimeout(()=>{
-    if (busy) return schedulePass();
+    if (busy || document.querySelector(".leave-dialog")) return schedulePass();
     lastAuto=stamp;
     submit("pass");
   },550);
@@ -145,7 +153,7 @@ function dropMoves(dst) {
     if (drag.hand) {
       if (dst.dataset.area==="resources") return op==="resource" || op==="place quest";
       if (dst.dataset.area==="battlefield") return op==="play";
-      return op==="play" && target===dst.dataset.token;
+      return op==="play" && moveSteps(move)[2]===dst.dataset.token;
     }
     return op==="attack" && target===dst.dataset.token;
   });
@@ -166,10 +174,16 @@ app.addEventListener("dragover",e=>{
   if (dropMoves(dst).length) { e.preventDefault(); dst.classList.add("over-drop"); }
 });
 app.addEventListener("drop",e=>{
-  const moves=dropMoves(destination(e.target));
+  const dst=destination(e.target);
+  const moves=dropMoves(dst);
   finishDrag();
   if (!moves.length) return;
   e.preventDefault();
+  if(moves.every(m=>m.startsWith("play|")) && moves.some(m=>moveSteps(m).length>2)){
+    prefix=moveSteps(moves[0]).slice(0,2);
+    if(dst.dataset.token)return selectToken(dst.dataset.token);
+    render();return;
+  }
   if (moves.length===1) return submit(moves[0]);
   const d=modal("Choose an action"); d.classList.add("move-choice");
   for (const move of moves) d.append(button(move.split("|").map(label).join(" → "),()=>{d.close();submit(move);}));
@@ -188,14 +202,25 @@ function zone(i) {
   if(i===state.actor&&!state.result) bar.append(el("span","Has priority","priority-tag"));
   const hero=area("Hero","hero-zone"),field=area("Battlefield","battlefield"),resources=area("Resources","resources");
   if(own){field.dataset.area="battlefield";resources.dataset.area="resources";}
+  const gear=area("Hero equipment & abilities","gear"),gearRow=el("div",undefined,"row");
+  gear.append(gearRow);
+  function attachments(id){return state.attachments.filter(a=>a.host===id).map(a=>card(a.name,a.id,"ATTACHMENT","On "+label(id)));}
+  function stack(face,id){
+    const cards=attachments(id);
+    if(!cards.length)return face;
+    const group=el("div",undefined,"attached-stack");
+    group.append(face,...cards);return group;
+  }
   const row=el("div",undefined,"row");field.append(row);
   for(const [n,c] of p.field.entries()){
-    (n?row:hero).append(card(c.name,c.id,n?"ALLY":"HERO",c.atk+" ATK · "+(c.hp-c.damage)+" HP",
-      (n?"":"hero ")+(c.ready?"":"exhausted"),n?c.keys.join(", "):(p.power?"Flipped":"Front face")));
+    const face=card(c.name,c.id,n?"ALLY":"HERO",c.atk+" ATK · "+(c.hp-c.damage)+" HP",
+      (n?"":"hero ")+(c.ready?"":"exhausted"),n?c.keys.join(", "):(p.power?"Flipped":"Front face"));
+    (n?row:hero).append(n?stack(face,c.id):face);
   }
-  for(const a of state.attachments.filter(a=>a.host?p.field.some(c=>c.id===a.host):a.owner===i))
+  gearRow.append(...attachments(p.field[0].id));
+  for(const a of state.attachments.filter(a=>!a.host && a.owner===i))
     row.append(card(a.name,a.id,"ABILITY",a.host?"On "+label(a.host):"Ongoing"));
-  for(const e of [...p.armor,...p.weapons,...p.items||[]]) row.append(card(e.name,e.id,catalog[e.name].type.toUpperCase(),e.ready?"Ready":"Exhausted",e.ready?"":"exhausted"));
+  for(const e of [...p.armor,...p.weapons,...p.items||[]]) gearRow.append(stack(card(e.name,e.id,catalog[e.name].type.toUpperCase(),e.ready?"Ready":"Exhausted",e.ready?"":"exhausted"),e.id));
   resources.append(el("span",p.available+" / "+p.resources+" ready","meta"));
   for(const q of p.quests) resources.append(card(q,q,"QUEST","Face up"));
   if(own && state.resources.length){
@@ -207,7 +232,7 @@ function zone(i) {
   piles.append(deck,grave);
   const h=own?hand():area("Opponent’s hand","hand");
   if(!own) h.append(el("span",p.hand+" hidden cards","back"));
-  box.append(bar,h,resources,hero,field,piles);return box;
+  box.append(bar,h,resources,hero,gear,field,piles);return box;
 }
 function animateChanges(old,next,oldRects) {
   if(!old?.players || old.match!==next.match || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -277,7 +302,7 @@ function chooseForCard(b,parts){
   render();
 }
 function bindCards(){
-  const moves=state.moves.map(m=>m.split("|"));
+  const moves=state.moves.map(moveSteps);
   const buttons=[...app.querySelectorAll(".mat .card")];
   for(const b of buttons){
     const options=prefix.length?moves.filter(m=>matches(m)&&m[prefix.length]===b.dataset.token):moves.filter(m=>sourceNode(m)===b);
@@ -310,11 +335,16 @@ function actions() {
     }
   }
   const buttons=el("div",undefined,"buttons");
-  const moves=state.moves.map(m=>m.split("|"));
+  const moves=state.moves.map(moveSteps);
   if(prefix.length){
-    box.append(el("p",prefix.map(label).join(" → ")+" · Choose a target","notice"));
-    buttons.append(button("Back",()=>{prefix=[];render();}));
-    for(const token of new Set(moves.filter(matches).map(m=>m[prefix.length]))){
+    const candidates=moves.filter(matches);
+    const tokens=candidates.map(m=>m[prefix.length]).filter(Boolean);
+    const kind=tokens.every(v=>/^A\d+$/.test(v))?"an ally":tokens.every(v=>/^H\d+$/.test(v))?"a hero":tokens.every(v=>/^[AH]\d+$/.test(v))?"a hero or ally":"an option";
+    box.append(el("p",prefix.map(label).join(" → ")+" · Choose "+kind,"notice"));
+    const complete=state.moves.find(m=>moveSteps(m).length===prefix.length && matches(moveSteps(m)));
+    if(complete)buttons.append(button("Finish targeting",()=>submit(complete),"primary"));
+    buttons.append(button("Back",()=>{prefix=prefix.length>2?prefix.slice(0,-1):[];render();}));
+    for(const token of new Set(tokens)){
       if(![...app.querySelectorAll(".mat .card")].some(b=>b.dataset.token===token))
         buttons.append(button(label(token),()=>selectToken(token)));
     }
@@ -332,12 +362,16 @@ function render(){
   hidePreview();
   document.body.classList.toggle("in-duel",!state.lobby);
   app.replaceChildren();
-  if(state.lobby){statusLine.textContent="Private table";app.append(setup());return;}
+  if(state.lobby){document.querySelector(".leave-dialog")?.close();statusLine.textContent="Private table";app.append(setup());return;}
   statusLine.textContent=state.mode==="bot"?"Practice · Bot opponent":"Private · Two players";
   const head=el("div",undefined,"bar tablehead");
   head.append(el("h2",turnTitle()+" · "+title(state.phase)),el("span",decks[state.decks[state.seat]]+" · Seat "+(state.seat+1),"meta"));const toggle=button("Auto-pass "+(auto?"on":"off"),()=>{auto=!auto;sessionStorage.setItem("autoPass",auto?"on":"off");render();schedulePass();});
   toggle.setAttribute("aria-pressed",String(auto));toggle.title="Pass only when passing is your sole legal move";
-  head.append(el("strong",state.result?"Match complete":state.actor===state.seat?"You have priority":"Opponent has priority"),toggle);app.append(head);
+  head.append(el("strong",state.result?"Match complete":state.actor===state.seat?"You have priority":"Opponent has priority"),toggle,button("Exit game",()=>{
+    const d=modal("Exit this game?");d.classList.add("leave-dialog");
+    d.append(el("p","This ends the current match and returns both seats to the lobby."),
+      button("Keep playing",()=>d.close()),button("Exit game",()=>{d.close();send({action:"leave",match:state.match});}));
+  }));app.append(head);
   const layout=el("div",undefined,"layout"), board=el("div",undefined,"board");
   board.append(zone(1-state.seat),zone(state.seat));
   const log=el("section",undefined,"panel history");log.append(el("h3","Table log"));const list=el("ol");state.log.forEach(t=>list.append(el("li",t)));log.append(list);

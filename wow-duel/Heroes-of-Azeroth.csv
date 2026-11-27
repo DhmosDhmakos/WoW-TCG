@@ -45,7 +45,7 @@ number,name,playable,test,image
 044,Ravenous Bite,true,no set-specific test,/scans/azeroth/044.jpg
 045,Rayder,true,no set-specific test,/scans/azeroth/045.jpg
 046,Track Humanoids,false,no set-specific test,/scans/azeroth/046.jpg
-047,Arcane Intellect,false,no set-specific test,/scans/azeroth/047.jpg
+047,Arcane Intellect,true,no set-specific test,/scans/azeroth/047.jpg
 048,Blink,false,no set-specific test,/scans/azeroth/048.jpg
 049,Brain Freeze,false,no set-specific test,/scans/azeroth/049.jpg
 050,Cold Snap,false,no set-specific test,/scans/azeroth/050.jpg
@@ -85,7 +85,7 @@ number,name,playable,test,image
 084,Prayer of Healing,true,no set-specific test,/scans/azeroth/084.jpg
 085,Psychic Scream,false,no set-specific test,/scans/azeroth/085.jpg
 086,Resurrection,true,no set-specific test,/scans/azeroth/086.jpg
-087,Shadow Word: Pain,false,no set-specific test,/scans/azeroth/087.jpg
+087,Shadow Word: Pain,true,no set-specific test,/scans/azeroth/087.jpg
 088,Shadowform,false,no set-specific test,/scans/azeroth/088.jpg
 089,Smite,true,no set-specific test,/scans/azeroth/089.jpg
 090,Spiritual Healing,false,no set-specific test,/scans/azeroth/090.jpg
@@ -240,7 +240,7 @@ number,name,playable,test,image
 239,Gellrin of the Gallows,false,no set-specific test,/scans/azeroth/239.jpg
 240,Guardian Steelhorn,true,starter integration,/scans/azeroth/240.jpg
 241,Halnar Stands-Alone,true,no set-specific test,/scans/azeroth/241.jpg
-242,Hierophant Caydiem,false,no set-specific test,/scans/azeroth/242.jpg
+242,Hierophant Caydiem,true,no set-specific test,/scans/azeroth/242.jpg
 243,Hur Shieldsmasher,true,no set-specific test,/scans/azeroth/243.jpg
 244,Jin’lak Nightfang,true,no set-specific test,/scans/azeroth/244.jpg
 245,Kaal Soulreaper,false,no set-specific test,/scans/azeroth/245.jpg

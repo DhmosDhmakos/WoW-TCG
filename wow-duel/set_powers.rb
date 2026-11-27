@@ -105,6 +105,15 @@ module SetPowers
 
   def resolve_ally_power(seat,name,id)
     power = Duel::CARDS.fetch(name).fetch('power')
+    if power['effect']=='damage and heal'
+      first,second=id.split(':').map { |key| find(key) }
+      if first
+        damage([[first,1]],source_seat:seat) { heal(second,1) if second }
+      elsif second
+        heal(second,1)
+      end
+      return
+    end
     return unless spell_targets(power,seat).include?(id)
     target = find(id)
     case power['effect']
@@ -261,6 +270,8 @@ module SetPowers
   def spell_targets(card, seat)
     allies = @players.flat_map { |p| p[:allies] }
     case card['target']
+    when 'hero' then @players.map { |p| p[:hero][:id] }
+    when 'two characters' then characters.map { |c| c[:id] }.permutation(2).map { |pair| pair.join(':') }
     when 'variable damage'
       maximum = funds(seat)+mine(seat).fetch(:card_discount,0)-card['cost']
       characters.flat_map { |c| (0..maximum).map { |n| "#{c[:id]}:#{n}" } }
@@ -428,6 +439,9 @@ module SetPowers
     when 'attach'
       @serial += 1
       @attachments << {id: "P#{@serial}",name: name,owner: seat,host: id}
+      controller = field(seat).include?(target) ? seat : 1-seat
+      draw_one(controller) if name=='Arcane Intellect'
+      choose_discards(controller,1) if name=='Shadow Word: Pain'
       target[:ready] = false if name == 'Entangling Roots'
       heal(target,card['initial_heal']) if card['initial_heal']
       hero_damage(seat,[[target,card['hit']]]) if card.fetch('hit',0).positive?

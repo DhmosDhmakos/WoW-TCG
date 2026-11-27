@@ -3456,5 +3456,44 @@
     ],
     "printing": "Azeroth-276",
     "trigger_effect": "ready self"
+  },
+  "Arcane Intellect": {
+    "type": "instant",
+    "cost": 2,
+    "classes": [
+      "Mage"
+    ],
+    "printing": "Azeroth-47",
+    "target": "hero",
+    "effect": "attach",
+    "hand_bonus": 3
+  },
+  "Shadow Word: Pain": {
+    "type": "instant",
+    "cost": 3,
+    "classes": [
+      "Priest"
+    ],
+    "printing": "Azeroth-87",
+    "target": "character",
+    "effect": "attach",
+    "tick": 1
+  },
+  "Hierophant Caydiem": {
+    "type": "ally",
+    "cost": 4,
+    "attack": 2,
+    "health": 4,
+    "faction": "Horde",
+    "traits": "Tauren Druid",
+    "school": "Nature",
+    "keywords": [],
+    "printing": "Azeroth-242",
+    "power": {
+      "method": "pay",
+      "cost": 3,
+      "target": "two characters",
+      "effect": "damage and heal"
+    }
   }
 }

@@ -23,6 +23,10 @@ class BrowserRoom
         @table = Table.new(names.map { |n| File.join(__dir__, "#{n}.json") }, bot: mode == 'bot', auto_pass: false)
         @mode, @names, @finished = mode, names, false
         @number += 1
+      when 'leave'
+        raise ArgumentError, 'Match has changed' unless @table && input['match']==@number
+        raise ArgumentError, 'Bot controls this seat' if seat==1 && @mode=='bot'
+        @table = nil
       when 'move'
         raise ArgumentError, 'Match has changed' unless @table && input['match'] == @number
         raise ArgumentError, 'Bot controls this seat' if seat == 1 && @mode == 'bot'

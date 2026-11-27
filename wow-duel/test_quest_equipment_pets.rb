@@ -143,6 +143,38 @@ class QuestEquipmentPetsTest < Minitest::Test
     assert_equal 7,@g.find('H2')[:damage]
   end
 
+  def test_arcane_intellect_benefits_the_attached_heros_controller
+    before = @g.mine(1)[:hand].size
+    play('Arcane Intellect','H2')
+    assert_equal before+1,@g.mine(1)[:hand].size
+    assert_equal 10,@g.hand_limit(1)
+    assert_equal 7,@g.hand_limit(0)
+    play('Burn Away',@g.view(0)[:attachments].first[:id])
+    assert_equal 7,@g.hand_limit(1)
+  end
+
+  def test_pain_requires_attached_characters_controller_to_discard
+    before = @g.mine(1)[:hand].size
+    play('Shadow Word: Pain','H2')
+    assert_equal :effect_discard,@g.phase
+    assert_equal 1,@g.actor
+    move(@g.legal.first)
+    assert_equal before-1,@g.mine(1)[:hand].size
+    assert_equal 'H2',@g.view(0)[:attachments].first[:host]
+  end
+
+  def test_hierophant_heals_second_target_when_first_has_left
+    play('Hierophant Caydiem')
+    source = @g.mine[:allies].first
+    play('Bloodclaw')
+    pet = @g.mine[:allies].last
+    @g.find('H1')[:damage] = 2
+    move("use ally|#{source[:id]}|#{pet[:id]}:H1")
+    @g.mine(0)[:allies].delete(pet)
+    passes
+    assert_equal 1,@g.find('H1')[:damage]
+  end
+
   def test_elemental_focus_reduces_announcement_and_payment
     start('Grennan Stormspeaker')
     play('Elemental Focus')
