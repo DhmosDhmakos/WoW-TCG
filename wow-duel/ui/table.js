@@ -30,6 +30,8 @@ function update(data) {
   const sig = JSON.stringify([data.lobby,data.match,data.revision,data.seat]);
   if (sig === stamp) return;
   const old=state, rects=new Map([...app.querySelectorAll("[data-token]")].map(b=>[b.dataset.token,b.getBoundingClientRect()]));
+  document.querySelectorAll("dialog.move-choice").forEach(d=>d.close());
+  app.querySelectorAll(".own .hand [data-token]").forEach(b=>rects.set(b.dataset.token,b.getBoundingClientRect()));
   hidePreview(); finishDrag();
   stamp = sig; state = data; prefix = data.phase === "trigger_targets" && data.actor === data.seat ? ["Abbie trigger"] : []; focus = ""; render(); if(data.players) animateChanges(old,data,rects); schedulePass();
 }
@@ -38,7 +40,7 @@ async function send(body) {
   busy = true;
   if(body.action!=="view") app.inert = true;
   try { update(await api(body)); errorLine.textContent = ""; }
-  catch (e) { errorLine.textContent = e.message; }
+  catch (e) { errorLine.textContent = e.message; if(body.move==="pass"){lastAuto="";setTimeout(()=>{poll();schedulePass();},1100);} }
   finally { busy = false; app.inert = false; }
 }
 function picker(label, values, initial) {
@@ -84,12 +86,13 @@ function selectToken(token) {
 }
 function inspect(token) {
   if (prefix.length && state.moves.some(m=>{const a=m.split("|");return matches(a)&&a[prefix.length]===token;})) {selectToken(token); return;}
-  prefix=[]; focus=token; render();
+  const obj=objects().find(c=>c.id===token); const name=obj?.name||token;
+  if(scans.has(name))zoom(name);
 }
 function card(name,token,kicker,stats,cls="",caption="") {
   const b=button("",()=>inspect(token),"card "+cls+(focus===token?" selected":""));
   const scan = scans.get(name);
-  if (scan) { const img=el("img"); img.src=scan; img.alt=""; img.loading="lazy"; b.append(img); }
+  if (scan) { const img=el("img"); img.src=scan; img.draggable=false; img.alt=""; img.loading="lazy"; b.append(img); }
   b.append(el("small",kicker),el("strong",name));
   if(caption) b.append(el("span",caption,"muted"));
   b.append(el("span",stats,"stats")); b.dataset.token=token;
@@ -168,7 +171,7 @@ app.addEventListener("drop",e=>{
   if (!moves.length) return;
   e.preventDefault();
   if (moves.length===1) return submit(moves[0]);
-  const d=modal("Choose an action");
+  const d=modal("Choose an action"); d.classList.add("move-choice");
   for (const move of moves) d.append(button(move.split("|").map(label).join(" → "),()=>{d.close();submit(move);}));
 });
 function area(name,cls) {
@@ -181,6 +184,7 @@ function zone(i) {
   box.dataset.seat=i;
   const bar=el("div",undefined,"bar mat-bar");
   bar.append(el("strong",(own?"You":"Opponent")+" · "+p.field[0].name));
+  if(i===state.active && state.turn) bar.append(el("span","Turn player","turn-tag"));
   if(i===state.actor&&!state.result) bar.append(el("span","Has priority","priority-tag"));
   const hero=area("Hero","hero-zone"),field=area("Battlefield","battlefield"),resources=area("Resources","resources");
   if(own){field.dataset.area="battlefield";resources.dataset.area="resources";}
@@ -213,13 +217,23 @@ function animateChanges(old,next,oldRects) {
     chip.style.left=from.x+"px";chip.style.top=from.y+"px";
     chip.animate([{opacity:.9,transform:"translate(0,0)"},{opacity:.2,transform:"translate("+(to.x-from.x)+"px,"+(to.y-from.y)+"px)"}],{duration:450,easing:"ease-out"}).onfinish=()=>chip.remove();
   }
+  for(const event of (next.plays||[]).filter(e=>e.revision>old.revision)){
+    const mat=app.querySelector('[data-seat="'+event.seat+'"]');
+    const from=(event.seat===next.seat && oldRects.get(event.name))||mat.querySelector(".hand").getBoundingClientRect();
+    const to=mat.querySelector(event.quest?".resources":".battlefield").getBoundingClientRect();
+    const ghost=el("div",undefined,"played-card");
+    if(scans.get(event.name)){const img=el("img");img.src=scans.get(event.name);img.alt="";ghost.append(img);}
+    ghost.append(el("strong",event.name));document.body.append(ghost);
+    const pos=(x,y,k)=>({transform:"translate("+x+"px,"+y+"px) scale("+k+")"});
+    const end=pos(to.left+to.width/2-45,to.top,1);
+    ghost.animate([pos(from.left,from.top,.55),{...end,offset:.68},{...end,opacity:0}],{duration:850,easing:"ease-out"}).onfinish=()=>ghost.remove();
+  }
   for(const [i,p] of next.players.entries()){
     const prev=old.players[i], mat=app.querySelector('[data-seat="'+i+'"]');
     const rect=s=>mat.querySelector(s)?.getBoundingClientRect();
     if(p.deck<prev.deck && p.hand>prev.hand) travel(rect(".deck"),rect(".hand"),"Draw");
     if(p.resources>prev.resources) travel(rect(".hand"),rect(".resources"),"Resource");
     const before=[...prev.field,...prev.armor,...prev.weapons,...prev.items||[]], after=[...p.field,...p.armor,...p.weapons,...p.items||[]];
-    for(const c of after) if(p.hand<prev.hand && !before.some(b=>b.id===c.id)) travel(rect(".hand"),rect('[data-token="'+c.id+'"]'),c.name);
     for(const c of after) if(!before.some(b=>b.id===c.id)){
       mat.querySelector('[data-token="'+c.id+'"]')?.animate([{opacity:.25,transform:"translateY(10px)"},{opacity:1,transform:"translateY(0)"}],{duration:350});
     }
@@ -240,8 +254,49 @@ function hand() {
   }
   box.append(row);return box;
 }
+const handOps=new Set(["play","place quest","resource","discard","effect discard","quest discard","throw weapon"]);
+const heroOps=new Set(["hero power","Warrax flip","Ta’zo flip","Blaine flip","battle cry","strength"]);
+function sourceNode(parts){
+  const [op,x]=parts, mat=app.querySelector(".mat.own");
+  if(!mat)return null;
+  if(heroOps.has(op))return mat.querySelector(".hero-zone .card");
+  if(op==="strike" && !x){
+    const ready=state.players[state.seat].weapons.filter(w=>w.ready);
+    if(ready.length!==1)return null;
+    return mat.querySelector('.card[data-token="'+ready[0].id+'"]');
+  }
+  if(op==="use armor" && !x)return mat.querySelector('.card[data-token="'+state.players[state.seat].armor.find(a=>a.ready)?.id+'"]');
+  if(!x || ["quest choice","recover pet"].includes(op))return null;
+  const zone=handOps.has(op)?mat.querySelector(".hand"):op==="complete"?mat.querySelector(".resources"):app;
+  return [...zone.querySelectorAll(".card")].find(b=>b.dataset.token===x && (handOps.has(op)||op==="complete"||!b.closest(".hand,.resources")));
+}
+function chooseForCard(b,parts){
+  const op=parts[0], start=heroOps.has(op)&&op!=="hero power"?1:2;
+  prefix=parts.slice(0,start);
+  if(state.moves.includes(prefix.join("|")))return submit(prefix.join("|"));
+  render();
+}
+function bindCards(){
+  const moves=state.moves.map(m=>m.split("|"));
+  const buttons=[...app.querySelectorAll(".mat .card")];
+  for(const b of buttons){
+    const options=prefix.length?moves.filter(m=>matches(m)&&m[prefix.length]===b.dataset.token):moves.filter(m=>sourceNode(m)===b);
+    if(!options.length)continue;
+    const ops=[...new Set(options.map(m=>m[0]))];
+    b.classList.add("actionable");
+    b.append(el("span",prefix.length?"Select target":ops.map(op=>({"resource":"Resource","play":"Play","place quest":"Quest","use ally":"Activate","use equipment":"Activate","hero power":"Activate"})[op]||title(op)).join(" · "),"action-badge"));
+    b.onclick=()=>{
+      hidePreview();
+      if(prefix.length)return selectToken(b.dataset.token);
+      if(ops.length===1)return chooseForCard(b,options[0]);
+      const d=modal(b.querySelector("strong").textContent); d.classList.add("move-choice");
+      for(const op of ops)d.append(button(label(op),()=>{d.close();chooseForCard(b,options.find(m=>m[0]===op));}));
+    };
+  }
+}
+
 function actions() {
-  const box=el("section",undefined,"panel");
+  const box=el("section",undefined,"panel turn-controls");
   if(state.result){box.append(el("h3",state.result)); if(!state.seat) box.append(button("Set up next duel",()=>{app.replaceChildren(setup());}));return box;}
   box.append(el("small",state.actor===state.seat?"YOUR DECISION":"PRIORITY"),el("h3",state.actor===state.seat?title(state.phase):"Opponent is deciding"));
   if(state.entry_name) box.append(el("p",state.entry_name+(state.entry_target?" → "+label(state.entry_target):" · Choose a target"),"notice"));
@@ -256,24 +311,22 @@ function actions() {
   }
   const buttons=el("div",undefined,"buttons");
   const moves=state.moves.map(m=>m.split("|"));
-  if(focus) {
-    const obj=objects().find(c=>c.id===focus); const name=obj?obj.name:focus;
-    if(scans.has(name)) box.append(button("Enlarge card",()=>zoom(name)));
-    box.append(el("h3",label(focus)),el("p",info(name),"meta"));
-    const ops=new Set(moves.filter(m=>m[1]===focus).map(m=>m[0]));
-    for(const op of ops) buttons.append(button(label(op),()=>{prefix=[op];selectToken(focus);}));
-    buttons.append(button("All actions",()=>{focus="";render();}));
-  } else {
-    if(prefix.length){
-      let hint=prefix.map(label).join(" → ");
-      if(prefix[0]==="Abbie trigger") hint+=" · Choose the "+(prefix.length===1?"+1":"−1")+" ATK target";
-      box.append(el("p",hint,"notice"));
-      buttons.append(button("Back",()=>{prefix.pop();render();}));
+  if(prefix.length){
+    box.append(el("p",prefix.map(label).join(" → ")+" · Choose a target","notice"));
+    buttons.append(button("Back",()=>{prefix=[];render();}));
+    for(const token of new Set(moves.filter(matches).map(m=>m[prefix.length]))){
+      if(![...app.querySelectorAll(".mat .card")].some(b=>b.dataset.token===token))
+        buttons.append(button(label(token),()=>selectToken(token)));
     }
-    const options=new Set(moves.filter(matches).map(m=>m[prefix.length]));
-    for(const next of options) buttons.append(button(label(next),()=>selectToken(next),next==="pass"?"primary":""));
+  }else{
+    for(const op of new Set(moves.filter(m=>!sourceNode(m)).map(m=>m[0])))
+      buttons.append(button(label(op),()=>selectToken(op),op==="pass"?"primary":""));
   }
   box.append(buttons);return box;
+}
+function turnTitle(){
+  if(state.active==null || !state.turn)return "Match setup";
+  return (state.active===state.seat?"Your turn":"Opponent’s turn")+" · "+state.turn;
 }
 function render(){
   hidePreview();
@@ -281,13 +334,13 @@ function render(){
   if(state.lobby){statusLine.textContent="Private table";app.append(setup());return;}
   statusLine.textContent=state.mode==="bot"?"Practice · Bot opponent":"Private · Two players";
   const head=el("div",undefined,"bar tablehead");
-  head.append(el("h2","Turn "+state.turn+" · "+title(state.phase)),el("span",decks[state.decks[state.seat]]+" · Seat "+(state.seat+1),"meta"));const toggle=button("Auto-pass "+(auto?"on":"off"),()=>{auto=!auto;sessionStorage.setItem("autoPass",auto?"on":"off");render();schedulePass();});
+  head.append(el("h2",turnTitle()+" · "+title(state.phase)),el("span",decks[state.decks[state.seat]]+" · Seat "+(state.seat+1),"meta"));const toggle=button("Auto-pass "+(auto?"on":"off"),()=>{auto=!auto;sessionStorage.setItem("autoPass",auto?"on":"off");render();schedulePass();});
   toggle.setAttribute("aria-pressed",String(auto));toggle.title="Pass only when passing is your sole legal move";
   head.append(el("strong",state.result?"Match complete":state.actor===state.seat?"You have priority":"Opponent has priority"),toggle);app.append(head);
   const layout=el("div",undefined,"layout"), board=el("div",undefined,"board"),rail=el("aside",undefined,"rail");
   board.append(zone(1-state.seat),zone(state.seat));
   const log=el("section",undefined,"panel history");log.append(el("h3","Table log"));const list=el("ol");state.log.forEach(t=>list.append(el("li",t)));log.append(list);
-  rail.append(actions(),log);layout.append(board,rail);app.append(layout);
+  layout.append(board);app.append(layout);board.children[0].after(actions());bindCards();app.append(log);
 }
 let polling=false;
 async function poll(){

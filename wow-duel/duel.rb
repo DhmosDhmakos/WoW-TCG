@@ -86,6 +86,7 @@ class Duel
     @attachments = []
     @rallies = [0,0]
     @chain = []
+    @plays = []
     @log = []
   end
 
@@ -367,6 +368,10 @@ class Duel
         mine[:hero][:damage] += 2 if x == 'Life Tap'
       end
       @chain << [op, seat, x, y, "L#{@revision}"]
+      if op=='play' || op=='place quest'
+        @plays << {revision:@revision,seat:seat,name:x,quest:op=='place quest'}
+        @plays.shift if @plays.size>48
+      end
       @log << "P#{seat+1}: #{public_link(@chain.last)}"
       queue_form_loss(seat) if op=='play' && %w[ability instant].include?(CARDS[x]['type']) && !CARDS[x]['feral']
     end
@@ -743,7 +748,7 @@ class Duel
     {turn: @turn, active: @active, actor: @actor, phase: @phase, revision: @revision, result: @result,
      hand: mine(seat)[:hand], resources: mine(seat)[:resources], chain: @chain.map { |l| public_link(l) },
      entry_name: ([:entry_target,:optional_entry].include?(@phase) ? @entry_name : nil), entry_target: (@phase == :optional_entry ? @entry_target : nil),
-     attachments: @attachments, links: @chain.map { |l| {id:l[4],label:public_link(l),owner:l[1]} },
+     plays: @plays.last(48), attachments: @attachments, links: @chain.map { |l| {id:l[4],label:public_link(l),owner:l[1]} },
      combat: @combat, pending_damage: @phase == :prevent ? @packets.map { |c,n| [c[:id],n] } : nil, log: @log.last(6), moves: seat == @actor ? legal : [],
      players: @players.each_with_index.map { |p,i| {field: field(i), hand: p[:hand].size, deck: p[:deck].size,
        quests: p[:quests], items:p[:items], armor: p[:armor], weapons: p[:weapons], power: p[:power],

@@ -5,9 +5,10 @@ require 'timeout'
 require_relative 'bot'
 
 class Table
-  def initialize(paths, bot: false)
+  def initialize(paths, bot: false, auto_pass: true)
     heroes, decks = paths.map { |path| Duel.load_deck(path) }.transpose
     @game = Duel.new(decks, heroes: heroes)
+    @auto_pass = auto_pass
     @bot = bot
     @lock = Mutex.new
   end
@@ -21,7 +22,7 @@ class Table
       until @game.result
         actor = @game.actor
         options = @game.legal
-        choice = if options == ['pass']
+        choice = if @auto_pass && options == ['pass']
                    'pass'
                  elsif @bot && actor == 1
                    Bot.choose(@game.view(actor), actor)
