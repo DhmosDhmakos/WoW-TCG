@@ -52,3 +52,9 @@ body.in-duel{height:100dvh;min-height:0;display:flex;flex-direction:column;overf
 @media(max-width:600px){.in-duel header #status{display:none}.in-duel header{flex-wrap:wrap}}
 
 .turn-controls .exit-control{order:-1;flex:none;border-color:#d59b77;background:#50342a;color:#fff2df;font-weight:700}
+
+/* Reserve a viewport corner for leaving even when the table header wraps. */
+#exit-game{position:fixed;top:5px;right:8px;z-index:20;min-height:32px;background:#752f28;color:#fff;border:2px solid #eab8a4}
+body>header{padding-right:110px}.in-duel>header{padding-right:110px}
+.hero-zone:has(.show-reverse){display:grid;grid-template-rows:auto minmax(0,1fr) auto;justify-items:center}
+.in-duel .hero-zone .flipped-hero{height:100%}.in-duel .hero-zone .show-reverse{font-size:10px;line-height:1.1;padding:2px;max-width:100%}

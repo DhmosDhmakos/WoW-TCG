@@ -106,7 +106,7 @@ function inspect(token) {
 function card(name,token,kicker,stats,cls="",caption="") {
   const b=button("",()=>inspect(token),"card "+cls+(focus===token?" selected":""));
   const scan = faceImage(name,token);
-  if (scan) { b.classList.add("scan-face"); const img=el("img"); img.onerror=()=>{b.classList.remove("scan-face");img.remove();}; img.src=scan; img.draggable=false; img.alt=""; img.loading="lazy"; b.append(img); }
+  if (scan) { b.classList.add("scan-face"); const img=el("img"); img.onerror=()=>{b.classList.remove("scan-face");img.remove();}; img.src=scan; img.draggable=false; img.alt=""; img.loading=kicker==="HERO"?"eager":"lazy"; b.append(img); }
   b.append(el("small",kicker),el("strong",name));
   if(caption) b.append(el("span",caption,"muted"));
   b.append(el("span",stats,"stats")); b.dataset.token=token;
@@ -223,6 +223,11 @@ function zone(i) {
     const face=card(c.name,c.id,n?"ALLY":"HERO",c.atk+" ATK · "+(c.hp-c.damage)+" HP",
       (n?"":"hero ")+(c.ready?"":"exhausted"),n?c.keys.join(", "):(p.power?"Flipped":"Front face"));
     (n?row:hero).append(n?stack(face,c.id):face);
+    if(!n && p.power>0){
+      const back=faceImage(c.name,c.id);
+      face.classList.add("flipped-hero");
+      hero.append(button("View flipped hero",()=>zoom(c.name,back),"show-reverse"));
+    }
   }
   gearRow.append(...attachments(p.field[0].id));
   for(const a of state.attachments.filter(a=>!a.host && a.owner===i))
@@ -403,7 +408,7 @@ function confirmExit(){
   }
 document.querySelector("#exit-game").onclick=confirmExit;
 function render(){
-  document.querySelector("#exit-game").hidden=!!state.lobby;
+  document.querySelector("#exit-game").disabled=!!state.lobby;
   hidePreview();
   document.body.classList.toggle("in-duel",!state.lobby);
   app.replaceChildren();
