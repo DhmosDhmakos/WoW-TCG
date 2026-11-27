@@ -7,7 +7,7 @@ require_relative 'duel'
 module Azeroth
   ROOT = File.join(__dir__, 'scans', 'azeroth')
   CARDS = JSON.parse(File.read(File.join(__dir__, 'azeroth.json')))
-  STARTERS = %w[warrax tazo].flat_map do |deck|
+  STARTERS = %w[warrax tazo grennan graccus].flat_map do |deck|
     hero, main = Duel.load_deck(File.join(__dir__, "#{deck}.json"))
     [hero, *main.uniq]
   end.freeze

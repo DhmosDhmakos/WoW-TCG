@@ -22,6 +22,14 @@ module DamageEvents
     if @combat_damage && !hero && Duel::CARDS.dig(other[:name],'traits').to_s.split.include?('Spider') && p[:allies].any? { |a| a[:name]=='Wilba' } && !mine(1-seat)[:hero].equal?(target)
       @chain << ['destroy damaged ally',seat,target[:id],nil]
     end
+    if @combat_damage && !hero
+      if target.equal?(mine(1-seat)[:hero]) && target[:id]==@combat.last
+        @chain << ['draw trigger',seat,other[:name],nil] if other[:name]=='Randipan'
+        @chain << ['combat discard',seat,1-seat,nil] if other[:name]=='Samuel Grey'
+      elsif other[:name]=='Zy’lah Manslayer' && !target.equal?(mine(1-seat)[:hero])
+        @chain << ['ally trigger',seat,other[:name],other[:id]]
+      end
+    end
     return unless hero
     @attachments.select { |a| a[:name]=='Stealth' && a[:owner]==seat }.each do |a|
       @chain << ['break stealth',seat,a[:id],nil] unless @chain.include?(['break stealth',seat,a[:id],nil])

@@ -110,6 +110,7 @@ module SetPowers
     case power['effect']
     when 'make spider' then resolve(['play',seat,'Charlotte',nil])
     when 'pack' then mine(seat)[:pack_attack] = mine(seat).fetch(:pack_attack,0)+2
+    when 'frost ping' then damage([[target,1]],source_seat:seat,freeze_targets:true)
     when 'ping' then ally_damage(seat,[[target,1]])
     when 'ready arms'
       mine(seat)[:hero][:ready] = true
@@ -182,6 +183,7 @@ module SetPowers
           if c.equal?(p[:hero]) && !forms(seat).empty?
             value += 2*@attachments.count { |a| a[:owner]==seat && a[:name]=='Predatory Strikes' }
           end
+          value += attached.count { |a| a[:name]=='Blessing of Might' }
           value += c.fetch(:attacking_bonus,0)
           value += army.count { |a| a[:name]=='Zorm Stonefury' } if army.include?(c)
           value += p.fetch(:horde_attack,0) if army.include?(c) && Duel::CARDS.dig(c[:name],'faction')=='Horde'
@@ -198,7 +200,7 @@ module SetPowers
       end
     end
     %w[Elusive Protector].zip(['Sentry Gwynn','Treesong']).each do |keyword,name|
-      present = keyword == 'Protector' && @attachments.any? { |a| a[:owner]==@players.index(p) && a[:name]=='Stalwart Protector' }
+      present = keyword == 'Protector' && @attachments.any? { |a| a[:owner]==@players.index(p) && ['Stalwart Protector','Sacred Duty'].include?(a[:name]) }
       present ||= keyword=='Protector' && !forms(seat).empty?
       present ||= keyword=='Protector' && p[:armor].any? { |a| a[:name]=='Draconian Deflector' }
       present ||= keyword=='Protector' && ['Boris Brightbeard','Warrax'].include?(p[:hero][:name]) && army.any? { |a| a[:name]=='King Magni Bronzebeard' }

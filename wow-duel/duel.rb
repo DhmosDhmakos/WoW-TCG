@@ -95,6 +95,12 @@ class Duel
   def characters = field(0) + field(1)
   def find(id) = characters.find { |c| c[:id] == id }
   def funds(i) = mine(i)[:resources].size - mine(i)[:spent]
+  def play_cost(card)
+    return card['cost'] unless card['elemental']
+    reduction = @attachments.count { |a| a[:owner]==@actor && a[:name]=='Elemental Focus' }
+    [1,card['cost']-reduction].max
+  end
+
   def basic? = @actor == @active && @phase == :action && @chain.empty?
   def eligible?(name, target) = target && (name != 'Requite' || target[:damage].positive?)
   def legal
@@ -162,7 +168,7 @@ class Duel
           characters.each { |c| moves << "throw weapon|#{w}|#{c[:id]}" }
         end
       end
-      next unless funds(@actor)+mine.fetch(:card_discount,0) >= card['cost'] && (basic? || card['instant'] || card['type'] == 'instant' || mine[:weapons].any? { |w| w[:name]=='Hand of Edward the Odd' })
+      next unless funds(@actor)+mine.fetch(:card_discount,0) >= play_cost(card) && (basic? || card['instant'] || card['type'] == 'instant' || mine[:weapons].any? { |w| w[:name]=='Hand of Edward the Odd' })
       next if name == 'On Your Feet' && @actor == @active
       if card['target']
         spell_targets(card,@actor).each { |id| moves << ['play',name,id].compact.join('|') }
@@ -310,6 +316,11 @@ class Duel
       if op == 'protect'
         find(x)[:ready] = false
         @combat[1] = x
+        if mine[:hero][:id]==x
+          @attachments.select { |a| a[:owner]==seat && a[:name]=='Sacred Duty' }.each do
+            @chain << ['sacred duty heal',seat,x,nil]
+          end
+        end
         @log << "#{x} protects."
       end
       strike_window(:defend)
@@ -362,7 +373,7 @@ class Duel
         @placed = true
       when 'play'
         remove_from_hand(x)
-        cost = CARDS.fetch(x)['cost']
+        cost = play_cost(CARDS.fetch(x))
         cost += y.split(':').last.to_i if x=='Aimed Shot'
         mine[:spent] += [0,cost-(mine.delete(:card_discount)||0)].max
         mine[:hero][:damage] += 2 if x == 'Life Tap'
@@ -587,6 +598,7 @@ class Duel
     when 'use ally' then resolve_ally_power(seat,x,y)
     when 'hero power' then resolve_hero(seat,x,y)
     when 'ally trigger' then resolve_trigger(seat,x,y)
+    when 'sacred duty heal' then heal(p[:hero],1)
     when 'periodic heal' then heal(find(y),1) if find(y)
     when 'periodic damage'
       target = find(y)

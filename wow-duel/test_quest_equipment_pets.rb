@@ -143,6 +143,30 @@ class QuestEquipmentPetsTest < Minitest::Test
     assert_equal 7,@g.find('H2')[:damage]
   end
 
+  def test_elemental_focus_reduces_announcement_and_payment
+    start('Grennan Stormspeaker')
+    play('Elemental Focus')
+    @g.mine[:spent] = @g.mine[:resources].size-2
+    play('Lightning Bolt','H2')
+    assert_equal 0,@g.funds(0)
+    assert_equal 4,@g.find('H2')[:damage]
+  end
+
+  def test_shaman_and_paladin_starters
+    decks = %w[grennan graccus].map { |n| Duel.load_deck(File.join(__dir__,"#{n}.json")) }
+    assert_equal [60,60],decks.map { |_,cards| cards.size }
+    [decks,decks.reverse].each do |pair|
+      heroes,lists = pair.transpose
+      game = Duel.new(lists,heroes:heroes,rng:Random.new(12))
+      until game.result
+        actor = game.actor
+        game.act(actor,Bot.choose(game.view(actor),actor))
+        flunk 'Match stalled' if game.revision>10000
+      end
+      assert_match(/wins/,game.result)
+    end
+  end
+
   def test_hunter_deck_completes_bot_matches_in_both_seats
     decks = %w[elendril tazo].map { |name| Duel.load_deck(File.join(__dir__,"#{name}.json")) }
     [decks,decks.reverse].each do |pair|

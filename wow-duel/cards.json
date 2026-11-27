@@ -2024,7 +2024,8 @@
     "amount": 2,
     "classes": [
       "Shaman"
-    ]
+    ],
+    "elemental": true
   },
   "Healing Wave": {
     "type": "ability",
@@ -2046,7 +2047,8 @@
     "amount": 4,
     "classes": [
       "Shaman"
-    ]
+    ],
+    "elemental": true
   },
   "Purge": {
     "type": "instant",
@@ -2056,7 +2058,8 @@
     "effect": "dispel",
     "classes": [
       "Shaman"
-    ]
+    ],
+    "elemental": true
   },
   "Fear": {
     "type": "ability",
@@ -2204,7 +2207,8 @@
     "printing": "Azeroth-106",
     "classes": [
       "Shaman"
-    ]
+    ],
+    "elemental": true
   },
   "Cleave": {
     "type": "ability",
@@ -3367,5 +3371,90 @@
       "target": "none",
       "effect": "make spider"
     }
+  },
+  "Elemental Focus": {
+    "type": "ability",
+    "classes": [
+      "Shaman"
+    ],
+    "cost": 2,
+    "target": "none",
+    "effect": "ongoing",
+    "printing": "Azeroth-108",
+    "elemental": true,
+    "required_hero": "Grennan Stormspeaker"
+  },
+  "Sacred Duty": {
+    "type": "ability",
+    "classes": [
+      "Paladin"
+    ],
+    "cost": 3,
+    "target": "none",
+    "effect": "ongoing",
+    "printing": "Azeroth-72"
+  },
+  "Blessing of Might": {
+    "type": "instant",
+    "classes": [
+      "Paladin"
+    ],
+    "cost": 2,
+    "target": "character",
+    "effect": "attach",
+    "printing": "Azeroth-62"
+  },
+  "Lt. Commander Dudefella": {
+    "type": "ally",
+    "cost": 3,
+    "attack": 1,
+    "health": 3,
+    "traits": "Human Mage",
+    "school": "Frost",
+    "faction": "Alliance",
+    "keywords": [],
+    "printing": "Azeroth-203",
+    "power": {
+      "method": "activate",
+      "cost": 1,
+      "target": "character",
+      "effect": "frost ping"
+    }
+  },
+  "Randipan": {
+    "type": "ally",
+    "cost": 3,
+    "attack": 2,
+    "health": 2,
+    "traits": "Gnome Rogue",
+    "school": "Melee",
+    "faction": "Alliance",
+    "keywords": [],
+    "printing": "Azeroth-213"
+  },
+  "Samuel Grey": {
+    "type": "ally",
+    "cost": 3,
+    "attack": 2,
+    "health": 2,
+    "traits": "Undead Rogue",
+    "school": "Melee",
+    "faction": "Horde",
+    "keywords": [],
+    "printing": "Azeroth-258"
+  },
+  "Zy’lah Manslayer": {
+    "type": "ally",
+    "cost": 7,
+    "attack": 5,
+    "health": 6,
+    "traits": "Troll Warrior",
+    "school": "Melee",
+    "faction": "Horde",
+    "keywords": [
+      "Protector"
+    ],
+    "printing": "Azeroth-276",
+    "trigger_effect": "ready self"
   }
 }

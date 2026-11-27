@@ -115,10 +115,12 @@ The engine suite includes seeded bot duels and focused rules cases. The network 
 
 ## Set implementation coverage
 
-The current checklist marks 241 of the 361 Heroes of Azeroth printings playable. The remaining 120 printings have scans and catalog entries and are pending rules implementation. Ta’zo now plays Fireball, Frostbolt and Counterspell. On the public board, attachments identify their host and eligible spells on the chain offer a Counter button. Ordered start-of-turn triggers resolve last-in, first-out.
+The current checklist marks 248 of the 361 Heroes of Azeroth printings playable. The remaining 113 printings have scans and catalog entries and are pending rules implementation. Ta’zo now plays Fireball, Frostbolt and Counterspell. On the public board, attachments identify their host and eligible spells on the chain offer a Counter button. Ordered start-of-turn triggers resolve last-in, first-out.
 
 For a custom terminal deck, copy a starter JSON file, set its hero and card counts, and run `ruby play.rb bot your-deck.json tazo.json`. Costs, faction and class restrictions are checked when loading decks. Ironforge Guards and Orgrimmar Grunts have the Unlimited tag. Run `ruby test_set_powers.rb` for the attachment, interruption, prevention and continuous-effect regressions.
 
 Custom decks can now use Graccus (Paladin), Dizdemona (Warlock), or Grennan Stormspeaker (Shaman). For Chain Lightning, select targets in damage order. Graveyard choices distinguish individual copies of the same card.
 
 Select **Elendril · Alliance Hunter** in the browser to play the 60-card Hunter deck. It includes Pets, Aimed Shot, and Ancient Bone Bow. When you control both a melee and a ranged weapon, choose which eligible weapon to strike with.
+
+Choose **Grennan Stormspeaker · Horde Shaman** for Elemental Focus and damage spells, or **Graccus · Alliance Paladin** for Protector, healing, and equipment. Both decks contain 60 Heroes of Azeroth cards plus their hero.
