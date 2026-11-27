@@ -45,11 +45,28 @@ class DuelTest < Minitest::Test
     step('discard|Cerwyn')
     assert_equal :ready, @g.phase
   end
+  def test_turn_draw_and_fortune_reward_count_duplicate_copies_in_both_views
+    @g.mine(@b)[:hand] = ['Cerwyn'] * 4
+    stock(@b,'Your Fortune Awaits You')
+    3.times { passes }
+    assert_equal :draw,@g.phase
+    assert_equal 6,@g.view(@b)[:hand].size
+    passes
+    step('place quest|Your Fortune Awaits You')
+    assert_empty @g.view(@b)[:chain]
+    step('complete|Your Fortune Awaits You')
+    assert_equal 5,@g.view(@b)[:hand].size
+    passes
+    assert_equal ['Cerwyn']*6,@g.view(@b)[:hand]
+    assert_equal 6,@g.view(@a)[:players][@b][:hand]
+  end
+
   def test_resource_hidden_and_limit
     stock(@a, 'Burdok Brewshot')
     step('resource|Burdok Brewshot')
     refute_includes JSON.generate(@g.view(@b)), 'Burdok Brewshot'
-    passes
+    assert_empty @g.view(@a)[:chain]
+    assert_equal @a,@g.actor
     refute @g.legal.any? { |m| m.start_with?('resource|') }
     assert_equal 11, @g.funds(@a)
   end
@@ -98,7 +115,7 @@ class DuelTest < Minitest::Test
   def test_quest_faces_down_as_cost
     stock(@a,'Gahz’ridian')
     step('place quest|Gahz’ridian')
-    passes
+    assert_empty @g.view(@a)[:chain]
     before = @g.mine(@a)[:hand].size
     step('complete|Gahz’ridian')
     assert_empty @g.mine(@a)[:quests]

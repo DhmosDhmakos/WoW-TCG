@@ -271,11 +271,11 @@ function animateChanges(old,next,oldRects) {
   }
 }
 function hand() {
-  const box=el("section",undefined,"zone hand"); box.append(el("h3","Your hand"));
+  const box=el("section",undefined,"zone hand"); box.append(el("h3","Your hand ("+state.hand.length+")"));
   const row=el("div",undefined,"row");
-  for(const n of new Set(state.hand)){
-    const c=catalog[n], count=state.hand.filter(x=>x===n).length;
-    row.append(card(n,n,c.type.toUpperCase()+(count>1?" ×"+count:""),c.type==="ally"?c.attack+" ATK · "+c.health+" HP":title(c.type),"","Cost "+c.cost+(c.enters?" · Triggered power":"")));
+  for(const n of state.hand){
+    const c=catalog[n];
+    row.append(card(n,n,c.type.toUpperCase(),c.type==="ally"?c.attack+" ATK · "+c.health+" HP":title(c.type),"","Cost "+c.cost+(c.enters?" · Triggered power":"")));
   }
   box.append(row);return box;
 }
@@ -305,7 +305,7 @@ function bindCards(){
   const moves=state.moves.map(moveSteps);
   const buttons=[...app.querySelectorAll(".mat .card")];
   for(const b of buttons){
-    const options=prefix.length?moves.filter(m=>matches(m)&&m[prefix.length]===b.dataset.token):moves.filter(m=>sourceNode(m)===b);
+    const options=prefix.length?moves.filter(m=>matches(m)&&m[prefix.length]===b.dataset.token):moves.filter(m=>sourceNode(m)===b || (handOps.has(m[0]) && b.closest(".own .hand") && b.dataset.token===m[1]));
     if(!options.length)continue;
     const ops=[...new Set(options.map(m=>m[0]))];
     b.classList.add("actionable");

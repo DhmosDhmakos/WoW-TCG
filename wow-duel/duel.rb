@@ -210,6 +210,15 @@ class Duel
     @revision += 1
     @passes = 0 unless op == 'pass'
     case op
+    when 'resource', 'place quest'
+      remove_from_hand(x)
+      mine[:resources] << x
+      @placed = true
+      if op == 'place quest'
+        mine[:quests] << x
+        record_play(seat,x,quest:true)
+      end
+      @log << "P#{seat+1}: #{public_link([op,seat,x,nil])}"
     when 'recover pet'
       mine[:hand] << mine[:grave].take(x)
       window(@pet_resume)
@@ -372,9 +381,6 @@ class Duel
         mine[:grave] << x
         remove_from_hand('Heroic Throw')
         op, x = 'play', 'Heroic Throw'
-      when 'resource', 'place quest'
-        remove_from_hand(x)
-        @placed = true
       when 'play'
         remove_from_hand(x)
         cost = play_cost(CARDS.fetch(x))
@@ -383,15 +389,17 @@ class Duel
         mine[:hero][:damage] += 2 if x == 'Life Tap'
       end
       @chain << [op, seat, x, y, "L#{@revision}"]
-      if op=='play' || op=='place quest'
-        @plays << {revision:@revision,seat:seat,name:x,quest:op=='place quest'}
-        @plays.shift if @plays.size>48
-      end
+      record_play(seat,x) if op=='play'
       @log << "P#{seat+1}: #{public_link(@chain.last)}"
       queue_form_loss(seat) if op=='play' && %w[ability instant].include?(CARDS[x]['type']) && !CARDS[x]['feral']
     end
     check_damage
     @log.shift while @log.size > 40
+  end
+
+  def record_play(seat,name,quest:false)
+    @plays << {revision:@revision,seat:seat,name:name,quest:quest}
+    @plays.shift if @plays.size>48
   end
 
   def remove_from_hand(name)
@@ -625,9 +633,6 @@ class Duel
     when 'draw trigger'
       card = p[:deck].pop
       card ? p[:hand] << card : @result = "Player #{2-seat} wins by decking."
-    when 'resource', 'place quest'
-      p[:resources] << x
-      p[:quests] << x if op == 'place quest'
     when 'complete'
       begin_reward(seat,x)
       if CARDS[x]['quest_target']
