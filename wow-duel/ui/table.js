@@ -81,6 +81,7 @@ function label(token) {
 function matches(parts) {return prefix.every((v,i)=>parts[i]===v);}
 function moveSteps(move){
   const parts=move.split("|");
+  if(parts.length===3 && parts[0]==="complete" && parts[2].includes("~"))return [...parts.slice(0,2),...parts[2].split("~")];
   if(parts.length===3 && /^(?:[AH]\d+|damage|heal)(?::(?:[AH]\d+|\d+))+$/.test(parts[2]))
     return [...parts.slice(0,2),...parts[2].split(":")];
   return parts;
@@ -92,14 +93,19 @@ function selectToken(token) {
   if(options.length===1 && moveSteps(options[0]).length===next.length)return submit(options[0]);
   prefix=next;focus="";render();
 }
+function faceImage(name,token){
+  const front=scans.get(name) || ({"Anduin Lothar":"/scans/timewalkers/1.jpg","Blaine Roberts":"/scans/illidan/2.jpg"})[name];
+  const owner=state.players?.find(p=>p.field[0].id===token);
+  return front && owner?.power>0 ? front.replace(/\.jpg$/,"-back.jpg") : front;
+}
 function inspect(token) {
   if (prefix.length && state.moves.some(m=>{const a=moveSteps(m);return matches(a)&&a[prefix.length]===token;})) {selectToken(token); return;}
   const obj=objects().find(c=>c.id===token); const name=obj?.name||token;
-  if(scans.has(name))zoom(name);
+  if(faceImage(name,token))zoom(name,faceImage(name,token));
 }
 function card(name,token,kicker,stats,cls="",caption="") {
   const b=button("",()=>inspect(token),"card "+cls+(focus===token?" selected":""));
-  const scan = scans.get(name);
+  const scan = faceImage(name,token);
   if (scan) { b.classList.add("scan-face"); const img=el("img"); img.onerror=()=>{b.classList.remove("scan-face");img.remove();}; img.src=scan; img.draggable=false; img.alt=""; img.loading="lazy"; b.append(img); }
   b.append(el("small",kicker),el("strong",name));
   if(caption) b.append(el("span",caption,"muted"));
@@ -137,8 +143,9 @@ function showPreview(b,name) {
   hidePreview();
   if (drag) return;
   preview=el("aside",undefined,"card-preview");
-  if (scans.get(name)) {
-    const img=el("img"); img.width=312;img.height=440;img.src=scans.get(name); img.alt=name; preview.append(img);
+  const src=faceImage(name,b.dataset.token);
+  if (src) {
+    const img=el("img"); img.width=312;img.height=440;img.src=src; img.alt=name; preview.append(img);
   } else preview.append(el("strong",name),el("p",info(name)));
   document.body.append(preview);
   const r=b.getBoundingClientRect(), w=preview.offsetWidth;
@@ -340,19 +347,33 @@ function actions() {
     const candidates=moves.filter(matches);
     const tokens=candidates.map(m=>m[prefix.length]).filter(Boolean);
     const kind=tokens.every(v=>/^A\d+$/.test(v))?"an ally":tokens.every(v=>/^H\d+$/.test(v))?"a hero":tokens.every(v=>/^[AH]\d+$/.test(v))?"a hero or ally":"an option";
-    const lightning=prefix[0]==="play" && prefix[1]==="Chain Lightning";
-    const chosen=prefix.slice(2);
-    const prompt=lightning
-      ? "Chain Lightning · Choose target "+(chosen.length+1)+" of 3 ("+(3-chosen.length)+" damage)"
+    const isAbbie=prefix[0]==="Abbie trigger";
+    const name=isAbbie?"Abbie Whizzleblade":prefix[0]==="use ally"?objects().find(c=>c.id===prefix[1])?.name:prefix[1];
+    const stages={
+      "Chain Lightning":["3 damage","2 damage","1 damage"],
+      "Multi-Shot":["2 damage","2 damage","2 damage"],
+      "Cleave":["first ally","second ally"],
+      "Lie in Wait":["+1 ATK","−1 ATK"],
+      "Ravenous Bite":["+3 ATK","−3 ATK"],
+      "Abbie Whizzleblade":["+1 ATK","−1 ATK"],
+      "Hierophant Caydiem":["1 damage","heal 1"],
+      "Grennan Stormspeaker":["3 damage","heal 3"],
+      "Radak Doombringer":["Pet to destroy","damage target"],
+      "The Love Potion":["first ally to exhaust","second ally to exhaust"],
+      "Battle of Darrowshire":["first ally to remove","second ally to remove","third ally to remove"]
+    }[name];
+    const chosen=prefix.slice(isAbbie?1:2);
+    const prompt=stages
+      ? name+" · Choose target "+(chosen.length+1)+" of "+stages.length+" ("+stages[chosen.length]+")"
       : prefix.map(label).join(" → ")+" · Choose "+kind;
     box.append(el("p",prompt,"notice"));
-    if(lightning && chosen.length)
-      box.append(el("span",chosen.map((id,i)=>label(id)+" ("+(3-i)+")").join(" → "),"meta"));
+    if(stages && chosen.length)
+      box.append(el("span",chosen.map((id,i)=>label(id)+" ("+stages[i]+")").join(" → "),"meta"));
     const complete=state.moves.find(m=>moveSteps(m).length===prefix.length && matches(moveSteps(m)));
     if(complete)buttons.append(button("Finish targeting",()=>submit(complete),"primary"));
     buttons.append(button("Back",()=>{prefix=prefix.length>2?prefix.slice(0,-1):[];render();}));
     for(const token of new Set(tokens)){
-      if(lightning || ![...app.querySelectorAll(".mat .card")].some(b=>b.dataset.token===token))
+      if(stages || ![...app.querySelectorAll(".mat .card")].some(b=>b.dataset.token===token))
         buttons.append(button(label(token),()=>selectToken(token)));
     }
   }else{
@@ -406,8 +427,8 @@ function modal(titleText){
   head.append(el("h2",titleText),button("Close",()=>d.close()));
   d.append(head);document.body.append(d);d.onclose=()=>d.remove();d.showModal();return d;
 }
-function zoom(name){
-  const d=modal(name),img=el("img");img.src=scans.get(name);img.alt=name;img.className="largeScan";d.append(img);
+function zoom(name,src=scans.get(name)){
+  const d=modal(name),img=el("img");img.src=src;img.alt=name;img.className="largeScan";d.append(img);
 }
 function checklist(){
   const d=modal("Heroes of Azeroth"), search=el("input"), results=el("div");

@@ -281,7 +281,7 @@ module SetPowers
       chain = card['target'] == 'chain targets'
       ids = (chain ? characters : allies).map { |c| c[:id] }
       ['no targets'] + (1..(chain ? 3 : 2)).flat_map do |count|
-        groups = chain ? ids.permutation(count) : ids.combination(count)
+        groups = ids.permutation(count)
         groups.map { |group| group.join(':') }
       end
     when 'two ally clauses'

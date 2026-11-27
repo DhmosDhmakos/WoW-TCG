@@ -135,6 +135,23 @@ class QuestEquipmentPetsTest < Minitest::Test
     assert_includes @g.mine[:hand],'Bear Form'
   end
 
+  def test_multi_target_spells_offer_legal_orders_and_repeat_targets_only_by_clause
+    play('Bloodclaw')
+    play('Ironforge Guards')
+    a,b=@g.mine[:allies].map { |ally| ally[:id] }
+    ['Chain Lightning','Multi-Shot','Cleave','Lie in Wait','Ravenous Bite'].each do |name|
+      @g.mine[:hand] << name
+      assert_includes @g.legal,"play|#{name}|#{b}:#{a}"
+      repeated = "play|#{name}|#{a}:#{a}"
+      if ['Lie in Wait','Ravenous Bite'].include?(name)
+        assert_includes @g.legal,repeated
+      else
+        refute_includes @g.legal,repeated
+        assert_includes @g.legal,"play|#{name}|no targets"
+      end
+    end
+  end
+
   def test_aimed_shot_uses_announced_x_and_hawk
     play('Aspect of the Hawk')
     before = @g.funds(0)

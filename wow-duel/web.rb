@@ -74,7 +74,7 @@ if $PROGRAM_NAME == __FILE__
     elsif req.request_method == 'GET' && req.path == '/set.json'
       res['Content-Type'] = 'application/json'
       res.body = JSON.generate(Azeroth.rows)
-    elsif req.request_method == 'GET' && %r{\A/scans/azeroth/(\d{3}\.jpg)\z} =~ req.path && File.file?(path = File.join(Azeroth::ROOT,$1))
+    elsif req.request_method == 'GET' && %r{\A/scans/(azeroth/\d{3}(?:-back)?|illidan/2(?:-back)?|timewalkers/1(?:-back)?)\.jpg\z} =~ req.path && File.file?(path = File.join(__dir__, "scans", "#{$1}.jpg"))
       res['Content-Type'] = 'image/jpeg'
       res['Cache-Control'] = 'private, max-age=300'
       res.body = File.binread(path)
