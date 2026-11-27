@@ -29,12 +29,14 @@ async function api(body) {
 function update(data) {
   const sig = JSON.stringify([data.lobby,data.match,data.revision,data.seat]);
   if (sig === stamp) return;
-  stamp = sig; state = data; prefix = data.phase === "trigger_targets" && data.actor === data.seat ? ["Abbie trigger"] : []; focus = ""; render();
+  const old=state, rects=new Map([...app.querySelectorAll("[data-token]")].map(b=>[b.dataset.token,b.getBoundingClientRect()]));
+  hidePreview(); finishDrag();
+  stamp = sig; state = data; prefix = data.phase === "trigger_targets" && data.actor === data.seat ? ["Abbie trigger"] : []; focus = ""; render(); if(data.players) animateChanges(old,data,rects); schedulePass();
 }
 async function send(body) {
   if (busy) return;
   busy = true;
-  app.inert = true;
+  if(body.action!=="view") app.inert = true;
   try { update(await api(body)); errorLine.textContent = ""; }
   catch (e) { errorLine.textContent = e.message; }
   finally { busy = false; app.inert = false; }
@@ -90,35 +92,144 @@ function card(name,token,kicker,stats,cls="",caption="") {
   if (scan) { const img=el("img"); img.src=scan; img.alt=""; img.loading="lazy"; b.append(img); }
   b.append(el("small",kicker),el("strong",name));
   if(caption) b.append(el("span",caption,"muted"));
-  b.append(el("span",stats,"stats")); b.title=info(name); return b;
+  b.append(el("span",stats,"stats")); b.dataset.token=token;
+  b.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse")showPreview(b,name);});
+  b.addEventListener("pointerleave",hidePreview);
+  b.addEventListener("focus",()=>showPreview(b,name)); b.addEventListener("blur",hidePreview);
+  b.draggable=state.moves.some(m=>{const [op,x]=m.split("|");return x===token && ["play","resource","place quest","attack"].includes(op);});
+  b.ondragstart=e=>{
+    hidePreview(); drag={token,node:b,hand:!!b.closest(".hand"),revision:state.revision};
+    e.dataTransfer.setData("text/plain",token);e.dataTransfer.effectAllowed="move";
+    app.querySelectorAll("[data-area],[data-token]").forEach(n=>{if(dropMoves(n).length)n.classList.add("can-drop");});
+  };
+  b.ondragend=finishDrag;
+  if(cls.includes("exhausted")) b.append(el("span","↷ Exhausted","resting"));
+  return b;
+}
+let drag = null, preview = null, passTimer, lastAuto = "";
+let auto = sessionStorage.getItem("autoPass") === "on";
+function schedulePass() {
+  clearTimeout(passTimer);
+  if (!auto || !state || state.result || state.actor!==state.seat ||
+      state.moves?.length!==1 || state.moves[0]!=="pass" || lastAuto===stamp) return;
+  passTimer=setTimeout(()=>{
+    if (busy) return schedulePass();
+    lastAuto=stamp;
+    submit("pass");
+  },550);
+}
+function submit(move) {
+  if (state.moves.includes(move)) send({action:"move",match:state.match,revision:state.revision,move});
+}
+function hidePreview() { preview?.remove(); preview=null; }
+function showPreview(b,name) {
+  hidePreview();
+  if (drag) return;
+  preview=el("aside",undefined,"card-preview");
+  if (scans.get(name)) {
+    const img=el("img"); img.src=scans.get(name); img.alt=name; preview.append(img);
+  } else preview.append(el("strong",name),el("p",info(name)));
+  document.body.append(preview);
+  const r=b.getBoundingClientRect(), w=preview.offsetWidth;
+  preview.style.left=Math.max(4,r.right+w+12<innerWidth?r.right+8:r.left-w-8)+"px";
+  preview.style.top=Math.max(4,Math.min(r.top,innerHeight-preview.offsetHeight-4))+"px";
+}
+function dropMoves(dst) {
+  if (!drag || !dst || dst===drag.node || drag.revision!==state.revision) return [];
+  const ops=state.moves.filter(move=>{
+    const [op,source,target]=move.split("|");
+    if (source!==drag.token) return false;
+    if (drag.hand) {
+      if (dst.dataset.area==="resources") return op==="resource" || op==="place quest";
+      if (dst.dataset.area==="battlefield") return op==="play";
+      return op==="play" && target===dst.dataset.token;
+    }
+    return op==="attack" && target===dst.dataset.token;
+  });
+  return ops;
+}
+function destination(node) {
+  const target=node.closest("[data-token]");
+  if (target && !target.closest(".resources")) return target;
+  return node.closest("[data-area]");
+}
+function finishDrag() {
+  drag=null;
+  app.querySelectorAll(".can-drop,.over-drop").forEach(n=>n.classList.remove("can-drop","over-drop"));
+}
+app.addEventListener("dragover",e=>{
+  const dst=destination(e.target);
+  app.querySelector(".over-drop")?.classList.remove("over-drop");
+  if (dropMoves(dst).length) { e.preventDefault(); dst.classList.add("over-drop"); }
+});
+app.addEventListener("drop",e=>{
+  const moves=dropMoves(destination(e.target));
+  finishDrag();
+  if (!moves.length) return;
+  e.preventDefault();
+  if (moves.length===1) return submit(moves[0]);
+  const d=modal("Choose an action");
+  for (const move of moves) d.append(button(move.split("|").map(label).join(" → "),()=>{d.close();submit(move);}));
+});
+function area(name,cls) {
+  const a=el("section",undefined,"mat-zone "+cls);
+  a.append(el("h4",name));return a;
 }
 function zone(i) {
   const p=state.players[i], own=i===state.seat;
-  const box=el("section",undefined,"zone "+(own?"":"foe"));
-  const bar=el("div",undefined,"bar");
-  bar.append(el("h3",own?"Your battlefield":"Opponent’s battlefield"),el("span",p.available+"/"+p.resources+" resources ready · "+p.hand+" in hand · "+p.deck+" in deck","meta"));
-  box.append(bar); const row=el("div",undefined,"row");
-  for (const [n,c] of p.field.entries()) {
-    const type=n?"ALLY":"HERO";
-    const caption = n ? c.keys.join(", ") : c.name!=="Anduin Lothar" ? (p.power?"Flipped":"Front face") : ["Front face","Strength available","Strength spent"][p.power];
-    row.append(card(c.name,c.id,type+" · "+c.id,Math.max(0,c.atk)+" ATK · "+(c.hp-c.damage)+" HP",(!n?"hero ":"")+(c.ready?"":"exhausted"),[caption,c.ready?"Ready":"Exhausted"].filter(Boolean).join(" · ")));
+  const box=el("section",undefined,"zone mat "+(own?"own":"foe")+(i===state.actor&&!state.result?" priority":""));
+  box.dataset.seat=i;
+  const bar=el("div",undefined,"bar mat-bar");
+  bar.append(el("strong",(own?"You":"Opponent")+" · "+p.field[0].name));
+  if(i===state.actor&&!state.result) bar.append(el("span","Has priority","priority-tag"));
+  const hero=area("Hero","hero-zone"),field=area("Battlefield","battlefield"),resources=area("Resources","resources");
+  if(own){field.dataset.area="battlefield";resources.dataset.area="resources";}
+  const row=el("div",undefined,"row");field.append(row);
+  for(const [n,c] of p.field.entries()){
+    (n?row:hero).append(card(c.name,c.id,n?"ALLY":"HERO",c.atk+" ATK · "+(c.hp-c.damage)+" HP",
+      (n?"":"hero ")+(c.ready?"":"exhausted"),n?c.keys.join(", "):(p.power?"Flipped":"Front face")));
   }
-  for(const a of state.attachments.filter(a=>a.host?p.field.some(c=>c.id===a.host):a.owner===i)) row.append(card(a.name,a.id,a.host?"ATTACHMENT":"ONGOING",a.host?"On "+label(a.host):"In play"));
-  for (const e of [...p.weapons,...p.armor,...(p.items||[])]) row.append(card(e.name,e.id,catalog[e.name].type.toUpperCase(),e.ready?"Ready":"Exhausted"));
-  for (const q of p.quests) row.append(card(q,q,"QUEST","Face up"));
-  box.append(row);
-  const hidden = own ? 0 : p.hand;
-  const down = p.resources-p.quests.length;
-  if(hidden || down){
-    const backs=el("div",undefined,"backs");
-    if(hidden) backs.append(el("span","Hand × "+hidden,"back"));
-    if(down) backs.append(el("span","Face-down resources × "+down,"back"));
-    box.append(backs);
+  for(const a of state.attachments.filter(a=>a.host?p.field.some(c=>c.id===a.host):a.owner===i))
+    row.append(card(a.name,a.id,"ABILITY",a.host?"On "+label(a.host):"Ongoing"));
+  for(const e of [...p.armor,...p.weapons,...p.items||[]]) row.append(card(e.name,e.id,catalog[e.name].type.toUpperCase(),e.ready?"Ready":"Exhausted",e.ready?"":"exhausted"));
+  resources.append(el("span",p.available+" / "+p.resources+" ready","meta"));
+  for(const q of p.quests) resources.append(card(q,q,"QUEST","Face up"));
+  if(own && state.resources.length){
+    const d=el("details");d.append(el("summary","Resource identities"),el("p",state.resources.join(" · ")));resources.append(d);
   }
-  const details=el("details",undefined,"details"); details.append(el("summary","Graveyard ("+p.grave.length+")"),el("p",p.grave.join(" · ") || "Empty"));
-  box.append(details);
-  if(own && state.resources.length){ const r=el("details",undefined,"details");r.append(el("summary","Your resource identities"),el("p",state.resources.join(" · ")));box.append(r); }
-  return box;
+  const piles=el("div",undefined,"piles"), deck=area("Deck","deck"),grave=area("Graveyard","grave");
+  deck.append(el("strong",String(p.deck)));
+  const d=el("details");d.append(el("summary",p.grave.length+" cards"),el("p",p.grave.join(" · ")||"Empty"));grave.append(d);
+  piles.append(deck,grave);
+  const h=own?hand():area("Opponent’s hand","hand");
+  if(!own) h.append(el("span",p.hand+" hidden cards","back"));
+  box.append(bar,h,resources,hero,field,piles);return box;
+}
+function animateChanges(old,next,oldRects) {
+  if(!old?.players || old.match!==next.match || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  function travel(from,to,text){
+    if(!from || !to)return;
+    const chip=el("span",text,"moving-card");document.body.append(chip);
+    chip.style.left=from.x+"px";chip.style.top=from.y+"px";
+    chip.animate([{opacity:.9,transform:"translate(0,0)"},{opacity:.2,transform:"translate("+(to.x-from.x)+"px,"+(to.y-from.y)+"px)"}],{duration:450,easing:"ease-out"}).onfinish=()=>chip.remove();
+  }
+  for(const [i,p] of next.players.entries()){
+    const prev=old.players[i], mat=app.querySelector('[data-seat="'+i+'"]');
+    const rect=s=>mat.querySelector(s)?.getBoundingClientRect();
+    if(p.deck<prev.deck && p.hand>prev.hand) travel(rect(".deck"),rect(".hand"),"Draw");
+    if(p.resources>prev.resources) travel(rect(".hand"),rect(".resources"),"Resource");
+    const before=[...prev.field,...prev.armor,...prev.weapons,...prev.items||[]], after=[...p.field,...p.armor,...p.weapons,...p.items||[]];
+    for(const c of after) if(p.hand<prev.hand && !before.some(b=>b.id===c.id)) travel(rect(".hand"),rect('[data-token="'+c.id+'"]'),c.name);
+    for(const c of after) if(!before.some(b=>b.id===c.id)){
+      mat.querySelector('[data-token="'+c.id+'"]')?.animate([{opacity:.25,transform:"translateY(10px)"},{opacity:1,transform:"translateY(0)"}],{duration:350});
+    }
+    for(const c of before) if(!after.some(a=>a.id===c.id) && p.grave.filter(n=>n===c.name).length>prev.grave.filter(n=>n===c.name).length)
+      travel(oldRects.get(c.id),rect(".grave"),c.name);
+  }
+  if(next.combat && String(next.combat)!==String(old.combat)){
+    const [a,b]=next.combat.map(id=>app.querySelector('[data-token="'+id+'"]')?.getBoundingClientRect());
+    travel(a,b,"Attack");
+  }
 }
 function hand() {
   const box=el("section",undefined,"zone hand"); box.append(el("h3","Your hand"));
@@ -165,19 +276,29 @@ function actions() {
   box.append(buttons);return box;
 }
 function render(){
+  hidePreview();
   app.replaceChildren();
   if(state.lobby){statusLine.textContent="Private table";app.append(setup());return;}
   statusLine.textContent=state.mode==="bot"?"Practice · Bot opponent":"Private · Two players";
   const head=el("div",undefined,"bar tablehead");
-  head.append(el("h2","Turn "+state.turn+" · "+title(state.phase)),el("span",decks[state.decks[state.seat]]+" · Seat "+(state.seat+1),"meta"));app.append(head);
+  head.append(el("h2","Turn "+state.turn+" · "+title(state.phase)),el("span",decks[state.decks[state.seat]]+" · Seat "+(state.seat+1),"meta"));const toggle=button("Auto-pass "+(auto?"on":"off"),()=>{auto=!auto;sessionStorage.setItem("autoPass",auto?"on":"off");render();schedulePass();});
+  toggle.setAttribute("aria-pressed",String(auto));toggle.title="Pass only when passing is your sole legal move";
+  head.append(el("strong",state.result?"Match complete":state.actor===state.seat?"You have priority":"Opponent has priority"),toggle);app.append(head);
   const layout=el("div",undefined,"layout"), board=el("div",undefined,"board"),rail=el("aside",undefined,"rail");
-  board.append(zone(1-state.seat),zone(state.seat),hand());
+  board.append(zone(1-state.seat),zone(state.seat));
   const log=el("section",undefined,"panel history");log.append(el("h3","Table log"));const list=el("ol");state.log.forEach(t=>list.append(el("li",t)));log.append(list);
   rail.append(actions(),log);layout.append(board,rail);app.append(layout);
 }
+let polling=false;
 async function poll(){
-  if(busy)return;
-  await send({action:"view"});
+  if(busy || drag || polling)return;
+  const previous=stamp;
+  polling=true;
+  try {
+    const data=await api({action:"view"});
+    if (!busy && !drag && previous===stamp) update(data);
+  } catch(e){ errorLine.textContent=e.message; }
+  finally {polling=false;}
 }
 async function init(){
   try{ [catalog,setCards]=await Promise.all(["/cards.json","/set.json"].map(async url=>(await fetch(url)).json())); scans=new Map(setCards.map(c=>[c.name,c.image]));await poll();setInterval(poll,1100); }
