@@ -1,0 +1,76 @@
+module DamageEvents
+  def hero_damage(seat, packets, **options, &after_damage)
+    damage(packets,source_seat:seat,hero_source:true,**options,&after_damage)
+  end
+
+  def ally_damage(seat, packets)
+    damage(packets,source_seat:seat)
+  end
+
+  def damage_event(target,amount)
+    return if amount.zero?
+    if @combat_damage
+      other = @combat.map { |key| find(key) }.find { |c| !c.equal?(target) }
+      seat = field(0).include?(other) ? 0 : 1
+      hero = mine(seat)[:hero].equal?(other)
+    else
+      seat,hero = @damage_source
+    end
+    return unless seat
+    p = mine(seat)
+    p[:ally_hit_hero] = true if !hero && target.equal?(mine(1-seat)[:hero])
+    if @combat_damage && !hero && Duel::CARDS.dig(other[:name],'traits').to_s.split.include?('Spider') && p[:allies].any? { |a| a[:name]=='Wilba' } && !mine(1-seat)[:hero].equal?(target)
+      @chain << ['destroy damaged ally',seat,target[:id],nil]
+    end
+    return unless hero
+    @attachments.select { |a| a[:name]=='Stealth' && a[:owner]==seat }.each do |a|
+      @chain << ['break stealth',seat,a[:id],nil] unless @chain.include?(['break stealth',seat,a[:id],nil])
+    end
+    return unless @combat_damage
+    ally = !@players.any? { |pl| pl[:hero].equal?(target) }
+    if ally && p[:armor].any? { |a| a[:name]=='Devilsaur Leggings' }
+      @chain << ['destroy damaged ally',seat,target[:id],nil]
+    end
+    heal(p[:hero],amount) if p[:weapons].any? { |w| w[:name]=='Wraith Scythe' }
+    w = @striking[seat]
+    return unless w
+    case w[:name]
+    when 'Brain Hacker'
+      @chain << ['combat discard',seat,1-seat,nil] unless ally
+    when 'Iceblade Hacker'
+      @chain << ['skip ready',seat,target[:id],nil] if ally
+    when 'Destiny'
+      @chain << ['strength counter',seat,w[:id],nil]
+    when 'Thrash Blade'
+      if seat==@active && w[:thrash_turn]!=@turn
+        w[:thrash_turn] = @turn
+        @chain << ['ready thrash',seat,w[:id],nil]
+      end
+    end
+  end
+
+  def resolve_damage_trigger(op,seat,id)
+    p = mine(seat)
+    case op
+    when 'break stealth'
+      a = @attachments.find { |item| item[:id]==id }
+      remove_attachment(a) if a
+    when 'destroy damaged ally'
+      target = find(id)
+      owner = @players.find { |pl| pl[:allies].include?(target) }
+      if owner
+        owner[:allies].delete(target)
+        owner[:grave] << target[:name]
+      end
+    when 'combat discard' then choose_discards(id,1)
+    when 'skip ready' then find(id)[:skip_ready] = true if find(id)
+    when 'strength counter'
+      w = p[:weapons].find { |item| item[:id]==id }
+      w[:strength] = w.fetch(:strength,0)+1 if w
+    when 'ready thrash'
+      p[:hero][:ready] = true
+      w = p[:weapons].find { |item| item[:id]==id }
+      w[:ready] = true if w
+    end
+  end
+end

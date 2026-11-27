@@ -5,7 +5,7 @@ const errorLine = document.querySelector("#error");
 const key = new URLSearchParams(location.hash.slice(1)).get("seat") || sessionStorage.seat;
 if (key) sessionStorage.seat = key;
 if (location.hash) history.replaceState(null, "", location.pathname);
-const decks = {warrax:"Warrax · Alliance Warrior",tazo:"Ta’zo · Horde Mage",tinkers:"Tinkers · Blaine Roberts", vanguard:"Vanguard · Anduin Lothar", sentinels:"Sentinels · Anduin Lothar"};
+const decks = {elendril:"Elendril · Alliance Hunter",warrax:"Warrax · Alliance Warrior",tazo:"Ta’zo · Horde Mage",tinkers:"Tinkers · Blaine Roberts", vanguard:"Vanguard · Anduin Lothar", sentinels:"Sentinels · Anduin Lothar"};
 const verbs = {first:"Go first", second:"Go second", keep:"Keep hand", mulligan:"Mulligan", play:"Play a card", resource:"Place face down", attack:"Attack", pass:"Pass priority", protect:"Protect", decline:"Decline protection", "Abbie trigger":"Choose Abbie’s targets", "Blaine flip":"Flip Blaine", "place quest":"Place quest face up", complete:"Complete quest", "battle cry":"Battle Cry", strength:"Strength", "throw weapon":"Pay by discarding a weapon", discard:"Discard", destroy:"Destroy equipment", strike:"Strike", skip:"Skip strike", "take damage":"Take damage", "use armor":"Use armor"};
 const title = s => s.replaceAll("_"," ").replace(/^./, c=>c.toUpperCase());
 let setCards = [], scans = new Map();
@@ -58,17 +58,18 @@ function info(name) {
   const c = catalog[name];
   if (name === "Warrax") return "Pay 1 and flip • Warrax has Protector this turn.";
   if (name === "Ta’zo") return "On your turn, pay 3 and flip • Deal 3 fire damage to target hero or ally.";
-  const powers={"Boris Brightbeard":"On your turn, pay X and flip to heal X damage from a character.","Moonshadow":"Pay 3 and flip to shuffle your hand into your deck and draw that many cards.","Omedus the Punisher":"Pay 3 and flip to deal 7 minus hand size in shadow damage to a hero.","Litori Frostburn":"Pay 2 and flip. Target character cannot attack this turn.","Timmo Shadestep":"On your turn, pay 5 and flip to destroy an exhausted ally.","Gorebelly":"Pay 1 and flip. Your next melee strike costs 3 less this turn."};
+  const powers={"Dizdemona":"On your turn: (3), Flip Dizdemona, put X damage on her → Dizdemona deals X shadow damage to target ally.","Elendril":"(1), Flip Elendril → Ranged weapons you control have +3 ATK this turn.","Graccus":"(3), Flip Graccus → Prevent the next 3 damage that would be dealt to target hero or ally this turn.","Grennan Stormspeaker":"On your turn: (5), Flip Grennan → Grennan deals 3 nature damage to target hero or ally and heals 3 damage from a second target hero or ally.","Kayleitha":"(2), Flip Kayleitha → While Kayleitha has Stealth, prevent all combat damage that would be dealt to her this turn.","Radak Doombringer":"On your turn: (X), Flip Radak, destroy a Pet you control with cost X → Radak deals X shadow damage to target hero or ally.","Sen’zir Beastwalker":"(3), Flip Sen’zir → Put a Pet from your graveyard into your hand.","Thangal":"If you control a Bear Form: (3), Flip Thangal → Ready Thangal.","Boris Brightbeard":"On your turn, pay X and flip to heal X damage from a character.","Moonshadow":"Pay 3 and flip to shuffle your hand into your deck and draw that many cards.","Omedus the Punisher":"Pay 3 and flip to deal 7 minus hand size in shadow damage to a hero.","Litori Frostburn":"Pay 2 and flip. Target character cannot attack this turn.","Timmo Shadestep":"On your turn, pay 5 and flip to destroy an exhausted ally.","Gorebelly":"Pay 1 and flip. Your next melee strike costs 3 less this turn."};
   if (powers[name]) return powers[name];
   if (!c) return name==="Blaine Roberts" ? "Pay 2 and flip • Destroy target armor or item." : "Basic, pay 3 and flip • Allies get +1 ATK this turn. Reverse side: once per game, pay 3 for +3 hero ATK this turn.";
   const text = c.enters==="shift" ? "Enters play: one target gets +1 ATK and a different target gets −1 ATK this turn." :
-    c.enters==="draw" ? "Enters play: draw a card." : c.type==="quest" ? "Pay "+c.cost+" to complete. Draw "+c.draw+"." :
+    c.enters==="draw" ? "Enters play: draw a card." : c.type==="quest" ? (c.rules || "Pay "+c.cost+" to complete.") :
     c.type==="weapon" ? c.attack+" ATK • Strike "+c.strike : c.type==="armor" ? c.defense+" DEF" :
     c.effect || (c.damage ? "Deal "+c.damage+" damage to "+(name==="Requite"?"a damaged hero or ally.":"a hero or ally.") : "");
   return [title(c.type),c.type==="quest"?"":"Cost "+c.cost,c.traits,(c.keywords||[]).join(", "),text].filter(Boolean).join(" · ");
 }
-function objects() { return [...state.players.flatMap(p=>[...p.field,...p.weapons,...p.armor]), ...state.attachments, ...state.links.filter(l=>l.id).map(l=>({id:l.id,name:l.label}))]; }
+function objects() { return [...state.players.flatMap(p=>[...p.field,...p.weapons,...p.armor,...(p.items||[])]), ...state.attachments, ...state.links.filter(l=>l.id).map(l=>({id:l.id,name:l.label}))]; }
 function label(token) {
+  if (token.includes("~")) return token.split("~").map(label).join(" + ");
   if (token.includes(":")) return token.split(":").map(label).join(" → ");
   const obj = objects().find(c=>c.id===token);
   return obj ? obj.name+" · "+token : verbs[token] || token;
@@ -103,7 +104,7 @@ function zone(i) {
     row.append(card(c.name,c.id,type+" · "+c.id,Math.max(0,c.atk)+" ATK · "+(c.hp-c.damage)+" HP",(!n?"hero ":"")+(c.ready?"":"exhausted"),[caption,c.ready?"Ready":"Exhausted"].filter(Boolean).join(" · ")));
   }
   for(const a of state.attachments.filter(a=>a.host?p.field.some(c=>c.id===a.host):a.owner===i)) row.append(card(a.name,a.id,a.host?"ATTACHMENT":"ONGOING",a.host?"On "+label(a.host):"In play"));
-  for (const e of [...p.weapons,...p.armor]) row.append(card(e.name,e.id,catalog[e.name].type.toUpperCase(),e.ready?"Ready":"Exhausted"));
+  for (const e of [...p.weapons,...p.armor,...(p.items||[])]) row.append(card(e.name,e.id,catalog[e.name].type.toUpperCase(),e.ready?"Ready":"Exhausted"));
   for (const q of p.quests) row.append(card(q,q,"QUEST","Face up"));
   box.append(row);
   const hidden = own ? 0 : p.hand;

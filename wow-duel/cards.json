@@ -686,7 +686,8 @@
       "Hunter",
       "Paladin",
       "Warrior"
-    ]
+    ],
+    "two_handed": true
   },
   "Fel Iron Hatchet": {
     "type": "weapon",
@@ -721,7 +722,8 @@
     "classes": [
       "Paladin",
       "Warrior"
-    ]
+    ],
+    "slot": "Head"
   },
   "Demolish": {
     "type": "ability",
@@ -933,13 +935,15 @@
     "type": "quest",
     "cost": 8,
     "printing": "Azeroth-352",
-    "draw": 3
+    "draw": 3,
+    "rules": "Pay (8) to complete this quest. Reward: Draw three cards."
   },
   "Your Fortune Awaits You": {
     "type": "quest",
     "cost": 3,
     "printing": "Azeroth-360",
-    "draw": 1
+    "draw": 1,
+    "rules": "Pay (3) to complete this quest. Reward: Draw a card."
   },
   "Counterspell": {
     "type": "instant",
@@ -1628,7 +1632,8 @@
     "cost": 2,
     "draw": 0,
     "quest_effect": "recycle",
-    "printing": "Azeroth-349C"
+    "printing": "Azeroth-349C",
+    "rules": "Pay (2) to complete this quest. Reward: Shuffle your graveyard into your deck."
   },
   "Heroic Strike": {
     "type": "ability",
@@ -1668,7 +1673,8 @@
     "cost": 1,
     "draw": 1,
     "quest_effect": "discard",
-    "printing": "Azeroth-351C"
+    "printing": "Azeroth-351C",
+    "rules": "Pay (1) to complete this quest. Reward: Draw a card, then discard a card."
   },
   "Kryton Barleybeard": {
     "type": "ally",
@@ -2095,14 +2101,16 @@
     "cost": 3,
     "printing": "Azeroth-350",
     "draw": 0,
-    "quest_target": "buried ally"
+    "quest_target": "buried ally",
+    "rules": "Pay (3) to complete this quest. Reward: Put target ally from your graveyard into your hand."
   },
   "Sunken Treasure": {
     "type": "quest",
     "cost": 3,
     "printing": "Azeroth-358",
     "draw": 0,
-    "quest_target": "buried equipment"
+    "quest_target": "buried equipment",
+    "rules": "Pay (3) to complete this quest. Reward: Put target equipment from your graveyard into your hand."
   },
   "Medoc Spiritwarden": {
     "type": "ally",
@@ -2379,5 +2387,985 @@
     "health": 1,
     "faction": "Horde",
     "keywords": []
+  },
+  "The Defias Brotherhood": {
+    "type": "quest",
+    "printing": "Azeroth-340",
+    "cost": 1,
+    "draw": 2,
+    "faction": "Alliance",
+    "rules": "If you control four or more allies: Pay (1) to complete this quest. Reward: Draw two cards."
+  },
+  "Dragonkin Menace": {
+    "type": "quest",
+    "printing": "Azeroth-341",
+    "cost": 3,
+    "draw": 0,
+    "faction": "Alliance",
+    "rules": "On an opponent’s turn: Pay (3) to complete this quest. Reward: Ready a hero or ally you control."
+  },
+  "The Missing Diplomat": {
+    "type": "quest",
+    "printing": "Azeroth-342",
+    "cost": 4,
+    "draw": 0,
+    "faction": "Alliance",
+    "rules": "On your turn: Pay (4) to complete this quest. Reward: Search your deck for an ally, reveal it, and put it into your hand."
+  },
+  "Counterattack!": {
+    "type": "quest",
+    "printing": "Azeroth-343",
+    "cost": 3,
+    "draw": 2,
+    "faction": "Horde",
+    "rules": "If an opponent controls more allies than you: Pay (3) to complete this quest. Reward: Draw two cards."
+  },
+  "For the Horde!": {
+    "type": "quest",
+    "printing": "Azeroth-344",
+    "cost": 1,
+    "draw": 0,
+    "faction": "Horde",
+    "rules": "Pay (1) to complete this quest. Reward: Horde allies you control have +1 ATK while attacking this turn."
+  },
+  "Torek’s Assault": {
+    "type": "quest",
+    "printing": "Azeroth-345",
+    "cost": 1,
+    "draw": 1,
+    "faction": "Horde",
+    "rules": "If an opposing hero was dealt damage by an ally you controlled this turn: Pay (1) to complete this quest. Reward: Draw a card."
+  },
+  "Battle of Darrowshire": {
+    "type": "quest",
+    "printing": "Azeroth-347",
+    "cost": 1,
+    "draw": 1,
+    "rules": "Remove three allies in your graveyard from the game and pay (1) to complete this quest. Reward: Draw a card."
+  },
+  "Big Game Hunter": {
+    "type": "quest",
+    "printing": "Azeroth-348",
+    "cost": 2,
+    "draw": 0,
+    "rules": "Pay (2) to complete this quest. Reward: Reveal the top four cards of your deck. Put a revealed equipment into your hand and the rest on the bottom of your deck."
+  },
+  "Into the Maw of Madness": {
+    "type": "quest",
+    "printing": "Azeroth-353",
+    "cost": 0,
+    "draw": 1,
+    "rules": "Destroy this quest to complete it. Reward: Draw a card."
+  },
+  "It’s a Secret to Everybody": {
+    "type": "quest",
+    "printing": "Azeroth-354",
+    "cost": 1,
+    "draw": 0,
+    "rules": "Pay (1) to complete this quest. Reward: Look at the top three cards of your deck. Put one on top of your deck and the rest on the bottom."
+  },
+  "Kibler’s Exotic Pets": {
+    "type": "quest",
+    "printing": "Azeroth-355",
+    "cost": 2,
+    "draw": 0,
+    "rules": "Pay (2) to complete this quest. Reward: Reveal the top three cards of your deck. Put a revealed ally into your hand and the rest on the bottom of your deck."
+  },
+  "The Love Potion": {
+    "type": "quest",
+    "printing": "Azeroth-356",
+    "cost": 1,
+    "draw": 1,
+    "rules": "Exhaust two allies you control and pay (1) to complete this quest. Reward: Draw a card."
+  },
+  "The Princess Trapped": {
+    "type": "quest",
+    "printing": "Azeroth-357",
+    "cost": 2,
+    "draw": 0,
+    "rules": "Pay (2) to complete this quest. Reward: Reveal the top two cards of your deck. Target opponent chooses one. Put that card into your hand and the other one on the bottom of your deck."
+  },
+  "Zapped Giants": {
+    "type": "quest",
+    "printing": "Azeroth-361",
+    "cost": 2,
+    "draw": 0,
+    "rules": "Pay (2) to complete this quest. Reward: Reveal the top three cards of your deck. Put a revealed ability into your hand and the rest on the bottom of your deck."
+  },
+  "Bad Mojo Mask": {
+    "type": "armor",
+    "cost": 4,
+    "classes": [
+      "Priest",
+      "Warlock"
+    ],
+    "printing": "Azeroth-281",
+    "slot": "Head",
+    "defense": 0
+  },
+  "Deathdealer Breastplate": {
+    "type": "armor",
+    "cost": 5,
+    "classes": [
+      "Hunter",
+      "Paladin",
+      "Shaman",
+      "Warrior"
+    ],
+    "printing": "Azeroth-283",
+    "slot": "Chest",
+    "defense": 1,
+    "weapon_attack": 2
+  },
+  "Draconian Deflector": {
+    "type": "armor",
+    "cost": 4,
+    "classes": [
+      "Paladin",
+      "Shaman",
+      "Warrior"
+    ],
+    "printing": "Azeroth-285",
+    "slot": "Off-Hand",
+    "defense": 4
+  },
+  "Edgemaster’s Handguards": {
+    "type": "armor",
+    "cost": 3,
+    "classes": [
+      "Hunter",
+      "Paladin",
+      "Shaman",
+      "Warrior"
+    ],
+    "printing": "Azeroth-286",
+    "slot": "Hands",
+    "defense": 1
+  },
+  "Eye of Rend": {
+    "type": "armor",
+    "cost": 1,
+    "classes": [
+      "Druid",
+      "Hunter",
+      "Rogue"
+    ],
+    "printing": "Azeroth-288",
+    "slot": "Head",
+    "defense": 0,
+    "weapon_attack": 1
+  },
+  "Girdle of Uther": {
+    "type": "armor",
+    "cost": 4,
+    "classes": [
+      "Paladin",
+      "Warrior"
+    ],
+    "printing": "Azeroth-289",
+    "slot": "Waist",
+    "defense": 2,
+    "equipment_power": {
+      "cost": 4,
+      "method": "exhaust",
+      "target": "none",
+      "effect": "ready arms"
+    }
+  },
+  "Helm of Fire": {
+    "type": "armor",
+    "cost": 3,
+    "classes": [
+      "Druid",
+      "Hunter",
+      "Paladin",
+      "Rogue",
+      "Shaman",
+      "Warrior"
+    ],
+    "printing": "Azeroth-292",
+    "slot": "Head",
+    "defense": 1,
+    "equipment_power": {
+      "cost": 5,
+      "method": "hero",
+      "target": "character",
+      "effect": "damage 3"
+    }
+  },
+  "Mooncloth Robe": {
+    "type": "armor",
+    "cost": 4,
+    "classes": [
+      "Mage",
+      "Priest",
+      "Warlock"
+    ],
+    "printing": "Azeroth-298",
+    "slot": "Chest",
+    "defense": 0,
+    "equipment_power": {
+      "cost": 2,
+      "method": "both",
+      "target": "none",
+      "effect": "draw"
+    }
+  },
+  "Skullflame Shield": {
+    "type": "armor",
+    "cost": 6,
+    "classes": [
+      "Paladin",
+      "Shaman",
+      "Warrior"
+    ],
+    "printing": "Azeroth-299",
+    "slot": "Off-Hand",
+    "defense": 2
+  },
+  "Truesilver Breastplate": {
+    "type": "armor",
+    "cost": 6,
+    "classes": [
+      "Paladin",
+      "Warrior"
+    ],
+    "printing": "Azeroth-301",
+    "slot": "Chest",
+    "defense": 2
+  },
+  "Barman Shanker": {
+    "type": "weapon",
+    "cost": 2,
+    "classes": [
+      "Rogue"
+    ],
+    "printing": "Azeroth-315",
+    "attack": 2,
+    "strike": 2
+  },
+  "The Hammer of Grace": {
+    "type": "weapon",
+    "cost": 3,
+    "classes": [
+      "Druid",
+      "Paladin",
+      "Priest",
+      "Shaman"
+    ],
+    "printing": "Azeroth-323",
+    "attack": 1,
+    "strike": 3,
+    "equipment_power": {
+      "cost": 1,
+      "method": "both",
+      "target": "character",
+      "effect": "heal 2"
+    }
+  },
+  "Hand of Edward the Odd": {
+    "type": "weapon",
+    "cost": 6,
+    "classes": [
+      "Druid",
+      "Paladin",
+      "Priest",
+      "Shaman"
+    ],
+    "printing": "Azeroth-324",
+    "attack": 1,
+    "strike": 3
+  },
+  "Hypnotic Blade": {
+    "type": "weapon",
+    "cost": 2,
+    "classes": [
+      "Druid",
+      "Mage",
+      "Priest",
+      "Shaman",
+      "Warlock"
+    ],
+    "printing": "Azeroth-327",
+    "attack": 1,
+    "strike": 5,
+    "equipment_power": {
+      "cost": 3,
+      "method": "both",
+      "target": "player",
+      "effect": "discard one"
+    }
+  },
+  "Rod of the Ogre Magi": {
+    "type": "weapon",
+    "cost": 4,
+    "classes": [
+      "Druid",
+      "Mage",
+      "Priest",
+      "Shaman",
+      "Warlock"
+    ],
+    "printing": "Azeroth-332",
+    "attack": 1,
+    "strike": 4,
+    "equipment_power": {
+      "cost": 2,
+      "method": "both",
+      "target": "character",
+      "effect": "damage 1"
+    },
+    "two_handed": true
+  },
+  "Teebu’s Blazing Longsword": {
+    "type": "weapon",
+    "cost": 1,
+    "classes": [
+      "Hunter",
+      "Paladin",
+      "Rogue",
+      "Warrior"
+    ],
+    "printing": "Azeroth-335",
+    "attack": 0,
+    "strike": 0,
+    "equipment_power": {
+      "cost": 2,
+      "method": "pay",
+      "target": "none",
+      "effect": "grow"
+    }
+  },
+  "Bloodclaw": {
+    "type": "ally",
+    "pet": true,
+    "attack": 3,
+    "health": 1,
+    "traits": "Raptor",
+    "school": "Melee",
+    "keywords": [],
+    "classes": [
+      "Hunter"
+    ],
+    "cost": 1,
+    "printing": "Azeroth-36"
+  },
+  "Fury": {
+    "type": "ally",
+    "pet": true,
+    "attack": 5,
+    "health": 3,
+    "traits": "Cat",
+    "school": "Melee",
+    "keywords": [
+      "Ferocity"
+    ],
+    "classes": [
+      "Hunter"
+    ],
+    "cost": 5,
+    "printing": "Azeroth-38"
+  },
+  "Old Bones": {
+    "type": "ally",
+    "pet": true,
+    "attack": 4,
+    "health": 4,
+    "traits": "Bear",
+    "school": "Melee",
+    "keywords": [],
+    "classes": [
+      "Hunter"
+    ],
+    "cost": 4,
+    "printing": "Azeroth-42"
+  },
+  "Rayder": {
+    "type": "ally",
+    "pet": true,
+    "attack": 2,
+    "health": 2,
+    "traits": "Wolf",
+    "school": "Melee",
+    "keywords": [],
+    "classes": [
+      "Hunter"
+    ],
+    "cost": 2,
+    "printing": "Azeroth-45",
+    "power": {
+      "cost": 0,
+      "method": "activate",
+      "target": "none",
+      "effect": "pack"
+    }
+  },
+  "Grimdron": {
+    "type": "ally",
+    "pet": true,
+    "attack": 0,
+    "health": 1,
+    "traits": "Imp Demon",
+    "school": "Fire",
+    "keywords": [
+      "Elusive"
+    ],
+    "classes": [
+      "Warlock"
+    ],
+    "cost": 1,
+    "printing": "Azeroth-125",
+    "power": {
+      "cost": 1,
+      "method": "activate",
+      "target": "character",
+      "effect": "ping"
+    }
+  },
+  "Sarmoth": {
+    "type": "ally",
+    "pet": true,
+    "attack": 1,
+    "health": 5,
+    "traits": "Voidwalker Demon",
+    "school": "Shadow",
+    "keywords": [],
+    "classes": [
+      "Warlock"
+    ],
+    "cost": 3,
+    "printing": "Azeroth-130"
+  },
+  "Arcane Shot": {
+    "type": "instant",
+    "target": "character",
+    "effect": "hit and draw",
+    "classes": [
+      "Hunter"
+    ],
+    "cost": 2,
+    "printing": "Azeroth-33",
+    "amount": 1
+  },
+  "Eagle Eye": {
+    "type": "instant",
+    "target": "none",
+    "effect": "look four",
+    "classes": [
+      "Hunter"
+    ],
+    "cost": 2,
+    "printing": "Azeroth-37"
+  },
+  "Marked for Death": {
+    "type": "instant",
+    "target": "opposing character",
+    "effect": "attach",
+    "classes": [
+      "Hunter"
+    ],
+    "cost": 2,
+    "printing": "Azeroth-39"
+  },
+  "Master of the Hunt": {
+    "type": "ability",
+    "target": "none",
+    "effect": "ongoing",
+    "classes": [
+      "Hunter"
+    ],
+    "cost": 3,
+    "printing": "Azeroth-40"
+  },
+  "Multi-Shot": {
+    "type": "instant",
+    "target": "chain targets",
+    "effect": "multi-shot",
+    "classes": [
+      "Hunter"
+    ],
+    "cost": 5,
+    "printing": "Azeroth-41"
+  },
+  "Ravenous Bite": {
+    "type": "instant",
+    "target": "two ally clauses",
+    "effect": "ambush",
+    "classes": [
+      "Hunter"
+    ],
+    "cost": 2,
+    "printing": "Azeroth-44",
+    "amount": 3
+  },
+  "Bash": {
+    "type": "instant",
+    "target": "character",
+    "effect": "ongoing",
+    "classes": [
+      "Druid"
+    ],
+    "cost": 2,
+    "printing": "Azeroth-17",
+    "feral": true,
+    "form": "Bear"
+  },
+  "Maul": {
+    "type": "instant",
+    "target": "none",
+    "effect": "ongoing",
+    "classes": [
+      "Druid"
+    ],
+    "cost": 2,
+    "printing": "Azeroth-25",
+    "feral": true,
+    "form": "Bear"
+  },
+  "Natural Defenses": {
+    "type": "instant",
+    "target": "none",
+    "effect": "ongoing",
+    "classes": [
+      "Druid"
+    ],
+    "cost": 1,
+    "printing": "Azeroth-26",
+    "feral": true
+  },
+  "Predatory Strikes": {
+    "type": "ability",
+    "target": "none",
+    "effect": "ongoing",
+    "classes": [
+      "Druid"
+    ],
+    "cost": 1,
+    "printing": "Azeroth-29",
+    "feral": true,
+    "required_hero": "Thangal"
+  },
+  "Aspect of the Hawk": {
+    "type": "ability",
+    "target": "none",
+    "effect": "ongoing",
+    "classes": [
+      "Hunter"
+    ],
+    "cost": 3,
+    "printing": "Azeroth-34"
+  },
+  "Bestial Wrath": {
+    "type": "instant",
+    "target": "pet",
+    "effect": "pet rage",
+    "classes": [
+      "Hunter"
+    ],
+    "cost": 1,
+    "printing": "Azeroth-35",
+    "required_hero": "Sen’zir Beastwalker"
+  },
+  "Ancient Bone Bow": {
+    "type": "weapon",
+    "slot": "Ranged",
+    "cost": 3,
+    "classes": [
+      "Hunter"
+    ],
+    "attack": 2,
+    "strike": 2,
+    "printing": "Azeroth-311"
+  },
+  "Dwarven Hand Cannon": {
+    "type": "weapon",
+    "slot": "Ranged",
+    "cost": 4,
+    "classes": [
+      "Hunter"
+    ],
+    "attack": 1,
+    "strike": 2,
+    "printing": "Azeroth-319",
+    "equipment_power": {
+      "cost": 2,
+      "method": "pay",
+      "target": "none",
+      "effect": "grow"
+    }
+  },
+  "Lady Jaina Proudmoore": {
+    "type": "ally",
+    "unique": true,
+    "cost": 8,
+    "faction": "Alliance",
+    "attack": 7,
+    "health": 4,
+    "school": "Frost",
+    "traits": "Human Mage",
+    "keywords": [],
+    "printing": "Azeroth-195"
+  },
+  "Warchief Thrall": {
+    "type": "ally",
+    "unique": true,
+    "cost": 9,
+    "faction": "Horde",
+    "attack": 7,
+    "health": 8,
+    "school": "Melee",
+    "traits": "Orc Shaman",
+    "keywords": [],
+    "printing": "Azeroth-267"
+  },
+  "Warlord Goretooth": {
+    "type": "ally",
+    "unique": true,
+    "cost": 5,
+    "faction": "Horde",
+    "attack": 3,
+    "health": 4,
+    "school": "Melee",
+    "traits": "Orc Warrior",
+    "keywords": [],
+    "printing": "Azeroth-268"
+  },
+  "Aimed Shot": {
+    "type": "ability",
+    "cost": 1,
+    "classes": [
+      "Hunter"
+    ],
+    "printing": "Azeroth-32",
+    "effect": "aimed shot",
+    "target": "variable damage",
+    "required_hero": "Elendril"
+  },
+  "Nature’s Swiftness": {
+    "type": "ability",
+    "cost": 3,
+    "classes": [
+      "Druid"
+    ],
+    "printing": "Azeroth-28",
+    "effect": "discount",
+    "target": "none",
+    "required_hero": "Moonshadow"
+  },
+  "Devilsaur Leggings": {
+    "type": "armor",
+    "cost": 3,
+    "classes": [
+      "Druid",
+      "Hunter",
+      "Rogue"
+    ],
+    "printing": "Azeroth-284",
+    "slot": "Legs",
+    "defense": 1
+  },
+  "Lionheart Helm": {
+    "type": "armor",
+    "cost": 4,
+    "classes": [
+      "Paladin",
+      "Warrior"
+    ],
+    "printing": "Azeroth-297",
+    "slot": "Head",
+    "defense": 2
+  },
+  "Brain Hacker": {
+    "type": "weapon",
+    "cost": 4,
+    "classes": [
+      "Hunter",
+      "Paladin",
+      "Warrior"
+    ],
+    "printing": "Azeroth-316",
+    "attack": 3,
+    "strike": 2,
+    "two_handed": true
+  },
+  "Destiny": {
+    "type": "weapon",
+    "cost": 3,
+    "classes": [
+      "Hunter",
+      "Paladin",
+      "Warrior"
+    ],
+    "printing": "Azeroth-318",
+    "attack": 1,
+    "strike": 2,
+    "two_handed": true
+  },
+  "Iceblade Hacker": {
+    "type": "weapon",
+    "cost": 2,
+    "classes": [
+      "Hunter",
+      "Paladin",
+      "Shaman",
+      "Warrior"
+    ],
+    "printing": "Azeroth-328",
+    "attack": 2,
+    "strike": 2,
+    "two_handed": false
+  },
+  "Thrash Blade": {
+    "type": "weapon",
+    "cost": 4,
+    "classes": [
+      "Hunter",
+      "Paladin",
+      "Rogue",
+      "Warrior"
+    ],
+    "printing": "Azeroth-336",
+    "attack": 2,
+    "strike": 2,
+    "two_handed": false
+  },
+  "Wraith Scythe": {
+    "type": "weapon",
+    "cost": 4,
+    "classes": [
+      "Hunter",
+      "Paladin",
+      "Shaman",
+      "Warrior"
+    ],
+    "printing": "Azeroth-339",
+    "attack": 2,
+    "strike": 2,
+    "two_handed": false
+  },
+  "Stealth": {
+    "type": "ability",
+    "cost": 1,
+    "classes": [
+      "Rogue"
+    ],
+    "target": "none",
+    "effect": "ongoing",
+    "printing": "Azeroth-103",
+    "reclaim": true
+  },
+  "Bear Form": {
+    "type": "instant",
+    "cost": 1,
+    "classes": [
+      "Druid"
+    ],
+    "feral": true,
+    "form": "Bear",
+    "target": "none",
+    "effect": "ongoing",
+    "printing": "Azeroth-18",
+    "reclaim": true
+  },
+  "Barov Peasant Caller": {
+    "type": "item",
+    "slot": "Trinket",
+    "limit": 2,
+    "cost": 3,
+    "classes": [
+      "Druid",
+      "Hunter",
+      "Mage",
+      "Paladin",
+      "Priest",
+      "Rogue",
+      "Shaman",
+      "Warlock",
+      "Warrior"
+    ],
+    "printing": "Azeroth-304",
+    "equipment_power": {
+      "cost": 2,
+      "method": "exhaust sacrifice",
+      "effect": "peasants",
+      "target": "none"
+    }
+  },
+  "Lei of Lilies": {
+    "type": "item",
+    "slot": "Neck",
+    "limit": 1,
+    "cost": 4,
+    "classes": [
+      "Druid",
+      "Mage",
+      "Paladin",
+      "Priest",
+      "Shaman",
+      "Warlock"
+    ],
+    "printing": "Azeroth-306",
+    "equipment_power": {
+      "cost": 1,
+      "method": "sacrifice",
+      "effect": "heal hand",
+      "target": "none"
+    }
+  },
+  "Masons Fraternity Ring": {
+    "type": "item",
+    "slot": "Ring",
+    "limit": 2,
+    "cost": 3,
+    "classes": [
+      "Druid",
+      "Hunter",
+      "Paladin",
+      "Rogue",
+      "Shaman",
+      "Warrior"
+    ],
+    "printing": "Azeroth-307"
+  },
+  "Myrmidon’s Signet": {
+    "type": "item",
+    "slot": "Ring",
+    "limit": 2,
+    "cost": 3,
+    "classes": [
+      "Druid",
+      "Paladin",
+      "Rogue",
+      "Shaman",
+      "Warrior"
+    ],
+    "printing": "Azeroth-308"
+  },
+  "Piccolo of the Flaming Fire": {
+    "type": "item",
+    "slot": "Trinket",
+    "limit": 2,
+    "cost": 3,
+    "classes": [
+      "Druid",
+      "Hunter",
+      "Mage",
+      "Paladin",
+      "Priest",
+      "Rogue",
+      "Shaman",
+      "Warlock",
+      "Warrior"
+    ],
+    "printing": "Azeroth-310",
+    "equipment_power": {
+      "cost": 1,
+      "method": "exhaust",
+      "effect": "exhaust all",
+      "target": "none"
+    }
+  },
+  "Are We There, Yeti?": {
+    "type": "quest",
+    "cost": 6,
+    "draw": 0,
+    "printing": "Azeroth-346",
+    "rules": "Pay (6) to complete this quest. Reward: Put three 1 [Melee] / 1 [Health] Mechanical Yeti ally tokens into play."
+  },
+  "Tooga’s Quest": {
+    "type": "quest",
+    "cost": 3,
+    "draw": 0,
+    "printing": "Azeroth-359",
+    "rules": "On your turn: Pay (3) to complete this quest. Reward: Put a 1 [Melee] / 1 [Health] Unique Turtle ally token named Tooga into play. At the start of your next turn, remove that ally from the game. If you do, draw two cards."
+  },
+  "Tooga": {
+    "type": "ally",
+    "cost": 0,
+    "attack": 1,
+    "health": 1,
+    "school": "Melee",
+    "traits": "Turtle",
+    "keywords": [],
+    "unique": true,
+    "token": true
+  },
+  "Mechanical Yeti": {
+    "type": "ally",
+    "cost": 0,
+    "attack": 1,
+    "health": 1,
+    "school": "Melee",
+    "traits": "Mechanical Yeti",
+    "keywords": [],
+    "unique": false,
+    "token": true
+  },
+  "Peasant": {
+    "type": "ally",
+    "cost": 0,
+    "attack": 1,
+    "health": 1,
+    "school": "Melee",
+    "traits": "Peasant",
+    "keywords": [
+      "Ferocity"
+    ],
+    "unique": false,
+    "token": true
+  },
+  "Charlotte": {
+    "type": "ally",
+    "cost": 0,
+    "attack": 1,
+    "health": 1,
+    "school": "Melee",
+    "traits": "Spider",
+    "keywords": [],
+    "unique": true,
+    "token": true
+  },
+  "Dwarf Warrior": {
+    "type": "ally",
+    "cost": 0,
+    "attack": 1,
+    "health": 1,
+    "school": "Melee",
+    "traits": "Dwarf Warrior",
+    "keywords": [],
+    "unique": false,
+    "token": true,
+    "faction": "Alliance"
+  },
+  "King Magni Bronzebeard": {
+    "type": "ally",
+    "cost": 9,
+    "attack": 6,
+    "health": 8,
+    "keywords": [],
+    "traits": "Dwarf Warrior",
+    "school": "Melee",
+    "faction": "Alliance",
+    "printing": "Azeroth-191",
+    "unique": true,
+    "trigger": "each end",
+    "trigger_effect": "make dwarf"
+  },
+  "Wilba": {
+    "type": "ally",
+    "cost": 4,
+    "attack": 2,
+    "health": 4,
+    "keywords": [],
+    "traits": "Dwarf Hunter",
+    "school": "Ranged",
+    "faction": "Alliance",
+    "printing": "Azeroth-223",
+    "power": {
+      "method": "pay",
+      "cost": 3,
+      "target": "none",
+      "effect": "make spider"
+    }
   }
 }

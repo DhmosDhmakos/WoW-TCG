@@ -13,11 +13,13 @@ module Bot
         opp = view[:players][1-seat]
         target = (opp[:field]+opp[:weapons]+opp[:armor]).find { |c| c[:id] == id }
         op == 'decline_effect' ? 0 : (target ? 20 + target.fetch(:atk,0) : -5)
+      when 'quest choice','recover pet'
+        Duel::CARDS.fetch(x,{}).fetch('cost',0)
       when 'first', 'keep' then 10
       when 'mulligan' then view[:hand].none? { |n| Duel::CARDS[n]['cost'] < 3 } ? 20 : 0
       when 'strike', 'use armor' then 20
       when 'destroy'
-        weapon = (own[:weapons] + own[:armor]).find { |w| w[:id] == x }
+        weapon = (own[:weapons] + own[:armor] + Array(own[:items]) + view[:attachments] + own[:field]).find { |w| w[:id] == x }
         -Duel::CARDS[weapon[:name]].fetch('attack', 0) + (weapon[:ready] ? 0 : 0.5)
       when 'place quest' then 125
       when 'complete' then view[:hand].size < 3 ? 32 : 5
@@ -44,7 +46,9 @@ module Bot
       when 'effect discard','quest discard','discard' then Duel::CARDS[x]['cost'] + view[:hand].count(x)
       when 'play'
         card = Duel::CARDS[x]
-        if card['type'] == 'armor'
+        if card['type']=='item'
+          24
+        elsif card['type'] == 'armor'
           own[:armor].empty? ? 31 : -1
         elsif card['effect'] == 'destroy equipment'
           opposing = view[:players][1-seat]
@@ -53,13 +57,18 @@ module Bot
           view[:links].any? { |l| l[:id] == y && l[:owner] != seat } ? 42 : -3
         elsif %w[recover resurrect].include?(card['effect'])
           20 + Duel::CARDS.fetch(y.sub(/ #\d+\z/,''))['cost']
-        elsif ['chain lightning','cleave'].include?(card['effect'])
+        elsif ['chain lightning','multi-shot','cleave'].include?(card['effect'])
           y.split(':').each_with_index.sum do |id,i|
-            damage = card['effect']=='cleave' ? 1 : 3-i
+            damage = {'cleave'=>1,'multi-shot'=>2}.fetch(card['effect'],3-i)
             enemy.any? { |c| c[:id]==id } ? 10*damage : -10*damage
           end
         elsif ['mind damage','hit','hit and draw','drain','shock'].include?(card['effect'])
           enemy.any? { |c| c[:id]==y } ? 22 + card['amount'] : -3
+        elsif card['effect']=='aimed shot'
+          key,amount = y.split(':')
+          enemy.any? { |c| c[:id]==key } ? 8+amount.to_i*3 : -5
+        elsif card['effect']=='look four'
+          19
         elsif card['tick'] || card['effect'] == 'freeze'
           target = enemy.find { |c| c[:id] == y }
           target ? 28 : -3

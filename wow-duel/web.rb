@@ -4,7 +4,7 @@ require_relative 'play'
 require_relative 'azeroth'
 
 class BrowserRoom
-  DECKS = %w[warrax tazo tinkers vanguard sentinels].freeze
+  DECKS = %w[warrax tazo elendril tinkers vanguard sentinels].freeze
   def initialize
     @mutex = Mutex.new
     @number = 0

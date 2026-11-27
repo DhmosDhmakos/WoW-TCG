@@ -70,7 +70,7 @@ module Terminal
                    end
           puts "  Hero power: #{powers[p[:power]]}" 
           puts "  Quests: #{p[:quests].join(', ')}" unless p[:quests].empty?
-          (p[:weapons] + p[:armor]).each { |w| puts "  #{w[:id]} #{describe(w[:name])} #{w[:ready] ? 'ready' : 'exhausted'}" }
+          (p[:weapons] + p[:armor] + Array(p[:items])).each { |w| puts "  #{w[:id]} #{describe(w[:name])} #{w[:ready] ? 'ready' : 'exhausted'}" }
           p[:field].each do |c|
             puts "  #{c[:id]} #{c[:name]}  #{c[:atk]}/#{c[:hp]-c[:damage]} HP remaining  #{c[:ready] ? 'ready' : 'exhausted'} #{c[:keys].join(' ')}"
           end

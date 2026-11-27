@@ -1,14 +1,20 @@
 module SetPowers
-  HERO_COST = {'Graccus'=>3,'Dizdemona'=>3,'Grennan Stormspeaker'=>5,'Gorebelly'=>1,'Litori Frostburn'=>2,'Moonshadow'=>3,'Timmo Shadestep'=>5,'Omedus the Punisher'=>3,'Boris Brightbeard'=>0}.freeze
+  HERO_COST = {'Thangal'=>3,'Elendril'=>1,'Kayleitha'=>2,'Sen’zir Beastwalker'=>3,'Radak Doombringer'=>0,'Graccus'=>3,'Dizdemona'=>3,'Grennan Stormspeaker'=>5,'Gorebelly'=>1,'Litori Frostburn'=>2,'Moonshadow'=>3,'Timmo Shadestep'=>5,'Omedus the Punisher'=>3,'Boris Brightbeard'=>0}.freeze
 
   def hero_moves
     name = mine[:hero][:name]
     return [] unless mine[:power].zero? && funds(@actor) >= HERO_COST.fetch(name)
     targets = case name
-              when 'Moonshadow','Gorebelly' then [nil]
+              when 'Thangal' then forms(@actor).empty? ? [] : [nil]
+              when 'Moonshadow','Gorebelly','Elendril','Kayleitha' then [nil]
               when 'Litori Frostburn' then characters.map { |c| c[:id] }
               when 'Omedus the Punisher' then @players.map { |p| p[:hero][:id] }
               when 'Timmo Shadestep' then @actor == @active ? spell_targets({'target'=>'exhausted ally'},@actor) : []
+              when 'Sen’zir Beastwalker' then [nil]
+              when 'Radak Doombringer'
+                return [] unless @actor==@active
+                pets = mine[:allies].select { |a| Duel::CARDS[a[:name]]['pet'] && funds(@actor)>=Duel::CARDS[a[:name]]['cost'] }
+                pets.map { |a| a[:id] }.product(characters.map { |c| c[:id] }).map { |pair| pair.join(':') }
               when 'Graccus' then characters.map { |c| c[:id] }
               when 'Grennan Stormspeaker'
                 return [] unless @actor == @active
@@ -30,14 +36,24 @@ module SetPowers
     p = mine(seat)
     target = find(id)
     case name
+    when 'Sen’zir Beastwalker'
+      unless spell_targets({'target'=>'buried pet'},seat).empty?
+        @pet_resume,@phase,@actor = @phase,:recover_pet,seat
+      end
+    when 'Radak Doombringer'
+      key,cost = id.split(':')
+      hero_damage(seat,[[find(key),cost.to_i]]) if find(key)
+    when 'Thangal' then p[:hero][:ready] = true
+    when 'Elendril' then p[:ranged_bonus] = 3
+    when 'Kayleitha' then p[:hero][:stealth_guard] = true
     when 'Graccus' then target[:shield] = target.fetch(:shield,0)+3 if target
     when 'Dizdemona'
       key,amount = id.split(':')
-      damage([[find(key),amount.to_i]]) if find(key)
+      hero_damage(seat,[[find(key),amount.to_i]]) if find(key)
     when 'Grennan Stormspeaker'
       first,second = id.split(':').map { |key| find(key) }
       if first
-        damage([[first,3]]) { heal(second,3) if second }
+        hero_damage(seat,[[first,3]]) { heal(second,3) if second }
       elsif second
         heal(second,3)
       end
@@ -52,7 +68,7 @@ module SetPowers
       p[:hand] = p[:deck].pop(count)
     when 'Omedus the Punisher'
       owner = @players.find { |pl| pl[:hero].equal?(target) }
-      damage([[target,7-owner[:hand].size]]) if owner
+      hero_damage(seat,[[target,7-owner[:hand].size]]) if owner
     when 'Timmo Shadestep'
       owner = @players.find { |pl| pl[:allies].include?(target) }
       if owner && !target[:ready]
@@ -92,7 +108,9 @@ module SetPowers
     return unless spell_targets(power,seat).include?(id)
     target = find(id)
     case power['effect']
-    when 'ping' then damage([[target,1]])
+    when 'make spider' then resolve(['play',seat,'Charlotte',nil])
+    when 'pack' then mine(seat)[:pack_attack] = mine(seat).fetch(:pack_attack,0)+2
+    when 'ping' then ally_damage(seat,[[target,1]])
     when 'ready arms'
       mine(seat)[:hero][:ready] = true
       mine(seat)[:weapons].each { |weapon| weapon[:ready] = true }
@@ -101,7 +119,7 @@ module SetPowers
       owner = @players.find { |player| player[:allies].include?(target) }
       owner[:allies].delete(target)
       owner[:hand] << target[:name]
-    when 'area 1' then damage(field(1-seat).map { |c| [c,1] })
+    when 'area 1' then ally_damage(seat,field(1-seat).map { |c| [c,1] })
     when 'party heal 1' then field(seat).each { |c| heal(c,1) }
     when 'recover' then mine(seat)[:hand] << mine(seat)[:grave].take(id)
     when 'destroy ability' then remove_attachment(@attachments.find { |a| a[:id] == id })
@@ -113,7 +131,7 @@ module SetPowers
     when 'heal all' then target[:damage] = 0
     when 'heal 2', 'heal 3' then heal(target,power['effect'].split.last.to_i)
     when 'exhaust' then target[:ready] = false
-    when 'damage 5' then damage([[target,5]])
+    when 'damage 5' then ally_damage(seat,[[target,5]])
     when 'no protection' then target[:no_protection] = true
     when 'buff 2'
       target[:atk] += 2
@@ -134,17 +152,43 @@ module SetPowers
 
   def refresh_army(p)
     army = p[:allies]
+    seat = @players.index(p)
+    if @combat && @strike_bonus.key?(seat) && (weapon=@striking[seat])
+      atk = weapon_attack(p,weapon)
+      p[:hero][:atk] += atk-@strike_bonus[seat]
+      @strike_bonus[seat] = atk
+    end
     ([p[:hero]] + army).each do |c|
       attached = @attachments.select { |a| a[:host] == c[:id] }
       {atk: 'attack_bonus', hp: 'health_bonus'}.each do |stat,key|
         value = attached.sum { |a| Duel::CARDS[a[:name]].fetch(key,0) }
+        if c.equal?(p[:hero])
+          value += 5*p[:items].count { |item| item[:name]=='Myrmidon’s Signet' } if stat==:hp
+          if stat==:atk && @combat && @combat.first==c[:id]
+            value += p[:items].count { |item| item[:name]=='Masons Fraternity Ring' }
+          end
+        end
+        if army.include?(c) && Duel::CARDS.dig(c[:name],'faction')=='Horde'
+          value += 3*army.count { |a| !a.equal?(c) && a[:name]=='Warchief Thrall' }
+        end
+        if Duel::CARDS.dig(c[:name],'pet')
+          value += 2*@attachments.count { |a| a[:owner]==seat && a[:name]=='Master of the Hunt' }
+        end
         if stat == :hp && army.include?(c)
           value += army.count { |a| !a.equal?(c) && a[:name]=='Nerra Lifeboon' }
           value -= army.count { |a| !a.equal?(c) && a[:name]=='Pugg' }
         end
         if stat == :atk && @combat && @combat.first == c[:id]
+          if c.equal?(p[:hero]) && !forms(seat).empty?
+            value += 2*@attachments.count { |a| a[:owner]==seat && a[:name]=='Predatory Strikes' }
+          end
           value += c.fetch(:attacking_bonus,0)
           value += army.count { |a| a[:name]=='Zorm Stonefury' } if army.include?(c)
+          value += p.fetch(:horde_attack,0) if army.include?(c) && Duel::CARDS.dig(c[:name],'faction')=='Horde'
+          if army.include?(c)
+            value += p.fetch(:pack_attack,0)
+            value += @attachments.count { |a| a[:owner]==seat && a[:host]==@combat.last && a[:name]=='Marked for Death' }
+          end
           defender = find(@combat.last)
           value += 3 if c[:name]=='Bala Silentblade' && defender && !defender[:ready]
         end
@@ -155,10 +199,22 @@ module SetPowers
     end
     %w[Elusive Protector].zip(['Sentry Gwynn','Treesong']).each do |keyword,name|
       present = keyword == 'Protector' && @attachments.any? { |a| a[:owner]==@players.index(p) && a[:name]=='Stalwart Protector' }
+      present ||= keyword=='Protector' && !forms(seat).empty?
+      present ||= keyword=='Protector' && p[:armor].any? { |a| a[:name]=='Draconian Deflector' }
+      present ||= keyword=='Protector' && ['Boris Brightbeard','Warrax'].include?(p[:hero][:name]) && army.any? { |a| a[:name]=='King Magni Bronzebeard' }
       present ||= army.any? { |c| c[:name] == name }
       hero = p[:hero]
       next if keyword == 'Protector' && hero[:warrax_bonus]
       present ? (hero[:keys] |= [keyword]) : hero[:keys].delete(keyword)
+    end
+    hero = p[:hero]
+    stealth = @attachments.any? { |a| a[:owner]==seat && a[:name]=='Stealth' }
+    stealth ? (hero[:keys] |= ['Stealth']) : hero[:keys].delete('Stealth')
+    orc = ['Gorebelly','Radak Doombringer'].include?(hero[:name])
+    if orc && army.any? { |a| a[:name]=='Warlord Goretooth' }
+      hero[:keys] |= ['Ferocity']
+    elsif !Array(hero[:temporary_keys]).include?('Ferocity')
+      hero[:keys].delete('Ferocity')
     end
     owner = @players.index(p)
     shout = @attachments.count { |a| a[:owner] == owner && a[:name] == 'Battle Shout' } -
@@ -171,6 +227,8 @@ module SetPowers
       c[:shout] = shout
       base = Duel::CARDS.dig(c[:name],'keywords') || c[:keys]
       intrinsic = c[:name] == 'Thunderhead Hippogryph' ? [Duel::HERO_DATA[p[:hero][:name]].first == 'Alliance' ? 'Elusive' : 'Ferocity'] : []
+      intrinsic << 'Protector' if Duel::CARDS.dig(c[:name],'traits').to_s.split.include?('Dwarf') && army.any? { |a| a[:name]=='King Magni Bronzebeard' }
+      intrinsic << 'Ferocity' if Duel::CARDS.dig(c[:name],'traits').to_s.split.include?('Orc') && army.any? { |a| a[:name]=='Warlord Goretooth' }
       # Preserve fixture-specific powers on cards whose identity was supplied by a caller.
       if c.key?(:turn_bonus)
         c[:keys] = (base + keywords + intrinsic + Array(c[:temporary_keys])).uniq
@@ -201,6 +259,9 @@ module SetPowers
   def spell_targets(card, seat)
     allies = @players.flat_map { |p| p[:allies] }
     case card['target']
+    when 'variable damage'
+      maximum = funds(seat)+mine(seat).fetch(:card_discount,0)-card['cost']
+      characters.flat_map { |c| (0..maximum).map { |n| "#{c[:id]}:#{n}" } }
     when 'modal character' then %w[damage heal].product(characters.map { |c| c[:id] }).map { |pair| pair.join(':') }
     when 'exhausted character' then characters.reject { |c| c[:ready] }.map { |c| c[:id] }
     when 'chain targets','cleave targets'
@@ -220,10 +281,12 @@ module SetPowers
         legal = case card['target']
                 when 'buried ally' then c['type']=='ally'
                 when 'buried pet' then c['pet']
-                else %w[armor weapon].include?(c['type'])
+                else %w[armor weapon item].include?(c['type'])
                 end
         grave.key(entry) if legal
       end
+    when 'pet' then allies.select { |a| Duel::CARDS.dig(a[:name],'pet') }.map { |a| a[:id] }
+    when 'opposing character' then field(1-seat).map { |c| c[:id] }
     when 'opposing ally' then mine(1-seat)[:allies].map { |c| c[:id] }
     when 'purgeable' then @attachments.reject { |a| field(seat).any? { |c| c[:id] == a[:host] } }.map { |a| a[:id] }
     when 'player' then %w[P1 P2]
@@ -243,47 +306,70 @@ module SetPowers
   end
 
   def attack_allowed?(attacker, defender)
+    if attacker && defender
+      defending = @players.find { |p| (p[:allies]+[p[:hero]]).include?(defender) }
+      return false if defending[:allies].any? { |a| a[:name]=='Lady Jaina Proudmoore' } && !@players.any? { |p| p[:hero].equal?(attacker) }
+      forced = defending[:allies].select { |a| a[:name]=='Sarmoth' && !a[:keys].include?('Elusive') }
+      return false unless forced.empty? || forced.include?(defender)
+    end
     attacker && defender && !defender[:keys].include?('Elusive') && attacker[:ready] && !attacker[:frozen] &&
       !Duel::CARDS.dig(attacker[:name],'cannot_attack') &&
       !@attachments.any? { |a| a[:host] == attacker[:id] && a[:name] == 'Interest You in a Pint?' }
   end
 
-  def remove_attachment(a)
-    @attachments.delete(a)
-    mine(a[:owner])[:grave] << a[:name]
+  def forms(seat) = @attachments.select { |a| a[:owner]==seat && Duel::CARDS[a[:name]]['form'] }
+
+  def queue_form_loss(seat)
+    @chain << ['lose form',seat,nil,nil] unless forms(seat).empty?
   end
 
-  def weapon_attack(player,weapon) = Duel::CARDS[weapon[:name]]['attack'] + player.fetch(:weapon_boost,0)
+  def remove_attachment(a)
+    @attachments.delete(a)
+    grave = mine(a[:owner])[:grave]
+    grave << a[:name]
+    @chain << ['offer reclaim',a[:owner],grave.key(grave.last),nil] if Duel::CARDS[a[:name]]['reclaim']
+  end
+
 
   def resolve_set_spell(card, seat, name, id)
     p = mine(seat)
     multiple = ['chain targets','cleave targets','two ally clauses'].include?(card['target'])
-    unless multiple || spell_targets(card,seat).include?(id)
+    valid = if card['target']=='variable damage'
+              find(id.split(':').first)
+            else
+              multiple || spell_targets(card,seat).include?(id)
+            end
+    unless valid
       p[:grave] << name
       return
     end
     target = find(id)
     case card['effect']
+    when 'discount' then p[:card_discount] = p.fetch(:card_discount,0)+5
+    when 'aimed shot'
+      key,amount = id.split(':')
+      hero_damage(seat,[[find(key),ranged_damage(seat,amount.to_i)]])
+    when 'look four' then begin_reward(seat,name)
     when 'natural selection'
       mode,key = id.split(':')
-      mode == 'heal' ? heal(find(key),3) : damage([[find(key),3]])
+      mode == 'heal' ? heal(find(key),3) : hero_damage(seat,[[find(key),3]])
     when 'backstab'
-      dagger = p[:weapons].find { |w| w[:name] == 'Scarlet Kris' }
-      damage([[target,3 + (dagger ? weapon_attack(p,dagger) : 0)]])
+      dagger = p[:weapons].find { |w| ['Scarlet Kris','Hypnotic Blade','Barman Shanker'].include?(w[:name]) }
+      hero_damage(seat,[[target,3 + (dagger ? weapon_attack(p,dagger) : 0)]])
     when 'waylay'
       target[:ready] = false
-      damage([[target,target[:hp]]]) if p[:hero][:keys].include?('Stealth')
-    when 'chain lightning','cleave'
-      melee = p[:weapons].first
+      hero_damage(seat,[[target,target[:hp]]]) if p[:hero][:keys].include?('Stealth')
+    when 'chain lightning','multi-shot','cleave'
+      melee = melee_weapon(p)
       cleave = 1 + (melee ? weapon_attack(p,melee) : 0)
       packets = id.to_s.split(':').each_with_index.filter_map do |key,i|
-        [find(key),card['effect']=='cleave' ? cleave : 3-i] if find(key)
+        [find(key),{'cleave'=>cleave,'multi-shot'=>ranged_damage(seat,2)}.fetch(card['effect'],3-i)] if find(key)
       end
-      damage(packets) unless packets.empty?
+      hero_damage(seat,packets) unless packets.empty?
     when 'ambush'
       id.split(':').each_with_index do |key,i|
         next unless (ally = find(key))
-        amount = i.zero? ? 1 : -1
+        amount = card.fetch('amount',1) * (i.zero? ? 1 : -1)
         ally[:atk] += amount
         ally[:turn_bonus] = ally.fetch(:turn_bonus,0) + amount
       end
@@ -297,7 +383,7 @@ module SetPowers
       target[:skip_ready] = true
       draw_one(seat)
     when 'hit','hit and draw','shock','mind damage','drain'
-      damage([[target,card['amount']]]) do |packets|
+      hero_damage(seat,[[target,card['amount']]]) do |packets|
         dealt = packets.first.last
         case card['effect']
         when 'hit and draw' then draw_one(seat)
@@ -315,12 +401,26 @@ module SetPowers
       resolve(['play',seat,p[:grave].take(id),nil]) if Duel::CARDS[entry]['cost'] <= p[:resources].size
     when 'weapon boost' then p[:weapon_boost] = p.fetch(:weapon_boost,0) + 3
     when 'weapon damage'
-      w = p[:weapons].first
-      attack = w ? Duel::CARDS[w[:name]]['attack'] + p.fetch(:weapon_boost,0) : 0
-      damage([[target,1+attack]])
+      w = melee_weapon(p)
+      attack = w ? weapon_attack(p,w) : 0
+      hero_damage(seat,[[target,1+attack]])
+    when 'pet rage'
+      target[:atk] += 3
+      target[:turn_bonus] = target.fetch(:turn_bonus,0)+3
+      target[:prevent_damage] = true
     when 'ongoing'
+      target[:ready] = false if name=='Bash'
+      if name=='Maul'
+        p[:hero][:atk] += 1
+        p[:hero][:turn_bonus] = p[:hero].fetch(:turn_bonus,0)+1
+      end
       @serial += 1
       @attachments << {id:"P#{@serial}",name:name,owner:seat,host:nil}
+      limited = card['form'] ? forms(seat) : @attachments.select { |a| name=='Aspect of the Hawk' && a[:owner]==seat && a[:name]==name }
+      if limited.size>1
+        @conflict,@conflict_resume = limited,@phase
+        @phase,@actor = :uniqueness,seat
+      end
       return
     when 'rally' then @rallies[seat] += 1
     when 'attach'
@@ -328,11 +428,11 @@ module SetPowers
       @attachments << {id: "P#{@serial}",name: name,owner: seat,host: id}
       target[:ready] = false if name == 'Entangling Roots'
       heal(target,card['initial_heal']) if card['initial_heal']
-      damage([[target,card['hit']]]) if card.fetch('hit',0).positive?
+      hero_damage(seat,[[target,card['hit']]]) if card.fetch('hit',0).positive?
       return
     when 'heal' then heal(target,card['amount'])
     when 'party heal' then field(seat).each { |c| heal(c,card['amount']) }
-    when 'unpreventable' then target[:damage] += card['amount']
+    when 'unpreventable' then hero_damage(seat,[[target,card['amount']]],bypass:true)
     when 'draw'
       owner = id == 'P1' ? 0 : 1
       card['amount'].times do
@@ -368,8 +468,8 @@ module SetPowers
       owner = @players.find { |pl| pl[:allies].include?(target) }
       owner[:allies].delete(target)
       owner[card['effect'] == 'execute' ? :grave : :hand] << target[:name]
-    when 'freeze' then damage([[target,3]], freeze_targets: true)
-    when 'frost nova' then damage(field(1-seat).map { |c| [c,1] }, freeze_targets: true)
+    when 'freeze' then hero_damage(seat,[[target,3]], freeze_targets: true)
+    when 'frost nova' then hero_damage(seat,field(1-seat).map { |c| [c,1] }, freeze_targets: true)
     end
     p[:grave] << name
   end
@@ -396,7 +496,7 @@ module SetPowers
     when 'ping' then characters.map { |c| c[:id] }
     when 'bounce' then @players.flat_map { |p| p[:allies].map { |c| c[:id] } }
     when 'break armor' then @players.flat_map { |p| p[:armor].map { |c| c[:id] } }
-    when 'break equipment' then @players.flat_map { |p| (p[:armor]+p[:weapons]).map { |c| c[:id] } }
+    when 'break equipment' then @players.flat_map { |p| equipment(p).map { |c| c[:id] } }
     end
   end
 
@@ -417,6 +517,7 @@ module SetPowers
     effect = Duel::CARDS[name]['trigger_effect']
     target = find(id)
     case effect
+    when 'make dwarf' then resolve(['play',seat,'Dwarf Warrior',nil])
     when 'discard one' then choose_discards(id=='P1' ? 0 : 1,1)
     when 'ready self' then target[:ready] = true if target
     when 'ready arms'
@@ -424,7 +525,7 @@ module SetPowers
       mine(seat)[:weapons].each { |w| w[:ready] = true }
     when 'heal self 1','heal self 2' then heal(target,effect[-1].to_i) if target
     when 'heal party 1','heal party 3' then field(seat).each { |c| heal(c,effect[-1].to_i) }
-    when 'ping' then damage([[target,1]]) if target
+    when 'ping' then ally_damage(seat,[[target,1]]) if target
     else
       return unless entry_targets(name,seat).include?(id)
       @entry_resume,@entry_name,@entry_target = @phase,name,id
@@ -435,7 +536,12 @@ module SetPowers
   def collect_triggers(step)
     @trigger_resume = step
     @trigger_groups = [@active,1-@active].map do |seat|
-      events = []
+      events = armor_triggers(step,seat)
+      if step==:end
+        due = @delayed_returns.select { |owner,_| owner==seat }
+        @delayed_returns -= due
+        due.each { |_,key| events << {id:key,link:['delayed return',seat,key,nil]} }
+      end
       if step == :ready && seat == @active
         @attachments.each do |a|
           next unless a[:owner] == seat && Duel::CARDS[a[:name]]['tick']
@@ -448,10 +554,16 @@ module SetPowers
         end
       end
       mine(seat)[:allies].each do |a|
+        if step==:end && a[:name]=='Peasant'
+          events << {id:a[:id],link:['expire peasant',seat,a[:id],nil]}
+        elsif step==:ready && seat==@active && a[:name]=='Tooga' && !a[:return_triggered]
+          a[:return_triggered] = true
+          events << {id:a[:id],link:['return Tooga',seat,a[:id],nil]}
+        end
         timing = Duel::CARDS.dig(a[:name],'trigger')
         fires = case step
                 when :ready then timing == 'each start' || (timing == 'own start' && seat == @active)
-                when :end then timing == 'own end' && seat == @active
+                when :end then timing=='each end' || (timing == 'own end' && seat == @active)
                 when :attack then timing == 'enemy attack' && seat != @active
                 when :defend then timing == 'defend' && @combat.last == a[:id]
                 end
