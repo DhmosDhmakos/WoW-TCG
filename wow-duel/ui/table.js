@@ -358,7 +358,13 @@ function turnTitle(){
   if(state.active==null || !state.turn)return "Match setup";
   return (state.active===state.seat?"Your turn":"Opponent’s turn")+" · "+state.turn;
 }
+document.querySelector("#exit-game").onclick=()=>{
+    const d=modal("Exit this game?");d.classList.add("leave-dialog");
+    d.append(el("p","This ends the current match and returns both seats to the lobby."),
+      button("Keep playing",()=>d.close()),button("Exit game",()=>{d.close();send({action:"leave",match:state.match});}));
+  };
 function render(){
+  document.querySelector("#exit-game").hidden=!!state.lobby;
   hidePreview();
   document.body.classList.toggle("in-duel",!state.lobby);
   app.replaceChildren();
@@ -367,11 +373,7 @@ function render(){
   const head=el("div",undefined,"bar tablehead");
   head.append(el("h2",turnTitle()+" · "+title(state.phase)),el("span",decks[state.decks[state.seat]]+" · Seat "+(state.seat+1),"meta"));const toggle=button("Auto-pass "+(auto?"on":"off"),()=>{auto=!auto;sessionStorage.setItem("autoPass",auto?"on":"off");render();schedulePass();});
   toggle.setAttribute("aria-pressed",String(auto));toggle.title="Pass only when passing is your sole legal move";
-  head.append(el("strong",state.result?"Match complete":state.actor===state.seat?"You have priority":"Opponent has priority"),toggle,button("Exit game",()=>{
-    const d=modal("Exit this game?");d.classList.add("leave-dialog");
-    d.append(el("p","This ends the current match and returns both seats to the lobby."),
-      button("Keep playing",()=>d.close()),button("Exit game",()=>{d.close();send({action:"leave",match:state.match});}));
-  }));app.append(head);
+  head.append(el("strong",state.result?"Match complete":state.actor===state.seat?"You have priority":"Opponent has priority"),toggle);app.append(head);
   const layout=el("div",undefined,"layout"), board=el("div",undefined,"board");
   board.append(zone(1-state.seat),zone(state.seat));
   const log=el("section",undefined,"panel history");log.append(el("h3","Table log"));const list=el("ol");state.log.forEach(t=>list.append(el("li",t)));log.append(list);
