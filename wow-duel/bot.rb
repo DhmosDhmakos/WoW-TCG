@@ -41,7 +41,7 @@ module Bot
         # Build a curve and keep at least one affordable ally when possible.
         cost = Duel::CARDS[x]['cost']
         own[:resources] < 7 ? 100 + cost + view[:hand].count(x) - (Duel::CARDS[x]['enters'] ? 6 : 0) : -1
-      when 'discard' then Duel::CARDS[x]['cost'] + view[:hand].count(x)
+      when 'effect discard','quest discard','discard' then Duel::CARDS[x]['cost'] + view[:hand].count(x)
       when 'play'
         card = Duel::CARDS[x]
         if card['type'] == 'armor'
@@ -51,6 +51,15 @@ module Bot
           (opposing[:weapons] + opposing[:armor]).any? { |e| e[:id] == y } ? 39 : -1
         elsif card['effect'] == 'interrupt'
           view[:links].any? { |l| l[:id] == y && l[:owner] != seat } ? 42 : -3
+        elsif %w[recover resurrect].include?(card['effect'])
+          20 + Duel::CARDS.fetch(y.sub(/ #\d+\z/,''))['cost']
+        elsif ['chain lightning','cleave'].include?(card['effect'])
+          y.split(':').each_with_index.sum do |id,i|
+            damage = card['effect']=='cleave' ? 1 : 3-i
+            enemy.any? { |c| c[:id]==id } ? 10*damage : -10*damage
+          end
+        elsif ['mind damage','hit','hit and draw','drain','shock'].include?(card['effect'])
+          enemy.any? { |c| c[:id]==y } ? 22 + card['amount'] : -3
         elsif card['tick'] || card['effect'] == 'freeze'
           target = enemy.find { |c| c[:id] == y }
           target ? 28 : -3

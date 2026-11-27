@@ -69,6 +69,7 @@ function info(name) {
 }
 function objects() { return [...state.players.flatMap(p=>[...p.field,...p.weapons,...p.armor]), ...state.attachments, ...state.links.filter(l=>l.id).map(l=>({id:l.id,name:l.label}))]; }
 function label(token) {
+  if (token.includes(":")) return token.split(":").map(label).join(" → ");
   const obj = objects().find(c=>c.id===token);
   return obj ? obj.name+" · "+token : verbs[token] || token;
 }

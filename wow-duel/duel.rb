@@ -4,9 +4,32 @@ require_relative 'set_powers'
 
 class Duel
   include SetPowers
+
+  # A card's graveyard identity lasts for exactly one visit to that zone.
+  class Graveyard < Array
+    def initialize
+      super
+      @serial = 0
+    end
+
+    def <<(name)
+      @serial += 1
+      entry = String.new(name)
+      entry.instance_variable_set(:@grave_key, "#{name} ##{@serial}")
+      super(entry)
+    end
+
+    def key(entry) = entry.instance_variable_get(:@grave_key)
+    def take(key)
+      i = index { |entry| self.key(entry) == key }
+      String.new(delete_at(i)) if i
+    end
+  end
   CARDS = JSON.parse(File.read(File.join(__dir__, 'cards.json'))).freeze
   HERO_DATA = {
     'Anduin Lothar'=>['Alliance','Warrior',30], 'Blaine Roberts'=>['Alliance','Warrior',30],
+    'Grennan Stormspeaker'=>['Horde','Shaman',29], 'Dizdemona'=>['Alliance','Warlock',28],
+    'Graccus'=>['Alliance','Paladin',29],
     'Warrax'=>['Alliance','Warrior',30], 'Ta’zo'=>['Horde','Mage',25],
     'Litori Frostburn'=>['Alliance','Mage',25], 'Moonshadow'=>['Alliance','Druid',27],
     'Timmo Shadestep'=>['Alliance','Rogue',27], 'Omedus the Punisher'=>['Horde','Priest',26],
@@ -44,7 +67,7 @@ class Duel
     @rng = rng
     @players = decks.each_with_index.map do |deck, i|
       hero = {id: "H#{i+1}", name: heroes.fetch(i), atk: 0, hp: HERO_DATA.fetch(heroes[i])[2], damage: 0, ready: true, born: 0, keys: []}
-      {deck: deck.shuffle(random: rng), hand: [], resources: [], spent: 0, quests: [], armor: [], weapons: [], power: 0, allies: [], grave: [], hero: hero}
+      {deck: deck.shuffle(random: rng), hand: [], resources: [], spent: 0, quests: [], armor: [], weapons: [], power: 0, allies: [], grave: Graveyard.new, hero: hero}
     end
     @actor = rng.rand(2)
     @phase = :choose
@@ -73,10 +96,14 @@ class Duel
       return characters.permutation(2).map { |up, down| "Abbie trigger|#{up[:id]}|#{down[:id]}" }
     when :choose then return %w[first second]
     when :mulligan then return %w[keep mulligan]
+    when :effect_discard then return mine[:hand].uniq.map { |name| "effect discard|#{name}" }
     when :quest_discard then return mine[:hand].uniq.map { |name| "quest discard|#{name}" }
     when :discard then return mine[:hand].uniq.map { |name| "discard|#{name}" }
     when :strike_attack, :strike_defend then return %w[skip strike]
-    when :prevent then return ['take damage', 'use armor']
+    when :prevent
+      moves = ['take damage', 'use armor']
+      moves << 'use shield first' if mine[:hero].fetch(:shield,0).positive?
+      return moves
     when :uniqueness then return mine[@conflict].map { |w| "destroy|#{w[:id]}" }
     when :protect
       return ['decline'] + protectors.map { |c| "protect|#{c[:id]}" }
@@ -99,7 +126,10 @@ class Duel
       moves << (mine[:power].zero? ? 'battle cry' : 'strength')
     end
     mine[:quests].uniq.each do |name|
-      moves << "complete|#{name}" if funds(@actor) >= CARDS.fetch(name)['cost']
+      card = CARDS.fetch(name)
+      next if funds(@actor) < card['cost']
+      targets = card['quest_target'] ? spell_targets({'target'=>card['quest_target']},@actor) : [nil]
+      targets.each { |id| moves << ['complete',name,id].compact.join('|') }
     end
     weapons_in_hand = mine[:hand].uniq.select { |name| CARDS.fetch(name)['type'] == 'weapon' }
     mine[:hand].uniq.each do |name|
@@ -114,7 +144,7 @@ class Duel
           characters.each { |c| moves << "throw weapon|#{w}|#{c[:id]}" }
         end
       end
-      next unless funds(@actor) >= card['cost'] && (basic? || card['type'] == 'instant')
+      next unless funds(@actor) >= card['cost'] && (basic? || card['instant'] || card['type'] == 'instant')
       next if name == 'On Your Feet' && @actor == @active
       if card['target']
         spell_targets(card,@actor).each { |id| moves << ['play',name,id].compact.join('|') }
@@ -192,6 +222,12 @@ class Duel
       else
         @actor = 1-seat
       end
+    when 'use shield first'
+      packet = @packets.find { |c,_| c.equal?(mine[:hero]) }
+      absorbed = [packet[1],mine[:hero][:shield]].min
+      mine[:hero][:shield] -= absorbed
+      packet[1] -= absorbed
+      continue_damage if packet[1].zero?
     when 'take damage', 'use armor'
       if op == 'use armor'
         armor = mine[:armor].first
@@ -209,12 +245,17 @@ class Duel
         w[:ready] = false
         mine[:spent] += [0,CARDS[w[:name]]['strike'] - mine.fetch(:strike_discount,0)].max
         mine.delete(:strike_discount)
-        @strike_bonus[seat] = CARDS[w[:name]]['attack'] + mine.fetch(:weapon_boost,0)
+        @strike_bonus[seat] = weapon_attack(mine,w)
         mine[:hero][:atk] += @strike_bonus[seat]
       end
       step = @phase == :strike_attack ? :attack : :defend
       window(step)
       collect_triggers(step)
+    when 'effect discard'
+      remove_from_hand(x)
+      mine[:grave] << x
+      @discard_remaining -= 1
+      window(@discard_resume) if @discard_remaining.zero? || mine[:hand].empty?
     when 'quest discard'
       remove_from_hand(x)
       mine[:grave] << x
@@ -244,6 +285,7 @@ class Duel
         x = source[:name]
       when 'hero power'
         mine[:power] = 1
+        mine[:hero][:damage] += y.split(':').last.to_i if x == 'Dizdemona'
         mine[:spent] += x == 'Boris Brightbeard' ? y.split(':').last.to_i : HERO_COST.fetch(x)
       when 'Warrax flip', 'Ta’zo flip'
         mine[:power] = 1
@@ -265,6 +307,7 @@ class Duel
       when 'play'
         remove_from_hand(x)
         mine[:spent] += CARDS.fetch(x)['cost']
+        mine[:hero][:damage] += 2 if x == 'Life Tap'
       end
       @chain << [op, seat, x, y, "L#{@revision}"]
       @log << "P#{seat+1}: #{public_link(@chain.last)}"
@@ -289,7 +332,9 @@ class Duel
     (mine(@active)[:weapons] + mine(@active)[:armor]).each { |w| w[:ready] = true }
     field(@active).each do |c|
       c[:can_activate] = true
-      c[:ready] = true unless c.delete(:skip_ready)
+      skip = c.delete(:skip_ready)
+      rooted = @attachments.any? { |a| a[:host] == c[:id] && a[:name] == 'Entangling Roots' }
+      c[:ready] = true unless skip || rooted
     end
     window(:ready)
     collect_triggers(:ready)
@@ -314,6 +359,9 @@ class Duel
     characters.each { |c| c[:atk] -= c.delete(:turn_bonus) || 0 }
     @players.each { |p| p[:hero].delete(:warrax_bonus) }
     characters.each do |c|
+      c.delete(:attacking_bonus)
+      c.delete(:defense_attack)
+      c.delete(:shield)
       c.delete(:frozen)
       c.delete(:no_protection)
       c[:keys] -= c.delete(:temporary_keys) || []
@@ -357,7 +405,9 @@ class Duel
     end
   end
 
-  def damage(packets, combat: false, freeze_targets: false)
+  def damage(packets, combat: false, freeze_targets: false, &after_damage)
+    @bypass_shield = []
+    @after_damage = after_damage
     @freeze_targets = freeze_targets
     @packets = packets.map { |c, n| [c, [n, 0].max] }
     @combat_damage = combat
@@ -365,6 +415,9 @@ class Duel
     @shield_decisions = [@active, 1-@active].select do |seat|
       p = mine(seat)
       unpreventable = combat && @strike_bonus.key?(1-seat) && mine(1-seat)[:weapons].any? { |w| w[:name]=='Annihilator' }
+      if unpreventable
+        @packets.each { |c,_| @bypass_shield << c[:id] if field(seat).include?(c) }
+      end
       !unpreventable && p[:armor].any? { |e| e[:ready] } &&
         @packets.any? { |c, amount| c.equal?(p[:hero]) && amount.positive? }
     end
@@ -376,12 +429,20 @@ class Duel
       @phase = :prevent
       @actor = seat
     else
-      @packets.each do |c, amount|
+      @packets.each do |packet|
+        c, amount = packet
+        if c[:shield] && !@bypass_shield.include?(c[:id])
+          absorbed = [amount,c[:shield]].min
+          c[:shield] -= absorbed
+          amount = packet[1] -= absorbed
+        end
         c[:damage] += amount
         c[:frozen] = true if @freeze_targets && amount.positive?
       end
       @combat_damage ? end_combat : window(@resume_phase)
-      @packets = nil
+      packets, @packets = @packets, nil
+      callback, @after_damage = @after_damage, nil
+      callback.call(packets) if callback
     end
   end
 
@@ -414,6 +475,7 @@ class Duel
     when 'use ally' then resolve_ally_power(seat,x,y)
     when 'hero power' then resolve_hero(seat,x,y)
     when 'ally trigger' then resolve_trigger(seat,x,y)
+    when 'periodic heal' then heal(find(y),1) if find(y)
     when 'periodic damage'
       target = find(y)
       damage([[target,CARDS[x]['tick']]]) if target
@@ -439,6 +501,10 @@ class Duel
       p[:resources] << x
       p[:quests] << x if op == 'place quest'
     when 'complete'
+      if CARDS[x]['quest_target']
+        recovered = p[:grave].take(y)
+        p[:hand] << recovered if recovered
+      end
       if CARDS[x]['quest_effect'] == 'recycle'
         p[:deck] = (p[:deck]+p[:grave]).shuffle(random:@rng)
         p[:grave].clear
@@ -489,7 +555,7 @@ class Duel
                        damage: 0, born: @turn, ready: true, keys: card['keywords'].dup}
         if card['trigger'] == 'enter'
           if targeted_entry?(x)
-            unless entry_targets(x).empty?
+            unless entry_targets(x,seat).empty?
               @entry_name = x
               @phase = :entry_target
               @actor = seat
@@ -544,7 +610,7 @@ class Duel
       end
         break if before == p[:allies].size
       end
-      @result = "Player #{2-i} wins by hero damage." if p[:hero][:damage] >= p[:hero][:hp]
+      @result = "Player #{2-i} wins by hero damage." if p[:hero][:damage] >= p[:hero][:hp] && p[:allies].none? { |c| c[:name]=='Valthak Spiritdrinker' }
     end
     @attachments.select { |a| a[:host] && !find(a[:host]) }.each { |a| remove_attachment(a) }
   end

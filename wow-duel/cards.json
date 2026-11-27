@@ -1899,5 +1899,485 @@
       "target": "ability permanent",
       "effect": "destroy ability"
     }
+  },
+  "Entangling Roots": {
+    "type": "ability",
+    "cost": 2,
+    "printing": "Azeroth-20",
+    "target": "ally",
+    "effect": "attach",
+    "classes": [
+      "Druid"
+    ]
+  },
+  "Mark of the Wild": {
+    "type": "instant",
+    "cost": 2,
+    "printing": "Azeroth-24",
+    "target": "ally",
+    "effect": "attach",
+    "attack_bonus": 2,
+    "health_bonus": 2,
+    "classes": [
+      "Druid"
+    ]
+  },
+  "Primal Mending": {
+    "type": "instant",
+    "cost": 1,
+    "printing": "Azeroth-30",
+    "target": "ally",
+    "effect": "attach",
+    "initial_heal": 2,
+    "end_heal": 1,
+    "classes": [
+      "Druid"
+    ]
+  },
+  "Starfire": {
+    "type": "ability",
+    "cost": 6,
+    "printing": "Azeroth-31",
+    "target": "character",
+    "effect": "hit and draw",
+    "amount": 5,
+    "classes": [
+      "Druid"
+    ]
+  },
+  "Hammer of Justice": {
+    "type": "instant",
+    "cost": 2,
+    "printing": "Azeroth-68",
+    "target": "character",
+    "effect": "gouge and draw",
+    "classes": [
+      "Paladin"
+    ]
+  },
+  "Holy Light": {
+    "type": "ability",
+    "cost": 3,
+    "printing": "Azeroth-69",
+    "target": "character",
+    "effect": "heal and draw",
+    "amount": 5,
+    "classes": [
+      "Paladin"
+    ]
+  },
+  "Mind Blast": {
+    "type": "ability",
+    "cost": 5,
+    "printing": "Azeroth-80",
+    "target": "character",
+    "effect": "mind damage",
+    "amount": 2,
+    "classes": [
+      "Priest"
+    ]
+  },
+  "Mind Spike": {
+    "type": "ability",
+    "cost": 2,
+    "printing": "Azeroth-82",
+    "target": "character",
+    "effect": "mind damage",
+    "amount": 1,
+    "classes": [
+      "Priest"
+    ]
+  },
+  "Power Word: Fortitude": {
+    "type": "ability",
+    "cost": 3,
+    "printing": "Azeroth-83",
+    "target": "character",
+    "effect": "attach",
+    "health_bonus": 5,
+    "classes": [
+      "Priest"
+    ]
+  },
+  "Resurrection": {
+    "type": "ability",
+    "cost": 4,
+    "printing": "Azeroth-86",
+    "target": "buried ally",
+    "effect": "resurrect",
+    "classes": [
+      "Priest"
+    ]
+  },
+  "Frost Shock": {
+    "type": "instant",
+    "cost": 2,
+    "printing": "Azeroth-109",
+    "target": "character",
+    "effect": "shock",
+    "amount": 2,
+    "classes": [
+      "Shaman"
+    ]
+  },
+  "Healing Wave": {
+    "type": "ability",
+    "cost": 3,
+    "printing": "Azeroth-112",
+    "target": "character",
+    "effect": "heal",
+    "amount": 8,
+    "classes": [
+      "Shaman"
+    ]
+  },
+  "Lightning Bolt": {
+    "type": "ability",
+    "cost": 3,
+    "printing": "Azeroth-113",
+    "target": "character",
+    "effect": "hit",
+    "amount": 4,
+    "classes": [
+      "Shaman"
+    ]
+  },
+  "Purge": {
+    "type": "instant",
+    "cost": 1,
+    "printing": "Azeroth-114",
+    "target": "purgeable",
+    "effect": "dispel",
+    "classes": [
+      "Shaman"
+    ]
+  },
+  "Fear": {
+    "type": "ability",
+    "cost": 1,
+    "printing": "Azeroth-123",
+    "target": "opposing ally",
+    "effect": "rescue",
+    "classes": [
+      "Warlock"
+    ]
+  },
+  "Life Tap": {
+    "type": "instant",
+    "cost": 2,
+    "printing": "Azeroth-128",
+    "target": "none",
+    "effect": "life tap",
+    "classes": [
+      "Warlock"
+    ]
+  },
+  "Steal Essence": {
+    "type": "instant",
+    "cost": 2,
+    "printing": "Azeroth-134",
+    "target": "character",
+    "effect": "drain",
+    "amount": 2,
+    "classes": [
+      "Warlock"
+    ]
+  },
+  "Call the Spirit": {
+    "type": "ability",
+    "cost": 2,
+    "printing": "Azeroth-157",
+    "target": "buried ally",
+    "effect": "recover"
+  },
+  "Chasing A-Me 01": {
+    "type": "quest",
+    "cost": 3,
+    "printing": "Azeroth-350",
+    "draw": 0,
+    "quest_target": "buried ally"
+  },
+  "Sunken Treasure": {
+    "type": "quest",
+    "cost": 3,
+    "printing": "Azeroth-358",
+    "draw": 0,
+    "quest_target": "buried equipment"
+  },
+  "Medoc Spiritwarden": {
+    "type": "ally",
+    "cost": 5,
+    "printing": "Azeroth-205",
+    "attack": 1,
+    "health": 5,
+    "traits": "Dwarf Priest",
+    "school": "Holy",
+    "faction": "Alliance",
+    "keywords": [],
+    "power": {
+      "method": "activate",
+      "cost": 0,
+      "target": "buried ally",
+      "effect": "recover"
+    }
+  },
+  "Dark Cleric Jocasta": {
+    "type": "ally",
+    "cost": 6,
+    "printing": "Azeroth-233",
+    "attack": 3,
+    "health": 5,
+    "traits": "Undead Priest",
+    "school": "Holy",
+    "faction": "Horde",
+    "keywords": [],
+    "trigger": "enter",
+    "trigger_effect": "recover ally"
+  },
+  "Mias the Putrid": {
+    "type": "ally",
+    "cost": 2,
+    "printing": "Azeroth-251",
+    "attack": 1,
+    "health": 1,
+    "traits": "Undead Warlock",
+    "school": "Shadow",
+    "faction": "Horde",
+    "keywords": [],
+    "trigger": "enter",
+    "trigger_effect": "discard one"
+  },
+  "Natural Selection": {
+    "type": "instant",
+    "cost": 3,
+    "target": "modal character",
+    "effect": "natural selection",
+    "printing": "Azeroth-27",
+    "classes": [
+      "Druid"
+    ]
+  },
+  "Touched by Light": {
+    "type": "ability",
+    "cost": 1,
+    "target": "character",
+    "effect": "heal and draw",
+    "printing": "Azeroth-75",
+    "classes": [
+      "Paladin"
+    ],
+    "amount": 1
+  },
+  "Backstab": {
+    "type": "instant",
+    "cost": 3,
+    "target": "exhausted character",
+    "effect": "backstab",
+    "printing": "Azeroth-91",
+    "classes": [
+      "Rogue"
+    ]
+  },
+  "Waylay": {
+    "type": "instant",
+    "cost": 2,
+    "target": "ally",
+    "effect": "waylay",
+    "printing": "Azeroth-105",
+    "classes": [
+      "Rogue"
+    ]
+  },
+  "Chain Lightning": {
+    "type": "ability",
+    "cost": 5,
+    "target": "chain targets",
+    "effect": "chain lightning",
+    "printing": "Azeroth-106",
+    "classes": [
+      "Shaman"
+    ]
+  },
+  "Cleave": {
+    "type": "ability",
+    "cost": 4,
+    "target": "cleave targets",
+    "effect": "cleave",
+    "printing": "Azeroth-138",
+    "classes": [
+      "Warrior"
+    ]
+  },
+  "Lie in Wait": {
+    "type": "instant",
+    "cost": 1,
+    "target": "two ally clauses",
+    "effect": "ambush",
+    "printing": "Azeroth-163"
+  },
+  "Sudden Reversal": {
+    "type": "instant",
+    "cost": 1,
+    "target": "ally",
+    "effect": "defensive attack",
+    "printing": "Azeroth-170"
+  },
+  "Acolyte Demia": {
+    "type": "ally",
+    "cost": 6,
+    "printing": "Azeroth-173",
+    "traits": "Human Warlock",
+    "attack": 3,
+    "school": "Shadow",
+    "health": 6,
+    "faction": "Alliance",
+    "keywords": [],
+    "power": {
+      "method": "own turn wound",
+      "cost": 1,
+      "target": "character",
+      "effect": "ping"
+    }
+  },
+  "Galway Steamwhistle": {
+    "type": "ally",
+    "cost": 1,
+    "printing": "Azeroth-185",
+    "traits": "Gnome Warrior",
+    "attack": 1,
+    "school": "Melee",
+    "health": 1,
+    "faction": "Alliance",
+    "keywords": [],
+    "power": {
+      "method": "activate",
+      "cost": 0,
+      "target": "none",
+      "effect": "ready arms"
+    }
+  },
+  "Nerra Lifeboon": {
+    "type": "ally",
+    "cost": 5,
+    "printing": "Azeroth-210",
+    "traits": "Night Elf Druid",
+    "attack": 4,
+    "school": "Melee",
+    "health": 4,
+    "faction": "Alliance",
+    "keywords": []
+  },
+  "Ryn Dreamstrider": {
+    "type": "ally",
+    "cost": 4,
+    "printing": "Azeroth-214",
+    "traits": "Night Elf Druid",
+    "attack": 2,
+    "school": "Nature",
+    "health": 2,
+    "faction": "Alliance",
+    "keywords": [
+      "Elusive"
+    ],
+    "power": {
+      "method": "activate",
+      "cost": 0,
+      "target": "character",
+      "effect": "attack buff"
+    }
+  },
+  "Tristan Rapidstrike": {
+    "type": "ally",
+    "cost": 4,
+    "printing": "Azeroth-221",
+    "traits": "Night Elf Warrior",
+    "attack": 3,
+    "school": "Melee",
+    "health": 3,
+    "faction": "Alliance",
+    "keywords": [
+      "Protector"
+    ],
+    "instant": true
+  },
+  "Wyneth Harridan": {
+    "type": "ally",
+    "cost": 4,
+    "printing": "Azeroth-224",
+    "traits": "Human Paladin",
+    "attack": 2,
+    "school": "Holy",
+    "health": 4,
+    "faction": "Alliance",
+    "keywords": [
+      "Protector"
+    ],
+    "power": {
+      "method": "activate",
+      "cost": 3,
+      "target": "undead ally",
+      "effect": "destroy"
+    }
+  },
+  "Bala Silentblade": {
+    "type": "ally",
+    "cost": 3,
+    "printing": "Azeroth-226",
+    "traits": "Orc Rogue",
+    "attack": 1,
+    "school": "Melee",
+    "health": 4,
+    "faction": "Horde",
+    "keywords": []
+  },
+  "Pugg": {
+    "type": "ally",
+    "cost": 1,
+    "printing": "Azeroth-256",
+    "traits": "Orc Warrior",
+    "attack": 2,
+    "school": "Melee",
+    "health": 2,
+    "faction": "Horde",
+    "keywords": []
+  },
+  "Valthak Spiritdrinker": {
+    "type": "ally",
+    "cost": 4,
+    "printing": "Azeroth-263",
+    "traits": "Undead Warlock",
+    "attack": 3,
+    "school": "Shadow",
+    "health": 4,
+    "faction": "Horde",
+    "keywords": []
+  },
+  "Wormwood": {
+    "type": "ally",
+    "cost": 2,
+    "printing": "Azeroth-272",
+    "traits": "Undead Warlock",
+    "attack": 1,
+    "school": "Shadow",
+    "health": 1,
+    "faction": "Horde",
+    "keywords": [],
+    "power": {
+      "method": "self wound",
+      "cost": 1,
+      "target": "ally",
+      "effect": "bounce"
+    }
+  },
+  "Zorm Stonefury": {
+    "type": "ally",
+    "cost": 2,
+    "printing": "Azeroth-274",
+    "traits": "Orc Shaman",
+    "attack": 1,
+    "school": "Melee",
+    "health": 1,
+    "faction": "Horde",
+    "keywords": []
   }
 }

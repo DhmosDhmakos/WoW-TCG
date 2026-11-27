@@ -16,6 +16,110 @@ class SetPowersTest < Minitest::Test
     step(['play',n,target].compact.join('|'))
   end
 
+  def test_resurrection_distinguishes_graveyard_visits
+    grave = @g.mine[:grave]
+    grave << 'Ironforge Guards'
+    target = grave.key(grave.last)
+    cast('Resurrection',target)
+    grave << grave.take(target)
+    passes
+    assert_empty @g.mine[:allies]
+    cast('Resurrection',grave.key(grave.first))
+    passes
+    assert_equal ['Ironforge Guards'],@g.mine[:allies].map { |ally| ally[:name] }
+  end
+
+  def test_mind_blast_discards_only_for_unprevented_damage
+    @g.find('H2')[:shield] = 1
+    cast('Mind Blast','H2')
+    passes
+    assert_equal :effect_discard,@g.phase
+    assert_equal 1,@g.actor
+    step(@g.legal.first)
+    assert_equal 1,@g.find('H2')[:damage]
+    assert_equal :action,@g.phase
+    assert_equal 1,@g.mine(1)[:grave].size
+  end
+
+  def test_health_attachment_can_keep_a_damaged_ally_alive
+    cast('Ironforge Guards',nil)
+    passes
+    ally = @g.mine[:allies].first
+    cast('Power Word: Fortitude',ally[:id])
+    passes
+    assert_equal 6,ally[:hp]
+    ally[:damage] = 3
+    cast('Burn Away',@g.view(0)[:attachments].first[:id])
+    passes
+    assert_empty @g.mine[:allies]
+  end
+
+  def test_chain_lightning_keeps_damage_order_when_middle_target_leaves
+    cast('Ironforge Guards',nil)
+    passes
+    ally = @g.mine[:allies].first
+    cast('Chain Lightning',"H2:#{ally[:id]}:H1")
+    step('pass')
+    @g.mine(0)[:allies].delete(ally)
+    step('pass')
+    assert_equal 3,@g.find('H2')[:damage]
+    assert_equal 1,@g.find('H1')[:damage]
+  end
+
+  def start_with(hero)
+    @g = Duel.new([['Quick Strike']*60,['Quick Strike']*60],heroes:[hero,'Warrax'])
+    step(@g.actor.zero? ? 'first' : 'second')
+    2.times { step('keep') }
+    passes
+    @g.mine[:resources].concat(['Quick Strike']*12)
+  end
+
+  def test_grennan_can_damage_and_heal_distinct_targets
+    start_with('Grennan Stormspeaker')
+    @g.find('H1')[:damage] = 4
+    refute_includes @g.legal,'hero power|Grennan Stormspeaker|H2:H2'
+    step('hero power|Grennan Stormspeaker|H2:H1')
+    passes
+    assert_equal [1,3],@g.characters.map { |c| c[:damage] }
+  end
+
+  def test_dizdemona_takes_damage_as_a_cost
+    start_with('Dizdemona')
+    cast('Ironforge Guards',nil)
+    passes
+    ally = @g.mine[:allies].first
+    step("hero power|Dizdemona|#{ally[:id]}:1")
+    assert_equal 1,@g.find('H1')[:damage]
+    assert_equal 0,ally[:damage]
+    passes
+    assert_includes @g.mine[:grave],'Ironforge Guards'
+  end
+
+  def test_graccus_prevention_carries_to_second_hit
+    start_with('Graccus')
+    step('hero power|Graccus|H1')
+    passes
+    2.times do
+      cast('Frost Shock','H1')
+      passes
+    end
+    assert_equal 1,@g.find('H1')[:damage]
+    assert @g.find('H1')[:frozen]
+  end
+
+  def test_wormwood_can_return_an_ally_even_if_the_cost_destroys_wormwood
+    cast('Wormwood',nil)
+    passes
+    source = @g.mine[:allies].first
+    cast('Ironforge Guards',nil)
+    passes
+    ally = @g.mine[:allies].last
+    step("use ally|#{source[:id]}|#{ally[:id]}")
+    assert_includes @g.mine[:grave],'Wormwood'
+    passes
+    assert_includes @g.mine[:hand],'Ironforge Guards'
+  end
+
   def test_counterspell
     cast('Fireball','H2')
     step('pass')
