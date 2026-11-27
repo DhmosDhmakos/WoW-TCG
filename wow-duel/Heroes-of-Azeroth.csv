@@ -194,7 +194,7 @@ number,name,playable,test,image
 193,Kryton Barleybeard,true,no set-specific test,/scans/azeroth/193.jpg
 194,Lady Courtney Noel,true,no set-specific test,/scans/azeroth/194.jpg
 195,Lady Jaina Proudmoore,false,no set-specific test,/scans/azeroth/195.jpg
-196,Lafiel,false,no set-specific test,/scans/azeroth/196.jpg
+196,Lafiel,true,no set-specific test,/scans/azeroth/196.jpg
 197,Latro Abiectus,true,starter integration,/scans/azeroth/197.jpg
 198,Leeroy Jenkins,false,no set-specific test,/scans/azeroth/198.jpg
 199,Lhurg Venomblade,true,no set-specific test,/scans/azeroth/199.jpg
@@ -207,7 +207,7 @@ number,name,playable,test,image
 206,Melgwy Pingzot,true,no set-specific test,/scans/azeroth/206.jpg
 207,Mezzik Darkspark,false,no set-specific test,/scans/azeroth/207.jpg
 208,Milo the Unmerciful,true,no set-specific test,/scans/azeroth/208.jpg
-209,Moira Darkheart,false,no set-specific test,/scans/azeroth/209.jpg
+209,Moira Darkheart,true,no set-specific test,/scans/azeroth/209.jpg
 210,Nerra Lifeboon,false,no set-specific test,/scans/azeroth/210.jpg
 211,Nightbloom,false,no set-specific test,/scans/azeroth/211.jpg
 212,Parvink,true,starter integration,/scans/azeroth/212.jpg
@@ -230,7 +230,7 @@ number,name,playable,test,image
 229,Besh’iah,false,no set-specific test,/scans/azeroth/229.jpg
 230,Blood Guard Mal’wani,true,no set-specific test,/scans/azeroth/230.jpg
 231,Brigg,false,no set-specific test,/scans/azeroth/231.jpg
-232,Confessor Mildred,false,no set-specific test,/scans/azeroth/232.jpg
+232,Confessor Mildred,true,no set-specific test,/scans/azeroth/232.jpg
 233,Dark Cleric Jocasta,false,no set-specific test,/scans/azeroth/233.jpg
 234,Deacon Johanna,true,no set-specific test,/scans/azeroth/234.jpg
 235,Elder Moorf,true,no set-specific test,/scans/azeroth/235.jpg

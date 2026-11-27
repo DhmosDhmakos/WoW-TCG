@@ -1848,5 +1848,56 @@
     "printing": "Azeroth-247",
     "trigger": "enter",
     "trigger_effect": "bounce"
+  },
+  "Lafiel": {
+    "type": "ally",
+    "cost": 6,
+    "attack": 4,
+    "health": 5,
+    "school": "Shadow",
+    "traits": "Night Elf Priest",
+    "keywords": [],
+    "faction": "Alliance",
+    "printing": "Azeroth-196C",
+    "power": {
+      "cost": 2,
+      "method": "activate",
+      "target": "ability permanent",
+      "effect": "destroy ability"
+    }
+  },
+  "Moira Darkheart": {
+    "type": "ally",
+    "cost": 4,
+    "attack": 3,
+    "health": 4,
+    "school": "Melee",
+    "traits": "Night Elf Rogue",
+    "keywords": [],
+    "faction": "Alliance",
+    "printing": "Azeroth-209C",
+    "power": {
+      "cost": 1,
+      "method": "sacrifice",
+      "target": "armor or weapon",
+      "effect": "destroy equipment"
+    }
+  },
+  "Confessor Mildred": {
+    "type": "ally",
+    "cost": 2,
+    "attack": 2,
+    "health": 2,
+    "school": "Shadow",
+    "traits": "Undead Priest",
+    "keywords": [],
+    "faction": "Horde",
+    "printing": "Azeroth-232C",
+    "power": {
+      "cost": 2,
+      "method": "sacrifice",
+      "target": "ability permanent",
+      "effect": "destroy ability"
+    }
   }
 }

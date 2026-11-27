@@ -125,6 +125,23 @@ class SetPowersTest < Minitest::Test
     assert_equal 2,healer[:damage]
   end
 
+  def test_confessor_pays_before_dispelling
+    cast('Confessor Mildred',nil)
+    passes
+    cast('Rend','H1')
+    passes
+    source = @g.mine[:allies].last[:id]
+    attachment = @g.view(0)[:attachments].first[:id]
+    funds = @g.funds(0)
+    step("use ally|#{source}|#{attachment}")
+    assert_nil @g.find(source)
+    assert_equal funds-2,@g.funds(0)
+    assert_equal 1,@g.view(0)[:attachments].size
+    passes
+    assert_empty @g.view(0)[:attachments]
+    assert_includes @g.mine[:grave],'Rend'
+  end
+
   def test_prevented_frostbolt_allows_attack
     hero = @g.find('H1')
     @g.mine(0)[:armor] << {id:'E1',name:'Golem Skull Helm',ready:true}

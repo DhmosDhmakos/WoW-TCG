@@ -72,6 +72,8 @@ module SetPowers
     case power['effect']
     when 'area 1' then damage(field(1-seat).map { |c| [c,1] })
     when 'party heal 1' then field(seat).each { |c| heal(c,1) }
+    when 'destroy ability' then remove_attachment(@attachments.find { |a| a[:id] == id })
+    when 'destroy equipment' then destroy_equipment(id)
     when 'bounce ability'
       ability = @attachments.find { |a| a[:id] == id }
       @attachments.delete(ability)
@@ -155,6 +157,7 @@ module SetPowers
     when 'damaged ally' then allies.select { |c| c[:damage].positive? }.map { |c| c[:id] }
     when 'friendly ally' then mine(seat)[:allies].map { |c| c[:id] }
     when 'armor' then @players.flat_map { |p| p[:armor].map { |c| c[:id] } }
+    when 'armor or weapon' then @players.flat_map { |p| (p[:armor]+p[:weapons]).map { |e| e[:id] } }
     when 'ability permanent' then @attachments.map { |c| c[:id] }
     when 'ability link'
       @chain.filter_map { |op,_,name,_,id| id if op == 'play' && %w[ability instant].include?(Duel::CARDS[name]['type']) }
