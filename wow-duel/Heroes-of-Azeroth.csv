@@ -1,0 +1,362 @@
+number,name,playable,test,image
+001,Boris Brightbeard,true,no set-specific test,/scans/azeroth/001.jpg
+002,Dizdemona,false,no set-specific test,/scans/azeroth/002.jpg
+003,Elendril,false,no set-specific test,/scans/azeroth/003.jpg
+004,Graccus,false,no set-specific test,/scans/azeroth/004.jpg
+005,Litori Frostburn,true,no set-specific test,/scans/azeroth/005.jpg
+006,Moonshadow,true,no set-specific test,/scans/azeroth/006.jpg
+007,Timmo Shadestep,true,no set-specific test,/scans/azeroth/007.jpg
+008,Warrax,true,starter integration,/scans/azeroth/008.jpg
+009,Gorebelly,true,no set-specific test,/scans/azeroth/009.jpg
+010,Grennan Stormspeaker,false,no set-specific test,/scans/azeroth/010.jpg
+011,Kayleitha,false,no set-specific test,/scans/azeroth/011.jpg
+012,Omedus the Punisher,true,no set-specific test,/scans/azeroth/012.jpg
+013,Radak Doombringer,false,no set-specific test,/scans/azeroth/013.jpg
+014,Sen’zir Beastwalker,false,no set-specific test,/scans/azeroth/014.jpg
+015,Ta’zo,true,starter integration,/scans/azeroth/015.jpg
+016,Thangal,false,no set-specific test,/scans/azeroth/016.jpg
+017,Bash,false,no set-specific test,/scans/azeroth/017.jpg
+018,Bear Form,false,no set-specific test,/scans/azeroth/018.jpg
+019,Circle of Life,false,no set-specific test,/scans/azeroth/019.jpg
+020,Entangling Roots,false,no set-specific test,/scans/azeroth/020.jpg
+021,Feral Rage,false,no set-specific test,/scans/azeroth/021.jpg
+022,Healing Touch,true,no set-specific test,/scans/azeroth/022.jpg
+023,Innervate,true,no set-specific test,/scans/azeroth/023.jpg
+024,Mark of the Wild,false,no set-specific test,/scans/azeroth/024.jpg
+025,Maul,false,no set-specific test,/scans/azeroth/025.jpg
+026,Natural Defenses,false,no set-specific test,/scans/azeroth/026.jpg
+027,Natural Selection,false,no set-specific test,/scans/azeroth/027.jpg
+028,Nature’s Swiftness,false,no set-specific test,/scans/azeroth/028.jpg
+029,Predatory Strikes,false,no set-specific test,/scans/azeroth/029.jpg
+030,Primal Mending,false,no set-specific test,/scans/azeroth/030.jpg
+031,Starfire,false,no set-specific test,/scans/azeroth/031.jpg
+032,Aimed Shot,false,no set-specific test,/scans/azeroth/032.jpg
+033,Arcane Shot,false,no set-specific test,/scans/azeroth/033.jpg
+034,Aspect of the Hawk,false,no set-specific test,/scans/azeroth/034.jpg
+035,Bestial Wrath,false,no set-specific test,/scans/azeroth/035.jpg
+036,Bloodclaw,false,no set-specific test,/scans/azeroth/036.jpg
+037,Eagle Eye,false,no set-specific test,/scans/azeroth/037.jpg
+038,Fury,false,no set-specific test,/scans/azeroth/038.jpg
+039,Marked for Death,false,no set-specific test,/scans/azeroth/039.jpg
+040,Master of the Hunt,false,no set-specific test,/scans/azeroth/040.jpg
+041,Multi-Shot,false,no set-specific test,/scans/azeroth/041.jpg
+042,Old Bones,false,no set-specific test,/scans/azeroth/042.jpg
+043,Rapid Fire,false,no set-specific test,/scans/azeroth/043.jpg
+044,Ravenous Bite,false,no set-specific test,/scans/azeroth/044.jpg
+045,Rayder,false,no set-specific test,/scans/azeroth/045.jpg
+046,Track Humanoids,false,no set-specific test,/scans/azeroth/046.jpg
+047,Arcane Intellect,false,no set-specific test,/scans/azeroth/047.jpg
+048,Blink,false,no set-specific test,/scans/azeroth/048.jpg
+049,Brain Freeze,false,no set-specific test,/scans/azeroth/049.jpg
+050,Cold Snap,false,no set-specific test,/scans/azeroth/050.jpg
+051,Counterspell,true,starter integration,/scans/azeroth/051.jpg
+052,Fire Blast,true,starter integration,/scans/azeroth/052.jpg
+053,Fireball,true,starter integration,/scans/azeroth/053.jpg
+054,Flamestrike,true,starter integration,/scans/azeroth/054.jpg
+055,Frost Nova,true,no set-specific test,/scans/azeroth/055.jpg
+056,Frostbolt,true,starter integration,/scans/azeroth/056.jpg
+057,Mana Agate,true,no set-specific test,/scans/azeroth/057.jpg
+058,Polymorph,false,no set-specific test,/scans/azeroth/058.jpg
+059,Pyroblast,true,no set-specific test,/scans/azeroth/059.jpg
+060,Winter’s Grasp,false,no set-specific test,/scans/azeroth/060.jpg
+061,World in Flames,false,no set-specific test,/scans/azeroth/061.jpg
+062,Blessing of Might,false,no set-specific test,/scans/azeroth/062.jpg
+063,Blessing of Protection,false,no set-specific test,/scans/azeroth/063.jpg
+064,Blessing of Wisdom,false,no set-specific test,/scans/azeroth/064.jpg
+065,Cleanse,false,no set-specific test,/scans/azeroth/065.jpg
+066,Devotion Aura,false,no set-specific test,/scans/azeroth/066.jpg
+067,Divine Shield,false,no set-specific test,/scans/azeroth/067.jpg
+068,Hammer of Justice,false,no set-specific test,/scans/azeroth/068.jpg
+069,Holy Light,false,no set-specific test,/scans/azeroth/069.jpg
+070,Holy Shield,false,no set-specific test,/scans/azeroth/070.jpg
+071,Retribution Aura,false,no set-specific test,/scans/azeroth/071.jpg
+072,Sacred Duty,false,no set-specific test,/scans/azeroth/072.jpg
+073,Seal of Light,false,no set-specific test,/scans/azeroth/073.jpg
+074,Seal of Wisdom,false,no set-specific test,/scans/azeroth/074.jpg
+075,Touched by Light,false,no set-specific test,/scans/azeroth/075.jpg
+076,Chastise,true,no set-specific test,/scans/azeroth/076.jpg
+077,Dispel Magic,true,no set-specific test,/scans/azeroth/077.jpg
+078,Flash Heal,true,no set-specific test,/scans/azeroth/078.jpg
+079,Heal,true,no set-specific test,/scans/azeroth/079.jpg
+080,Mind Blast,false,no set-specific test,/scans/azeroth/080.jpg
+081,Mind Control,false,no set-specific test,/scans/azeroth/081.jpg
+082,Mind Spike,false,no set-specific test,/scans/azeroth/082.jpg
+083,Power Word: Fortitude,false,no set-specific test,/scans/azeroth/083.jpg
+084,Prayer of Healing,true,no set-specific test,/scans/azeroth/084.jpg
+085,Psychic Scream,false,no set-specific test,/scans/azeroth/085.jpg
+086,Resurrection,false,no set-specific test,/scans/azeroth/086.jpg
+087,Shadow Word: Pain,false,no set-specific test,/scans/azeroth/087.jpg
+088,Shadowform,false,no set-specific test,/scans/azeroth/088.jpg
+089,Smite,true,no set-specific test,/scans/azeroth/089.jpg
+090,Spiritual Healing,false,no set-specific test,/scans/azeroth/090.jpg
+091,Backstab,false,no set-specific test,/scans/azeroth/091.jpg
+092,Cold Blood,false,no set-specific test,/scans/azeroth/092.jpg
+093,Coup de Grâce,true,no set-specific test,/scans/azeroth/093.jpg
+094,Crippling Poison,false,no set-specific test,/scans/azeroth/094.jpg
+095,Deadly Poison,false,no set-specific test,/scans/azeroth/095.jpg
+096,Dismantle,true,no set-specific test,/scans/azeroth/096.jpg
+097,Eviscerate,false,no set-specific test,/scans/azeroth/097.jpg
+098,Expose Armor,false,no set-specific test,/scans/azeroth/098.jpg
+099,Gouge,true,no set-specific test,/scans/azeroth/099.jpg
+100,Lobotomize,false,no set-specific test,/scans/azeroth/100.jpg
+101,Premeditation,false,no set-specific test,/scans/azeroth/101.jpg
+102,Sinister Strike,true,no set-specific test,/scans/azeroth/102.jpg
+103,Stealth,false,no set-specific test,/scans/azeroth/103.jpg
+104,Veil of Night,false,no set-specific test,/scans/azeroth/104.jpg
+105,Waylay,false,no set-specific test,/scans/azeroth/105.jpg
+106,Chain Lightning,false,no set-specific test,/scans/azeroth/106.jpg
+107,Earthbind Totem,false,no set-specific test,/scans/azeroth/107.jpg
+108,Elemental Focus,false,no set-specific test,/scans/azeroth/108.jpg
+109,Frost Shock,false,no set-specific test,/scans/azeroth/109.jpg
+110,Ghost Wolf,false,no set-specific test,/scans/azeroth/110.jpg
+111,Healing Stream Totem,false,no set-specific test,/scans/azeroth/111.jpg
+112,Healing Wave,false,no set-specific test,/scans/azeroth/112.jpg
+113,Lightning Bolt,false,no set-specific test,/scans/azeroth/113.jpg
+114,Purge,false,no set-specific test,/scans/azeroth/114.jpg
+115,Rockbiter Weapon,false,no set-specific test,/scans/azeroth/115.jpg
+116,Searing Totem,false,no set-specific test,/scans/azeroth/116.jpg
+117,Totemic Call,false,no set-specific test,/scans/azeroth/117.jpg
+118,Windfury Totem,false,no set-specific test,/scans/azeroth/118.jpg
+119,Windfury Weapon,false,no set-specific test,/scans/azeroth/119.jpg
+120,Corruption,false,no set-specific test,/scans/azeroth/120.jpg
+121,Curse of Agony,false,no set-specific test,/scans/azeroth/121.jpg
+122,Dark Pact,false,no set-specific test,/scans/azeroth/122.jpg
+123,Fear,false,no set-specific test,/scans/azeroth/123.jpg
+124,Forbidden Knowledge,false,no set-specific test,/scans/azeroth/124.jpg
+125,Grimdron,false,no set-specific test,/scans/azeroth/125.jpg
+126,Helwen,false,no set-specific test,/scans/azeroth/126.jpg
+127,Infernal,false,no set-specific test,/scans/azeroth/127.jpg
+128,Life Tap,false,no set-specific test,/scans/azeroth/128.jpg
+129,Rain of Fire,false,no set-specific test,/scans/azeroth/129.jpg
+130,Sarmoth,false,no set-specific test,/scans/azeroth/130.jpg
+131,Sever the Cord,false,no set-specific test,/scans/azeroth/131.jpg
+132,Shadow Bolt,false,no set-specific test,/scans/azeroth/132.jpg
+133,Soul Link,false,no set-specific test,/scans/azeroth/133.jpg
+134,Steal Essence,false,no set-specific test,/scans/azeroth/134.jpg
+135,Battle Shout,true,no set-specific test,/scans/azeroth/135.jpg
+136,Berserker Stance,false,no set-specific test,/scans/azeroth/136.jpg
+137,Charge,true,no set-specific test,/scans/azeroth/137.jpg
+138,Cleave,false,no set-specific test,/scans/azeroth/138.jpg
+139,Defensive Stance,false,no set-specific test,/scans/azeroth/139.jpg
+140,Demoralizing Shout,true,no set-specific test,/scans/azeroth/140.jpg
+141,Execute,true,no set-specific test,/scans/azeroth/141.jpg
+142,Heroic Strike,true,no set-specific test,/scans/azeroth/142.jpg
+143,Last Stand,false,no set-specific test,/scans/azeroth/143.jpg
+144,Mocking Blow,false,no set-specific test,/scans/azeroth/144.jpg
+145,Mortal Strike,false,no set-specific test,/scans/azeroth/145.jpg
+146,Rend,true,no set-specific test,/scans/azeroth/146.jpg
+147,Shield Bash,false,no set-specific test,/scans/azeroth/147.jpg
+148,Stalwart Protector,true,no set-specific test,/scans/azeroth/148.jpg
+149,Sunder Armor,true,no set-specific test,/scans/azeroth/149.jpg
+150,Face Smash,false,no set-specific test,/scans/azeroth/150.jpg
+151,From the Shadows,true,no set-specific test,/scans/azeroth/151.jpg
+152,Sneak,true,no set-specific test,/scans/azeroth/152.jpg
+153,Into the Fray,true,no set-specific test,/scans/azeroth/153.jpg
+154,Lust for Battle,true,no set-specific test,/scans/azeroth/154.jpg
+155,Skewer,false,no set-specific test,/scans/azeroth/155.jpg
+156,Burn Away,true,no set-specific test,/scans/azeroth/156.jpg
+157,Call the Spirit,false,no set-specific test,/scans/azeroth/157.jpg
+158,Caught Off-Guard,true,no set-specific test,/scans/azeroth/158.jpg
+159,Exhaustion,true,starter integration,/scans/azeroth/159.jpg
+160,Fall Back,true,no set-specific test,/scans/azeroth/160.jpg
+161,Guard Duty,true,no set-specific test,/scans/azeroth/161.jpg
+162,Interest You in a Pint?,true,no set-specific test,/scans/azeroth/162.jpg
+163,Lie in Wait,false,no set-specific test,/scans/azeroth/163.jpg
+164,On Your Feet,true,no set-specific test,/scans/azeroth/164.jpg
+165,Quick Strike,true,starter integration,/scans/azeroth/165.jpg
+166,Rally the Troops,true,no set-specific test,/scans/azeroth/166.jpg
+167,Rise to the Challenge,false,no set-specific test,/scans/azeroth/167.jpg
+168,Shattering Blow,true,no set-specific test,/scans/azeroth/168.jpg
+169,Spirit Healer,false,no set-specific test,/scans/azeroth/169.jpg
+170,Sudden Reversal,false,no set-specific test,/scans/azeroth/170.jpg
+171,Vanquish,true,starter integration,/scans/azeroth/171.jpg
+172,Withdraw,true,starter integration,/scans/azeroth/172.jpg
+173,Acolyte Demia,false,no set-specific test,/scans/azeroth/173.jpg
+174,Adept Breton,true,no set-specific test,/scans/azeroth/174.jpg
+175,Anika Berlyn,true,starter integration,/scans/azeroth/175.jpg
+176,Apprentice Teep,true,starter integration,/scans/azeroth/176.jpg
+177,Augustus Corpsemonger,false,no set-specific test,/scans/azeroth/177.jpg
+178,Bizzik Sparkcog,false,no set-specific test,/scans/azeroth/178.jpg
+179,Braxiss the Sleeper,true,starter integration,/scans/azeroth/179.jpg
+180,Crazy Igvand,true,starter integration,/scans/azeroth/180.jpg
+181,Donna Calister,true,no set-specific test,/scans/azeroth/181.jpg
+182,Dorric the Martyr,true,no set-specific test,/scans/azeroth/182.jpg
+183,Freya Lightsworn,true,no set-specific test,/scans/azeroth/183.jpg
+184,"Galahandra, Keeper of the Silent Grove",true,no set-specific test,/scans/azeroth/184.jpg
+185,Galway Steamwhistle,false,no set-specific test,/scans/azeroth/185.jpg
+186,Grint Sundershot,true,no set-specific test,/scans/azeroth/186.jpg
+187,Hannah the Unstoppable,true,no set-specific test,/scans/azeroth/187.jpg
+188,Ironforge Guards,true,no set-specific test,/scans/azeroth/188.jpg
+189,Kailis Truearc,true,no set-specific test,/scans/azeroth/189.jpg
+190,Kena Shadowbrand,true,no set-specific test,/scans/azeroth/190.jpg
+191,King Magni Bronzebeard,false,no set-specific test,/scans/azeroth/191.jpg
+192,Kor Cindervein,true,starter integration,/scans/azeroth/192.jpg
+193,Kryton Barleybeard,true,no set-specific test,/scans/azeroth/193.jpg
+194,Lady Courtney Noel,true,no set-specific test,/scans/azeroth/194.jpg
+195,Lady Jaina Proudmoore,false,no set-specific test,/scans/azeroth/195.jpg
+196,Lafiel,false,no set-specific test,/scans/azeroth/196.jpg
+197,Latro Abiectus,true,starter integration,/scans/azeroth/197.jpg
+198,Leeroy Jenkins,false,no set-specific test,/scans/azeroth/198.jpg
+199,Lhurg Venomblade,true,no set-specific test,/scans/azeroth/199.jpg
+200,Liba Wobblebonk,true,starter integration,/scans/azeroth/200.jpg
+201,Lord Grayson Shadowbreaker,false,no set-specific test,/scans/azeroth/201.jpg
+202,Lorekeeper Darian,false,no set-specific test,/scans/azeroth/202.jpg
+203,Lt. Commander Dudefella,false,no set-specific test,/scans/azeroth/203.jpg
+204,Maxum Ironbrew,true,no set-specific test,/scans/azeroth/204.jpg
+205,Medoc Spiritwarden,false,no set-specific test,/scans/azeroth/205.jpg
+206,Melgwy Pingzot,true,no set-specific test,/scans/azeroth/206.jpg
+207,Mezzik Darkspark,false,no set-specific test,/scans/azeroth/207.jpg
+208,Milo the Unmerciful,true,no set-specific test,/scans/azeroth/208.jpg
+209,Moira Darkheart,false,no set-specific test,/scans/azeroth/209.jpg
+210,Nerra Lifeboon,false,no set-specific test,/scans/azeroth/210.jpg
+211,Nightbloom,false,no set-specific test,/scans/azeroth/211.jpg
+212,Parvink,true,starter integration,/scans/azeroth/212.jpg
+213,Randipan,false,no set-specific test,/scans/azeroth/213.jpg
+214,Ryn Dreamstrider,false,no set-specific test,/scans/azeroth/214.jpg
+215,Sentry Gwynn,true,no set-specific test,/scans/azeroth/215.jpg
+216,Seva Shadowdancer,false,no set-specific test,/scans/azeroth/216.jpg
+217,Sha’lin Nightwind,true,starter integration,/scans/azeroth/217.jpg
+218,Stylean Silversteel,true,no set-specific test,/scans/azeroth/218.jpg
+219,Tracker Gallen,true,no set-specific test,/scans/azeroth/219.jpg
+220,Treesong,true,no set-specific test,/scans/azeroth/220.jpg
+221,Tristan Rapidstrike,false,no set-specific test,/scans/azeroth/221.jpg
+222,Warden Tonarin,true,starter integration,/scans/azeroth/222.jpg
+223,Wilba,false,no set-specific test,/scans/azeroth/223.jpg
+224,Wyneth Harridan,false,no set-specific test,/scans/azeroth/224.jpg
+225,Arnold Flem,false,no set-specific test,/scans/azeroth/225.jpg
+226,Bala Silentblade,false,no set-specific test,/scans/azeroth/226.jpg
+227,Barak the Shamed,false,no set-specific test,/scans/azeroth/227.jpg
+228,Benethor Draigo,true,starter integration,/scans/azeroth/228.jpg
+229,Besh’iah,false,no set-specific test,/scans/azeroth/229.jpg
+230,Blood Guard Mal’wani,true,no set-specific test,/scans/azeroth/230.jpg
+231,Brigg,false,no set-specific test,/scans/azeroth/231.jpg
+232,Confessor Mildred,false,no set-specific test,/scans/azeroth/232.jpg
+233,Dark Cleric Jocasta,false,no set-specific test,/scans/azeroth/233.jpg
+234,Deacon Johanna,true,no set-specific test,/scans/azeroth/234.jpg
+235,Elder Moorf,true,no set-specific test,/scans/azeroth/235.jpg
+236,Fa’tafi,true,no set-specific test,/scans/azeroth/236.jpg
+237,Fianna Spellbinder,false,no set-specific test,/scans/azeroth/237.jpg
+238,Gartok Skullsplitter,false,no set-specific test,/scans/azeroth/238.jpg
+239,Gellrin of the Gallows,false,no set-specific test,/scans/azeroth/239.jpg
+240,Guardian Steelhorn,true,starter integration,/scans/azeroth/240.jpg
+241,Halnar Stands-Alone,true,no set-specific test,/scans/azeroth/241.jpg
+242,Hierophant Caydiem,false,no set-specific test,/scans/azeroth/242.jpg
+243,Hur Shieldsmasher,true,no set-specific test,/scans/azeroth/243.jpg
+244,Jin’lak Nightfang,true,no set-specific test,/scans/azeroth/244.jpg
+245,Kaal Soulreaper,false,no set-specific test,/scans/azeroth/245.jpg
+246,Kagra of the Crossroads,true,starter integration,/scans/azeroth/246.jpg
+247,Karkas Deathhowl,true,no set-specific test,/scans/azeroth/247.jpg
+248,Ka’tali Stonetusk,true,no set-specific test,/scans/azeroth/248.jpg
+249,Kulan Earthguard,true,no set-specific test,/scans/azeroth/249.jpg
+250,Masten Everspirit,false,no set-specific test,/scans/azeroth/250.jpg
+251,Mias the Putrid,false,no set-specific test,/scans/azeroth/251.jpg
+252,Moko Hunts-at-Dawn,true,starter integration,/scans/azeroth/252.jpg
+253,Ophelia Barrows,false,no set-specific test,/scans/azeroth/253.jpg
+254,Orgrimmar Grunts,true,no set-specific test,/scans/azeroth/254.jpg
+255,Panax the Unstable,false,no set-specific test,/scans/azeroth/255.jpg
+256,Pugg,false,no set-specific test,/scans/azeroth/256.jpg
+257,Rak Skyfury,true,no set-specific test,/scans/azeroth/257.jpg
+258,Samuel Grey,false,no set-specific test,/scans/azeroth/258.jpg
+259,"Skorn, Mistress of Shadow",false,no set-specific test,/scans/azeroth/259.jpg
+260,Taz’dingo,true,no set-specific test,/scans/azeroth/260.jpg
+261,Tewa Wildmane,true,no set-specific test,/scans/azeroth/261.jpg
+262,Vaerik Proudhoof,true,starter integration,/scans/azeroth/262.jpg
+263,Valthak Spiritdrinker,false,no set-specific test,/scans/azeroth/263.jpg
+264,Vesh’ral,true,starter integration,/scans/azeroth/264.jpg
+265,Vexra Darkfall,false,no set-specific test,/scans/azeroth/265.jpg
+266,Voss Treebender,false,no set-specific test,/scans/azeroth/266.jpg
+267,Warchief Thrall,false,no set-specific test,/scans/azeroth/267.jpg
+268,Warlord Goretooth,false,no set-specific test,/scans/azeroth/268.jpg
+269,Watcher Mal’wi,false,no set-specific test,/scans/azeroth/269.jpg
+270,Wazzuli Wildmender,true,no set-specific test,/scans/azeroth/270.jpg
+271,Windseer Tarus,false,no set-specific test,/scans/azeroth/271.jpg
+272,Wormwood,false,no set-specific test,/scans/azeroth/272.jpg
+273,Ya’mon,true,no set-specific test,/scans/azeroth/273.jpg
+274,Zorm Stonefury,false,no set-specific test,/scans/azeroth/274.jpg
+275,Zygore Bladebreaker,true,no set-specific test,/scans/azeroth/275.jpg
+276,Zy’lah Manslayer,false,no set-specific test,/scans/azeroth/276.jpg
+277,Chromie,false,no set-specific test,/scans/azeroth/277.jpg
+278,Landro Longshot,false,no set-specific test,/scans/azeroth/278.jpg
+279,Saltwater Snapjaw,false,no set-specific test,/scans/azeroth/279.jpg
+280,Thunderhead Hippogryph,true,no set-specific test,/scans/azeroth/280.jpg
+281,Bad Mojo Mask,false,no set-specific test,/scans/azeroth/281.jpg
+282,Chromatic Cloak,false,no set-specific test,/scans/azeroth/282.jpg
+283,Deathdealer Breastplate,false,no set-specific test,/scans/azeroth/283.jpg
+284,Devilsaur Leggings,false,no set-specific test,/scans/azeroth/284.jpg
+285,Draconian Deflector,false,no set-specific test,/scans/azeroth/285.jpg
+286,Edgemaster’s Handguards,false,no set-specific test,/scans/azeroth/286.jpg
+287,Eye of Flame,false,no set-specific test,/scans/azeroth/287.jpg
+288,Eye of Rend,false,no set-specific test,/scans/azeroth/288.jpg
+289,Girdle of Uther,false,no set-specific test,/scans/azeroth/289.jpg
+290,Golem Skull Helm,true,starter integration,/scans/azeroth/290.jpg
+291,Green Whelp Armor,false,no set-specific test,/scans/azeroth/291.jpg
+292,Helm of Fire,false,no set-specific test,/scans/azeroth/292.jpg
+293,Herod’s Shoulder,false,no set-specific test,/scans/azeroth/293.jpg
+294,Hide of the Wild,false,no set-specific test,/scans/azeroth/294.jpg
+295,Horns of Eranikus,false,no set-specific test,/scans/azeroth/295.jpg
+296,Invulnerable Mail,false,no set-specific test,/scans/azeroth/296.jpg
+297,Lionheart Helm,false,no set-specific test,/scans/azeroth/297.jpg
+298,Mooncloth Robe,false,no set-specific test,/scans/azeroth/298.jpg
+299,Skullflame Shield,false,no set-specific test,/scans/azeroth/299.jpg
+300,Stronghold Gauntlets,false,no set-specific test,/scans/azeroth/300.jpg
+301,Truesilver Breastplate,false,no set-specific test,/scans/azeroth/301.jpg
+302,Wall of the Dead,false,no set-specific test,/scans/azeroth/302.jpg
+303,Whitemane’s Chapeau,false,no set-specific test,/scans/azeroth/303.jpg
+304,Barov Peasant Caller,false,no set-specific test,/scans/azeroth/304.jpg
+305,Hearthstone,false,no set-specific test,/scans/azeroth/305.jpg
+306,Lei of Lilies,false,no set-specific test,/scans/azeroth/306.jpg
+307,Masons Fraternity Ring,false,no set-specific test,/scans/azeroth/307.jpg
+308,Myrmidon’s Signet,false,no set-specific test,/scans/azeroth/308.jpg
+309,Noggenfogger Elixir,false,no set-specific test,/scans/azeroth/309.jpg
+310,Piccolo of the Flaming Fire,false,no set-specific test,/scans/azeroth/310.jpg
+311,Ancient Bone Bow,false,no set-specific test,/scans/azeroth/311.jpg
+312,Annihilator,true,no set-specific test,/scans/azeroth/312.jpg
+313,Arcanite Reaper,true,no set-specific test,/scans/azeroth/313.jpg
+314,Argent Crusader,false,no set-specific test,/scans/azeroth/314.jpg
+315,Barman Shanker,false,no set-specific test,/scans/azeroth/315.jpg
+316,Brain Hacker,false,no set-specific test,/scans/azeroth/316.jpg
+317,The Cruel Hand of Timmy,false,no set-specific test,/scans/azeroth/317.jpg
+318,Destiny,false,no set-specific test,/scans/azeroth/318.jpg
+319,Dwarven Hand Cannon,false,no set-specific test,/scans/azeroth/319.jpg
+320,Fang of the Crystal Spider,false,no set-specific test,/scans/azeroth/320.jpg
+321,Flame Wrath,false,no set-specific test,/scans/azeroth/321.jpg
+322,Gift of the Elven Magi,false,no set-specific test,/scans/azeroth/322.jpg
+323,The Hammer of Grace,false,no set-specific test,/scans/azeroth/323.jpg
+324,Hand of Edward the Odd,false,no set-specific test,/scans/azeroth/324.jpg
+325,Headmaster’s Charge,false,no set-specific test,/scans/azeroth/325.jpg
+326,Heartseeker,false,no set-specific test,/scans/azeroth/326.jpg
+327,Hypnotic Blade,false,no set-specific test,/scans/azeroth/327.jpg
+328,Iceblade Hacker,false,no set-specific test,/scans/azeroth/328.jpg
+329,Illusionary Rod,false,no set-specific test,/scans/azeroth/329.jpg
+330,Inventor’s Focal Sword,false,no set-specific test,/scans/azeroth/330.jpg
+331,Krol Blade,true,starter integration,/scans/azeroth/331.jpg
+332,Rod of the Ogre Magi,false,no set-specific test,/scans/azeroth/332.jpg
+333,Scarlet Kris,true,no set-specific test,/scans/azeroth/333.jpg
+334,The Shatterer,false,no set-specific test,/scans/azeroth/334.jpg
+335,Teebu’s Blazing Longsword,false,no set-specific test,/scans/azeroth/335.jpg
+336,Thrash Blade,false,no set-specific test,/scans/azeroth/336.jpg
+337,Truesilver Champion,false,no set-specific test,/scans/azeroth/337.jpg
+338,Twig of the World Tree,false,no set-specific test,/scans/azeroth/338.jpg
+339,Wraith Scythe,false,no set-specific test,/scans/azeroth/339.jpg
+340,The Defias Brotherhood,false,no set-specific test,/scans/azeroth/340.jpg
+341,Dragonkin Menace,false,no set-specific test,/scans/azeroth/341.jpg
+342,The Missing Diplomat,false,no set-specific test,/scans/azeroth/342.jpg
+343,Counterattack!,false,no set-specific test,/scans/azeroth/343.jpg
+344,For the Horde!,false,no set-specific test,/scans/azeroth/344.jpg
+345,Torek’s Assault,false,no set-specific test,/scans/azeroth/345.jpg
+346,"Are We There, Yeti?",false,no set-specific test,/scans/azeroth/346.jpg
+347,Battle of Darrowshire,false,no set-specific test,/scans/azeroth/347.jpg
+348,Big Game Hunter,false,no set-specific test,/scans/azeroth/348.jpg
+349,Blueleaf Tubers,true,no set-specific test,/scans/azeroth/349.jpg
+350,Chasing A-Me 01,false,no set-specific test,/scans/azeroth/350.jpg
+351,A Donation of Wool,true,no set-specific test,/scans/azeroth/351.jpg
+352,In Dreams,true,starter integration,/scans/azeroth/352.jpg
+353,Into the Maw of Madness,false,no set-specific test,/scans/azeroth/353.jpg
+354,It’s a Secret to Everybody,false,no set-specific test,/scans/azeroth/354.jpg
+355,Kibler’s Exotic Pets,false,no set-specific test,/scans/azeroth/355.jpg
+356,The Love Potion,false,no set-specific test,/scans/azeroth/356.jpg
+357,The Princess Trapped,false,no set-specific test,/scans/azeroth/357.jpg
+358,Sunken Treasure,false,no set-specific test,/scans/azeroth/358.jpg
+359,Tooga’s Quest,false,no set-specific test,/scans/azeroth/359.jpg
+360,Your Fortune Awaits You,true,starter integration,/scans/azeroth/360.jpg
+361,Zapped Giants,false,no set-specific test,/scans/azeroth/361.jpg

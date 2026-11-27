@@ -1,0 +1,1852 @@
+{
+  "Alador Stonebrew": {
+    "type": "ally",
+    "cost": 4,
+    "attack": 3,
+    "health": 5,
+    "school": "Melee",
+    "traits": "Dwarf Paladin",
+    "keywords": [
+      "Protector"
+    ],
+    "printing": "Alliance Paladin- 9C, Alliance Rogue-12C, Worldbreaker-129C",
+    "faction": "Alliance"
+  },
+  "Apprentice Teep": {
+    "type": "ally",
+    "cost": 1,
+    "attack": 2,
+    "health": 1,
+    "school": "Frost",
+    "traits": "Gnome Mage",
+    "keywords": [
+      "Elusive"
+    ],
+    "printing": "Alliance Paladin- 12C, Alliance Hunter-15C, Alliance Priest-9C, Azeroth-176C, Class-127C",
+    "faction": "Alliance"
+  },
+  "Axar": {
+    "type": "ally",
+    "cost": 4,
+    "attack": 3,
+    "health": 3,
+    "school": "Arcane",
+    "traits": "Draenei Mage",
+    "keywords": [
+      "Elusive"
+    ],
+    "printing": "Alliance Mage-13C, Elements- 109C",
+    "faction": "Alliance"
+  },
+  "Bayner Cogbertson": {
+    "type": "ally",
+    "cost": 7,
+    "attack": 7,
+    "health": 7,
+    "school": "Arcane",
+    "traits": "Gnome Mage",
+    "keywords": [],
+    "printing": "Worldbreaker- 134C",
+    "faction": "Alliance"
+  },
+  "Braxiss the Sleeper": {
+    "type": "ally",
+    "cost": 6,
+    "attack": 6,
+    "health": 4,
+    "school": "Melee",
+    "traits": "Night Elf Druid",
+    "keywords": [
+      "Elusive"
+    ],
+    "printing": "Alliance Druid- 11U, Azeroth-179U, Class-129U",
+    "faction": "Alliance"
+  },
+  "Burdok Brewshot": {
+    "type": "ally",
+    "cost": 2,
+    "attack": 4,
+    "health": 1,
+    "school": "Melee",
+    "traits": "Dwarf Hunter",
+    "keywords": [],
+    "printing": "Throne-100C",
+    "faction": "Alliance"
+  },
+  "Cerwyn": {
+    "type": "ally",
+    "cost": 1,
+    "attack": 1,
+    "health": 2,
+    "school": "Nature",
+    "traits": "Night Elf Druid",
+    "keywords": [],
+    "printing": "Alliance Druid-12C, Alliance Hunter-12C, Alliance Mage-14C, Alliance Priest- 11C, Alliance Warlock-8C, Class-130C, Dark Portal-159C",
+    "faction": "Alliance"
+  },
+  "Corin Stallnorth": {
+    "type": "ally",
+    "cost": 1,
+    "attack": 1,
+    "health": 4,
+    "school": "Melee",
+    "traits": "Worgen Warrior",
+    "keywords": [],
+    "printing": "Jaina-10C, Throne- 101C",
+    "faction": "Alliance"
+  },
+  "Crazy Igvand": {
+    "type": "ally",
+    "cost": 2,
+    "attack": 0,
+    "health": 6,
+    "school": "Melee",
+    "traits": "Dwarf Warrior",
+    "keywords": [
+      "Protector"
+    ],
+    "printing": "Alliance Hunter-13C, Azeroth-180C",
+    "faction": "Alliance"
+  },
+  "Dar the Beastmaster": {
+    "type": "ally",
+    "cost": 4,
+    "attack": 2,
+    "health": 7,
+    "school": "Melee",
+    "traits": "Worgen Hunter",
+    "keywords": [],
+    "printing": "Crown-79C",
+    "faction": "Alliance"
+  },
+  "Darkshire Deathsworn": {
+    "type": "ally",
+    "cost": 4,
+    "attack": 4,
+    "health": 3,
+    "school": "Frost",
+    "traits": "Human Death Knight",
+    "keywords": [
+      "Protector"
+    ],
+    "printing": "Alliance Priest-10C, Ancients-85C",
+    "faction": "Alliance"
+  },
+  "Darktwister Kern": {
+    "type": "ally",
+    "cost": 4,
+    "attack": 6,
+    "health": 2,
+    "school": "Shadow",
+    "traits": "Human Priest",
+    "keywords": [],
+    "printing": "Alliance Druid- 13C, Alliance Warrior-9C, Alliance Priest- 11C, Icecrown-102C",
+    "faction": "Alliance"
+  },
+  "Disciple of the Light": {
+    "type": "ally",
+    "cost": 6,
+    "attack": 5,
+    "health": 5,
+    "school": "Holy",
+    "traits": "Human Paladin",
+    "keywords": [
+      "Protector"
+    ],
+    "printing": "Reign-74C",
+    "faction": "Alliance"
+  },
+  "Dradam Chillblade": {
+    "type": "ally",
+    "cost": 2,
+    "attack": 2,
+    "health": 3,
+    "school": "Frost",
+    "traits": "Dwarf Death Knight",
+    "keywords": [
+      "Protector"
+    ],
+    "printing": "Jaina-12C, Throne-104C",
+    "faction": "Alliance"
+  },
+  "Erama": {
+    "type": "ally",
+    "cost": 6,
+    "attack": 6,
+    "health": 5,
+    "school": "Holy",
+    "traits": "Draenei Paladin",
+    "keywords": [],
+    "printing": "Elements-115C",
+    "faction": "Alliance"
+  },
+  "Flamesinger Zara": {
+    "type": "ally",
+    "cost": 3,
+    "attack": 2,
+    "health": 4,
+    "school": "Fire",
+    "traits": "Draenei Mage",
+    "keywords": [
+      "Elusive"
+    ],
+    "printing": "Crown-83C",
+    "faction": "Alliance"
+  },
+  "Gabble": {
+    "type": "ally",
+    "cost": 7,
+    "attack": 7,
+    "health": 5,
+    "school": "Arcane",
+    "traits": "Gnome Mage",
+    "keywords": [
+      "Elusive"
+    ],
+    "printing": "Alliance Mage-16C, Legion- 148C",
+    "faction": "Alliance"
+  },
+  "Gareth Ironshot": {
+    "type": "ally",
+    "cost": 5,
+    "attack": 2,
+    "health": 6,
+    "school": "Ranged",
+    "traits": "Dwarf Hunter",
+    "keywords": [
+      "Long-Range"
+    ],
+    "printing": "Class-131C, Legion- 149C",
+    "faction": "Alliance"
+  },
+  "Hira": {
+    "type": "ally",
+    "cost": 1,
+    "attack": 2,
+    "health": 1,
+    "school": "Fire",
+    "traits": "Draenei Shaman",
+    "keywords": [],
+    "printing": "Alliance Druid-17C, Alliance Hunter-16C, Alliance Priest-15C, Alliance Rogue-13C, Worldbreaker-140C",
+    "faction": "Alliance"
+  },
+  "Human Footman": {
+    "type": "ally",
+    "cost": 2,
+    "attack": 1,
+    "health": 5,
+    "school": "Melee",
+    "traits": "Human Warrior",
+    "keywords": [],
+    "printing": "Betrayal-71C",
+    "faction": "Alliance"
+  },
+  "Hunrik Blackiron": {
+    "type": "ally",
+    "cost": 4,
+    "attack": 5,
+    "health": 3,
+    "school": "Shadow",
+    "traits": "Dwarf Warlock",
+    "keywords": [],
+    "printing": "Jaina-14C, Throne-113C",
+    "faction": "Alliance"
+  },
+  "Jewelcrafter Zanaz": {
+    "type": "ally",
+    "cost": 3,
+    "attack": 2,
+    "health": 4,
+    "school": "Holy",
+    "traits": "Draenei Priest",
+    "keywords": [],
+    "printing": "Class-137C, Outland-123C",
+    "faction": "Alliance"
+  },
+  "Jinie Swizzleshade": {
+    "type": "ally",
+    "cost": 6,
+    "attack": 5,
+    "health": 4,
+    "school": "Shadow",
+    "traits": "Gnome Priest",
+    "keywords": [
+      "Elusive"
+    ],
+    "printing": "Alliance DK-12C, Alliance Priest-17C, Alliance Rogue-15C, Alliance Warlock-16C, Worldbreaker-142C",
+    "faction": "Alliance"
+  },
+  "Kalaan": {
+    "type": "ally",
+    "cost": 2,
+    "attack": 1,
+    "health": 5,
+    "school": "Nature",
+    "traits": "Draenei Hunter",
+    "keywords": [],
+    "printing": "Tomb-86C",
+    "faction": "Alliance"
+  },
+  "Kalam Blacksteel": {
+    "type": "ally",
+    "cost": 3,
+    "attack": 3,
+    "health": 3,
+    "school": "Frost",
+    "traits": "Worgen Death Knight",
+    "keywords": [
+      "Protector"
+    ],
+    "printing": "Crown-89C, Jaina- 15C",
+    "faction": "Alliance"
+  },
+  "Kara Vesstal": {
+    "type": "ally",
+    "cost": 2,
+    "attack": 3,
+    "health": 2,
+    "school": "Arcane",
+    "traits": "Human Mage",
+    "keywords": [],
+    "printing": "Jaina-16C, Throne- 116C",
+    "faction": "Alliance"
+  },
+  "Kelsa Wildfire": {
+    "type": "ally",
+    "cost": 1,
+    "attack": 1,
+    "health": 2,
+    "school": "Fire",
+    "traits": "Worgen Mage",
+    "keywords": [
+      "Ferocity"
+    ],
+    "printing": "Alliance DK-13C, Alliance Warlock-17C, Alliance Warrior-10C, Alliance Shaman-15C, Twilight-116C",
+    "faction": "Alliance"
+  },
+  "Knight Karia": {
+    "type": "ally",
+    "cost": 2,
+    "attack": 4,
+    "health": 1,
+    "school": "Melee",
+    "traits": "Human Warrior",
+    "keywords": [
+      "Protector"
+    ],
+    "printing": "Alliance DK-14C, Alliance Warrior-11C, Twilight-117C",
+    "faction": "Alliance"
+  },
+  "Kor Cindervein": {
+    "type": "ally",
+    "cost": 3,
+    "attack": 3,
+    "health": 3,
+    "school": "Melee",
+    "traits": "Dwarf Paladin",
+    "keywords": [],
+    "printing": "Alliance Paladin- 15C, Azeroth-192C, Class-140C",
+    "faction": "Alliance"
+  },
+  "Larrisa Valorshield": {
+    "type": "ally",
+    "cost": 4,
+    "attack": 4,
+    "health": 4,
+    "school": "Holy",
+    "traits": "Human Paladin",
+    "keywords": [
+      "Protector"
+    ],
+    "printing": "Throne-119C",
+    "faction": "Alliance"
+  },
+  "Latro Abiectus": {
+    "type": "ally",
+    "cost": 2,
+    "attack": 3,
+    "health": 2,
+    "school": "Melee",
+    "traits": "Night Elf Rogue",
+    "keywords": [
+      "Elusive"
+    ],
+    "printing": "Alliance DK-16C, Alliance Shaman-17C, Azeroth-197C, Class- 143C",
+    "faction": "Alliance"
+  },
+  "Lucy Elizabeth": {
+    "type": "ally",
+    "cost": 2,
+    "attack": 3,
+    "health": 2,
+    "school": "Holy",
+    "traits": "Human Paladin",
+    "keywords": [
+      "Protector"
+    ],
+    "printing": "Crown-91C",
+    "faction": "Alliance"
+  },
+  "Nami Dabpox": {
+    "type": "ally",
+    "cost": 1,
+    "attack": 1,
+    "health": 2,
+    "school": "Fire",
+    "traits": "Gnome Warlock",
+    "keywords": [
+      "Elusive"
+    ],
+    "printing": "Alliance Warlock-19C, Worldbreaker-153C",
+    "faction": "Alliance"
+  },
+  "Night Elf Moon Priestess": {
+    "type": "ally",
+    "cost": 4,
+    "attack": 5,
+    "health": 3,
+    "school": "Holy",
+    "traits": "Night Elf Priest",
+    "keywords": [],
+    "printing": "Betrayal- 83C",
+    "faction": "Alliance"
+  },
+  "Northshire Crusader": {
+    "type": "ally",
+    "cost": 2,
+    "attack": 2,
+    "health": 3,
+    "school": "Holy",
+    "traits": "Human Paladin",
+    "keywords": [
+      "Protector"
+    ],
+    "printing": "Alliance Priest-16C, Ancients-104C",
+    "faction": "Alliance"
+  },
+  "Olaf Steelbreaker": {
+    "type": "ally",
+    "cost": 5,
+    "attack": 4,
+    "health": 6,
+    "school": "Melee",
+    "traits": "Dwarf Warrior",
+    "keywords": [
+      "Protector"
+    ],
+    "printing": "Alliance DK-17C, Citadel Raid-63C, Class-147C, Scourgewar- 150C",
+    "faction": "Alliance"
+  },
+  "Orono the Great": {
+    "type": "ally",
+    "cost": 4,
+    "attack": 4,
+    "health": 4,
+    "school": "Melee",
+    "traits": "Draenei Shaman",
+    "keywords": [],
+    "printing": "Alliance Paladin- 16U, Alliance Priest-19U, Class-148U, Drums Starter-3U",
+    "faction": "Alliance"
+  },
+  "Patricia Potter": {
+    "type": "ally",
+    "cost": 3,
+    "attack": 4,
+    "health": 3,
+    "school": "Fire",
+    "traits": "Human Warlock",
+    "keywords": [],
+    "printing": "Alliance DK-18C, Alliance Priest-21C, Alliance Warlock-21C, Alliance Warrior-16C, Elements-122C",
+    "faction": "Alliance"
+  },
+  "Petreus Roffe": {
+    "type": "ally",
+    "cost": 3,
+    "attack": 3,
+    "health": 3,
+    "school": "Holy",
+    "traits": "Human Paladin",
+    "keywords": [
+      "Protector"
+    ],
+    "printing": "Alliance DK-19C, Alliance Priest-22C, Alliance Priest-17C, Citadel Raid-64C, Class-150C, Scourgewar- 151C",
+    "faction": "Alliance"
+  },
+  "Rodrigo": {
+    "type": "ally",
+    "cost": 5,
+    "attack": 4,
+    "health": 5,
+    "school": "Melee",
+    "traits": "Human Paladin",
+    "keywords": [],
+    "printing": "Alliance Hunter-20C, Class-154C, Outland-140C",
+    "faction": "Alliance"
+  },
+  "Roger Ulric": {
+    "type": "ally",
+    "cost": 5,
+    "attack": 6,
+    "health": 4,
+    "school": "Ranged",
+    "traits": "Worgen Hunter",
+    "keywords": [],
+    "printing": "Alliance Rogue-18C, Alliance Shaman-18C, Twilight-122C",
+    "faction": "Alliance"
+  },
+  "Sha’lin Nightwind": {
+    "type": "ally",
+    "cost": 3,
+    "attack": 4,
+    "health": 1,
+    "school": "Melee",
+    "traits": "Night Elf Druid",
+    "keywords": [
+      "Elusive"
+    ],
+    "printing": "Alliance Druid- 20C, Azeroth-217C, Class-158C",
+    "faction": "Alliance"
+  },
+  "Shanis Bladefall": {
+    "type": "ally",
+    "cost": 1,
+    "attack": 0,
+    "health": 5,
+    "school": "Melee",
+    "traits": "Night Elf Death Knight",
+    "keywords": [
+      "Protector"
+    ],
+    "printing": "Alliance Shaman- 19C, Alliance Warrior-17C, Worldbreaker-159C",
+    "faction": "Alliance"
+  },
+  "Shaylith Swiftblade": {
+    "type": "ally",
+    "cost": 1,
+    "attack": 1,
+    "health": 2,
+    "school": "Melee",
+    "traits": "Night Elf Rogue",
+    "keywords": [
+      "Elusive"
+    ],
+    "printing": "Throne-127C",
+    "faction": "Alliance"
+  },
+  "Targus Roughblade": {
+    "type": "ally",
+    "cost": 4,
+    "attack": 6,
+    "health": 1,
+    "school": "Melee",
+    "traits": "Dwarf Rogue",
+    "keywords": [
+      "Stealth"
+    ],
+    "printing": "Alliance Shaman-7C, Crown-93C",
+    "faction": "Alliance"
+  },
+  "Teldrassil Tracker": {
+    "type": "ally",
+    "cost": 1,
+    "attack": 1,
+    "health": 2,
+    "school": "Ranged",
+    "traits": "Night Elf Hunter",
+    "keywords": [
+      "Elusive"
+    ],
+    "printing": "Ancients-113C",
+    "faction": "Alliance"
+  },
+  "Teldrassil Wildguard": {
+    "type": "ally",
+    "cost": 3,
+    "attack": 2,
+    "health": 4,
+    "school": "Nature",
+    "traits": "Night Elf Druid",
+    "keywords": [],
+    "printing": "Ancients- 114C",
+    "faction": "Alliance"
+  },
+  "Tommi Spazzratchet": {
+    "type": "ally",
+    "cost": 1,
+    "attack": 2,
+    "health": 1,
+    "school": "Melee",
+    "traits": "Gnome Rogue",
+    "keywords": [
+      "Stealth"
+    ],
+    "printing": "Alliance Rogue-16C, Crown-96C",
+    "faction": "Alliance"
+  },
+  "Trixie Boltclunker": {
+    "type": "ally",
+    "cost": 2,
+    "attack": 1,
+    "health": 4,
+    "school": "Melee",
+    "traits": "Gnome Warrior",
+    "keywords": [
+      "Protector"
+    ],
+    "printing": "Alliance Mage- 21C, Alliance Paladin-18C, Alliance Rogue-20C, Alliance Shaman-22C, Class-159C, Scourgewar- 158C",
+    "faction": "Alliance"
+  },
+  "Valanos": {
+    "type": "ally",
+    "cost": 4,
+    "attack": 2,
+    "health": 5,
+    "school": "Melee",
+    "traits": "Draenei Hunter",
+    "keywords": [],
+    "printing": "Alliance Hunter-20C, Class- 160C, Dark Portal-193C",
+    "faction": "Alliance"
+  },
+  "Vincent Brayden": {
+    "type": "ally",
+    "cost": 5,
+    "attack": 6,
+    "health": 3,
+    "school": "Melee",
+    "traits": "Human Paladin",
+    "keywords": [
+      "Protector"
+    ],
+    "printing": "Elements-128C",
+    "faction": "Alliance"
+  },
+  "Vindicator Enkallus": {
+    "type": "ally",
+    "cost": 4,
+    "attack": 3,
+    "health": 4,
+    "school": "Nature",
+    "traits": "Draenei Shaman",
+    "keywords": [
+      "Protector"
+    ],
+    "printing": "Class-163C, Dark Portal-195C",
+    "faction": "Alliance"
+  },
+  "Heroic Throw": {
+    "type": "ability",
+    "cost": 4,
+    "damage": 4,
+    "printing": "Icecrown-84U",
+    "classes": [
+      "Warrior"
+    ]
+  },
+  "Quick Strike": {
+    "type": "instant",
+    "cost": 3,
+    "damage": 2,
+    "printing": "Azeroth-165C"
+  },
+  "Requite": {
+    "type": "ability",
+    "cost": 2,
+    "damage": 4,
+    "printing": "Wrathgate-91C",
+    "classes": [
+      "Warrior"
+    ]
+  },
+  "Flash of Steel": {
+    "type": "ability",
+    "cost": 4,
+    "damage": 3,
+    "printing": "Dark Portal-142C"
+  },
+  "Krol Blade": {
+    "type": "weapon",
+    "cost": 3,
+    "attack": 3,
+    "strike": 1,
+    "printing": "Azeroth-331U",
+    "classes": [
+      "Hunter",
+      "Paladin",
+      "Rogue",
+      "Warrior"
+    ]
+  },
+  "Arcanite Reaper": {
+    "type": "weapon",
+    "cost": 7,
+    "attack": 5,
+    "strike": 0,
+    "printing": "Azeroth-313R",
+    "classes": [
+      "Hunter",
+      "Paladin",
+      "Warrior"
+    ]
+  },
+  "Fel Iron Hatchet": {
+    "type": "weapon",
+    "cost": 4,
+    "attack": 2,
+    "strike": 0,
+    "printing": "Dark Portal-272U",
+    "classes": [
+      "Hunter",
+      "Paladin",
+      "Shaman",
+      "Warrior"
+    ]
+  },
+  "Archival Purposes": {
+    "type": "quest",
+    "cost": 4,
+    "draw": 1,
+    "printing": "Ancients-232C"
+  },
+  "Gahz’ridian": {
+    "type": "quest",
+    "cost": 5,
+    "draw": 2,
+    "printing": "Outland-235C"
+  },
+  "Golem Skull Helm": {
+    "type": "armor",
+    "cost": 3,
+    "defense": 3,
+    "printing": "Azeroth-290U",
+    "classes": [
+      "Paladin",
+      "Warrior"
+    ]
+  },
+  "Demolish": {
+    "type": "ability",
+    "cost": 1,
+    "effect": "destroy equipment",
+    "printing": "Drums-95C",
+    "classes": [
+      "Rogue",
+      "Warrior"
+    ]
+  },
+  "Defensive Breach": {
+    "type": "instant",
+    "cost": 5,
+    "effect": "destroy equipment",
+    "printing": "Outland-103C"
+  },
+  "Abbie Whizzleblade": {
+    "type": "ally",
+    "cost": 6,
+    "attack": 6,
+    "health": 4,
+    "school": "Melee",
+    "traits": "Gnome Rogue",
+    "printing": "Twilight-105C",
+    "keywords": [],
+    "enters": "shift",
+    "faction": "Alliance"
+  },
+  "Kirjen Fizzgar": {
+    "type": "ally",
+    "cost": 3,
+    "attack": 2,
+    "health": 3,
+    "school": "Arcane",
+    "traits": "Dwarf Mage",
+    "printing": "Worldbreaker-146C",
+    "keywords": [],
+    "enters": "draw",
+    "faction": "Alliance"
+  },
+  "Mias the Fair": {
+    "type": "ally",
+    "cost": 2,
+    "attack": 1,
+    "health": 1,
+    "school": "Shadow",
+    "traits": "Human Warlock",
+    "printing": "Reign-88C",
+    "keywords": [],
+    "enters": "draw",
+    "faction": "Alliance"
+  },
+  "Benethor Draigo": {
+    "type": "ally",
+    "cost": 3,
+    "attack": 4,
+    "health": 2,
+    "keywords": [],
+    "faction": "Horde",
+    "printing": "Azeroth-228"
+  },
+  "Kagra of the Crossroads": {
+    "type": "ally",
+    "cost": 1,
+    "attack": 1,
+    "health": 2,
+    "keywords": [
+      "Ferocity"
+    ],
+    "faction": "Horde",
+    "printing": "Azeroth-246"
+  },
+  "Moko Hunts-at-Dawn": {
+    "type": "ally",
+    "cost": 6,
+    "attack": 5,
+    "health": 4,
+    "keywords": [
+      "Ferocity"
+    ],
+    "faction": "Horde",
+    "printing": "Azeroth-252"
+  },
+  "Vaerik Proudhoof": {
+    "type": "ally",
+    "cost": 4,
+    "attack": 5,
+    "health": 3,
+    "keywords": [],
+    "faction": "Horde",
+    "printing": "Azeroth-262"
+  },
+  "Vesh’ral": {
+    "type": "ally",
+    "cost": 3,
+    "attack": 3,
+    "health": 1,
+    "keywords": [
+      "Ferocity"
+    ],
+    "faction": "Horde",
+    "printing": "Azeroth-264"
+  },
+  "Guardian Steelhorn": {
+    "type": "ally",
+    "cost": 2,
+    "attack": 3,
+    "health": 3,
+    "keywords": [
+      "Protector"
+    ],
+    "faction": "Horde",
+    "printing": "Azeroth-240",
+    "cannot_attack": true
+  },
+  "Anika Berlyn": {
+    "type": "ally",
+    "cost": 6,
+    "attack": 5,
+    "health": 6,
+    "keywords": [],
+    "faction": "Alliance",
+    "printing": "Azeroth-175"
+  },
+  "Warden Tonarin": {
+    "type": "ally",
+    "cost": 1,
+    "attack": 1,
+    "health": 1,
+    "keywords": [
+      "Elusive",
+      "Protector"
+    ],
+    "faction": "Alliance",
+    "printing": "Azeroth-222"
+  },
+  "Parvink": {
+    "type": "ally",
+    "cost": 3,
+    "attack": 2,
+    "health": 2,
+    "keywords": [
+      "Protector"
+    ],
+    "faction": "Alliance",
+    "printing": "Azeroth-212",
+    "enters": "draw"
+  },
+  "Liba Wobblebonk": {
+    "type": "ally",
+    "cost": 5,
+    "attack": 3,
+    "health": 4,
+    "keywords": [],
+    "faction": "Alliance",
+    "printing": "Azeroth-200",
+    "enters": "draw"
+  },
+  "Fire Blast": {
+    "type": "instant",
+    "cost": 1,
+    "printing": "Azeroth-52",
+    "damage": 2,
+    "classes": [
+      "Mage"
+    ]
+  },
+  "Flamestrike": {
+    "type": "ability",
+    "cost": 7,
+    "printing": "Azeroth-54",
+    "effect": "area damage",
+    "classes": [
+      "Mage"
+    ]
+  },
+  "Caught Off-Guard": {
+    "type": "instant",
+    "cost": 1,
+    "printing": "Azeroth-158",
+    "effect": "reduce attack"
+  },
+  "Exhaustion": {
+    "type": "instant",
+    "cost": 2,
+    "printing": "Azeroth-159",
+    "effect": "exhaust ally"
+  },
+  "Vanquish": {
+    "type": "ability",
+    "cost": 4,
+    "printing": "Azeroth-171",
+    "effect": "destroy ally"
+  },
+  "Withdraw": {
+    "type": "instant",
+    "cost": 3,
+    "printing": "Azeroth-172",
+    "effect": "return ally"
+  },
+  "Shattering Blow": {
+    "type": "ability",
+    "cost": 4,
+    "printing": "Azeroth-168",
+    "effect": "destroy equipment"
+  },
+  "In Dreams": {
+    "type": "quest",
+    "cost": 8,
+    "printing": "Azeroth-352",
+    "draw": 3
+  },
+  "Your Fortune Awaits You": {
+    "type": "quest",
+    "cost": 3,
+    "printing": "Azeroth-360",
+    "draw": 1
+  },
+  "Counterspell": {
+    "type": "instant",
+    "cost": 2,
+    "target": "ability link",
+    "effect": "interrupt",
+    "printing": "Azeroth-51",
+    "classes": [
+      "Mage"
+    ]
+  },
+  "Fireball": {
+    "type": "ability",
+    "cost": 4,
+    "target": "character",
+    "effect": "attach",
+    "printing": "Azeroth-53",
+    "classes": [
+      "Mage"
+    ],
+    "hit": 4,
+    "tick": 1
+  },
+  "Frostbolt": {
+    "type": "instant",
+    "cost": 3,
+    "target": "character",
+    "effect": "freeze",
+    "printing": "Azeroth-56",
+    "classes": [
+      "Mage"
+    ]
+  },
+  "Frost Nova": {
+    "type": "instant",
+    "cost": 4,
+    "target": "none",
+    "effect": "frost nova",
+    "printing": "Azeroth-55",
+    "classes": [
+      "Mage"
+    ]
+  },
+  "Pyroblast": {
+    "type": "ability",
+    "cost": 8,
+    "target": "character",
+    "effect": "attach",
+    "printing": "Azeroth-59",
+    "classes": [
+      "Mage"
+    ],
+    "hit": 6,
+    "tick": 2
+  },
+  "Rend": {
+    "type": "instant",
+    "cost": 1,
+    "target": "character",
+    "effect": "attach",
+    "printing": "Azeroth-146",
+    "classes": [
+      "Warrior"
+    ],
+    "hit": 0,
+    "tick": 1
+  },
+  "Guard Duty": {
+    "type": "instant",
+    "cost": 2,
+    "target": "ally",
+    "effect": "attach",
+    "printing": "Azeroth-161"
+  },
+  "Interest You in a Pint?": {
+    "type": "ability",
+    "cost": 3,
+    "target": "ally",
+    "effect": "attach",
+    "printing": "Azeroth-162"
+  },
+  "Burn Away": {
+    "type": "ability",
+    "cost": 3,
+    "target": "ability permanent",
+    "effect": "dispel",
+    "printing": "Azeroth-156"
+  },
+  "Sunder Armor": {
+    "type": "instant",
+    "cost": 1,
+    "target": "armor",
+    "effect": "shatter",
+    "printing": "Azeroth-149",
+    "classes": [
+      "Warrior"
+    ]
+  },
+  "Charge": {
+    "type": "ability",
+    "cost": 1,
+    "target": "character",
+    "effect": "charge",
+    "printing": "Azeroth-137",
+    "classes": [
+      "Warrior"
+    ]
+  },
+  "Execute": {
+    "type": "instant",
+    "cost": 1,
+    "target": "damaged ally",
+    "effect": "execute",
+    "printing": "Azeroth-141",
+    "classes": [
+      "Warrior"
+    ]
+  },
+  "Fall Back": {
+    "type": "instant",
+    "cost": 2,
+    "target": "friendly ally",
+    "effect": "rescue",
+    "printing": "Azeroth-160"
+  },
+  "Healing Touch": {
+    "type": "ability",
+    "cost": 3,
+    "effect": "heal",
+    "amount": 10,
+    "printing": "Azeroth-22",
+    "target": "character",
+    "classes": [
+      "Druid"
+    ]
+  },
+  "Innervate": {
+    "type": "instant",
+    "cost": 4,
+    "effect": "draw",
+    "amount": 3,
+    "printing": "Azeroth-23",
+    "target": "player",
+    "classes": [
+      "Druid"
+    ]
+  },
+  "Chastise": {
+    "type": "ability",
+    "cost": 2,
+    "effect": "unpreventable",
+    "amount": 2,
+    "printing": "Azeroth-76",
+    "target": "character",
+    "classes": [
+      "Priest"
+    ]
+  },
+  "Dispel Magic": {
+    "type": "instant",
+    "cost": 1,
+    "effect": "dispel",
+    "amount": 0,
+    "printing": "Azeroth-77",
+    "target": "ability permanent",
+    "classes": [
+      "Priest"
+    ]
+  },
+  "Flash Heal": {
+    "type": "instant",
+    "cost": 1,
+    "effect": "heal",
+    "amount": 4,
+    "printing": "Azeroth-78",
+    "target": "character",
+    "classes": [
+      "Priest"
+    ]
+  },
+  "Heal": {
+    "type": "ability",
+    "cost": 2,
+    "effect": "heal",
+    "amount": 7,
+    "printing": "Azeroth-79",
+    "target": "character",
+    "classes": [
+      "Priest"
+    ]
+  },
+  "Prayer of Healing": {
+    "type": "ability",
+    "cost": 3,
+    "effect": "party heal",
+    "amount": 3,
+    "printing": "Azeroth-84",
+    "target": "none",
+    "classes": [
+      "Priest"
+    ]
+  },
+  "Smite": {
+    "type": "ability",
+    "cost": 5,
+    "effect": "unpreventable",
+    "amount": 4,
+    "printing": "Azeroth-89",
+    "target": "character",
+    "classes": [
+      "Priest"
+    ]
+  },
+  "Coup de Grâce": {
+    "type": "ability",
+    "cost": 2,
+    "effect": "execute",
+    "amount": 0,
+    "printing": "Azeroth-93",
+    "target": "exhausted ally",
+    "classes": [
+      "Rogue"
+    ]
+  },
+  "Dismantle": {
+    "type": "ability",
+    "cost": 2,
+    "effect": "destroy equipment",
+    "amount": 0,
+    "printing": "Azeroth-96",
+    "classes": [
+      "Rogue"
+    ]
+  },
+  "Gouge": {
+    "type": "instant",
+    "cost": 1,
+    "effect": "gouge",
+    "amount": 0,
+    "printing": "Azeroth-99",
+    "target": "character",
+    "classes": [
+      "Rogue"
+    ]
+  },
+  "Sneak": {
+    "type": "instant",
+    "cost": 1,
+    "effect": "elusive",
+    "amount": 0,
+    "printing": "Azeroth-152",
+    "target": "ally",
+    "faction": "Alliance"
+  },
+  "Into the Fray": {
+    "type": "ability",
+    "cost": 1,
+    "effect": "ferocity",
+    "amount": 0,
+    "printing": "Azeroth-153",
+    "target": "friendly ally",
+    "faction": "Horde"
+  },
+  "On Your Feet": {
+    "type": "instant",
+    "cost": 3,
+    "effect": "ready protector",
+    "amount": 0,
+    "printing": "Azeroth-164",
+    "target": "friendly ally"
+  },
+  "Grint Sundershot": {
+    "type": "ally",
+    "cost": 3,
+    "attack": 3,
+    "health": 2,
+    "keywords": [],
+    "printing": "Azeroth-186",
+    "faction": "Alliance",
+    "unlimited": false
+  },
+  "Hannah the Unstoppable": {
+    "type": "ally",
+    "cost": 5,
+    "attack": 3,
+    "health": 3,
+    "keywords": [],
+    "printing": "Azeroth-187",
+    "faction": "Alliance",
+    "unlimited": false
+  },
+  "Sentry Gwynn": {
+    "type": "ally",
+    "cost": 5,
+    "attack": 3,
+    "health": 4,
+    "keywords": [],
+    "printing": "Azeroth-215",
+    "faction": "Alliance",
+    "unlimited": false
+  },
+  "Treesong": {
+    "type": "ally",
+    "cost": 5,
+    "attack": 4,
+    "health": 4,
+    "keywords": [],
+    "printing": "Azeroth-220",
+    "faction": "Alliance",
+    "unlimited": false
+  },
+  "Ironforge Guards": {
+    "type": "ally",
+    "cost": 2,
+    "attack": 1,
+    "health": 1,
+    "keywords": [],
+    "printing": "Azeroth-188",
+    "faction": "Alliance",
+    "unlimited": true
+  },
+  "Orgrimmar Grunts": {
+    "type": "ally",
+    "cost": 2,
+    "attack": 1,
+    "health": 1,
+    "keywords": [],
+    "printing": "Azeroth-254",
+    "faction": "Horde",
+    "unlimited": true
+  },
+  "Scarlet Kris": {
+    "type": "weapon",
+    "cost": 2,
+    "attack": 1,
+    "strike": 0,
+    "classes": [
+      "Hunter",
+      "Rogue",
+      "Shaman",
+      "Warrior"
+    ],
+    "printing": "Azeroth-333U"
+  },
+  "Kailis Truearc": {
+    "type": "ally",
+    "cost": 1,
+    "faction": "Alliance",
+    "traits": "Night Elf Hunter",
+    "attack": 1,
+    "school": "Ranged",
+    "health": 1,
+    "keywords": [],
+    "printing": "Azeroth-189"
+  },
+  "Tracker Gallen": {
+    "type": "ally",
+    "cost": 2,
+    "faction": "Alliance",
+    "traits": "Night Elf Hunter",
+    "attack": 0,
+    "school": "Ranged",
+    "health": 2,
+    "keywords": [],
+    "printing": "Azeroth-219"
+  },
+  "Blood Guard Mal’wani": {
+    "type": "ally",
+    "cost": 4,
+    "faction": "Horde",
+    "traits": "Troll Rogue",
+    "attack": 1,
+    "school": "Melee",
+    "health": 5,
+    "keywords": [],
+    "printing": "Azeroth-230"
+  },
+  "Halnar Stands-Alone": {
+    "type": "ally",
+    "cost": 4,
+    "faction": "Horde",
+    "traits": "Tauren Warrior",
+    "attack": 2,
+    "school": "Melee",
+    "health": 2,
+    "keywords": [],
+    "printing": "Azeroth-241"
+  },
+  "Tewa Wildmane": {
+    "type": "ally",
+    "cost": 6,
+    "faction": "Horde",
+    "traits": "Tauren Druid",
+    "attack": 0,
+    "school": "Nature",
+    "health": 0,
+    "keywords": [],
+    "printing": "Azeroth-261"
+  },
+  "Ya’mon": {
+    "type": "ally",
+    "cost": 6,
+    "faction": "Horde",
+    "traits": "Troll Rogue",
+    "attack": 4,
+    "school": "Melee",
+    "health": 6,
+    "keywords": [],
+    "printing": "Azeroth-273"
+  },
+  "Dorric the Martyr": {
+    "type": "ally",
+    "cost": 1,
+    "faction": "Alliance",
+    "traits": "Dwarf Paladin",
+    "attack": 1,
+    "school": "Holy",
+    "health": 2,
+    "keywords": [],
+    "printing": "Azeroth-182",
+    "power": {
+      "cost": 1,
+      "method": "sacrifice",
+      "target": "ally",
+      "effect": "heal all"
+    }
+  },
+  "Freya Lightsworn": {
+    "type": "ally",
+    "cost": 2,
+    "faction": "Alliance",
+    "traits": "Dwarf Priest",
+    "attack": 2,
+    "school": "Holy",
+    "health": 2,
+    "keywords": [],
+    "printing": "Azeroth-183",
+    "power": {
+      "cost": 0,
+      "method": "activate",
+      "target": "character",
+      "effect": "heal 3"
+    }
+  },
+  "Galahandra, Keeper of the Silent Grove": {
+    "type": "ally",
+    "cost": 2,
+    "faction": "Alliance",
+    "traits": "Night Elf Druid",
+    "attack": 0,
+    "school": "Nature",
+    "health": 1,
+    "keywords": [
+      "Elusive"
+    ],
+    "printing": "Azeroth-184",
+    "power": {
+      "cost": 1,
+      "method": "activate",
+      "target": "ally",
+      "effect": "exhaust"
+    }
+  },
+  "Kena Shadowbrand": {
+    "type": "ally",
+    "cost": 3,
+    "faction": "Alliance",
+    "traits": "Gnome Warlock",
+    "attack": 1,
+    "school": "Shadow",
+    "health": 3,
+    "keywords": [],
+    "printing": "Azeroth-190",
+    "power": {
+      "cost": 0,
+      "method": "wound",
+      "target": "none",
+      "effect": "draw"
+    }
+  },
+  "Lhurg Venomblade": {
+    "type": "ally",
+    "cost": 4,
+    "faction": "Alliance",
+    "traits": "Dwarf Rogue",
+    "attack": 2,
+    "school": "Melee",
+    "health": 2,
+    "keywords": [],
+    "printing": "Azeroth-199",
+    "power": {
+      "cost": 0,
+      "method": "activate",
+      "target": "exhausted ally",
+      "effect": "destroy"
+    }
+  },
+  "Melgwy Pingzot": {
+    "type": "ally",
+    "cost": 2,
+    "faction": "Alliance",
+    "traits": "Gnome Mage",
+    "attack": 1,
+    "school": "Fire",
+    "health": 3,
+    "keywords": [],
+    "printing": "Azeroth-206",
+    "power": {
+      "cost": 5,
+      "method": "activate",
+      "target": "character",
+      "effect": "damage 5"
+    }
+  },
+  "Milo the Unmerciful": {
+    "type": "ally",
+    "cost": 2,
+    "faction": "Alliance",
+    "traits": "Night Elf Warrior",
+    "attack": 3,
+    "school": "Melee",
+    "health": 2,
+    "keywords": [],
+    "printing": "Azeroth-208",
+    "power": {
+      "cost": 0,
+      "method": "activate",
+      "target": "armor",
+      "effect": "exhaust armor"
+    }
+  },
+  "Deacon Johanna": {
+    "type": "ally",
+    "cost": 2,
+    "faction": "Horde",
+    "traits": "Undead Priest",
+    "attack": 2,
+    "school": "Holy",
+    "health": 2,
+    "keywords": [],
+    "printing": "Azeroth-234",
+    "power": {
+      "cost": 2,
+      "method": "once",
+      "target": "character",
+      "effect": "heal 2"
+    }
+  },
+  "Elder Moorf": {
+    "type": "ally",
+    "cost": 1,
+    "faction": "Horde",
+    "traits": "Tauren Druid",
+    "attack": 1,
+    "school": "Nature",
+    "health": 1,
+    "keywords": [],
+    "printing": "Azeroth-235",
+    "power": {
+      "cost": 1,
+      "method": "once",
+      "target": "ally",
+      "effect": "buff 2"
+    }
+  },
+  "Jin’lak Nightfang": {
+    "type": "ally",
+    "cost": 2,
+    "faction": "Horde",
+    "traits": "Troll Rogue",
+    "attack": 3,
+    "school": "Melee",
+    "health": 1,
+    "keywords": [],
+    "printing": "Azeroth-244",
+    "power": {
+      "cost": 3,
+      "method": "repeat",
+      "target": "character",
+      "effect": "no protection"
+    }
+  },
+  "Battle Shout": {
+    "type": "instant",
+    "cost": 3,
+    "target": "none",
+    "effect": "ongoing",
+    "printing": "Azeroth-135",
+    "classes": [
+      "Warrior"
+    ]
+  },
+  "Demoralizing Shout": {
+    "type": "instant",
+    "cost": 3,
+    "target": "none",
+    "effect": "ongoing",
+    "printing": "Azeroth-140",
+    "classes": [
+      "Warrior"
+    ]
+  },
+  "Stalwart Protector": {
+    "type": "instant",
+    "cost": 1,
+    "target": "none",
+    "effect": "ongoing",
+    "printing": "Azeroth-148",
+    "classes": [
+      "Warrior"
+    ]
+  },
+  "From the Shadows": {
+    "type": "ability",
+    "cost": 5,
+    "target": "none",
+    "effect": "ongoing",
+    "printing": "Azeroth-151",
+    "faction": "Alliance"
+  },
+  "Lust for Battle": {
+    "type": "ability",
+    "cost": 4,
+    "target": "none",
+    "effect": "ongoing",
+    "printing": "Azeroth-154",
+    "faction": "Horde"
+  },
+  "Mana Agate": {
+    "type": "ability",
+    "cost": 2,
+    "target": "none",
+    "effect": "ongoing",
+    "printing": "Azeroth-57",
+    "classes": [
+      "Mage"
+    ]
+  },
+  "Rally the Troops": {
+    "type": "instant",
+    "cost": 3,
+    "target": "none",
+    "effect": "rally",
+    "printing": "Azeroth-166"
+  },
+  "Adept Breton": {
+    "type": "ally",
+    "attack": 1,
+    "health": 1,
+    "cost": 2,
+    "keywords": [],
+    "printing": "Azeroth-174",
+    "faction": "Alliance",
+    "power": {
+      "cost": 3,
+      "method": "activate",
+      "target": "none",
+      "effect": "area 1"
+    }
+  },
+  "Lady Courtney Noel": {
+    "type": "ally",
+    "attack": 1,
+    "health": 4,
+    "cost": 3,
+    "keywords": [],
+    "printing": "Azeroth-194",
+    "faction": "Alliance",
+    "power": {
+      "cost": 0,
+      "method": "activate",
+      "target": "none",
+      "effect": "party heal 1"
+    }
+  },
+  "Thunderhead Hippogryph": {
+    "type": "ally",
+    "attack": 3,
+    "health": 3,
+    "cost": 4,
+    "keywords": [],
+    "printing": "Azeroth-280"
+  },
+  "Blueleaf Tubers": {
+    "type": "quest",
+    "cost": 2,
+    "draw": 0,
+    "quest_effect": "recycle",
+    "printing": "Azeroth-349C"
+  },
+  "Heroic Strike": {
+    "type": "ability",
+    "cost": 1,
+    "target": "none",
+    "effect": "weapon boost",
+    "classes": [
+      "Warrior"
+    ],
+    "printing": "Azeroth-142U"
+  },
+  "Sinister Strike": {
+    "type": "instant",
+    "cost": 2,
+    "target": "character",
+    "effect": "weapon damage",
+    "classes": [
+      "Rogue"
+    ],
+    "printing": "Azeroth-102C"
+  },
+  "Annihilator": {
+    "type": "weapon",
+    "cost": 2,
+    "strike": 2,
+    "attack": 3,
+    "classes": [
+      "Hunter",
+      "Paladin",
+      "Shaman",
+      "Warrior"
+    ],
+    "printing": "Azeroth-312U"
+  },
+  "A Donation of Wool": {
+    "type": "quest",
+    "cost": 1,
+    "draw": 1,
+    "quest_effect": "discard",
+    "printing": "Azeroth-351C"
+  },
+  "Kryton Barleybeard": {
+    "type": "ally",
+    "cost": 1,
+    "attack": 2,
+    "health": 1,
+    "keywords": [],
+    "faction": "Alliance",
+    "power": {
+      "method": "sacrifice",
+      "cost": 2,
+      "target": "ability permanent",
+      "effect": "bounce ability"
+    },
+    "printing": "Azeroth-193U"
+  },
+  "Donna Calister": {
+    "type": "ally",
+    "cost": 5,
+    "faction": "Alliance",
+    "traits": "Human Warrior",
+    "attack": 1,
+    "health": 7,
+    "school": "Melee",
+    "keywords": [
+      "Protector"
+    ],
+    "printing": "Azeroth-181",
+    "trigger": "enemy attack",
+    "trigger_effect": "ready self"
+  },
+  "Maxum Ironbrew": {
+    "type": "ally",
+    "cost": 4,
+    "faction": "Alliance",
+    "traits": "Dwarf Paladin",
+    "attack": 2,
+    "health": 4,
+    "school": "Melee",
+    "keywords": [],
+    "printing": "Azeroth-204",
+    "trigger": "defend",
+    "trigger_effect": "heal self 2"
+  },
+  "Stylean Silversteel": {
+    "type": "ally",
+    "cost": 6,
+    "faction": "Alliance",
+    "traits": "Human Priest",
+    "attack": 4,
+    "health": 5,
+    "school": "Holy",
+    "keywords": [],
+    "printing": "Azeroth-218",
+    "trigger": "enter",
+    "trigger_effect": "heal party 3"
+  },
+  "Fa’tafi": {
+    "type": "ally",
+    "cost": 6,
+    "faction": "Horde",
+    "traits": "Troll Warrior",
+    "attack": 3,
+    "health": 6,
+    "school": "Melee",
+    "keywords": [
+      "Protector"
+    ],
+    "printing": "Azeroth-236",
+    "trigger": "each start",
+    "trigger_effect": "heal self 1"
+  },
+  "Ka’tali Stonetusk": {
+    "type": "ally",
+    "cost": 1,
+    "faction": "Horde",
+    "traits": "Troll Shaman",
+    "attack": 1,
+    "health": 2,
+    "school": "Nature",
+    "keywords": [
+      "Protector"
+    ],
+    "printing": "Azeroth-248",
+    "trigger": "own start",
+    "trigger_effect": "heal self 1"
+  },
+  "Kulan Earthguard": {
+    "type": "ally",
+    "cost": 5,
+    "faction": "Horde",
+    "traits": "Tauren Shaman",
+    "attack": 3,
+    "health": 5,
+    "school": "Melee",
+    "keywords": [
+      "Protector"
+    ],
+    "printing": "Azeroth-249",
+    "trigger": "own end",
+    "trigger_effect": "ready self"
+  },
+  "Wazzuli Wildmender": {
+    "type": "ally",
+    "cost": 5,
+    "faction": "Horde",
+    "traits": "Troll Shaman",
+    "attack": 3,
+    "health": 5,
+    "school": "Nature",
+    "keywords": [],
+    "printing": "Azeroth-270",
+    "trigger": "own start",
+    "trigger_effect": "heal party 1"
+  },
+  "Rak Skyfury": {
+    "type": "ally",
+    "cost": 1,
+    "faction": "Horde",
+    "traits": "Orc Shaman",
+    "attack": 1,
+    "health": 1,
+    "school": "Melee",
+    "keywords": [],
+    "printing": "Azeroth-257",
+    "trigger": "enter",
+    "trigger_effect": "ready arms"
+  },
+  "Taz’dingo": {
+    "type": "ally",
+    "cost": 3,
+    "faction": "Horde",
+    "traits": "Troll Hunter",
+    "attack": 2,
+    "health": 2,
+    "school": "Ranged",
+    "keywords": [],
+    "printing": "Azeroth-260",
+    "trigger": "enter",
+    "trigger_effect": "ping"
+  },
+  "Hur Shieldsmasher": {
+    "type": "ally",
+    "cost": 3,
+    "faction": "Horde",
+    "traits": "Orc Warrior",
+    "attack": 2,
+    "health": 2,
+    "school": "Melee",
+    "keywords": [],
+    "printing": "Azeroth-243",
+    "trigger": "enter",
+    "trigger_effect": "break armor"
+  },
+  "Zygore Bladebreaker": {
+    "type": "ally",
+    "cost": 6,
+    "faction": "Horde",
+    "traits": "Orc Warrior",
+    "attack": 4,
+    "health": 3,
+    "school": "Melee",
+    "keywords": [],
+    "printing": "Azeroth-275",
+    "trigger": "enter",
+    "trigger_effect": "break equipment"
+  },
+  "Karkas Deathhowl": {
+    "type": "ally",
+    "cost": 4,
+    "faction": "Horde",
+    "traits": "Orc Warlock",
+    "attack": 2,
+    "health": 3,
+    "school": "Shadow",
+    "keywords": [],
+    "printing": "Azeroth-247",
+    "trigger": "enter",
+    "trigger_effect": "bounce"
+  }
+}

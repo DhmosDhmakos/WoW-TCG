@@ -1,0 +1,568 @@
+require 'json'
+
+require_relative 'set_powers'
+
+class Duel
+  include SetPowers
+  CARDS = JSON.parse(File.read(File.join(__dir__, 'cards.json'))).freeze
+  HERO_DATA = {
+    'Anduin Lothar'=>['Alliance','Warrior',30], 'Blaine Roberts'=>['Alliance','Warrior',30],
+    'Warrax'=>['Alliance','Warrior',30], 'Ta’zo'=>['Horde','Mage',25],
+    'Litori Frostburn'=>['Alliance','Mage',25], 'Moonshadow'=>['Alliance','Druid',27],
+    'Timmo Shadestep'=>['Alliance','Rogue',27], 'Omedus the Punisher'=>['Horde','Priest',26],
+    'Boris Brightbeard'=>['Alliance','Priest',26], 'Gorebelly'=>['Horde','Warrior',30]
+  }.freeze
+  HEROES = HERO_DATA.keys.freeze
+  def self.load_deck(path)
+    counts = JSON.parse(File.read(path))
+    raise ArgumentError, 'Use a JSON object of card names and copy counts' unless counts.is_a?(Hash)
+    hero = HEROES.first
+    if counts.key?('hero') || counts.key?('cards')
+      hero = counts.fetch('hero')
+      counts = counts.fetch('cards')
+      raise ArgumentError, 'Unsupported hero' unless HEROES.include?(hero)
+      raise ArgumentError, 'Expected card counts' unless counts.is_a?(Hash)
+    end
+    cards = counts.flat_map do |name, count|
+      raise ArgumentError, "Unsupported card: #{name}" unless CARDS.key?(name)
+      raise ArgumentError, "Use 1–4 copies of #{name}" unless count.is_a?(Integer) && count.positive? && (count <= 4 || CARDS[name]['unlimited'])
+      card = CARDS.fetch(name)
+      faction, role = HERO_DATA.fetch(hero)
+      raise ArgumentError, "#{name} requires another faction" if card['faction'] && card['faction'] != faction
+      raise ArgumentError, "#{name} requires another class" if card['classes'] && !card['classes'].include?(role)
+      raise ArgumentError, 'Pyroblast requires a Fire hero' if name == 'Pyroblast' && hero != 'Ta’zo'
+      [name] * count
+    end
+    raise ArgumentError, 'Constructed decks need at least 60 cards' if cards.size < 60
+    [hero, cards]
+  end
+
+  def self.deck(path) = load_deck(path).last
+
+  attr_reader :actor, :phase, :result, :revision, :turn, :log
+  def initialize(decks, rng: Random.new, heroes: [HEROES.first, HEROES.first])
+    @rng = rng
+    @players = decks.each_with_index.map do |deck, i|
+      hero = {id: "H#{i+1}", name: heroes.fetch(i), atk: 0, hp: HERO_DATA.fetch(heroes[i])[2], damage: 0, ready: true, born: 0, keys: []}
+      {deck: deck.shuffle(random: rng), hand: [], resources: [], spent: 0, quests: [], armor: [], weapons: [], power: 0, allies: [], grave: [], hero: hero}
+    end
+    @actor = rng.rand(2)
+    @phase = :choose
+    @turn = @revision = @serial = @passes = 0
+    @mulligans = []
+    @attachments = []
+    @rallies = [0,0]
+    @chain = []
+    @log = []
+  end
+
+  def mine(i = @actor) = @players.fetch(i)
+  def field(i) = [mine(i)[:hero]] + mine(i)[:allies]
+  def characters = field(0) + field(1)
+  def find(id) = characters.find { |c| c[:id] == id }
+  def funds(i) = mine(i)[:resources].size - mine(i)[:spent]
+  def basic? = @actor == @active && @phase == :action && @chain.empty?
+  def eligible?(name, target) = target && (name != 'Requite' || target[:damage].positive?)
+  def legal
+    return [] if @result
+    case @phase
+    when :entry_target then return entry_targets(@entry_name).map { |id| "target entry|#{id}" }
+    when :optional_entry then return %w[apply decline_effect]
+    when :order_triggers then return @waiting_ticks.map { |a| "queue|#{a[:id]}" }
+    when :trigger_targets
+      return characters.permutation(2).map { |up, down| "Abbie trigger|#{up[:id]}|#{down[:id]}" }
+    when :choose then return %w[first second]
+    when :mulligan then return %w[keep mulligan]
+    when :quest_discard then return mine[:hand].uniq.map { |name| "quest discard|#{name}" }
+    when :discard then return mine[:hand].uniq.map { |name| "discard|#{name}" }
+    when :strike_attack, :strike_defend then return %w[skip strike]
+    when :prevent then return ['take damage', 'use armor']
+    when :uniqueness then return mine[@conflict].map { |w| "destroy|#{w[:id]}" }
+    when :protect
+      return ['decline'] + protectors.map { |c| "protect|#{c[:id]}" }
+    end
+    moves = ['pass'] + ally_moves
+    @attachments.each { |a| moves << "cash agate|#{a[:id]}" if a[:name]=='Mana Agate' && a[:owner]==@actor && funds(@actor)>=1 }
+    if HERO_COST.key?(mine[:hero][:name])
+      moves.concat(hero_moves)
+    elsif mine[:hero][:name] == 'Warrax'
+      moves << 'Warrax flip' if mine[:power].zero? && funds(@actor) >= 1
+    elsif mine[:hero][:name] == 'Ta’zo'
+      if @actor == @active && mine[:power].zero? && funds(@actor) >= 3
+        characters.each { |c| moves << "Ta’zo flip|#{c[:id]}" }
+      end
+    elsif mine[:hero][:name] == 'Blaine Roberts'
+      if mine[:power].zero? && funds(@actor) >= 2
+        @players.flat_map { |p| p[:armor] }.each { |e| moves << "Blaine flip|#{e[:id]}" }
+      end
+    elsif basic? && funds(@actor) >= 3 && mine[:power] < 2
+      moves << (mine[:power].zero? ? 'battle cry' : 'strength')
+    end
+    mine[:quests].uniq.each do |name|
+      moves << "complete|#{name}" if funds(@actor) >= CARDS.fetch(name)['cost']
+    end
+    weapons_in_hand = mine[:hand].uniq.select { |name| CARDS.fetch(name)['type'] == 'weapon' }
+    mine[:hand].uniq.each do |name|
+      card = CARDS.fetch(name)
+      moves << "resource|#{name}" if basic? && !@placed
+      if card['type'] == 'quest'
+        moves << "place quest|#{name}" if basic? && !@placed
+        next
+      end
+      if basic? && name == 'Heroic Throw'
+        weapons_in_hand.each do |w|
+          characters.each { |c| moves << "throw weapon|#{w}|#{c[:id]}" }
+        end
+      end
+      next unless funds(@actor) >= card['cost'] && (basic? || card['type'] == 'instant')
+      next if name == 'On Your Feet' && @actor == @active
+      if card['target']
+        spell_targets(card,@actor).each { |id| moves << ['play',name,id].compact.join('|') }
+      elsif %w[ally weapon armor].include?(card['type']) || card['effect'] == 'area damage'
+        moves << "play|#{name}"
+      elsif card['effect'] == 'destroy equipment'
+        @players.each do |p|
+          (p[:armor] + p[:weapons]).each { |e| moves << "play|#{name}|#{e[:id]}" }
+        end
+      elsif ['destroy ally', 'return ally', 'exhaust ally'].include?(card['effect'])
+        @players.flat_map { |p| p[:allies] }.each { |c| moves << "play|#{name}|#{c[:id]}" }
+      else
+        characters.each { |c| moves << "play|#{name}|#{c[:id]}" if eligible?(name, c) }
+      end
+    end
+    if basic?
+      field(@actor).each do |a|
+        next if CARDS.dig(a[:name], 'cannot_attack')
+        next unless a[:ready] && (a[:born] < @turn || a[:keys].include?('Ferocity'))
+        field(1-@actor).each { |d| moves << "attack|#{a[:id]}|#{d[:id]}" if attack_allowed?(a,d)  }
+      end
+    end
+    moves
+  end
+
+  def protectors
+    a = find(@combat.first)
+    return [] unless a && !a[:keys].include?('Stealth') && !mine(@active)[:allies].any? { |c| c[:name] == 'Hannah the Unstoppable' }
+    field(1-@active).select { |c| c[:ready] && !c[:no_protection] && c[:id] != @combat.last && (c[:keys].include?('Protector') || @attachments.any? { |a| a[:host] == c[:id] && a[:name] == 'Guard Duty' }) }
+  end
+
+  def act(seat, move)
+    raise ArgumentError, 'Illegal move' unless seat == @actor && legal.include?(move)
+    op, x, y = move.split('|')
+    @revision += 1
+    @passes = 0 unless op == 'pass'
+    case op
+    when 'queue'
+      enqueue_tick(@waiting_ticks.find { |a| a[:id] == x })
+      continue_triggers
+    when 'target entry'
+      @chain << ['ally trigger',seat,@entry_name,x]
+      window(:action)
+    when 'apply','decline_effect'
+      apply_entry(@entry_name,@entry_target) if op == 'apply'
+      window(@entry_resume)
+    when 'Abbie trigger'
+      @chain << [op, seat, x, y, "L#{@revision}"]
+      @log << public_link(@chain.last)
+      window(:action)
+    when 'first', 'second'
+      @active = @actor = op == 'first' ? seat : 1-seat
+      @players.each { |p| p[:hand] = p[:deck].pop(7) }
+      @phase = :mulligan
+    when 'keep', 'mulligan'
+      @mulligans << [seat, op]
+      @log << "P#{seat+1} chose to #{op}."
+      if @mulligans.size == 2
+        @mulligans.each do |i, decision|
+          next if decision == 'keep'
+          p = mine(i)
+          p[:deck] = (p[:deck] + p[:hand]).shuffle(random: @rng)
+          p[:hand] = p[:deck].pop(7)
+        end
+        start_turn
+      else
+        @actor = 1-seat
+      end
+    when 'pass'
+      @passes += 1
+      if @passes == 2
+        @passes = 0
+        @actor = @active
+        @chain.empty? ? advance : resolve(@chain.pop)
+      else
+        @actor = 1-seat
+      end
+    when 'take damage', 'use armor'
+      if op == 'use armor'
+        armor = mine[:armor].first
+        armor[:ready] = false
+        packet = @packets.find { |c, _| c.equal?(mine[:hero]) }
+        packet[1] = [0, packet[1] - CARDS[armor[:name]]['defense']].max
+      end
+      continue_damage
+    when 'destroy'
+      destroy_equipment(x)
+      window(:action)
+    when 'skip', 'strike'
+      if op == 'strike'
+        w = mine[:weapons].first
+        w[:ready] = false
+        mine[:spent] += [0,CARDS[w[:name]]['strike'] - mine.fetch(:strike_discount,0)].max
+        mine.delete(:strike_discount)
+        @strike_bonus[seat] = CARDS[w[:name]]['attack'] + mine.fetch(:weapon_boost,0)
+        mine[:hero][:atk] += @strike_bonus[seat]
+      end
+      step = @phase == :strike_attack ? :attack : :defend
+      window(step)
+      collect_triggers(step)
+    when 'quest discard'
+      remove_from_hand(x)
+      mine[:grave] << x
+      window(@quest_resume)
+    when 'discard'
+      remove_from_hand(x)
+      mine[:grave] << x
+      finish_turn if mine[:hand].size <= 7
+    when 'decline', 'protect'
+      if op == 'protect'
+        find(x)[:ready] = false
+        @combat[1] = x
+        @log << "#{x} protects."
+      end
+      strike_window(:defend)
+    else
+      case op
+      when 'complete'
+        mine[:quests].delete_at(mine[:quests].index(x))
+        mine[:spent] += CARDS[x]['cost']
+      when 'cash agate'
+        remove_attachment(@attachments.find { |a| a[:id] == x })
+        mine[:spent] += 1
+      when 'use ally'
+        source = find(x)
+        pay_ally_power(source)
+        x = source[:name]
+      when 'hero power'
+        mine[:power] = 1
+        mine[:spent] += x == 'Boris Brightbeard' ? y.split(':').last.to_i : HERO_COST.fetch(x)
+      when 'Warrax flip', 'Ta’zo flip'
+        mine[:power] = 1
+        mine[:spent] += op == 'Warrax flip' ? 1 : 3
+      when 'Blaine flip'
+        mine[:power] = 1
+        mine[:spent] += 2
+      when 'battle cry', 'strength'
+        mine[:power] += 1
+        mine[:spent] += 3
+      when 'throw weapon'
+        remove_from_hand(x)
+        mine[:grave] << x
+        remove_from_hand('Heroic Throw')
+        op, x = 'play', 'Heroic Throw'
+      when 'resource', 'place quest'
+        remove_from_hand(x)
+        @placed = true
+      when 'play'
+        remove_from_hand(x)
+        mine[:spent] += CARDS.fetch(x)['cost']
+      end
+      @chain << [op, seat, x, y, "L#{@revision}"]
+      @log << "P#{seat+1}: #{public_link(@chain.last)}"
+    end
+    check_damage
+    @log.shift while @log.size > 40
+  end
+
+  def remove_from_hand(name)
+    mine[:hand].delete_at(mine[:hand].index(name))
+  end
+
+  def window(phase)
+    @phase = phase
+    @actor = @active
+  end
+
+  def start_turn
+    @turn += 1
+    @placed = false
+    mine(@active)[:spent] = 0
+    (mine(@active)[:weapons] + mine(@active)[:armor]).each { |w| w[:ready] = true }
+    field(@active).each do |c|
+      c[:can_activate] = true
+      c[:ready] = true unless c.delete(:skip_ready)
+    end
+    window(:ready)
+    collect_triggers(:ready)
+    @log << "Turn #{@turn}, P#{@active+1}."
+  end
+
+  def strike_window(step)
+    seat = step == :attack ? @active : 1-@active
+    id = step == :attack ? @combat.first : @combat.last
+    p = mine(seat)
+    w = p[:weapons].first
+    if !(seat != @active && mine(@active)[:allies].any? { |c| c[:name] == 'Grint Sundershot' }) && id == p[:hero][:id] && w && w[:ready] && funds(seat) + p.fetch(:strike_discount,0) >= CARDS[w[:name]]['strike']
+      @phase = step == :attack ? :strike_attack : :strike_defend
+      @actor = seat
+    else
+      window(step)
+      collect_triggers(step)
+    end
+  end
+
+  def finish_turn
+    characters.each { |c| c[:atk] -= c.delete(:turn_bonus) || 0 }
+    @players.each { |p| p[:hero].delete(:warrax_bonus) }
+    characters.each do |c|
+      c.delete(:frozen)
+      c.delete(:no_protection)
+      c[:keys] -= c.delete(:temporary_keys) || []
+    end
+    @players.each { |p| p.delete(:strike_discount); p.delete(:weapon_boost) }
+    @rallies.fill(0)
+    @cry_seat = nil
+    @active = 1-@active
+    start_turn
+  end
+
+  def advance
+    case @phase
+    when :ready
+      return window(:action) if @turn == 1
+      card = mine[:deck].pop
+      return @result = "Player #{2-@active} wins by decking." unless card
+      mine[:hand] << card
+      window(:draw)
+    when :draw then window(:action)
+    when :action
+      window(:end)
+      collect_triggers(:end)
+    when :end then mine[:hand].size > 7 ? window(:discard) : finish_turn
+    when :attack
+      return end_combat unless @combat.all? { |id| find(id) }
+      if protectors.empty?
+        strike_window(:defend)
+      else
+        @phase = :protect
+        @actor = 1-@active
+      end
+    when :defend
+      a, d = @combat.map { |id| find(id) }
+      if a && d
+        @log << "#{a[:name]} fought #{d[:name]}."
+        retaliation = a[:keys].include?('Long-Range') ? 0 : d[:atk]
+        return damage([[d, a[:atk]], [a, retaliation]], combat: true)
+      end
+      end_combat
+    end
+  end
+
+  def damage(packets, combat: false, freeze_targets: false)
+    @freeze_targets = freeze_targets
+    @packets = packets.map { |c, n| [c, [n, 0].max] }
+    @combat_damage = combat
+    @resume_phase = @phase
+    @shield_decisions = [@active, 1-@active].select do |seat|
+      p = mine(seat)
+      unpreventable = combat && @strike_bonus.key?(1-seat) && mine(1-seat)[:weapons].any? { |w| w[:name]=='Annihilator' }
+      !unpreventable && p[:armor].any? { |e| e[:ready] } &&
+        @packets.any? { |c, amount| c.equal?(p[:hero]) && amount.positive? }
+    end
+    continue_damage
+  end
+
+  def continue_damage
+    if (seat = @shield_decisions.shift)
+      @phase = :prevent
+      @actor = seat
+    else
+      @packets.each do |c, amount|
+        c[:damage] += amount
+        c[:frozen] = true if @freeze_targets && amount.positive?
+      end
+      @combat_damage ? end_combat : window(@resume_phase)
+      @packets = nil
+    end
+  end
+
+  def destroy_equipment(id)
+    @players.each_with_index do |p, seat|
+      %i[weapons armor].each do |zone|
+        item = p[zone].find { |e| e[:id] == id }
+        next unless item
+        if zone == :weapons && @combat && @strike_bonus.key?(seat)
+          p[:hero][:atk] -= @strike_bonus.delete(seat)
+        end
+        p[zone].delete(item)
+        p[:grave] << item[:name]
+        return
+      end
+    end
+  end
+
+  def end_combat
+    @strike_bonus.each { |seat, n| mine(seat)[:hero][:atk] -= n }
+    @combat = nil
+    window(:action)
+  end
+
+  def resolve(link)
+    op, seat, x, y = link
+    p = mine(seat)
+    case op
+    when 'cash agate' then 2.times { resolve(['draw trigger',seat,'Mana Agate',nil]) unless @result }
+    when 'use ally' then resolve_ally_power(seat,x,y)
+    when 'hero power' then resolve_hero(seat,x,y)
+    when 'ally trigger' then resolve_trigger(seat,x,y)
+    when 'periodic damage'
+      target = find(y)
+      damage([[target,CARDS[x]['tick']]]) if target
+    when 'Warrax flip'
+      p[:hero][:warrax_bonus] = true
+      p[:hero][:keys] |= ['Protector']
+    when 'Ta’zo flip'
+      target = find(x)
+      damage([[target,3]]) if target
+    when 'Blaine flip'
+      destroy_equipment(x)
+    when 'Abbie trigger'
+      [[x, 1], [y, -1]].each do |id, bonus|
+        target = find(id)
+        next unless target
+        target[:atk] += bonus
+        target[:turn_bonus] = target.fetch(:turn_bonus, 0) + bonus
+      end
+    when 'draw trigger'
+      card = p[:deck].pop
+      card ? p[:hand] << card : @result = "Player #{2-seat} wins by decking."
+    when 'resource', 'place quest'
+      p[:resources] << x
+      p[:quests] << x if op == 'place quest'
+    when 'complete'
+      if CARDS[x]['quest_effect'] == 'recycle'
+        p[:deck] = (p[:deck]+p[:grave]).shuffle(random:@rng)
+        p[:grave].clear
+      end
+      CARDS[x]['draw'].times do
+        card = p[:deck].pop
+        if card
+          p[:hand] << card
+        else
+          @result = "Player #{2-seat} wins by decking."
+          break
+        end
+      end
+      if CARDS[x]['quest_effect']=='discard' && !p[:hand].empty? && !@result
+        @quest_resume = @phase
+        @phase = :quest_discard
+        @actor = seat
+      end
+    when 'battle cry', 'strength'
+      @cry_seat = seat if op == 'battle cry'
+      recipients = op == 'strength' ? [p[:hero]] : p[:allies]
+      bonus = op == 'strength' ? 3 : 1
+      recipients.each do |c|
+        c[:atk] += bonus
+        c[:turn_bonus] = c.fetch(:turn_bonus, 0) + bonus
+      end
+    when 'attack'
+      return unless attack_allowed?(find(x),find(y))
+      @combat = [x, y]
+      find(x)[:ready] = false
+      @strike_bonus = {}
+      strike_window(:attack)
+    when 'play'
+      card = CARDS.fetch(x)
+      return resolve_set_spell(card, seat, x, y) if card['target']
+      if %w[weapon armor].include?(card['type'])
+        zone = card['type'] == 'weapon' ? :weapons : :armor
+        @serial += 1
+        p[zone] << {id: "E#{@serial}", name: x, ready: true}
+        if p[zone].size > 1
+          @conflict = zone
+          @phase = :uniqueness
+        end
+      elsif card['type'] == 'ally'
+        @serial += 1
+        bonus = @cry_seat == seat ? 1 : 0
+        p[:allies] << {turn_bonus: bonus, id: "A#{@serial}", name: x, atk: card['attack'] + bonus, hp: card['health'],
+                       damage: 0, born: @turn, ready: true, keys: card['keywords'].dup}
+        if card['trigger'] == 'enter'
+          if targeted_entry?(x)
+            unless entry_targets(x).empty?
+              @entry_name = x
+              @phase = :entry_target
+              @actor = seat
+            end
+          else
+            @chain << ['ally trigger',seat,x,p[:allies].last[:id]]
+          end
+        end
+        case card['enters']
+        when 'shift'
+          @phase = :trigger_targets
+          @actor = seat
+        when 'draw'
+          @chain << ['draw trigger', seat, x, nil]
+          @log << public_link(@chain.last)
+        end
+      else
+        target = find(y)
+        case card['effect']
+        when 'destroy equipment' then destroy_equipment(y)
+        when 'area damage' then damage(field(1-seat).map { |c| [c,3] })
+        when 'exhaust ally' then target[:ready] = false if target
+        when 'return ally', 'destroy ally'
+          owner = @players.find { |pl| pl[:allies].include?(target) }
+          if owner
+            owner[:allies].delete(target)
+            zone = card['effect'] == 'return ally' ? :hand : :grave
+            owner[zone] << target[:name]
+          end
+        when 'reduce attack'
+          if target
+            target[:atk] -= 2
+            target[:turn_bonus] = target.fetch(:turn_bonus,0) - 2
+          end
+        else
+          damage([[target, card['damage']]]) if eligible?(x, target)
+        end
+        p[:grave] << x
+      end
+    end
+  end
+
+  def check_damage
+    @players.each_with_index do |p, i|
+      loop do
+        refresh_army(p)
+        before = p[:allies].size
+        p[:allies].delete_if do |c|
+        fatal = c[:damage] >= c[:hp]
+        p[:grave] << c[:name] if fatal
+        fatal
+      end
+        break if before == p[:allies].size
+      end
+      @result = "Player #{2-i} wins by hero damage." if p[:hero][:damage] >= p[:hero][:hp]
+    end
+    @attachments.select { |a| a[:host] && !find(a[:host]) }.each { |a| remove_attachment(a) }
+  end
+
+  def public_link(link)
+    op, seat, x, y = link
+    return 'place face-down resource' if op == 'resource'
+    [op, x, y].compact.join(' ')
+  end
+
+  def view(seat)
+    {turn: @turn, active: @active, actor: @actor, phase: @phase, revision: @revision, result: @result,
+     hand: mine(seat)[:hand], resources: mine(seat)[:resources], chain: @chain.map { |l| public_link(l) },
+     entry_name: ([:entry_target,:optional_entry].include?(@phase) ? @entry_name : nil), entry_target: (@phase == :optional_entry ? @entry_target : nil),
+     attachments: @attachments, links: @chain.map { |l| {id:l[4],label:public_link(l),owner:l[1]} },
+     combat: @combat, pending_damage: @phase == :prevent ? @packets.map { |c,n| [c[:id],n] } : nil, log: @log.last(6), moves: seat == @actor ? legal : [],
+     players: @players.each_with_index.map { |p,i| {field: field(i), hand: p[:hand].size, deck: p[:deck].size,
+       quests: p[:quests], armor: p[:armor], weapons: p[:weapons], power: p[:power],
+       resources: p[:resources].size, available: funds(i), grave: p[:grave]} }}
+  end
+end

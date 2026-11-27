@@ -1,0 +1,109 @@
+require_relative 'duel'
+
+module Bot
+  def self.choose(view, seat)
+    own = view[:players][seat]
+    enemy = view[:players][1-seat][:field]
+    moves = view[:moves]
+    moves.max_by do |move|
+      op, x, y = move.split('|')
+      case op
+      when 'target entry','apply','decline_effect'
+        id = op == 'target entry' ? x : view[:entry_target]
+        opp = view[:players][1-seat]
+        target = (opp[:field]+opp[:weapons]+opp[:armor]).find { |c| c[:id] == id }
+        op == 'decline_effect' ? 0 : (target ? 20 + target.fetch(:atk,0) : -5)
+      when 'first', 'keep' then 10
+      when 'mulligan' then view[:hand].none? { |n| Duel::CARDS[n]['cost'] < 3 } ? 20 : 0
+      when 'strike', 'use armor' then 20
+      when 'destroy'
+        weapon = (own[:weapons] + own[:armor]).find { |w| w[:id] == x }
+        -Duel::CARDS[weapon[:name]].fetch('attack', 0) + (weapon[:ready] ? 0 : 0.5)
+      when 'place quest' then 125
+      when 'complete' then view[:hand].size < 3 ? 32 : 5
+      when 'Abbie trigger'
+        up = own[:field].find { |c| c[:id] == x }
+        down = enemy.find { |c| c[:id] == y }
+        (up ? 20 + (up[:ready] && up[:born] < view[:turn] ? 5 : 0) : 0) +
+          (down ? 20 + [down[:atk], 5].min : 0)
+      when 'Warrax flip' then view[:phase] == :attack && view[:active] != seat ? 29 : -2
+      when 'Ta’zo flip'
+        target = enemy.find { |c| c[:id] == x }
+        target && target[:hp] - target[:damage] <= 3 ? 45 : -2
+      when 'Blaine flip'
+        view[:players][1-seat][:armor].any? { |e| e[:id] == x } ? 38 : -10
+      when 'battle cry' then own[:field].size >= 3 ? 34 : -1
+      when 'strength' then own[:field].first[:ready] ? 24 : -1
+      when 'throw weapon'
+        target = enemy.find { |c| c[:id] == y }
+        target && target[:hp]-target[:damage] <= 4 ? 38 : -2
+      when 'resource'
+        # Build a curve and keep at least one affordable ally when possible.
+        cost = Duel::CARDS[x]['cost']
+        own[:resources] < 7 ? 100 + cost + view[:hand].count(x) - (Duel::CARDS[x]['enters'] ? 6 : 0) : -1
+      when 'discard' then Duel::CARDS[x]['cost'] + view[:hand].count(x)
+      when 'play'
+        card = Duel::CARDS[x]
+        if card['type'] == 'armor'
+          own[:armor].empty? ? 31 : -1
+        elsif card['effect'] == 'destroy equipment'
+          opposing = view[:players][1-seat]
+          (opposing[:weapons] + opposing[:armor]).any? { |e| e[:id] == y } ? 39 : -1
+        elsif card['effect'] == 'interrupt'
+          view[:links].any? { |l| l[:id] == y && l[:owner] != seat } ? 42 : -3
+        elsif card['tick'] || card['effect'] == 'freeze'
+          target = enemy.find { |c| c[:id] == y }
+          target ? 28 : -3
+        elsif card['effect'] == 'area damage'
+          22 + enemy.count { |c| c[:hp] - c[:damage] <= 3 } * 8
+        elsif card['effect']
+          target = enemy.find { |c| c[:id] == y }
+          next -4 unless target
+          case card['effect']
+          when 'destroy ally', 'return ally' then 26 + target[:atk]
+          when 'exhaust ally' then target[:ready] && target[:keys].include?('Protector') ? 17 : -2
+          else view[:combat]&.include?(y) && target[:atk].positive? ? 18 : -2
+          end
+        elsif card['type'] == 'weapon'
+          own[:weapons].empty? ? 34 : -1
+        elsif card['type'] == 'ally'
+          25 + card['cost']
+        else
+          target = enemy.find { |c| c[:id] == y }
+          next -10 unless target
+          lethal = target[:hp] - target[:damage] <= card['damage']
+          if target == enemy.first
+            lethal ? 200 : 8
+          else
+            lethal ? 40 + target[:atk] : -2
+          end
+        end
+      when 'attack'
+        attacker = own[:field].find { |c| c[:id] == x }
+        target = enemy.find { |c| c[:id] == y }
+        armed = attacker == own[:field].first && own[:weapons].any? do |w|
+          w[:ready] && own[:available] >= Duel::CARDS[w[:name]]['strike']
+        end
+        next -1 if attacker[:atk].zero? && !armed
+        if target == enemy.first
+          15 + attacker[:atk] * 0.1
+        elsif attacker[:atk] >= target[:hp] - target[:damage] &&
+              (attacker[:keys].include?('Long-Range') || target[:atk] < attacker[:hp] - attacker[:damage])
+          20 + target[:atk]
+        else
+          -1
+        end
+      when 'protect'
+        attacker = enemy.find { |c| c[:id] == view[:combat].first }
+        defender = own[:field].find { |c| c[:id] == view[:combat].last }
+        blocker = own[:field].find { |c| c[:id] == x }
+        if attacker[:atk] < blocker[:hp] - blocker[:damage] || defender[:hp] - defender[:damage] <= attacker[:atk]
+          15 + blocker[:atk]
+        else
+          -1
+        end
+      else 0
+      end
+    end
+  end
+end

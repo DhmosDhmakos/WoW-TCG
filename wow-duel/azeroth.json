@@ -1,0 +1,1446 @@
+[
+  {
+    "number": 1,
+    "name": "Boris Brightbeard"
+  },
+  {
+    "number": 2,
+    "name": "Dizdemona"
+  },
+  {
+    "number": 3,
+    "name": "Elendril"
+  },
+  {
+    "number": 4,
+    "name": "Graccus"
+  },
+  {
+    "number": 5,
+    "name": "Litori Frostburn"
+  },
+  {
+    "number": 6,
+    "name": "Moonshadow"
+  },
+  {
+    "number": 7,
+    "name": "Timmo Shadestep"
+  },
+  {
+    "number": 8,
+    "name": "Warrax"
+  },
+  {
+    "number": 9,
+    "name": "Gorebelly"
+  },
+  {
+    "number": 10,
+    "name": "Grennan Stormspeaker"
+  },
+  {
+    "number": 11,
+    "name": "Kayleitha"
+  },
+  {
+    "number": 12,
+    "name": "Omedus the Punisher"
+  },
+  {
+    "number": 13,
+    "name": "Radak Doombringer"
+  },
+  {
+    "number": 14,
+    "name": "Sen’zir Beastwalker"
+  },
+  {
+    "number": 15,
+    "name": "Ta’zo"
+  },
+  {
+    "number": 16,
+    "name": "Thangal"
+  },
+  {
+    "number": 17,
+    "name": "Bash"
+  },
+  {
+    "number": 18,
+    "name": "Bear Form"
+  },
+  {
+    "number": 19,
+    "name": "Circle of Life"
+  },
+  {
+    "number": 20,
+    "name": "Entangling Roots"
+  },
+  {
+    "number": 21,
+    "name": "Feral Rage"
+  },
+  {
+    "number": 22,
+    "name": "Healing Touch"
+  },
+  {
+    "number": 23,
+    "name": "Innervate"
+  },
+  {
+    "number": 24,
+    "name": "Mark of the Wild"
+  },
+  {
+    "number": 25,
+    "name": "Maul"
+  },
+  {
+    "number": 26,
+    "name": "Natural Defenses"
+  },
+  {
+    "number": 27,
+    "name": "Natural Selection"
+  },
+  {
+    "number": 28,
+    "name": "Nature’s Swiftness"
+  },
+  {
+    "number": 29,
+    "name": "Predatory Strikes"
+  },
+  {
+    "number": 30,
+    "name": "Primal Mending"
+  },
+  {
+    "number": 31,
+    "name": "Starfire"
+  },
+  {
+    "number": 32,
+    "name": "Aimed Shot"
+  },
+  {
+    "number": 33,
+    "name": "Arcane Shot"
+  },
+  {
+    "number": 34,
+    "name": "Aspect of the Hawk"
+  },
+  {
+    "number": 35,
+    "name": "Bestial Wrath"
+  },
+  {
+    "number": 36,
+    "name": "Bloodclaw"
+  },
+  {
+    "number": 37,
+    "name": "Eagle Eye"
+  },
+  {
+    "number": 38,
+    "name": "Fury"
+  },
+  {
+    "number": 39,
+    "name": "Marked for Death"
+  },
+  {
+    "number": 40,
+    "name": "Master of the Hunt"
+  },
+  {
+    "number": 41,
+    "name": "Multi-Shot"
+  },
+  {
+    "number": 42,
+    "name": "Old Bones"
+  },
+  {
+    "number": 43,
+    "name": "Rapid Fire"
+  },
+  {
+    "number": 44,
+    "name": "Ravenous Bite"
+  },
+  {
+    "number": 45,
+    "name": "Rayder"
+  },
+  {
+    "number": 46,
+    "name": "Track Humanoids"
+  },
+  {
+    "number": 47,
+    "name": "Arcane Intellect"
+  },
+  {
+    "number": 48,
+    "name": "Blink"
+  },
+  {
+    "number": 49,
+    "name": "Brain Freeze"
+  },
+  {
+    "number": 50,
+    "name": "Cold Snap"
+  },
+  {
+    "number": 51,
+    "name": "Counterspell"
+  },
+  {
+    "number": 52,
+    "name": "Fire Blast"
+  },
+  {
+    "number": 53,
+    "name": "Fireball"
+  },
+  {
+    "number": 54,
+    "name": "Flamestrike"
+  },
+  {
+    "number": 55,
+    "name": "Frost Nova"
+  },
+  {
+    "number": 56,
+    "name": "Frostbolt"
+  },
+  {
+    "number": 57,
+    "name": "Mana Agate"
+  },
+  {
+    "number": 58,
+    "name": "Polymorph"
+  },
+  {
+    "number": 59,
+    "name": "Pyroblast"
+  },
+  {
+    "number": 60,
+    "name": "Winter’s Grasp"
+  },
+  {
+    "number": 61,
+    "name": "World in Flames"
+  },
+  {
+    "number": 62,
+    "name": "Blessing of Might"
+  },
+  {
+    "number": 63,
+    "name": "Blessing of Protection"
+  },
+  {
+    "number": 64,
+    "name": "Blessing of Wisdom"
+  },
+  {
+    "number": 65,
+    "name": "Cleanse"
+  },
+  {
+    "number": 66,
+    "name": "Devotion Aura"
+  },
+  {
+    "number": 67,
+    "name": "Divine Shield"
+  },
+  {
+    "number": 68,
+    "name": "Hammer of Justice"
+  },
+  {
+    "number": 69,
+    "name": "Holy Light"
+  },
+  {
+    "number": 70,
+    "name": "Holy Shield"
+  },
+  {
+    "number": 71,
+    "name": "Retribution Aura"
+  },
+  {
+    "number": 72,
+    "name": "Sacred Duty"
+  },
+  {
+    "number": 73,
+    "name": "Seal of Light"
+  },
+  {
+    "number": 74,
+    "name": "Seal of Wisdom"
+  },
+  {
+    "number": 75,
+    "name": "Touched by Light"
+  },
+  {
+    "number": 76,
+    "name": "Chastise"
+  },
+  {
+    "number": 77,
+    "name": "Dispel Magic"
+  },
+  {
+    "number": 78,
+    "name": "Flash Heal"
+  },
+  {
+    "number": 79,
+    "name": "Heal"
+  },
+  {
+    "number": 80,
+    "name": "Mind Blast"
+  },
+  {
+    "number": 81,
+    "name": "Mind Control"
+  },
+  {
+    "number": 82,
+    "name": "Mind Spike"
+  },
+  {
+    "number": 83,
+    "name": "Power Word: Fortitude"
+  },
+  {
+    "number": 84,
+    "name": "Prayer of Healing"
+  },
+  {
+    "number": 85,
+    "name": "Psychic Scream"
+  },
+  {
+    "number": 86,
+    "name": "Resurrection"
+  },
+  {
+    "number": 87,
+    "name": "Shadow Word: Pain"
+  },
+  {
+    "number": 88,
+    "name": "Shadowform"
+  },
+  {
+    "number": 89,
+    "name": "Smite"
+  },
+  {
+    "number": 90,
+    "name": "Spiritual Healing"
+  },
+  {
+    "number": 91,
+    "name": "Backstab"
+  },
+  {
+    "number": 92,
+    "name": "Cold Blood"
+  },
+  {
+    "number": 93,
+    "name": "Coup de Grâce"
+  },
+  {
+    "number": 94,
+    "name": "Crippling Poison"
+  },
+  {
+    "number": 95,
+    "name": "Deadly Poison"
+  },
+  {
+    "number": 96,
+    "name": "Dismantle"
+  },
+  {
+    "number": 97,
+    "name": "Eviscerate"
+  },
+  {
+    "number": 98,
+    "name": "Expose Armor"
+  },
+  {
+    "number": 99,
+    "name": "Gouge"
+  },
+  {
+    "number": 100,
+    "name": "Lobotomize"
+  },
+  {
+    "number": 101,
+    "name": "Premeditation"
+  },
+  {
+    "number": 102,
+    "name": "Sinister Strike"
+  },
+  {
+    "number": 103,
+    "name": "Stealth"
+  },
+  {
+    "number": 104,
+    "name": "Veil of Night"
+  },
+  {
+    "number": 105,
+    "name": "Waylay"
+  },
+  {
+    "number": 106,
+    "name": "Chain Lightning"
+  },
+  {
+    "number": 107,
+    "name": "Earthbind Totem"
+  },
+  {
+    "number": 108,
+    "name": "Elemental Focus"
+  },
+  {
+    "number": 109,
+    "name": "Frost Shock"
+  },
+  {
+    "number": 110,
+    "name": "Ghost Wolf"
+  },
+  {
+    "number": 111,
+    "name": "Healing Stream Totem"
+  },
+  {
+    "number": 112,
+    "name": "Healing Wave"
+  },
+  {
+    "number": 113,
+    "name": "Lightning Bolt"
+  },
+  {
+    "number": 114,
+    "name": "Purge"
+  },
+  {
+    "number": 115,
+    "name": "Rockbiter Weapon"
+  },
+  {
+    "number": 116,
+    "name": "Searing Totem"
+  },
+  {
+    "number": 117,
+    "name": "Totemic Call"
+  },
+  {
+    "number": 118,
+    "name": "Windfury Totem"
+  },
+  {
+    "number": 119,
+    "name": "Windfury Weapon"
+  },
+  {
+    "number": 120,
+    "name": "Corruption"
+  },
+  {
+    "number": 121,
+    "name": "Curse of Agony"
+  },
+  {
+    "number": 122,
+    "name": "Dark Pact"
+  },
+  {
+    "number": 123,
+    "name": "Fear"
+  },
+  {
+    "number": 124,
+    "name": "Forbidden Knowledge"
+  },
+  {
+    "number": 125,
+    "name": "Grimdron"
+  },
+  {
+    "number": 126,
+    "name": "Helwen"
+  },
+  {
+    "number": 127,
+    "name": "Infernal"
+  },
+  {
+    "number": 128,
+    "name": "Life Tap"
+  },
+  {
+    "number": 129,
+    "name": "Rain of Fire"
+  },
+  {
+    "number": 130,
+    "name": "Sarmoth"
+  },
+  {
+    "number": 131,
+    "name": "Sever the Cord"
+  },
+  {
+    "number": 132,
+    "name": "Shadow Bolt"
+  },
+  {
+    "number": 133,
+    "name": "Soul Link"
+  },
+  {
+    "number": 134,
+    "name": "Steal Essence"
+  },
+  {
+    "number": 135,
+    "name": "Battle Shout"
+  },
+  {
+    "number": 136,
+    "name": "Berserker Stance"
+  },
+  {
+    "number": 137,
+    "name": "Charge"
+  },
+  {
+    "number": 138,
+    "name": "Cleave"
+  },
+  {
+    "number": 139,
+    "name": "Defensive Stance"
+  },
+  {
+    "number": 140,
+    "name": "Demoralizing Shout"
+  },
+  {
+    "number": 141,
+    "name": "Execute"
+  },
+  {
+    "number": 142,
+    "name": "Heroic Strike"
+  },
+  {
+    "number": 143,
+    "name": "Last Stand"
+  },
+  {
+    "number": 144,
+    "name": "Mocking Blow"
+  },
+  {
+    "number": 145,
+    "name": "Mortal Strike"
+  },
+  {
+    "number": 146,
+    "name": "Rend"
+  },
+  {
+    "number": 147,
+    "name": "Shield Bash"
+  },
+  {
+    "number": 148,
+    "name": "Stalwart Protector"
+  },
+  {
+    "number": 149,
+    "name": "Sunder Armor"
+  },
+  {
+    "number": 150,
+    "name": "Face Smash"
+  },
+  {
+    "number": 151,
+    "name": "From the Shadows"
+  },
+  {
+    "number": 152,
+    "name": "Sneak"
+  },
+  {
+    "number": 153,
+    "name": "Into the Fray"
+  },
+  {
+    "number": 154,
+    "name": "Lust for Battle"
+  },
+  {
+    "number": 155,
+    "name": "Skewer"
+  },
+  {
+    "number": 156,
+    "name": "Burn Away"
+  },
+  {
+    "number": 157,
+    "name": "Call the Spirit"
+  },
+  {
+    "number": 158,
+    "name": "Caught Off-Guard"
+  },
+  {
+    "number": 159,
+    "name": "Exhaustion"
+  },
+  {
+    "number": 160,
+    "name": "Fall Back"
+  },
+  {
+    "number": 161,
+    "name": "Guard Duty"
+  },
+  {
+    "number": 162,
+    "name": "Interest You in a Pint?"
+  },
+  {
+    "number": 163,
+    "name": "Lie in Wait"
+  },
+  {
+    "number": 164,
+    "name": "On Your Feet"
+  },
+  {
+    "number": 165,
+    "name": "Quick Strike"
+  },
+  {
+    "number": 166,
+    "name": "Rally the Troops"
+  },
+  {
+    "number": 167,
+    "name": "Rise to the Challenge"
+  },
+  {
+    "number": 168,
+    "name": "Shattering Blow"
+  },
+  {
+    "number": 169,
+    "name": "Spirit Healer"
+  },
+  {
+    "number": 170,
+    "name": "Sudden Reversal"
+  },
+  {
+    "number": 171,
+    "name": "Vanquish"
+  },
+  {
+    "number": 172,
+    "name": "Withdraw"
+  },
+  {
+    "number": 173,
+    "name": "Acolyte Demia"
+  },
+  {
+    "number": 174,
+    "name": "Adept Breton"
+  },
+  {
+    "number": 175,
+    "name": "Anika Berlyn"
+  },
+  {
+    "number": 176,
+    "name": "Apprentice Teep"
+  },
+  {
+    "number": 177,
+    "name": "Augustus Corpsemonger"
+  },
+  {
+    "number": 178,
+    "name": "Bizzik Sparkcog"
+  },
+  {
+    "number": 179,
+    "name": "Braxiss the Sleeper"
+  },
+  {
+    "number": 180,
+    "name": "Crazy Igvand"
+  },
+  {
+    "number": 181,
+    "name": "Donna Calister"
+  },
+  {
+    "number": 182,
+    "name": "Dorric the Martyr"
+  },
+  {
+    "number": 183,
+    "name": "Freya Lightsworn"
+  },
+  {
+    "number": 184,
+    "name": "Galahandra, Keeper of the Silent Grove"
+  },
+  {
+    "number": 185,
+    "name": "Galway Steamwhistle"
+  },
+  {
+    "number": 186,
+    "name": "Grint Sundershot"
+  },
+  {
+    "number": 187,
+    "name": "Hannah the Unstoppable"
+  },
+  {
+    "number": 188,
+    "name": "Ironforge Guards"
+  },
+  {
+    "number": 189,
+    "name": "Kailis Truearc"
+  },
+  {
+    "number": 190,
+    "name": "Kena Shadowbrand"
+  },
+  {
+    "number": 191,
+    "name": "King Magni Bronzebeard"
+  },
+  {
+    "number": 192,
+    "name": "Kor Cindervein"
+  },
+  {
+    "number": 193,
+    "name": "Kryton Barleybeard"
+  },
+  {
+    "number": 194,
+    "name": "Lady Courtney Noel"
+  },
+  {
+    "number": 195,
+    "name": "Lady Jaina Proudmoore"
+  },
+  {
+    "number": 196,
+    "name": "Lafiel"
+  },
+  {
+    "number": 197,
+    "name": "Latro Abiectus"
+  },
+  {
+    "number": 198,
+    "name": "Leeroy Jenkins"
+  },
+  {
+    "number": 199,
+    "name": "Lhurg Venomblade"
+  },
+  {
+    "number": 200,
+    "name": "Liba Wobblebonk"
+  },
+  {
+    "number": 201,
+    "name": "Lord Grayson Shadowbreaker"
+  },
+  {
+    "number": 202,
+    "name": "Lorekeeper Darian"
+  },
+  {
+    "number": 203,
+    "name": "Lt. Commander Dudefella"
+  },
+  {
+    "number": 204,
+    "name": "Maxum Ironbrew"
+  },
+  {
+    "number": 205,
+    "name": "Medoc Spiritwarden"
+  },
+  {
+    "number": 206,
+    "name": "Melgwy Pingzot"
+  },
+  {
+    "number": 207,
+    "name": "Mezzik Darkspark"
+  },
+  {
+    "number": 208,
+    "name": "Milo the Unmerciful"
+  },
+  {
+    "number": 209,
+    "name": "Moira Darkheart"
+  },
+  {
+    "number": 210,
+    "name": "Nerra Lifeboon"
+  },
+  {
+    "number": 211,
+    "name": "Nightbloom"
+  },
+  {
+    "number": 212,
+    "name": "Parvink"
+  },
+  {
+    "number": 213,
+    "name": "Randipan"
+  },
+  {
+    "number": 214,
+    "name": "Ryn Dreamstrider"
+  },
+  {
+    "number": 215,
+    "name": "Sentry Gwynn"
+  },
+  {
+    "number": 216,
+    "name": "Seva Shadowdancer"
+  },
+  {
+    "number": 217,
+    "name": "Sha’lin Nightwind"
+  },
+  {
+    "number": 218,
+    "name": "Stylean Silversteel"
+  },
+  {
+    "number": 219,
+    "name": "Tracker Gallen"
+  },
+  {
+    "number": 220,
+    "name": "Treesong"
+  },
+  {
+    "number": 221,
+    "name": "Tristan Rapidstrike"
+  },
+  {
+    "number": 222,
+    "name": "Warden Tonarin"
+  },
+  {
+    "number": 223,
+    "name": "Wilba"
+  },
+  {
+    "number": 224,
+    "name": "Wyneth Harridan"
+  },
+  {
+    "number": 225,
+    "name": "Arnold Flem"
+  },
+  {
+    "number": 226,
+    "name": "Bala Silentblade"
+  },
+  {
+    "number": 227,
+    "name": "Barak the Shamed"
+  },
+  {
+    "number": 228,
+    "name": "Benethor Draigo"
+  },
+  {
+    "number": 229,
+    "name": "Besh’iah"
+  },
+  {
+    "number": 230,
+    "name": "Blood Guard Mal’wani"
+  },
+  {
+    "number": 231,
+    "name": "Brigg"
+  },
+  {
+    "number": 232,
+    "name": "Confessor Mildred"
+  },
+  {
+    "number": 233,
+    "name": "Dark Cleric Jocasta"
+  },
+  {
+    "number": 234,
+    "name": "Deacon Johanna"
+  },
+  {
+    "number": 235,
+    "name": "Elder Moorf"
+  },
+  {
+    "number": 236,
+    "name": "Fa’tafi"
+  },
+  {
+    "number": 237,
+    "name": "Fianna Spellbinder"
+  },
+  {
+    "number": 238,
+    "name": "Gartok Skullsplitter"
+  },
+  {
+    "number": 239,
+    "name": "Gellrin of the Gallows"
+  },
+  {
+    "number": 240,
+    "name": "Guardian Steelhorn"
+  },
+  {
+    "number": 241,
+    "name": "Halnar Stands-Alone"
+  },
+  {
+    "number": 242,
+    "name": "Hierophant Caydiem"
+  },
+  {
+    "number": 243,
+    "name": "Hur Shieldsmasher"
+  },
+  {
+    "number": 244,
+    "name": "Jin’lak Nightfang"
+  },
+  {
+    "number": 245,
+    "name": "Kaal Soulreaper"
+  },
+  {
+    "number": 246,
+    "name": "Kagra of the Crossroads"
+  },
+  {
+    "number": 247,
+    "name": "Karkas Deathhowl"
+  },
+  {
+    "number": 248,
+    "name": "Ka’tali Stonetusk"
+  },
+  {
+    "number": 249,
+    "name": "Kulan Earthguard"
+  },
+  {
+    "number": 250,
+    "name": "Masten Everspirit"
+  },
+  {
+    "number": 251,
+    "name": "Mias the Putrid"
+  },
+  {
+    "number": 252,
+    "name": "Moko Hunts-at-Dawn"
+  },
+  {
+    "number": 253,
+    "name": "Ophelia Barrows"
+  },
+  {
+    "number": 254,
+    "name": "Orgrimmar Grunts"
+  },
+  {
+    "number": 255,
+    "name": "Panax the Unstable"
+  },
+  {
+    "number": 256,
+    "name": "Pugg"
+  },
+  {
+    "number": 257,
+    "name": "Rak Skyfury"
+  },
+  {
+    "number": 258,
+    "name": "Samuel Grey"
+  },
+  {
+    "number": 259,
+    "name": "Skorn, Mistress of Shadow"
+  },
+  {
+    "number": 260,
+    "name": "Taz’dingo"
+  },
+  {
+    "number": 261,
+    "name": "Tewa Wildmane"
+  },
+  {
+    "number": 262,
+    "name": "Vaerik Proudhoof"
+  },
+  {
+    "number": 263,
+    "name": "Valthak Spiritdrinker"
+  },
+  {
+    "number": 264,
+    "name": "Vesh’ral"
+  },
+  {
+    "number": 265,
+    "name": "Vexra Darkfall"
+  },
+  {
+    "number": 266,
+    "name": "Voss Treebender"
+  },
+  {
+    "number": 267,
+    "name": "Warchief Thrall"
+  },
+  {
+    "number": 268,
+    "name": "Warlord Goretooth"
+  },
+  {
+    "number": 269,
+    "name": "Watcher Mal’wi"
+  },
+  {
+    "number": 270,
+    "name": "Wazzuli Wildmender"
+  },
+  {
+    "number": 271,
+    "name": "Windseer Tarus"
+  },
+  {
+    "number": 272,
+    "name": "Wormwood"
+  },
+  {
+    "number": 273,
+    "name": "Ya’mon"
+  },
+  {
+    "number": 274,
+    "name": "Zorm Stonefury"
+  },
+  {
+    "number": 275,
+    "name": "Zygore Bladebreaker"
+  },
+  {
+    "number": 276,
+    "name": "Zy’lah Manslayer"
+  },
+  {
+    "number": 277,
+    "name": "Chromie"
+  },
+  {
+    "number": 278,
+    "name": "Landro Longshot"
+  },
+  {
+    "number": 279,
+    "name": "Saltwater Snapjaw"
+  },
+  {
+    "number": 280,
+    "name": "Thunderhead Hippogryph"
+  },
+  {
+    "number": 281,
+    "name": "Bad Mojo Mask"
+  },
+  {
+    "number": 282,
+    "name": "Chromatic Cloak"
+  },
+  {
+    "number": 283,
+    "name": "Deathdealer Breastplate"
+  },
+  {
+    "number": 284,
+    "name": "Devilsaur Leggings"
+  },
+  {
+    "number": 285,
+    "name": "Draconian Deflector"
+  },
+  {
+    "number": 286,
+    "name": "Edgemaster’s Handguards"
+  },
+  {
+    "number": 287,
+    "name": "Eye of Flame"
+  },
+  {
+    "number": 288,
+    "name": "Eye of Rend"
+  },
+  {
+    "number": 289,
+    "name": "Girdle of Uther"
+  },
+  {
+    "number": 290,
+    "name": "Golem Skull Helm"
+  },
+  {
+    "number": 291,
+    "name": "Green Whelp Armor"
+  },
+  {
+    "number": 292,
+    "name": "Helm of Fire"
+  },
+  {
+    "number": 293,
+    "name": "Herod’s Shoulder"
+  },
+  {
+    "number": 294,
+    "name": "Hide of the Wild"
+  },
+  {
+    "number": 295,
+    "name": "Horns of Eranikus"
+  },
+  {
+    "number": 296,
+    "name": "Invulnerable Mail"
+  },
+  {
+    "number": 297,
+    "name": "Lionheart Helm"
+  },
+  {
+    "number": 298,
+    "name": "Mooncloth Robe"
+  },
+  {
+    "number": 299,
+    "name": "Skullflame Shield"
+  },
+  {
+    "number": 300,
+    "name": "Stronghold Gauntlets"
+  },
+  {
+    "number": 301,
+    "name": "Truesilver Breastplate"
+  },
+  {
+    "number": 302,
+    "name": "Wall of the Dead"
+  },
+  {
+    "number": 303,
+    "name": "Whitemane’s Chapeau"
+  },
+  {
+    "number": 304,
+    "name": "Barov Peasant Caller"
+  },
+  {
+    "number": 305,
+    "name": "Hearthstone"
+  },
+  {
+    "number": 306,
+    "name": "Lei of Lilies"
+  },
+  {
+    "number": 307,
+    "name": "Masons Fraternity Ring"
+  },
+  {
+    "number": 308,
+    "name": "Myrmidon’s Signet"
+  },
+  {
+    "number": 309,
+    "name": "Noggenfogger Elixir"
+  },
+  {
+    "number": 310,
+    "name": "Piccolo of the Flaming Fire"
+  },
+  {
+    "number": 311,
+    "name": "Ancient Bone Bow"
+  },
+  {
+    "number": 312,
+    "name": "Annihilator"
+  },
+  {
+    "number": 313,
+    "name": "Arcanite Reaper"
+  },
+  {
+    "number": 314,
+    "name": "Argent Crusader"
+  },
+  {
+    "number": 315,
+    "name": "Barman Shanker"
+  },
+  {
+    "number": 316,
+    "name": "Brain Hacker"
+  },
+  {
+    "number": 317,
+    "name": "The Cruel Hand of Timmy"
+  },
+  {
+    "number": 318,
+    "name": "Destiny"
+  },
+  {
+    "number": 319,
+    "name": "Dwarven Hand Cannon"
+  },
+  {
+    "number": 320,
+    "name": "Fang of the Crystal Spider"
+  },
+  {
+    "number": 321,
+    "name": "Flame Wrath"
+  },
+  {
+    "number": 322,
+    "name": "Gift of the Elven Magi"
+  },
+  {
+    "number": 323,
+    "name": "The Hammer of Grace"
+  },
+  {
+    "number": 324,
+    "name": "Hand of Edward the Odd"
+  },
+  {
+    "number": 325,
+    "name": "Headmaster’s Charge"
+  },
+  {
+    "number": 326,
+    "name": "Heartseeker"
+  },
+  {
+    "number": 327,
+    "name": "Hypnotic Blade"
+  },
+  {
+    "number": 328,
+    "name": "Iceblade Hacker"
+  },
+  {
+    "number": 329,
+    "name": "Illusionary Rod"
+  },
+  {
+    "number": 330,
+    "name": "Inventor’s Focal Sword"
+  },
+  {
+    "number": 331,
+    "name": "Krol Blade"
+  },
+  {
+    "number": 332,
+    "name": "Rod of the Ogre Magi"
+  },
+  {
+    "number": 333,
+    "name": "Scarlet Kris"
+  },
+  {
+    "number": 334,
+    "name": "The Shatterer"
+  },
+  {
+    "number": 335,
+    "name": "Teebu’s Blazing Longsword"
+  },
+  {
+    "number": 336,
+    "name": "Thrash Blade"
+  },
+  {
+    "number": 337,
+    "name": "Truesilver Champion"
+  },
+  {
+    "number": 338,
+    "name": "Twig of the World Tree"
+  },
+  {
+    "number": 339,
+    "name": "Wraith Scythe"
+  },
+  {
+    "number": 340,
+    "name": "The Defias Brotherhood"
+  },
+  {
+    "number": 341,
+    "name": "Dragonkin Menace"
+  },
+  {
+    "number": 342,
+    "name": "The Missing Diplomat"
+  },
+  {
+    "number": 343,
+    "name": "Counterattack!"
+  },
+  {
+    "number": 344,
+    "name": "For the Horde!"
+  },
+  {
+    "number": 345,
+    "name": "Torek’s Assault"
+  },
+  {
+    "number": 346,
+    "name": "Are We There, Yeti?"
+  },
+  {
+    "number": 347,
+    "name": "Battle of Darrowshire"
+  },
+  {
+    "number": 348,
+    "name": "Big Game Hunter"
+  },
+  {
+    "number": 349,
+    "name": "Blueleaf Tubers"
+  },
+  {
+    "number": 350,
+    "name": "Chasing A-Me 01"
+  },
+  {
+    "number": 351,
+    "name": "A Donation of Wool"
+  },
+  {
+    "number": 352,
+    "name": "In Dreams"
+  },
+  {
+    "number": 353,
+    "name": "Into the Maw of Madness"
+  },
+  {
+    "number": 354,
+    "name": "It’s a Secret to Everybody"
+  },
+  {
+    "number": 355,
+    "name": "Kibler’s Exotic Pets"
+  },
+  {
+    "number": 356,
+    "name": "The Love Potion"
+  },
+  {
+    "number": 357,
+    "name": "The Princess Trapped"
+  },
+  {
+    "number": 358,
+    "name": "Sunken Treasure"
+  },
+  {
+    "number": 359,
+    "name": "Tooga’s Quest"
+  },
+  {
+    "number": 360,
+    "name": "Your Fortune Awaits You"
+  },
+  {
+    "number": 361,
+    "name": "Zapped Giants"
+  }
+]

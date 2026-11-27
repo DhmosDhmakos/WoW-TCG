@@ -1,0 +1,60 @@
+require 'json'
+require 'csv'
+require 'tempfile'
+require 'fileutils'
+require_relative 'duel'
+
+module Azeroth
+  ROOT = File.join(__dir__, 'scans', 'azeroth')
+  CARDS = JSON.parse(File.read(File.join(__dir__, 'azeroth.json')))
+  STARTERS = %w[warrax tazo].flat_map do |deck|
+    hero, main = Duel.load_deck(File.join(__dir__, "#{deck}.json"))
+    [hero, *main.uniq]
+  end.freeze
+
+  def self.rows
+    CARDS.map do |card|
+      id = format('%03d',card.fetch('number'))
+      name = card.fetch('name')
+      {number: id, name: name, playable: Duel::HEROES.include?(name) || Duel::CARDS.key?(name),
+       test: STARTERS.include?(name) ? 'starter integration' : 'no set-specific test',
+       image: File.file?(File.join(ROOT,"#{id}.jpg")) ? "/scans/azeroth/#{id}.jpg" : nil}
+    end
+  end
+
+  def self.import(folder, destination = ROOT)
+    raise ArgumentError, 'Supply a directory of numbered JPEG scans' unless File.directory?(folder)
+    files = Dir.children(folder).filter_map do |name|
+      match = /\A(?:azeroth[-_ ])?(\d{1,3})\.jpe?g\z/i.match(name)
+      next unless match
+      number = Integer(match[1],10)
+      raise ArgumentError, "Invalid collector number: #{name}" unless (1..361).cover?(number)
+      path = File.join(folder,name)
+      bytes = File.binread(path)
+      raise ArgumentError, "Expected JPEG: #{name}" unless bytes.start_with?("\xff\xd8\xff".b) && bytes.end_with?("\xff\xd9".b)
+      [number,bytes]
+    end
+    raise ArgumentError, 'No numbered JPEGs found' if files.empty?
+    raise ArgumentError, 'Duplicate collector number' unless files.map(&:first).uniq.size == files.size
+    FileUtils.mkdir_p(destination)
+    files.each do |number,bytes|
+      Tempfile.create(['scan','.jpg'],destination) do |file|
+        file.binmode
+        file.write(bytes)
+        file.close
+        File.rename(file.path,File.join(destination,format('%03d.jpg',number)))
+      end
+    end
+    files.size
+  end
+end
+
+if $PROGRAM_NAME == __FILE__
+  case ARGV.shift
+  when 'import' then puts "Imported #{Azeroth.import(ARGV.fetch(0))} scans."
+  when 'checklist'
+    puts CSV.generate_line(%w[number name playable test image])
+    Azeroth.rows.each { |row| puts CSV.generate_line(row.values) }
+  else abort 'Use ruby azeroth.rb import FOLDER or ruby azeroth.rb checklist'
+  end
+end
