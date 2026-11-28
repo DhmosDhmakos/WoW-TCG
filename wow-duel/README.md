@@ -76,6 +76,14 @@ ruby play.rb host my-deck.json friends-deck.json
 
 The host selects both deck files before hosting. Both decks can be different or identical. The game rejects unknown cards, invalid copy counts and undersized decks.
 
+## Browser deck editor
+
+Open **Deck Editor** in the lobby. Choose a hero and build a deck, or open a starter as a template. The card navigator can filter by name or collector number, type, cost, faction, set, and hero compatibility. Use the plus and minus controls to change quantities. Select a card image for a larger preview. The decklist supports picture and text views.
+
+The editor checks the same Constructed rules used when the server loads a deck. The hero starts separately from the 60-card minimum. A card normally has a four-copy limit. Unlimited cards use their printed exception. The editor also checks faction, class and talent restrictions.
+
+An unfinished draft stays in the browser. **Save deck** adds a legal deck to the host’s collection. Either seat can build a deck, and the host can select either saved deck under **Play**. Other seats see the saved deck’s name and hero. The host stores saved decks in `~/.wow-tcg/decks`. Set `DUEL_DECK_DIR` to choose a different folder.
+
 ## Rules coverage
 
 Implemented for the included pool, against Comprehensive Rules v7.4 and the supplied Official Card Reference:

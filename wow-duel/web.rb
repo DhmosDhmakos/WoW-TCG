@@ -2,10 +2,12 @@ $LOAD_PATH.unshift(File.join(__dir__, 'vendor', 'webrick', 'lib'))
 require 'webrick'
 require_relative 'play'
 require_relative 'azeroth'
+require_relative 'deck_collection'
 
 class BrowserRoom
   DECKS = %w[warrax tazo grennan graccus elendril tinkers vanguard sentinels].freeze
-  def initialize
+  def initialize(deck_folder: ENV.fetch('DUEL_DECK_DIR') { File.join(Dir.home,'.wow-tcg','decks') })
+    @collection=DeckCollection.new(DECKS,deck_folder)
     @mutex = Mutex.new
     @number = 0
   end
@@ -13,16 +15,24 @@ class BrowserRoom
   def handle(seat, input)
     @mutex.synchronize do
       case input.fetch('action')
+      when 'editor'
+        return @collection.editor_data
+      when 'validate deck'
+        return {errors:Duel.deck_errors(input['hero'],input['cards'])}
+      when 'save deck'
+        return @collection.save(seat,input)
       when 'start'
         raise ArgumentError, 'Only the host can start the next match' unless seat.zero?
         raise ArgumentError, 'A match is in progress' if @table && !@finished
         names = input.fetch('decks')
-        raise ArgumentError, 'Choose two starter decks' unless names.is_a?(Array) && names.size == 2 && (names - DECKS).empty?
+        raise ArgumentError, 'Choose two decks' unless names.is_a?(Array) && names.size==2
+        paths=names.map { |id| @collection.path(id) }
         mode = input.fetch('mode')
         raise ArgumentError, 'Choose an opponent' unless %w[bot friend].include?(mode)
         carry=@table&.carry_equipment if @finished && @mode==mode
-        @table = Table.new(names.map { |n| File.join(__dir__, "#{n}.json") }, bot: mode == 'bot', auto_pass: false)
+        @table = Table.new(paths, bot: mode == 'bot', auto_pass: false)
         @table.restore_equipment(carry) if carry
+        @deck_labels=paths.map { |p| JSON.parse(File.read(p))['name'] }
         @mode, @names, @finished = mode, names, false
         @number += 1
       when 'leave'
@@ -35,11 +45,11 @@ class BrowserRoom
       when 'view'
       else raise ArgumentError, 'Unknown action'
       end
-      return {lobby: true, seat: seat} unless @table && (seat == 0 || @mode == 'friend')
+      return {lobby: true, seat: seat, saved_decks:@collection.saved(seat)} unless @table && (seat == 0 || @mode == 'friend')
       moving = input['action'] == 'move'
       view = @table.request(seat, moving ? input.fetch('move') : nil, input['revision'])
       @finished = !!view[:result]
-      view.merge(match: @number, decks: @names, mode: @mode)
+      view.merge(deck_labels:@deck_labels,saved_decks:(@collection.saved(seat) if @finished),match: @number, decks: @names, mode: @mode)
     end
   end
 end
@@ -51,6 +61,7 @@ if $PROGRAM_NAME == __FILE__
   server = WEBrick::HTTPServer.new(BindAddress: '127.0.0.1', Port: port, AccessLog: [],
                                    Logger: WEBrick::Log.new($stderr, WEBrick::Log::WARN))
   assets = {'/' => ['ui/index.html','text/html'], '/table.css' => ['ui/table.css','text/css'],
+            '/editor.css'=>['ui/editor.css','text/css'], '/editor.js'=>['ui/editor.js','text/javascript'],
             '/table.js' => ['ui/table.js','text/javascript'], '/cards.json' => ['cards.json','application/json']}
   server.mount_proc('/') do |req,res|
     res['Cache-Control'] = 'no-store'
@@ -66,9 +77,9 @@ if $PROGRAM_NAME == __FILE__
       else
         begin
           raw = req.body.to_s
-          raise ArgumentError, 'Request too large' if raw.bytesize > 8192
+          raise ArgumentError, 'Request too large' if raw.bytesize > 65536
           res.body = JSON.generate(room.handle(seat, JSON.parse(raw)))
-        rescue ArgumentError, KeyError, TypeError, NoMethodError, JSON::ParserError => e
+        rescue IOError, ArgumentError, KeyError, TypeError, NoMethodError, JSON::ParserError => e
           res.status = 409
           res.body = JSON.generate(error: e.message)
         end

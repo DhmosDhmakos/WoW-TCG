@@ -1,4 +1,5 @@
 require 'json'
+require_relative 'deck_rules'
 
 require_relative 'set_powers'
 require_relative 'azeroth_combat_powers'
@@ -11,6 +12,7 @@ require_relative 'talents_and_totems'
 require_relative 'control_and_replacements'
 
 class Duel
+  extend DeckRules
   include AzerothCombatPowers
   include SetPowers
   include DamageEvents
@@ -64,21 +66,9 @@ class Duel
       raise ArgumentError, 'Unsupported hero' unless HEROES.include?(hero)
       raise ArgumentError, 'Expected card counts' unless counts.is_a?(Hash)
     end
-    cards = counts.flat_map do |name, count|
-      raise ArgumentError, "Unsupported card: #{name}" unless CARDS.key?(name) && !CARDS[name]['token']
-      raise ArgumentError, "Use 1–4 copies of #{name}" unless count.is_a?(Integer) && count.positive? && (count <= 4 || CARDS[name]['unlimited'])
-      card = CARDS.fetch(name)
-      if card['talent_heroes'] && !card['talent_heroes'].include?(hero)
-        raise ArgumentError, "#{name} requires a matching talent specialization"
-      end
-      faction, role = HERO_DATA.fetch(hero)
-      raise ArgumentError, "#{name} requires another faction" if card['faction'] && card['faction'] != faction
-      raise ArgumentError, "#{name} requires another class" if card['classes'] && !card['classes'].include?(role)
-      raise ArgumentError, "#{name} requires #{card['required_hero']}" if card['required_hero'] && hero!=card['required_hero']
-      raise ArgumentError, 'Pyroblast requires a Fire hero' if name == 'Pyroblast' && hero != 'Ta’zo'
-      [name] * count
-    end
-    raise ArgumentError, 'Constructed decks need at least 60 cards' if cards.size < 60
+    errors=deck_errors(hero,counts)
+    raise ArgumentError, errors.join(". ") unless errors.empty?
+    cards=counts.flat_map { |name,n| [name]*n }
     [hero, cards]
   end
 

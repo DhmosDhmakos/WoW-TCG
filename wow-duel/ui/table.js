@@ -28,6 +28,7 @@ async function api(body) {
 }
 function update(data) {
   const sig = JSON.stringify([data.lobby,data.match,data.revision,data.seat]);
+  if(data.saved_decks)syncDeckChoices(data.saved_decks);
   if (sig === stamp) return;
   const old=state, rects=new Map([...app.querySelectorAll("[data-token]")].map(b=>[b.dataset.token,b.getBoundingClientRect()]));
   document.querySelectorAll("dialog.move-choice").forEach(d=>d.close());
@@ -48,13 +49,13 @@ function picker(label, values, initial) {
   for (const [k,v] of Object.entries(values)) { const o=el("option",v); o.value=k; select.append(o); }
   select.setAttribute("aria-label",label); select.value=initial; wrap.append(select); return [wrap,select];
 }
-function setup() {
+function playSetup() {
   const box = el("section",undefined,"setup");
   box.append(el("small","PRIVATE PLAYTEST"),el("h2",state.seat===0?"Set the table":"Waiting for the host"));
   if (state.seat===1) { box.append(el("p","Your board will open when the host starts a two-player match.")); return box; }
   const [modeWrap,mode]=picker("Opponent",{bot:"Practice bot",friend:"Friend with a seat link"},"bot");
-  const [ownWrap,own]=picker("Your deck",decks,"warrax");
-  const [oppWrap,opp]=picker("Opponent’s deck",decks,"tazo");
+  const [ownWrap,own]=picker("Your deck",deckOptions(),preferredDeck || "warrax");
+  const [oppWrap,opp]=picker("Opponent’s deck",deckOptions(),"tazo");
   box.append(modeWrap,ownWrap,oppWrap,button("Start duel",()=>send({action:"start",mode:mode.value,decks:[own.value,opp.value]}),"primary"));
   return box;
 }
@@ -345,7 +346,7 @@ function bindCards(){
 
 function actions() {
   const box=el("section",undefined,"panel turn-controls");
-  if(state.result){box.append(el("h3",state.result)); if(!state.seat) box.append(button("Set up next duel",()=>{app.replaceChildren(setup());}));return box;}
+  if(state.result){box.append(el("h3",state.result)); if(!state.seat) box.append(button("Set up next duel",()=>{document.body.classList.remove("in-duel");app.replaceChildren(setup());}));return box;}
   box.append(el("small",state.actor===state.seat?"YOUR DECISION":"PRIORITY"),el("h3",state.actor===state.seat?title(state.phase):"Opponent is deciding"));
   if(state.entry_name) box.append(el("p",state.entry_name+(state.entry_target?" → "+label(state.entry_target):" · Choose a target"),"notice"));
   if(state.combat) box.append(el("p",state.combat.map(label).join(" → "),"notice"));
@@ -422,7 +423,7 @@ function render(){
   if(state.lobby){document.querySelector(".leave-dialog")?.close();statusLine.textContent="Private table";app.append(setup());return;}
   statusLine.textContent=state.mode==="bot"?"Practice · Bot opponent":"Private · Two players";
   const head=el("div",undefined,"bar tablehead");
-  head.append(el("h2",turnTitle()+" · "+title(state.phase)),el("span",decks[state.decks[state.seat]]+" · Seat "+(state.seat+1),"meta"));const toggle=button("Auto-pass "+(auto?"on":"off"),()=>{auto=!auto;sessionStorage.setItem("autoPass",auto?"on":"off");render();schedulePass();});
+  head.append(el("h2",turnTitle()+" · "+title(state.phase)),el("span",(state.deck_labels?.[state.seat] || decks[state.decks[state.seat]])+" · Seat "+(state.seat+1),"meta"));const toggle=button("Auto-pass "+(auto?"on":"off"),()=>{auto=!auto;sessionStorage.setItem("autoPass",auto?"on":"off");render();schedulePass();});
   toggle.setAttribute("aria-pressed",String(auto));toggle.title="Pass only when passing is your sole legal move";
   head.append(el("strong",state.result?"Match complete":state.actor===state.seat?"You have priority":"Opponent has priority"),toggle);app.append(head);
   const layout=el("div",undefined,"layout"), board=el("div",undefined,"board");
