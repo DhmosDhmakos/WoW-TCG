@@ -1,10 +1,10 @@
 module OngoingTriggers
   def card_decision(seat,prompt,options,optional:false,&apply)
     return if options.empty?
-    resume = @phase
+    resume,priority = @phase,@actor
     @phase,@actor = :card_choice,seat
     @card_choice = {
-      resume:resume, prompt:prompt, options:optional ? options+['Decline'] : options,
+      resume:resume, priority:priority, prompt:prompt, options:optional ? options+['Decline'] : options,
       apply: ->(value) { apply.call(value) unless optional && value=='Decline' }
     }
   end
@@ -85,6 +85,9 @@ module OngoingTriggers
       end
     end
     @attachments.each do |a|
+      if step==:ready && a[:owner]==seat && a[:name]=='Crippling Poison'
+        events << {id:a[:id],link:['battle trigger',seat,a[:name],a[:host]]}
+      end
       next unless seat==@active && a[:owner]==seat
       case a[:name]
       when 'Curse of Agony','Track Humanoids' then next unless step==:ready

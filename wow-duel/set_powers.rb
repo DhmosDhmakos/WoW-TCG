@@ -73,8 +73,7 @@ module SetPowers
     when 'Timmo Shadestep'
       owner = @players.find { |pl| pl[:allies].include?(target) }
       if owner && !target[:ready]
-        owner[:allies].delete(target)
-        owner[:grave] << target[:name]
+        destroy_ally(target)
       end
     end
   end
@@ -99,8 +98,7 @@ module SetPowers
     ally[:damage] += 1 if ['wound','own turn wound','self wound'].include?(power['method'])
     ally[:used] = @turn if power['method'] == 'once'
     if power['method'] == 'sacrifice'
-      mine[:allies].delete(ally)
-      mine[:grave] << ally[:name]
+      destroy_ally(ally)
     end
   end
 
@@ -149,8 +147,7 @@ module SetPowers
       target[:turn_bonus] = target.fetch(:turn_bonus,0) + 2
     when 'destroy'
       owner = @players.find { |p| p[:allies].include?(target) }
-      owner[:allies].delete(target)
-      owner[:grave] << target[:name]
+      destroy_ally(target)
     when 'exhaust armor'
       @players.flat_map { |p| p[:armor] }.find { |e| e[:id] == id }[:ready] = false
     when 'draw' then resolve(['draw trigger',seat,name,nil])
@@ -210,7 +207,7 @@ module SetPowers
       end
     end
     %w[Elusive Protector].zip(['Sentry Gwynn','Treesong']).each do |keyword,name|
-      present = keyword == 'Protector' && @attachments.any? { |a| a[:owner]==@players.index(p) && ['Stalwart Protector','Sacred Duty','Rockbiter Weapon'].include?(a[:name]) }
+      present = keyword == 'Protector' && @attachments.any? { |a| a[:owner]==@players.index(p) && ['Stalwart Protector','Sacred Duty','Rockbiter Weapon','Defensive Stance'].include?(a[:name]) }
       present ||= keyword=='Protector' && !forms(seat).empty?
       present ||= keyword=='Protector' && p[:armor].any? { |a| a[:name]=='Draconian Deflector' }
       present ||= keyword=='Protector' && ['Boris Brightbeard','Warrax'].include?(p[:hero][:name]) && army.any? { |a| a[:name]=='King Magni Bronzebeard' }
@@ -312,6 +309,7 @@ module SetPowers
     when 'character' then characters.map { |c| c[:id] }
     when 'ally' then allies.map { |c| c[:id] }
     when 'damaged ally' then allies.select { |c| c[:damage].positive? }.map { |c| c[:id] }
+    when 'friendly character' then field(seat).map { |c| c[:id] }
     when 'friendly ally' then mine(seat)[:allies].map { |c| c[:id] }
     when 'armor' then @players.flat_map { |p| p[:armor].map { |c| c[:id] } }
     when 'armor or weapon' then @players.flat_map { |p| (p[:armor]+p[:weapons]).map { |e| e[:id] } }
@@ -364,6 +362,19 @@ module SetPowers
     end
     target = find(id)
     case card['effect']
+    when 'shadow bolt'
+      (target[:shadow_bolts] ||= []) << @turn
+      hero_damage(seat,[[target,3]])
+    when 'face smash' then target[:smash_turn]=@turn
+    when 'cleanse' then cleanse_attachments(seat,id)
+    when 'skewer'
+      card_decision(seat,name,p[:allies].map { |a| a[:id] }) { |key| ally_damage(seat,[[target,find(key)[:atk]]]) }
+    when 'rise'
+      @serial+=1
+      @attachments << {id:"P#{@serial}",name:name,owner:seat,host:p[:hero][:id]}
+      p[:hero][:damage]=0
+      [hand_limit(seat)-p[:hand].size,0].max.times { draw_one(seat) }
+      return
     when 'rapid fire'
       p[:rapid_fires] = p.fetch(:rapid_turn,nil)==@turn ? p[:rapid_fires]+1 : 1
       p[:rapid_turn] = @turn
@@ -444,7 +455,9 @@ module SetPowers
       end
       @serial += 1
       @attachments << {id:"P#{@serial}",name:name,owner:seat,host:nil}
-      limited = if card['seal']
+      limited = if card['ongoing_slot']
+                  @attachments.select { |a| a[:owner]==seat && Duel::CARDS[a[:name]]['ongoing_slot']==card['ongoing_slot'] }
+                elsif card['seal']
                   @attachments.select { |a| a[:owner]==seat && Duel::CARDS[a[:name]]['seal'] }
                 else
                   card['form'] ? forms(seat) : @attachments.select { |a| name=='Aspect of the Hawk' && a[:owner]==seat && a[:name]==name }
@@ -492,8 +505,12 @@ module SetPowers
       draw_one(seat)
     when 'execute', 'rescue'
       owner = @players.find { |pl| pl[:allies].include?(target) }
-      owner[:allies].delete(target)
-      owner[card['effect'] == 'execute' ? :grave : :hand] << target[:name]
+      if card['effect']=='execute'
+        destroy_ally(target)
+      else
+        owner[:allies].delete(target)
+        owner[:hand] << target[:name]
+      end
     when 'freeze' then hero_damage(seat,[[target,3]], freeze_targets: true)
     when 'frost nova' then hero_damage(seat,field(1-seat).map { |c| [c,1] }, freeze_targets: true)
     end

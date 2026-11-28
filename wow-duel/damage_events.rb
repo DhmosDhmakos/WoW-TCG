@@ -16,6 +16,7 @@ module DamageEvents
     else
       seat,hero = @damage_source
     end
+    battle_damage_triggers(target,amount,other)
     return unless seat
     p = mine(seat)
     ongoing_combat_damage(seat,other,target,hero) if @combat_damage
@@ -50,6 +51,7 @@ module DamageEvents
     w = @striking[seat]
     return unless w
     case w[:name]
+    when 'The Shatterer' then battle_trigger(seat,w[:name]) unless ally
     when 'Flame Wrath' then @chain << ['flame wrath',seat,nil,nil]
     when 'Brain Hacker'
       @chain << ['combat discard',seat,1-seat,nil] unless ally
@@ -75,8 +77,7 @@ module DamageEvents
       target = find(id)
       owner = @players.find { |pl| pl[:allies].include?(target) }
       if owner
-        owner[:allies].delete(target)
-        owner[:grave] << target[:name]
+        destroy_ally(target)
       end
     when 'combat discard' then choose_discards(id,1)
     when 'skip ready' then find(id)[:skip_ready] = true if find(id)

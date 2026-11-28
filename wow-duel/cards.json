@@ -4012,5 +4012,245 @@
       "target": "none",
       "effect": "suspend hand"
     }
+  },
+  "Circle of Life": {
+    "cost": 8,
+    "printing": "Azeroth-19",
+    "type": "ability",
+    "target": "none",
+    "effect": "ongoing",
+    "classes": [
+      "Druid"
+    ]
+  },
+  "Cleanse": {
+    "cost": 1,
+    "printing": "Azeroth-65",
+    "type": "instant",
+    "target": "friendly character",
+    "effect": "cleanse",
+    "classes": [
+      "Paladin"
+    ]
+  },
+  "Devotion Aura": {
+    "cost": 5,
+    "printing": "Azeroth-66",
+    "type": "ability",
+    "target": "none",
+    "effect": "ongoing",
+    "classes": [
+      "Paladin"
+    ],
+    "ongoing_slot": "Aura"
+  },
+  "Retribution Aura": {
+    "cost": 5,
+    "printing": "Azeroth-71",
+    "type": "ability",
+    "target": "none",
+    "effect": "ongoing",
+    "classes": [
+      "Paladin"
+    ],
+    "ongoing_slot": "Aura"
+  },
+  "Crippling Poison": {
+    "cost": 1,
+    "printing": "Azeroth-94",
+    "type": "instant",
+    "target": "poison victim",
+    "effect": "attach",
+    "classes": [
+      "Rogue"
+    ]
+  },
+  "Corruption": {
+    "cost": 2,
+    "printing": "Azeroth-120",
+    "type": "instant",
+    "target": "character",
+    "effect": "attach",
+    "classes": [
+      "Warlock"
+    ],
+    "tick": 1
+  },
+  "Shadow Bolt": {
+    "cost": 3,
+    "printing": "Azeroth-132",
+    "type": "ability",
+    "target": "character",
+    "effect": "shadow bolt",
+    "classes": [
+      "Warlock"
+    ]
+  },
+  "Berserker Stance": {
+    "cost": 3,
+    "printing": "Azeroth-136",
+    "type": "ability",
+    "target": "none",
+    "effect": "ongoing",
+    "classes": [
+      "Warrior"
+    ],
+    "ongoing_slot": "Stance"
+  },
+  "Defensive Stance": {
+    "cost": 3,
+    "printing": "Azeroth-139",
+    "type": "ability",
+    "target": "none",
+    "effect": "ongoing",
+    "classes": [
+      "Warrior"
+    ],
+    "ongoing_slot": "Stance"
+  },
+  "Face Smash": {
+    "cost": 4,
+    "printing": "Azeroth-150",
+    "type": "instant",
+    "target": "ally",
+    "effect": "face smash",
+    "faction": "Alliance"
+  },
+  "Skewer": {
+    "cost": 4,
+    "printing": "Azeroth-155",
+    "type": "instant",
+    "target": "ally",
+    "effect": "skewer",
+    "faction": "Horde"
+  },
+  "Rise to the Challenge": {
+    "cost": 15,
+    "printing": "Azeroth-167",
+    "type": "ability",
+    "target": "none",
+    "effect": "rise",
+    "health_bonus": 10
+  },
+  "Arnold Flem": {
+    "cost": 4,
+    "printing": "Azeroth-225",
+    "type": "ally",
+    "traits": "Undead Mage",
+    "attack": 4,
+    "school": "Fire",
+    "health": 2,
+    "keywords": [],
+    "faction": "Horde"
+  },
+  "Gartok Skullsplitter": {
+    "cost": 1,
+    "printing": "Azeroth-238",
+    "type": "ally",
+    "traits": "Orc Warrior",
+    "attack": 2,
+    "school": "Melee",
+    "health": 1,
+    "keywords": [],
+    "faction": "Horde"
+  },
+  "Masten Everspirit": {
+    "cost": 5,
+    "printing": "Azeroth-250",
+    "type": "ally",
+    "traits": "Tauren Shaman",
+    "attack": 4,
+    "school": "Nature",
+    "health": 2,
+    "keywords": [],
+    "faction": "Horde"
+  },
+  "Ophelia Barrows": {
+    "cost": 4,
+    "printing": "Azeroth-253",
+    "type": "ally",
+    "traits": "Undead Warrior",
+    "attack": 1,
+    "school": "Melee",
+    "health": 5,
+    "keywords": [
+      "Protector"
+    ],
+    "faction": "Horde"
+  },
+  "Skorn, Mistress of Shadow": {
+    "cost": 5,
+    "printing": "Azeroth-259",
+    "type": "ally",
+    "traits": "Orc Warlock",
+    "attack": 3,
+    "school": "Shadow",
+    "health": 2,
+    "keywords": [],
+    "faction": "Horde"
+  },
+  "Vexra Darkfall": {
+    "cost": 5,
+    "printing": "Azeroth-265",
+    "type": "ally",
+    "traits": "Undead Mage",
+    "attack": 5,
+    "school": "Arcane",
+    "health": 2,
+    "keywords": [],
+    "faction": "Horde"
+  },
+  "Voss Treebender": {
+    "cost": 1,
+    "printing": "Azeroth-266",
+    "type": "ally",
+    "traits": "Tauren Druid",
+    "attack": 2,
+    "school": "Nature",
+    "health": 1,
+    "keywords": [],
+    "faction": "Horde"
+  },
+  "Landro Longshot": {
+    "cost": 2,
+    "printing": "Azeroth-278",
+    "type": "ally",
+    "traits": "Goblin Gambler",
+    "attack": 1,
+    "school": "Melee",
+    "health": 3,
+    "keywords": [],
+    "unique": true
+  },
+  "Headmaster’s Charge": {
+    "cost": 5,
+    "printing": "Azeroth-325",
+    "type": "weapon",
+    "slot": "Melee",
+    "classes": [
+      "Druid",
+      "Mage",
+      "Priest",
+      "Shaman",
+      "Warlock"
+    ],
+    "two_handed": true,
+    "attack": 1,
+    "strike": 4
+  },
+  "The Shatterer": {
+    "cost": 4,
+    "printing": "Azeroth-334",
+    "type": "weapon",
+    "slot": "Melee",
+    "classes": [
+      "Paladin",
+      "Rogue",
+      "Shaman",
+      "Warrior"
+    ],
+    "two_handed": false,
+    "attack": 3,
+    "strike": 2
   }
 }

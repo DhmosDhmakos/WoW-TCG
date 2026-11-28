@@ -101,6 +101,13 @@ module Bot
             lethal ? 40 + target[:atk] : -2
           end
         end
+      when 'smash'
+        target=enemy.find { |c| c[:id]==y }
+        target ? 32+target[:atk] : -1
+      when 'purify grave'
+        own[:field].any? { |c| c[:id]==x && c[:damage].positive? } ? 8 : -1
+      when 'gamble'
+        6-Duel::CARDS[y]['cost']
       when 'invoke'
         source = own[:field].find { |c| c[:id]==x }
         first,second = y.to_s.split(':')

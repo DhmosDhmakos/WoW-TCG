@@ -49,7 +49,7 @@ module AzerothCombatPowers
   end
 
   def sacrifice_ally(seat, ally)
-    mine(seat)[:grave] << ally[:name] if mine(seat)[:allies].delete(ally)
+    destroy_ally(ally) if mine(seat)[:allies].include?(ally)
   end
 
   def pay_additional_power(key, choice)

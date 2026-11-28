@@ -9,6 +9,7 @@ module Azeroth
   CARDS = JSON.parse(File.read(File.join(__dir__, 'azeroth.json')))
   COMBAT_POWER_TESTS = %w[048 049 060 110 131 178 198 202 207 216 229 231 237 255 269 277 279 314 320 321 326 337].freeze
   ONGOING_TESTS = %w[021 043 046 064 073 074 085 095 115 119 121 129 211 239 271 291 293 295 302 303 322 329].freeze
+  BATTLE_TESTS = %w[019 065 066 071 094 120 132 136 139 150 155 167 225 238 250 253 259 265 266 278 325 334].freeze
   STARTERS = %w[warrax tazo grennan graccus].flat_map do |deck|
     hero, main = Duel.load_deck(File.join(__dir__, "#{deck}.json"))
     [hero, *main.uniq]
@@ -18,7 +19,7 @@ module Azeroth
     CARDS.map do |card|
       id = format('%03d',card.fetch('number'))
       name = card.fetch('name')
-      coverage = if COMBAT_POWER_TESTS.include?(id) || ONGOING_TESTS.include?(id)
+      coverage = if COMBAT_POWER_TESTS.include?(id) || ONGOING_TESTS.include?(id) || BATTLE_TESTS.include?(id)
                    'card interaction'
                  elsif STARTERS.include?(name)
                    'starter integration'

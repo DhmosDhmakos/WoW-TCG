@@ -1,0 +1,191 @@
+module BattleTriggers
+  def battle_trigger(seat,name,detail=nil,targets:nil)
+    return if targets&.empty?
+    (@battle_events ||= []) << {seat:seat,name:name,detail:detail,targets:targets}
+  end
+
+  def announce_battle_triggers
+    return if !@battle_events || @battle_events.empty? || @result
+    return unless %i[ready draw action attack defend end].include?(@phase)
+    until @battle_events.empty?
+      # The active player adds simultaneous triggers before the other player.
+      seat=@battle_events.any? { |e| e[:seat]==@active } ? @active : 1-@active
+      events=@battle_events.select { |e| e[:seat]==seat }
+      if events.size>1
+        choices=events.each_with_index.to_h { |e,i| ["#{i+1}. #{e[:name]} #{Array(e[:detail]).join(" ").tr("|"," ")}".strip,e] }
+        card_decision(seat,'Choose the next trigger to put on the chain',choices.keys) { |v| announce_battle_event(choices.fetch(v)) }
+        return
+      end
+      announce_battle_event(events.first)
+      return if @phase==:card_choice
+    end
+  end
+
+  def announce_battle_event(event)
+    @battle_events.delete_at(@battle_events.index { |e| e.equal?(event) })
+    seat,name=event.values_at(:seat,:name)
+    targets=event[:targets]
+    if targets
+      available=characters.map { |c| c[:id] } + @players.flat_map { |p| equipment(p).map { |e| e[:id] } }
+      targets=targets & available
+      return if targets.empty?
+      if targets.size>1
+        card_decision(seat,"#{name} · Choose a target",targets) { |id| @chain << ['battle trigger',seat,name,id] }
+        return
+      end
+    end
+    @chain << ['battle trigger',seat,name,targets ? targets.first : event[:detail]]
+  end
+
+  def destroy_ally(ally)
+    seat=@players.index { |p| p[:allies].include?(ally) }
+    return unless seat
+    p=mine(seat)
+    p[:allies].delete(ally)
+    grave=p[:grave]
+    grave << ally[:name]
+    case ally[:name]
+    when 'Masten Everspirit' then battle_trigger(seat,ally[:name],grave.key(grave.last))
+    when 'Arnold Flem' then battle_trigger(seat,ally[:name])
+    when 'Vexra Darkfall' then battle_trigger(seat,ally[:name],targets:@players.map { |pl| pl[:hero][:id] })
+    end
+    @attachments.each do |a|
+      if a[:name]=='Circle of Life'
+        battle_trigger(a[:owner],a[:name],[seat,ally[:name]].join('|'))
+      elsif a[:name]=='Corruption' && a[:host]==ally[:id]
+        battle_trigger(a[:owner],a[:name],seat)
+      end
+    end
+    Array(ally[:shadow_bolts]).count(@turn).times { battle_trigger(seat,'Shadow Bolt',seat) }
+  end
+
+  def battle_damage_triggers(target,amount,source)
+    victim=@players.index { |p| p[:hero].equal?(target) || p[:allies].include?(target) }
+    return unless victim
+    if !mine(victim)[:hero].equal?(target)
+      @players.each_with_index do |p,seat|
+        p[:allies].count { |a| a[:name]=='Skorn, Mistress of Shadow' }.times do
+          battle_trigger(seat,'Skorn, Mistress of Shadow',[victim,amount])
+        end
+      end
+    end
+    if @combat_damage && source
+      @attachments.count { |a| a[:owner]==victim && a[:name]=='Retribution Aura' }.times do
+        battle_trigger(victim,'Retribution Aura',[source[:id],target.equal?(mine(victim)[:hero])])
+      end
+    end
+  end
+
+  def stance_damage(source,target,amount,bypass)
+    return amount if @attachments.empty?
+    @attachments.each do |a|
+      hero=mine(a[:owner])[:hero]
+      count=(source.equal?(hero) ? 1 : 0)+(target.equal?(hero) ? 1 : 0)
+      case a[:name]
+      when 'Berserker Stance' then amount+=count
+      when 'Defensive Stance' then amount-=count unless bypass
+      when 'Devotion Aura' then amount-=1 if !bypass && field(a[:owner]).include?(target)
+      end
+    end
+    [amount,0].max
+  end
+
+  def battle_power_moves
+    moves=[]
+    mine[:allies].each do |a|
+      id=a[:id]
+      if a[:smash_turn]==@turn && a[:ready] && a[:can_activate]
+        @players.each { |p| p[:allies].each { |other| moves << "smash|#{id}|#{other[:id]}" } }
+      end
+      if a[:name]=='Landro Longshot' && a[:ready] && a[:can_activate] && funds(@actor)>=1
+        mine[:hand].uniq.each { |name| moves << "gamble|#{id}|#{name}" }
+      elsif a[:name]=='Ophelia Barrows' && funds(@actor)>=1
+        @players.each_with_index do |p,i|
+          p[:grave].each do |entry|
+            moves << "purify grave|#{id}|#{i}:#{p[:grave].key(entry)}" if Duel::CARDS[entry]['type']=='ally'
+          end
+        end
+      end
+    end
+    moves
+  end
+
+  def landro_flip(seat)
+    if @rng.rand(2).zero?
+      @log << 'Landro Longshot wins the flip.'
+      2.times { draw_one(seat) }
+    else
+      @log << 'Landro Longshot loses the flip.'
+      offer_payment(seat,'Landro Longshot · Flip again?',2) { landro_flip(seat) }
+    end
+  end
+
+  def cleanse_attachments(seat,host)
+    attached=@attachments.select { |a| a[:host]==host }
+    card_decision(seat,'Cleanse · Choose an attachment to destroy',attached.map { |a| a[:id] },optional:true) do |id|
+      remove_attachment(attached.find { |a| a[:id]==id })
+      cleanse_attachments(seat,host)
+    end
+  end
+
+  def resolve_battle_trigger(seat,name,detail)
+    p=mine(seat)
+    case name
+    when 'Circle of Life'
+      owner,card=detail.split('|',2)
+      owner=owner.to_i
+      deck=mine(owner)[:deck]
+      options=['Search without finding']
+      options.unshift(card) if deck.include?(card)
+      card_decision(owner,name,options,optional:true) do |choice|
+        if choice==card
+          deck.delete_at(deck.index(card))
+          resolve(['play',owner,card,nil])
+          mine(owner)[:allies].last[:ready]=false
+        end
+        deck.shuffle!(random:@rng)
+      end
+    when 'Masten Everspirit'
+      return unless p[:grave].any? { |e| p[:grave].key(e)==detail }
+      card_decision(seat,name,['Return to hand'],optional:true) { p[:hand] << p[:grave].take(detail) }
+    when 'Shadow Bolt','Corruption' then choose_discards(detail,1)
+    when 'Arnold Flem' then ally_damage(seat,field(1-seat).map { |c| [c,1] })
+    when 'Vexra Darkfall'
+      hero=find(detail)
+      owner=@players.index { |pl| pl[:hero].equal?(hero) }
+      ally_damage(seat,[[hero,mine(owner)[:hand].size]]) if owner
+    when 'Skorn, Mistress of Shadow'
+      owner,amount=detail
+      ally_damage(seat,[[mine(owner)[:hero],amount]])
+    when 'Retribution Aura'
+      key,hero_source=detail
+      damage([[find(key),1]],source_seat:seat,hero_source:hero_source) if find(key)
+    when 'Crippling Poison'
+      target=find(detail)
+      return unless target
+      owner=field(0).include?(target) ? 0 : 1
+      options=['Exhaust']
+      options << 'Pay 3' if funds(owner)>=3
+      card_decision(owner,name,options) { |choice| choice=='Pay 3' ? mine(owner)[:spent]+=3 : target[:ready]=false }
+    when 'Gartok Skullsplitter','Voss Treebender'
+      target=find(detail) || @players.flat_map { |pl| pl[:armor] }.find { |a| a[:id]==detail }
+      card_decision(seat,name,['Exhaust'],optional:true) { target[:ready]=false } if target
+    when 'Headmaster’s Charge'
+      card_decision(seat,name,field(seat).select { |c| c[:ready] }.map { |c| c[:id] },optional:true) do |key|
+        find(key)[:ready]=false
+        draw_one(seat)
+      end
+    when 'The Shatterer'
+      owner=1-seat
+      options=['Destroy a weapon']
+      options << 'Pay 2' if funds(owner)>=2
+      card_decision(owner,name,options) do |choice|
+        if choice=='Pay 2'
+          mine(owner)[:spent]+=2
+        else
+          card_decision(seat,'Choose a weapon to destroy',mine(owner)[:weapons].map { |w| w[:id] }) { |id| destroy_equipment(id) }
+        end
+      end
+    end
+  end
+end

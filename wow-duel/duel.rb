@@ -6,6 +6,7 @@ require_relative 'damage_events'
 require_relative 'quest_rewards'
 require_relative 'equipment_powers'
 require_relative 'ongoing_triggers'
+require_relative 'battle_triggers'
 
 class Duel
   include AzerothCombatPowers
@@ -14,6 +15,7 @@ class Duel
   include QuestRewards
   include EquipmentPowers
   include OngoingTriggers
+  include BattleTriggers
 
   # A card's graveyard identity lasts for exactly one visit to that zone.
   class Graveyard < Array
@@ -141,7 +143,7 @@ class Duel
     when :protect
       return ['decline'] + protectors.map { |c| "protect|#{c[:id]}" }
     end
-    moves = ['pass'] + ally_moves + equipment_moves + additional_power_moves
+    moves = ['pass'] + battle_power_moves + ally_moves + equipment_moves + additional_power_moves
     @attachments.each { |a| moves << "cash agate|#{a[:id]}" if a[:name]=='Mana Agate' && a[:owner]==@actor && funds(@actor)>=1 }
     if HERO_COST.key?(mine[:hero][:name])
       moves.concat(hero_moves)
@@ -229,7 +231,7 @@ class Duel
       end
     when 'choose effect'
       decision, @card_choice = @card_choice, nil
-      window(decision[:resume])
+      @phase,@actor = decision.values_at(:resume,:priority)
       decision[:apply].call(x)
     when 'recover pet'
       mine[:hand] << mine[:grave].take(x)
@@ -300,8 +302,7 @@ class Duel
       continue_damage
     when 'destroy'
       if (pet=mine[:allies].find { |a| a[:id]==x })
-        mine[:allies].delete(pet)
-        mine[:grave] << pet[:name]
+        destroy_ally(pet)
       elsif (a=@attachments.find { |item| item[:id]==x })
         remove_attachment(a)
       else
@@ -364,6 +365,13 @@ class Duel
       when 'cash agate'
         remove_attachment(@attachments.find { |a| a[:id] == x })
         mine[:spent] += 1
+      when 'gamble'
+        find(x)[:ready]=false
+        mine[:spent]+=1
+        remove_from_hand(y)
+        mine[:grave] << y
+      when 'purify grave' then mine[:spent]+=1
+      when 'smash' then find(x)[:ready]=false
       when 'add bone'
         mine[:grave].take(y)
       when 'use equipment'
@@ -380,8 +388,7 @@ class Duel
           pet_id,target = y.split(':')
           pet = find(pet_id)
           cost = CARDS[pet[:name]]['cost']
-          mine[:allies].delete(pet)
-          mine[:grave] << pet[:name]
+          destroy_ally(pet)
           mine[:spent] += cost
           y = "#{target}:#{cost}"
         end
@@ -419,10 +426,14 @@ class Duel
       queue_form_loss(seat) if op=='play' && %w[ability instant].include?(CARDS[x]['type']) && !CARDS[x]['feral']
     end
     check_damage
+    announce_battle_triggers
     @log.shift while @log.size > 40
   end
 
   def record_play(seat,name)
+    if %w[ability instant].include?(CARDS[name]['type'])
+      mine(seat)[:weapons].count { |w| w[:name]=='Headmaster’s Charge' }.times { battle_trigger(seat,'Headmaster’s Charge') }
+    end
     @plays << {revision:@revision,seat:seat,name:name}
     @plays.shift if @plays.size>48
   end
@@ -542,6 +553,12 @@ class Duel
       elsif hero_source
         unpreventable ||= mine(source_seat)[:armor].any? { |a| a[:name]=='Lionheart Helm' }
       end
+      @packets.each do |packet|
+        target,n=packet
+        next unless n.positive? && field(seat).include?(target)
+        attacker = combat ? find((@combat-[target[:id]]).first) : (mine(source_seat)[:hero] if hero_source)
+        packet[1]=stance_damage(attacker,target,n,unpreventable)
+      end
       if unpreventable
         @packets.each { |c,_| @bypass_shield << c[:id] if field(seat).include?(c) }
       end
@@ -647,6 +664,15 @@ class Duel
       when 'Truesilver Breastplate' then heal(p[:hero],1)
       when 'Skullflame Shield' then hero_damage(seat,field(1-seat).map { |c| [c,1] })
       end
+    when 'gamble' then landro_flip(seat)
+    when 'purify grave'
+      owner,key=y.split(':',2)
+      card=mine(owner.to_i)[:grave].take(key)
+      heal(find(x),1) if card && find(x)
+    when 'smash'
+      victim=find(y)
+      destroy_ally(victim) if victim && !@players.any? { |pl| pl[:hero].equal?(victim) }
+    when 'battle trigger' then resolve_battle_trigger(seat,x,y)
     when 'add bone'
       armor = p[:armor].find { |e| e[:id]==x }
       armor[:bones] = armor.fetch(:bones,0)+1 if armor
@@ -707,6 +733,10 @@ class Duel
       attacker = find(x)
       if attacker[:name]=='Windseer Tarus' && attacker[:attacked_turn]!=@turn
         @chain << ['ongoing trigger',seat,'Windseer Tarus',x]
+      end
+      case attacker[:name]
+      when 'Voss Treebender' then battle_trigger(seat,attacker[:name],targets:characters.map { |c| c[:id] })
+      when 'Gartok Skullsplitter' then battle_trigger(seat,attacker[:name],targets:@players.flat_map { |pl| pl[:armor].map { |e| e[:id] } })
       end
       attacker[:attacked_turn]=@turn
       @strike_bonus,@striking = {},{}
@@ -769,9 +799,12 @@ class Duel
         when 'return ally', 'destroy ally'
           owner = @players.find { |pl| pl[:allies].include?(target) }
           if owner
-            owner[:allies].delete(target)
-            zone = card['effect'] == 'return ally' ? :hand : :grave
-            owner[zone] << target[:name]
+            if card['effect']=='return ally'
+              owner[:allies].delete(target)
+              owner[:hand] << target[:name]
+            else
+              destroy_ally(target)
+            end
           end
         when 'reduce attack'
           if target
@@ -791,11 +824,7 @@ class Duel
       loop do
         refresh_army(p)
         before = p[:allies].size
-        p[:allies].delete_if do |c|
-        fatal = c[:damage] >= c[:hp]
-        p[:grave] << c[:name] if fatal
-        fatal
-      end
+        p[:allies].select { |c| c[:damage]>=c[:hp] }.each { |ally| destroy_ally(ally) }
         break if before == p[:allies].size
       end
       p[:hand].reject! { |name| CARDS.dig(name,'token') }
