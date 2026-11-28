@@ -23,6 +23,9 @@ module DamageEvents
       @chain << ['destroy damaged ally',seat,target[:id],nil]
     end
     if @combat_damage && !hero
+      if other[:name]=='Brigg' && target[:previous_damage].positive? && !mine(1-seat)[:hero].equal?(target)
+        @chain << ['destroy damaged ally',seat,target[:id],nil]
+      end
       if target.equal?(mine(1-seat)[:hero]) && target[:id]==@combat.last
         @chain << ['draw trigger',seat,other[:name],nil] if other[:name]=='Randipan'
         @chain << ['combat discard',seat,1-seat,nil] if other[:name]=='Samuel Grey'
@@ -40,9 +43,13 @@ module DamageEvents
       @chain << ['destroy damaged ally',seat,target[:id],nil]
     end
     heal(p[:hero],amount) if p[:weapons].any? { |w| w[:name]=='Wraith Scythe' }
+    if !ally && p[:weapons].any? { |item| item[:name]=='Fang of the Crystal Spider' }
+      @chain << ['fang restriction',seat,1-seat,nil]
+    end
     w = @striking[seat]
     return unless w
     case w[:name]
+    when 'Flame Wrath' then @chain << ['flame wrath',seat,nil,nil]
     when 'Brain Hacker'
       @chain << ['combat discard',seat,1-seat,nil] unless ally
     when 'Iceblade Hacker'

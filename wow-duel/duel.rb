@@ -1,11 +1,13 @@
 require 'json'
 
 require_relative 'set_powers'
+require_relative 'azeroth_combat_powers'
 require_relative 'damage_events'
 require_relative 'quest_rewards'
 require_relative 'equipment_powers'
 
 class Duel
+  include AzerothCombatPowers
   include SetPowers
   include DamageEvents
   include QuestRewards
@@ -136,7 +138,7 @@ class Duel
     when :protect
       return ['decline'] + protectors.map { |c| "protect|#{c[:id]}" }
     end
-    moves = ['pass'] + ally_moves + equipment_moves
+    moves = ['pass'] + ally_moves + equipment_moves + additional_power_moves
     @attachments.each { |a| moves << "cash agate|#{a[:id]}" if a[:name]=='Mana Agate' && a[:owner]==@actor && funds(@actor)>=1 }
     if HERO_COST.key?(mine[:hero][:name])
       moves.concat(hero_moves)
@@ -167,6 +169,7 @@ class Duel
         moves << "place quest|#{name}" if basic? && !@placed
         next
       end
+      next if mine[:fang_turn] == @turn
       if basic? && name == 'Heroic Throw'
         weapons_in_hand.each do |w|
           characters.each { |c| moves << "throw weapon|#{w}|#{c[:id]}" }
@@ -190,6 +193,7 @@ class Duel
     end
     if basic?
       field(@actor).each do |a|
+        next if funds(@actor) < attack_tax(a,@actor)
         next if CARDS.dig(a[:name], 'cannot_attack')
         next unless a[:ready] && (a[:born] < @turn || a[:keys].include?('Ferocity'))
         field(1-@actor).each { |d| moves << "attack|#{a[:id]}|#{d[:id]}" if attack_allowed?(a,d)  }
@@ -306,6 +310,7 @@ class Duel
         mine[:spent] += strike_cost(mine,w)
         mine.delete(:strike_discount) unless CARDS[w[:name]]['slot']=='Ranged'
         @chain << ['ranged strike',seat,nil,nil] if CARDS[w[:name]]['slot']=='Ranged'
+        @chain << ['truesilver shield',seat,nil,nil] if w[:name]=='Truesilver Champion'
         queue_form_loss(seat)
         @strike_bonus[seat] = weapon_attack(mine,w)
         mine[:hero][:atk] += @strike_bonus[seat]
@@ -340,6 +345,10 @@ class Duel
       strike_window(:defend)
     else
       case op
+      when 'attack'
+        mine[:spent] += attack_tax(find(x),seat)
+      when 'invoke'
+        x,y = pay_additional_power(x,y)
       when 'complete'
         pay_quest_extra(x,y)
         mine[:quests].delete_at(mine[:quests].index(x))
@@ -384,6 +393,11 @@ class Duel
         op, x = 'play', 'Heroic Throw'
       when 'play'
         remove_from_hand(x)
+        if x=='Sever the Cord'
+          sacrifice,target = y.split(':')
+          sacrifice_ally(seat,find(sacrifice))
+          y = target
+        end
         cost = play_cost(CARDS.fetch(x))
         cost += y.split(':').last.to_i if x=='Aimed Shot'
         mine[:spent] += [0,cost-(mine.delete(:card_discount)||0)].max
@@ -465,7 +479,7 @@ class Duel
     @players.each { |p| p.delete(:strike_discount); p.delete(:weapon_boost) }
     @rallies.fill(0)
     @cry_seat = nil
-    @active = 1-@active
+    @active = @extra_turns&.pop || 1-@active
     start_turn
   end
 
@@ -473,9 +487,8 @@ class Duel
     case @phase
     when :ready
       return window(:action) if @turn == 1
-      card = mine[:deck].pop
-      return @result = "Player #{2-@active} wins by decking." unless card
-      mine[:hand] << card
+      draw_one(@active)
+      return if @result
       window(:draw)
     when :draw then window(:action)
     when :action
@@ -538,11 +551,18 @@ class Duel
         if !@bypass_shield.include?(c[:id]) && (c[:prevent_damage] || (@combat_damage && c[:stealth_guard] && c[:keys].include?('Stealth')))
           packet[1] = amount = 0
         end
+        if c[:combat_shield] && !@bypass_shield.include?(c[:id])
+          absorbed = [amount,c[:combat_shield]].min
+          c[:combat_shield] -= absorbed
+          amount = packet[1] -= absorbed
+        end
         if c[:shield] && !@bypass_shield.include?(c[:id])
           absorbed = [amount,c[:shield]].min
           c[:shield] -= absorbed
           amount = packet[1] -= absorbed
         end
+        c[:previous_damage] = c[:damage]
+        c[:damaged_turn] = @turn if amount.positive?
         c[:damage] += amount
         c[:frozen] = true if @freeze_targets && amount.positive?
       end
@@ -573,6 +593,7 @@ class Duel
   def end_combat
     @strike_bonus.each { |seat, n| mine(seat)[:hero][:atk] -= n }
     @players.each { |p| p[:hero].delete(:bow_range) }
+    @players.each { |p| p[:hero].delete(:combat_shield) }
     @combat = nil
     window(:action)
   end
@@ -581,6 +602,13 @@ class Duel
     op, seat, x, y = link
     p = mine(seat)
     case op
+    when 'invoke' then resolve_additional_power(seat,x,y)
+    when 'fang restriction' then mine(x)[:fang_turn]=@turn
+    when 'watcher damage' then ally_damage(seat,[[find(x),1]]) if find(x)
+    when 'flame wrath' then hero_damage(seat,field(1-seat).map { |c| [c,1] })
+    when 'truesilver shield' then p[:hero][:combat_shield] = p[:hero].fetch(:combat_shield,0)+3 if @combat
+    when 'leeroy entry'
+      p[:allies].reject { |a| a[:id]==x }.each { |a| a[:ready]=false; a[:skip_ready]=true }
     when 'cash agate' then 2.times { resolve(['draw trigger',seat,'Mana Agate',nil]) unless @result }
     when 'break stealth','destroy damaged ally','combat discard','skip ready','strength counter','ready thrash'
       resolve_damage_trigger(op,seat,x)
@@ -602,6 +630,7 @@ class Duel
     when 'lose form' then forms(seat).each { |a| remove_attachment(a) }
     when 'armor trigger'
       case x
+      when 'Argent Crusader' then [seat,1-seat].each { |i| draw_one(i) }
       when 'Lei of Lilies' then heal(p[:hero],1) if p[:hand].size>=4
       when 'Bad Mojo Mask' then choose_discards(@active,1)
       when 'Truesilver Breastplate' then heal(p[:hero],1)
@@ -632,8 +661,7 @@ class Duel
         target[:turn_bonus] = target.fetch(:turn_bonus, 0) + bonus
       end
     when 'draw trigger'
-      card = p[:deck].pop
-      card ? p[:hand] << card : @result = "Player #{2-seat} wins by decking."
+      draw_one(seat)
     when 'complete'
       begin_reward(seat,x)
       if CARDS[x]['quest_target']
@@ -644,15 +672,7 @@ class Duel
         p[:deck] = (p[:deck]+p[:grave]).shuffle(random:@rng)
         p[:grave].clear
       end
-      CARDS[x]['draw'].times do
-        card = p[:deck].pop
-        if card
-          p[:hand] << card
-        else
-          @result = "Player #{2-seat} wins by decking."
-          break
-        end
-      end
+      CARDS[x]['draw'].times { draw_one(seat) unless @result }
       if CARDS[x]['quest_effect']=='discard' && !p[:hand].empty? && !@result
         @quest_resume = @phase
         @phase = :quest_discard
@@ -689,6 +709,9 @@ class Duel
         bonus = @cry_seat == seat ? 1 : 0
         p[:allies] << {turn_bonus: bonus, id: "A#{@serial}", name: x, atk: card['attack'] + bonus, hp: card['health'],
                        damage: 0, born: @turn, ready: true, keys: card['keywords'].dup}
+        entering = p[:allies].last
+        mine(1-seat)[:allies].count { |a| a[:name]=='Watcher Mal’wi' }.times { @chain << ['watcher damage',1-seat,entering[:id],nil] }
+        @chain << ['leeroy entry',seat,entering[:id],nil] if x=='Leeroy Jenkins'
         if card['pet'] || card['unique']
           pets = p[:allies].select { |a| card['pet'] ? CARDS[a[:name]]['pet'] : a[:name]==x }
           if pets.size>1

@@ -82,7 +82,7 @@ function matches(parts) {return prefix.every((v,i)=>parts[i]===v);}
 function moveSteps(move){
   const parts=move.split("|");
   if(parts.length===3 && parts[0]==="complete" && parts[2].includes("~"))return [...parts.slice(0,2),...parts[2].split("~")];
-  if(parts.length===3 && /^(?:[AH]\d+|damage|heal)(?::(?:[AH]\d+|\d+))+$/.test(parts[2]))
+  if(parts.length===3 && /^(?:[AHP]\d+|damage|heal)(?::(?:[AHPE]\d+|\d+))+$/.test(parts[2]))
     return [...parts.slice(0,2),...parts[2].split(":")];
   return parts;
 }
@@ -363,7 +363,7 @@ function actions() {
     const tokens=candidates.map(m=>m[prefix.length]).filter(Boolean);
     const kind=tokens.every(v=>/^A\d+$/.test(v))?"an ally":tokens.every(v=>/^H\d+$/.test(v))?"a hero":tokens.every(v=>/^[AH]\d+$/.test(v))?"a hero or ally":"an option";
     const isAbbie=prefix[0]==="Abbie trigger";
-    const name=isAbbie?"Abbie Whizzleblade":prefix[0]==="use ally"?objects().find(c=>c.id===prefix[1])?.name:prefix[1];
+    const name=isAbbie?"Abbie Whizzleblade":["use ally","invoke"].includes(prefix[0])?objects().find(c=>c.id===prefix[1])?.name:prefix[1];
     const stages={
       "Chain Lightning":["3 damage","2 damage","1 damage"],
       "Multi-Shot":["2 damage","2 damage","2 damage"],
@@ -374,6 +374,9 @@ function actions() {
       "Hierophant Caydiem":["1 damage","heal 1"],
       "Grennan Stormspeaker":["3 damage","heal 3"],
       "Radak Doombringer":["Pet to destroy","damage target"],
+      "Sever the Cord":["ally to sacrifice","ally to destroy"],
+      "Mezzik Darkspark":["ally to sacrifice","damage target"],
+      "Besh’iah":["ally to sacrifice","ability to destroy"],
       "The Love Potion":["first ally to exhaust","second ally to exhaust"],
       "Battle of Darrowshire":["first ally to remove","second ally to remove","third ally to remove"]
     }[name];

@@ -96,6 +96,23 @@ module Bot
             lethal ? 40 + target[:atk] : -2
           end
         end
+      when 'invoke'
+        source = own[:field].find { |c| c[:id]==x }
+        first,second = y.to_s.split(':')
+        case source&.dig(:name)
+        when 'Chromie' then 27
+        when 'Leeroy Jenkins' then source[:ready] && source[:born]==view[:turn] && !source[:keys].include?('Ferocity') ? 21 : -1
+        when 'Seva Shadowdancer'
+          patient = own[:field].find { |c| c[:id]==first }
+          patient && second.to_i.positive? && second.to_i<=patient[:damage] ? 12+second.to_i : -1
+        when 'Lorekeeper Darian' then first=="P#{2-seat}" && second.to_i.positive? ? second.to_i : -1
+        when 'Saltwater Snapjaw' then view[:combat]&.include?(x) && !source[:prevent_damage] ? 12 : -1
+        when 'Mezzik Darkspark'
+          victim = own[:field].find { |c| c[:id]==first }
+          target = enemy.find { |c| c[:id]==second }
+          target && victim && victim[:atk]>=target[:hp]-target[:damage] ? 30 : -1
+        else -1
+        end
       when 'attack'
         attacker = own[:field].find { |c| c[:id] == x }
         target = enemy.find { |c| c[:id] == y }

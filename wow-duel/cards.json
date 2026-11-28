@@ -3495,5 +3495,262 @@
       "target": "two characters",
       "effect": "damage and heal"
     }
+  },
+  "Blink": {
+    "cost": 2,
+    "printing": "Azeroth-48",
+    "type": "instant",
+    "classes": [
+      "Mage"
+    ],
+    "target": "none",
+    "effect": "blink"
+  },
+  "Brain Freeze": {
+    "cost": 3,
+    "printing": "Azeroth-49",
+    "type": "instant",
+    "classes": [
+      "Mage"
+    ],
+    "target": "none",
+    "effect": "stop draws"
+  },
+  "Winter’s Grasp": {
+    "cost": 3,
+    "printing": "Azeroth-60",
+    "type": "ability",
+    "classes": [
+      "Mage"
+    ],
+    "target": "none",
+    "effect": "ongoing"
+  },
+  "Ghost Wolf": {
+    "cost": 2,
+    "printing": "Azeroth-110",
+    "type": "ability",
+    "classes": [
+      "Shaman"
+    ],
+    "target": "none",
+    "effect": "ongoing"
+  },
+  "Sever the Cord": {
+    "cost": 2,
+    "printing": "Azeroth-131",
+    "type": "instant",
+    "classes": [
+      "Warlock"
+    ],
+    "target": "sacrifice and ally",
+    "effect": "sever"
+  },
+  "Bizzik Sparkcog": {
+    "cost": 4,
+    "printing": "Azeroth-178",
+    "type": "ally",
+    "attack": 2,
+    "health": 4,
+    "school": "Fire",
+    "traits": "Gnome Warlock",
+    "keywords": [],
+    "faction": "Alliance"
+  },
+  "Leeroy Jenkins": {
+    "cost": 4,
+    "printing": "Azeroth-198",
+    "type": "ally",
+    "attack": 6,
+    "health": 1,
+    "school": "Melee",
+    "traits": "Human Paladin",
+    "keywords": [],
+    "faction": "Alliance"
+  },
+  "Lorekeeper Darian": {
+    "cost": 6,
+    "printing": "Azeroth-202",
+    "type": "ally",
+    "attack": 2,
+    "health": 6,
+    "school": "Arcane",
+    "traits": "Human Mage",
+    "keywords": [],
+    "faction": "Alliance"
+  },
+  "Mezzik Darkspark": {
+    "cost": 1,
+    "printing": "Azeroth-207",
+    "type": "ally",
+    "attack": 1,
+    "health": 1,
+    "school": "Shadow",
+    "traits": "Gnome Warlock",
+    "keywords": [],
+    "faction": "Alliance"
+  },
+  "Seva Shadowdancer": {
+    "cost": 3,
+    "printing": "Azeroth-216",
+    "type": "ally",
+    "attack": 2,
+    "health": 1,
+    "school": "Holy",
+    "traits": "Night Elf Priest",
+    "keywords": [
+      "Elusive"
+    ],
+    "faction": "Alliance"
+  },
+  "Besh’iah": {
+    "cost": 6,
+    "printing": "Azeroth-229",
+    "type": "ally",
+    "attack": 4,
+    "health": 4,
+    "school": "Shadow",
+    "traits": "Troll Priest",
+    "keywords": [],
+    "faction": "Horde"
+  },
+  "Brigg": {
+    "cost": 1,
+    "printing": "Azeroth-231",
+    "type": "ally",
+    "attack": 1,
+    "health": 2,
+    "school": "Melee",
+    "traits": "Orc Warrior",
+    "keywords": [],
+    "faction": "Horde"
+  },
+  "Fianna Spellbinder": {
+    "cost": 3,
+    "printing": "Azeroth-237",
+    "type": "ally",
+    "attack": 3,
+    "health": 2,
+    "school": "Frost",
+    "traits": "Blood Elf Mage",
+    "keywords": [],
+    "faction": "Horde"
+  },
+  "Panax the Unstable": {
+    "cost": 5,
+    "printing": "Azeroth-255",
+    "type": "ally",
+    "attack": 3,
+    "health": 5,
+    "school": "Arcane",
+    "traits": "Undead Mage",
+    "keywords": [],
+    "faction": "Horde"
+  },
+  "Watcher Mal’wi": {
+    "cost": 4,
+    "printing": "Azeroth-269",
+    "type": "ally",
+    "attack": 3,
+    "health": 3,
+    "school": "Ranged",
+    "traits": "Troll Hunter",
+    "keywords": [],
+    "faction": "Horde"
+  },
+  "Chromie": {
+    "cost": 6,
+    "printing": "Azeroth-277",
+    "type": "ally",
+    "attack": 2,
+    "health": 4,
+    "school": "Melee",
+    "traits": "Dragonkin",
+    "keywords": [],
+    "unique": true
+  },
+  "Saltwater Snapjaw": {
+    "cost": 3,
+    "printing": "Azeroth-279",
+    "type": "ally",
+    "attack": 2,
+    "health": 3,
+    "school": "Melee",
+    "traits": "Turtle",
+    "keywords": []
+  },
+  "Argent Crusader": {
+    "cost": 3,
+    "printing": "Azeroth-314",
+    "type": "weapon",
+    "classes": [
+      "Druid",
+      "Mage",
+      "Priest",
+      "Shaman",
+      "Warlock"
+    ],
+    "attack": 1,
+    "strike": 5,
+    "slot": "Melee",
+    "two_handed": true
+  },
+  "Fang of the Crystal Spider": {
+    "cost": 2,
+    "printing": "Azeroth-320",
+    "type": "weapon",
+    "classes": [
+      "Hunter",
+      "Rogue",
+      "Shaman",
+      "Warrior"
+    ],
+    "attack": 1,
+    "strike": 2,
+    "slot": "Melee",
+    "two_handed": false
+  },
+  "Flame Wrath": {
+    "cost": 4,
+    "printing": "Azeroth-321",
+    "type": "weapon",
+    "classes": [
+      "Hunter",
+      "Paladin",
+      "Warrior"
+    ],
+    "attack": 2,
+    "strike": 3,
+    "slot": "Melee",
+    "two_handed": true
+  },
+  "Heartseeker": {
+    "cost": 2,
+    "printing": "Azeroth-326",
+    "type": "weapon",
+    "classes": [
+      "Hunter",
+      "Rogue",
+      "Shaman",
+      "Warrior"
+    ],
+    "attack": 1,
+    "strike": 1,
+    "slot": "Melee",
+    "two_handed": false
+  },
+  "Truesilver Champion": {
+    "cost": 5,
+    "printing": "Azeroth-337",
+    "type": "weapon",
+    "classes": [
+      "Hunter",
+      "Paladin",
+      "Warrior"
+    ],
+    "attack": 4,
+    "strike": 3,
+    "slot": "Melee",
+    "two_handed": true
   }
 }

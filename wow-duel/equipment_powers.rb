@@ -5,6 +5,7 @@ module EquipmentPowers
 
   def strike_options(seat)
     p = mine(seat)
+    return [] if p[:fang_turn] == @turn
     p[:weapons].select { |w| w[:ready] && funds(seat)>=strike_cost(p,w) }
   end
 
@@ -82,6 +83,9 @@ module EquipmentPowers
     atk = Duel::CARDS[weapon[:name]]['attack'] + player.fetch(:weapon_boost,0) + weapon.fetch(:growth,0) + weapon.fetch(:strength,0)
     atk += player.fetch(:ranged_bonus,0) if Duel::CARDS[weapon[:name]]['slot']=='Ranged'
     atk += player[:armor].sum { |a| Duel::CARDS[a[:name]].fetch('weapon_attack',0) }
+    if weapon[:name]=='Heartseeker' && @combat && @combat.first==player[:hero][:id] && find(@combat.last)&.dig(:damaged_turn)==@turn
+      atk += 2
+    end
     if weapon[:name]=='Barman Shanker' && @combat && @combat.first==player[:hero][:id]
       target = find(@combat.last)
       atk += 2 if target && !target[:ready]
@@ -93,6 +97,7 @@ module EquipmentPowers
     equipment(mine(seat)).filter_map do |a|
       name = a[:name]
       fires = case name
+              when 'Argent Crusader' then step==:ready && seat==@active
               when 'Lei of Lilies' then step==:ready && seat==@active && mine(seat)[:hand].size>=4
               when 'Bad Mojo Mask' then step==:ready
               when 'Skullflame Shield','Truesilver Breastplate'

@@ -7,6 +7,7 @@ require_relative 'duel'
 module Azeroth
   ROOT = File.join(__dir__, 'scans', 'azeroth')
   CARDS = JSON.parse(File.read(File.join(__dir__, 'azeroth.json')))
+  COMBAT_POWER_TESTS = %w[048 049 060 110 131 178 198 202 207 216 229 231 237 255 269 277 279 314 320 321 326 337].freeze
   STARTERS = %w[warrax tazo grennan graccus].flat_map do |deck|
     hero, main = Duel.load_deck(File.join(__dir__, "#{deck}.json"))
     [hero, *main.uniq]
@@ -16,8 +17,15 @@ module Azeroth
     CARDS.map do |card|
       id = format('%03d',card.fetch('number'))
       name = card.fetch('name')
+      coverage = if COMBAT_POWER_TESTS.include?(id)
+                   'card interaction'
+                 elsif STARTERS.include?(name)
+                   'starter integration'
+                 else
+                   'no set-specific test'
+                 end
       {number: id, name: name, playable: Duel::HEROES.include?(name) || Duel::CARDS.key?(name),
-       test: STARTERS.include?(name) ? 'starter integration' : 'no set-specific test',
+       test: coverage,
        image: File.file?(File.join(ROOT,"#{id}.jpg")) ? "/scans/azeroth/#{id}.jpg" : nil}
     end
   end

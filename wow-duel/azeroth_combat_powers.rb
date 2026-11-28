@@ -1,0 +1,98 @@
+module AzerothCombatPowers
+  def attack_tax(attacker, seat)
+    return 0 if attacker.equal?(mine(seat)[:hero])
+    @attachments.count { |a| a[:owner]!=seat && a[:name]=='Winter’s Grasp' }
+  end
+
+  def additional_power_moves
+    p = mine
+    available = funds(@actor)
+    moves = []
+    p[:allies].each do |ally|
+      active = ally[:ready] && ally[:can_activate]
+      choices = case ally[:name]
+                when 'Leeroy Jenkins' then [nil]
+                when 'Saltwater Snapjaw' then available >= 3 ? [nil] : []
+                when 'Fianna Spellbinder' then available >= 1 ? [nil] : []
+                when 'Chromie' then active ? [nil] : []
+                when 'Panax the Unstable' then (0..available).to_a
+                when 'Lorekeeper Darian','Seva Shadowdancer'
+                  next unless active
+                  targets = ally[:name]=='Lorekeeper Darian' ? %w[P1 P2] : characters.map { |c| c[:id] }
+                  targets.product((0..available).to_a).map { |pair| pair.join(':') }
+                when 'Bizzik Sparkcog','Mezzik Darkspark','Besh’iah'
+                  next unless active || ally[:name]=='Besh’iah'
+                  sacrifices = p[:allies].map { |a| a[:id] }
+                  case ally[:name]
+                  when 'Bizzik Sparkcog' then sacrifices
+                  when 'Mezzik Darkspark' then sacrifices.product(characters.map { |a| a[:id] }).map { |pair| pair.join(':') }
+                  else sacrifices.product(@attachments.map { |a| a[:id] }).map { |pair| pair.join(':') }
+                  end
+                else next
+                end
+      choices.each { |target| moves << ['invoke',ally[:id],target].compact.join('|') }
+    end
+    if p[:hero][:ready]
+      @attachments.each { |a| moves << "invoke|#{a[:id]}" if a[:owner]==@actor && a[:name]=='Ghost Wolf' }
+    end
+    moves
+  end
+
+  def sacrifice_ally(seat, ally)
+    mine(seat)[:grave] << ally[:name] if mine(seat)[:allies].delete(ally)
+  end
+
+  def pay_additional_power(key, choice)
+    source = find(key) || @attachments.find { |a| a[:id]==key }
+    name = source[:name]
+    first,second = choice.to_s.split(':')
+    case name
+    when 'Ghost Wolf' then mine[:hero][:ready] = false
+    when 'Fianna Spellbinder','Chromie'
+      mine[:spent] += 1 if name=='Fianna Spellbinder'
+      mine[:allies].delete(source)
+    when 'Saltwater Snapjaw' then mine[:spent] += 3
+    when 'Panax the Unstable'
+      mine[:spent] += first.to_i
+      sacrifice_ally(@actor,source)
+    when 'Lorekeeper Darian','Seva Shadowdancer'
+      mine[:spent] += second.to_i
+      source[:ready] = false
+    when 'Bizzik Sparkcog','Mezzik Darkspark','Besh’iah'
+      source[:ready] = false unless name=='Besh’iah'
+      sacrificed = find(first)
+      choice = "#{second}:#{sacrificed[:atk]}"
+      sacrifice_ally(@actor,sacrificed)
+    end
+    ["#{name}~#{key}",choice]
+  end
+
+  def resolve_additional_power(seat, origin, choice)
+    name,key = origin.split('~')
+    first,second = choice.to_s.split(':')
+    source = find(key)
+    case name
+    when 'Ghost Wolf'
+      end_combat if @combat && @combat.last==mine(seat)[:hero][:id] && mine(1-seat)[:allies].include?(find(@combat.first))
+    when 'Leeroy Jenkins'
+      if source && !source[:keys].include?('Ferocity')
+        (source[:temporary_keys] ||= []) << 'Ferocity'
+        source[:keys] << 'Ferocity'
+      end
+    when 'Chromie' then (@extra_turns ||= []) << seat
+    when 'Fianna Spellbinder' then @no_draw_turn = @turn
+    when 'Saltwater Snapjaw' then source[:prevent_damage] = true if source
+    when 'Panax the Unstable'
+      ally_damage(seat,@players.flat_map { |p| p[:allies].map { |a| [a,first.to_i] } })
+    when 'Lorekeeper Darian'
+      player = mine(first=='P1' ? 0 : 1)
+      player[:deck].pop(second.to_i).reverse_each { |card| player[:grave] << card }
+    when 'Seva Shadowdancer' then heal(find(first),second.to_i) if find(first)
+    when 'Bizzik Sparkcog' then draw_one(seat)
+    when 'Mezzik Darkspark' then ally_damage(seat,[[find(first),second.to_i]]) if find(first)
+    when 'Besh’iah'
+      attachment = @attachments.find { |a| a[:id]==first }
+      remove_attachment(attachment) if attachment
+    end
+  end
+end

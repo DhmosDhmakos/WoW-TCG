@@ -65,7 +65,8 @@ module SetPowers
     when 'Moonshadow'
       count = p[:hand].size
       p[:deck] = (p[:deck]+p[:hand]).shuffle(random: @rng)
-      p[:hand] = p[:deck].pop(count)
+      p[:hand] = []
+      count.times { draw_one(seat) }
     when 'Omedus the Punisher'
       owner = @players.find { |pl| pl[:hero].equal?(target) }
       hero_damage(seat,[[target,7-owner[:hand].size]]) if owner
@@ -270,6 +271,7 @@ module SetPowers
   def spell_targets(card, seat)
     allies = @players.flat_map { |p| p[:allies] }
     case card['target']
+    when 'sacrifice and ally' then mine(seat)[:allies].product(allies).map { |a,b| "#{a[:id]}:#{b[:id]}" }
     when 'hero' then @players.map { |p| p[:hero][:id] }
     when 'two characters' then characters.map { |c| c[:id] }.permutation(2).map { |pair| pair.join(':') }
     when 'variable damage'
@@ -347,7 +349,9 @@ module SetPowers
   def resolve_set_spell(card, seat, name, id)
     p = mine(seat)
     multiple = ['chain targets','cleave targets','two ally clauses'].include?(card['target'])
-    valid = if card['target']=='variable damage'
+    valid = if card['effect']=='sever'
+              @players.any? { |pl| pl[:allies].include?(find(id)) }
+            elsif card['target']=='variable damage'
               find(id.split(':').first)
             else
               multiple || spell_targets(card,seat).include?(id)
@@ -358,6 +362,11 @@ module SetPowers
     end
     target = find(id)
     case card['effect']
+    when 'blink'
+      draw_one(seat)
+      end_combat if @combat && @combat.last==p[:hero][:id]
+    when 'stop draws' then @no_draw_turn = @turn
+    when 'sever' then sacrifice_ally(field(0).include?(target) ? 0 : 1,target)
     when 'discount' then p[:card_discount] = p.fetch(:card_discount,0)+5
     when 'aimed shot'
       key,amount = id.split(':')
@@ -367,7 +376,7 @@ module SetPowers
       mode,key = id.split(':')
       mode == 'heal' ? heal(find(key),3) : hero_damage(seat,[[find(key),3]])
     when 'backstab'
-      dagger = p[:weapons].find { |w| ['Scarlet Kris','Hypnotic Blade','Barman Shanker'].include?(w[:name]) }
+      dagger = p[:weapons].find { |w| ['Scarlet Kris','Hypnotic Blade','Barman Shanker','Heartseeker','Fang of the Crystal Spider'].include?(w[:name]) }
       hero_damage(seat,[[target,3 + (dagger ? weapon_attack(p,dagger) : 0)]])
     when 'waylay'
       target[:ready] = false
@@ -451,15 +460,7 @@ module SetPowers
     when 'unpreventable' then hero_damage(seat,[[target,card['amount']]],bypass:true)
     when 'draw'
       owner = id == 'P1' ? 0 : 1
-      card['amount'].times do
-        drawn = mine(owner)[:deck].pop
-        if drawn
-          mine(owner)[:hand] << drawn
-        else
-          @result = "Player #{2-owner} wins by decking."
-          break
-        end
-      end
+      card['amount'].times { draw_one(owner) }
     when 'gouge'
       target[:ready] = false
       target[:skip_ready] = true
@@ -478,8 +479,7 @@ module SetPowers
     when 'shatter' then destroy_equipment(id)
     when 'charge'
       target[:ready] = false
-      drawn = p[:deck].pop
-      drawn ? p[:hand] << drawn : @result = "Player #{2-seat} wins by decking."
+      draw_one(seat)
     when 'execute', 'rescue'
       owner = @players.find { |pl| pl[:allies].include?(target) }
       owner[:allies].delete(target)
@@ -491,6 +491,7 @@ module SetPowers
   end
 
   def draw_one(seat)
+    return if @no_draw_turn == @turn || @result
     card = mine(seat)[:deck].pop
     card ? mine(seat)[:hand] << card : @result = "Player #{2-seat} wins by decking."
   end
