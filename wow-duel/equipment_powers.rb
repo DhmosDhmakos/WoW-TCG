@@ -46,6 +46,7 @@ module EquipmentPowers
     power = Duel::CARDS[name].fetch('equipment_power')
     return unless spell_targets(power,seat).include?(id)
     case power['effect']
+    when 'reattach' then move_attachment(seat,id)
     when 'inspect ability' then inspect_top_ability(seat)
     when 'suspend hand'
       return if p[:hand].empty?

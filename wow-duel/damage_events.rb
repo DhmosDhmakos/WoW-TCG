@@ -35,6 +35,9 @@ module DamageEvents
         @chain << ['ally trigger',seat,other[:name],other[:id]]
       end
     end
+    if hero && p[:cold_blood]==@turn && !@players.any? { |pl| pl[:hero].equal?(target) }
+      @chain << ['destroy damaged ally',seat,target[:id],nil]
+    end
     return unless hero
     @attachments.select { |a| a[:name]=='Stealth' && a[:owner]==seat }.each do |a|
       @chain << ['break stealth',seat,a[:id],nil] unless @chain.include?(['break stealth',seat,a[:id],nil])

@@ -65,7 +65,7 @@ module QuestRewards
       cards = p[:deck].pop(count).reverse
       return if cards.empty?
       @log << "#{name} reveals #{cards.join(', ')}." unless ['It’s a Secret to Everybody','Eagle Eye'].include?(name)
-      choices = cards.uniq.select { |c| !types || types.include?(Duel::CARDS[c]['type']) }
+      choices = cards.uniq.select { |c| !types || types.include?(Duel::CARDS[c]['type']) || (types.include?('ability') && ability_card?(c)) }
     end
     @reward = {name:name, seat:seat, resume:@phase, cards:cards, choices:choices}
     @actor = name=='The Princess Trapped' ? 1-seat : seat

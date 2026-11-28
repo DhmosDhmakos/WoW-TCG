@@ -975,7 +975,8 @@
     "printing": "Azeroth-56",
     "classes": [
       "Mage"
-    ]
+    ],
+    "ability_tag": "Frost"
   },
   "Frost Nova": {
     "type": "instant",
@@ -985,7 +986,8 @@
     "printing": "Azeroth-55",
     "classes": [
       "Mage"
-    ]
+    ],
+    "ability_tag": "Frost"
   },
   "Pyroblast": {
     "type": "ability",
@@ -1100,7 +1102,8 @@
     "target": "character",
     "classes": [
       "Priest"
-    ]
+    ],
+    "ability_tag": "Holy"
   },
   "Dispel Magic": {
     "type": "instant",
@@ -1122,7 +1125,8 @@
     "target": "character",
     "classes": [
       "Priest"
-    ]
+    ],
+    "ability_tag": "Holy"
   },
   "Heal": {
     "type": "ability",
@@ -1133,7 +1137,8 @@
     "target": "character",
     "classes": [
       "Priest"
-    ]
+    ],
+    "ability_tag": "Holy"
   },
   "Prayer of Healing": {
     "type": "ability",
@@ -1144,7 +1149,8 @@
     "target": "none",
     "classes": [
       "Priest"
-    ]
+    ],
+    "ability_tag": "Holy"
   },
   "Smite": {
     "type": "ability",
@@ -1155,7 +1161,8 @@
     "target": "character",
     "classes": [
       "Priest"
-    ]
+    ],
+    "ability_tag": "Holy"
   },
   "Coup de Grâce": {
     "type": "ability",
@@ -1187,7 +1194,8 @@
     "target": "character",
     "classes": [
       "Rogue"
-    ]
+    ],
+    "combo": true
   },
   "Sneak": {
     "type": "instant",
@@ -1653,7 +1661,8 @@
     "classes": [
       "Rogue"
     ],
-    "printing": "Azeroth-102C"
+    "printing": "Azeroth-102C",
+    "combo": true
   },
   "Annihilator": {
     "type": "weapon",
@@ -2013,7 +2022,8 @@
     "effect": "resurrect",
     "classes": [
       "Priest"
-    ]
+    ],
+    "ability_tag": "Holy"
   },
   "Frost Shock": {
     "type": "instant",
@@ -2177,7 +2187,8 @@
     "classes": [
       "Paladin"
     ],
-    "amount": 1
+    "amount": 1,
+    "ability_tag": "Holy"
   },
   "Backstab": {
     "type": "instant",
@@ -2187,7 +2198,8 @@
     "printing": "Azeroth-91",
     "classes": [
       "Rogue"
-    ]
+    ],
+    "combo": true
   },
   "Waylay": {
     "type": "instant",
@@ -2197,7 +2209,8 @@
     "printing": "Azeroth-105",
     "classes": [
       "Rogue"
-    ]
+    ],
+    "combo": true
   },
   "Chain Lightning": {
     "type": "ability",
@@ -3514,7 +3527,8 @@
       "Mage"
     ],
     "target": "none",
-    "effect": "stop draws"
+    "effect": "stop draws",
+    "ability_tag": "Frost"
   },
   "Winter’s Grasp": {
     "cost": 3,
@@ -3524,7 +3538,8 @@
       "Mage"
     ],
     "target": "none",
-    "effect": "ongoing"
+    "effect": "ongoing",
+    "ability_tag": "Frost"
   },
   "Ghost Wolf": {
     "cost": 2,
@@ -3792,7 +3807,8 @@
       "Paladin"
     ],
     "target": "character",
-    "effect": "attach"
+    "effect": "attach",
+    "ability_tag": "Holy"
   },
   "Seal of Light": {
     "cost": 3,
@@ -3803,7 +3819,8 @@
     ],
     "target": "none",
     "effect": "ongoing",
-    "seal": true
+    "seal": true,
+    "ability_tag": "Holy"
   },
   "Seal of Wisdom": {
     "cost": 3,
@@ -3814,7 +3831,8 @@
     ],
     "target": "none",
     "effect": "ongoing",
-    "seal": true
+    "seal": true,
+    "ability_tag": "Holy"
   },
   "Psychic Scream": {
     "cost": 6,
@@ -4031,7 +4049,8 @@
     "effect": "cleanse",
     "classes": [
       "Paladin"
-    ]
+    ],
+    "ability_tag": "Holy"
   },
   "Devotion Aura": {
     "cost": 5,
@@ -4252,5 +4271,289 @@
     "two_handed": false,
     "attack": 3,
     "strike": 2
+  },
+  "Cold Snap": {
+    "cost": 2,
+    "printing": "Azeroth-50",
+    "type": "instant",
+    "target": "pay X",
+    "effect": "cold snap",
+    "classes": [
+      "Mage"
+    ],
+    "talent_heroes": [
+      "Litori Frostburn"
+    ],
+    "ability_tag": "Frost"
+  },
+  "Spiritual Healing": {
+    "cost": 2,
+    "printing": "Azeroth-90",
+    "type": "ability",
+    "target": "none",
+    "effect": "ongoing",
+    "classes": [
+      "Priest"
+    ],
+    "talent_heroes": [
+      "Boris Brightbeard"
+    ],
+    "ability_tag": "Holy"
+  },
+  "Cold Blood": {
+    "cost": 1,
+    "printing": "Azeroth-92",
+    "type": "instant",
+    "target": "none",
+    "effect": "cold blood",
+    "classes": [
+      "Rogue"
+    ],
+    "talent_heroes": [
+      "Timmo Shadestep"
+    ]
+  },
+  "Eviscerate": {
+    "cost": 2,
+    "printing": "Azeroth-97",
+    "type": "instant",
+    "target": "finisher damage",
+    "effect": "eviscerate",
+    "classes": [
+      "Rogue"
+    ]
+  },
+  "Expose Armor": {
+    "cost": 2,
+    "printing": "Azeroth-98",
+    "type": "ability",
+    "target": "finisher armor",
+    "effect": "expose armor",
+    "classes": [
+      "Rogue"
+    ]
+  },
+  "Premeditation": {
+    "cost": 4,
+    "printing": "Azeroth-101",
+    "type": "ability",
+    "target": "none",
+    "effect": "premeditation",
+    "classes": [
+      "Rogue"
+    ],
+    "talent_heroes": [
+      "Kayleitha"
+    ]
+  },
+  "Earthbind Totem": {
+    "cost": 2,
+    "printing": "Azeroth-107",
+    "type": "ally",
+    "instant": true,
+    "totem": "Earth",
+    "cannot_attack": true,
+    "classes": [
+      "Shaman"
+    ],
+    "traits": "Earth Totem",
+    "attack": 0,
+    "health": 1,
+    "school": "Melee",
+    "keywords": []
+  },
+  "Healing Stream Totem": {
+    "cost": 1,
+    "printing": "Azeroth-111",
+    "type": "ally",
+    "instant": true,
+    "totem": "Water",
+    "cannot_attack": true,
+    "classes": [
+      "Shaman"
+    ],
+    "traits": "Water Totem",
+    "attack": 0,
+    "health": 1,
+    "school": "Frost",
+    "keywords": []
+  },
+  "Searing Totem": {
+    "cost": 2,
+    "printing": "Azeroth-116",
+    "type": "ally",
+    "instant": true,
+    "totem": "Fire",
+    "cannot_attack": true,
+    "classes": [
+      "Shaman"
+    ],
+    "traits": "Fire Totem",
+    "attack": 0,
+    "health": 1,
+    "school": "Fire",
+    "keywords": []
+  },
+  "Totemic Call": {
+    "cost": 4,
+    "printing": "Azeroth-117",
+    "type": "instant",
+    "target": "totem modes",
+    "effect": "totemic call",
+    "classes": [
+      "Shaman"
+    ]
+  },
+  "Windfury Totem": {
+    "cost": 4,
+    "printing": "Azeroth-118",
+    "type": "ally",
+    "instant": true,
+    "totem": "Air",
+    "cannot_attack": true,
+    "classes": [
+      "Shaman"
+    ],
+    "traits": "Air Totem",
+    "attack": 0,
+    "health": 1,
+    "school": "Nature",
+    "keywords": []
+  },
+  "Dark Pact": {
+    "cost": 2,
+    "printing": "Azeroth-122",
+    "type": "ability",
+    "target": "own pet",
+    "effect": "dark pact",
+    "classes": [
+      "Warlock"
+    ],
+    "talent_heroes": [
+      "Dizdemona"
+    ]
+  },
+  "Soul Link": {
+    "cost": 4,
+    "printing": "Azeroth-133",
+    "type": "ability",
+    "target": "none",
+    "effect": "ongoing",
+    "classes": [
+      "Warlock"
+    ],
+    "talent_heroes": [
+      "Radak Doombringer"
+    ]
+  },
+  "Last Stand": {
+    "cost": 1,
+    "printing": "Azeroth-143",
+    "type": "instant",
+    "target": "none",
+    "effect": "ongoing",
+    "classes": [
+      "Warrior"
+    ],
+    "talent_heroes": [
+      "Warrax",
+      "Blaine Roberts"
+    ]
+  },
+  "Mocking Blow": {
+    "cost": 1,
+    "printing": "Azeroth-144",
+    "type": "instant",
+    "target": "character",
+    "effect": "mocking blow",
+    "classes": [
+      "Warrior"
+    ]
+  },
+  "Mortal Strike": {
+    "cost": 2,
+    "printing": "Azeroth-145",
+    "type": "instant",
+    "target": "character",
+    "effect": "mortal strike",
+    "classes": [
+      "Warrior"
+    ],
+    "talent_heroes": [
+      "Gorebelly"
+    ]
+  },
+  "Shield Bash": {
+    "cost": 3,
+    "printing": "Azeroth-147",
+    "type": "instant",
+    "target": "bash cost",
+    "effect": "shield bash",
+    "classes": [
+      "Warrior"
+    ]
+  },
+  "Spirit Healer": {
+    "cost": 8,
+    "printing": "Azeroth-169",
+    "type": "ability",
+    "target": "none",
+    "effect": "ongoing"
+  },
+  "Augustus Corpsemonger": {
+    "cost": 5,
+    "printing": "Azeroth-177",
+    "type": "ally",
+    "traits": "Human Warlock",
+    "attack": 3,
+    "school": "Shadow",
+    "health": 4,
+    "keywords": [],
+    "faction": "Alliance"
+  },
+  "Lord Grayson Shadowbreaker": {
+    "cost": 7,
+    "printing": "Azeroth-201",
+    "type": "ally",
+    "traits": "Human Paladin",
+    "attack": 4,
+    "school": "Holy",
+    "health": 7,
+    "keywords": [
+      "Protector"
+    ],
+    "faction": "Alliance",
+    "unique": true
+  },
+  "Stronghold Gauntlets": {
+    "cost": 3,
+    "printing": "Azeroth-300",
+    "type": "armor",
+    "slot": "Hands",
+    "defense": 1,
+    "classes": [
+      "Paladin",
+      "Warrior"
+    ],
+    "weapon_attack": 1
+  },
+  "Inventor’s Focal Sword": {
+    "cost": 3,
+    "printing": "Azeroth-330",
+    "type": "weapon",
+    "slot": "Melee",
+    "attack": 1,
+    "strike": 2,
+    "classes": [
+      "Mage",
+      "Paladin",
+      "Warlock"
+    ],
+    "equipment_power": {
+      "cost": 2,
+      "method": "exhaust",
+      "target": "ability permanent",
+      "effect": "reattach"
+    }
   }
 }

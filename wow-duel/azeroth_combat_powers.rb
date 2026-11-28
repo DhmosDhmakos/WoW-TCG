@@ -28,7 +28,7 @@ module AzerothCombatPowers
                   case ally[:name]
                   when 'Bizzik Sparkcog' then sacrifices
                   when 'Mezzik Darkspark' then sacrifices.product(characters.map { |a| a[:id] }).map { |pair| pair.join(':') }
-                  else sacrifices.product(@attachments.map { |a| a[:id] }).map { |pair| pair.join(':') }
+                  else sacrifices.product(spell_targets({'target'=>'ability permanent'},@actor)).map { |pair| pair.join(':') }
                   end
                 else next
                 end
@@ -121,8 +121,7 @@ module AzerothCombatPowers
     when 'Bizzik Sparkcog' then draw_one(seat)
     when 'Mezzik Darkspark' then ally_damage(seat,[[find(first),second.to_i]]) if find(first)
     when 'Besh’iah'
-      attachment = @attachments.find { |a| a[:id]==first }
-      remove_attachment(attachment) if attachment
+      destroy_ability(first)
     end
   end
 end

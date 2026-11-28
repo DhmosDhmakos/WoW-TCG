@@ -48,7 +48,7 @@ number,name,playable,test,image
 047,Arcane Intellect,true,no set-specific test,/scans/azeroth/047.jpg
 048,Blink,true,card interaction,/scans/azeroth/048.jpg
 049,Brain Freeze,true,card interaction,/scans/azeroth/049.jpg
-050,Cold Snap,false,no set-specific test,/scans/azeroth/050.jpg
+050,Cold Snap,true,card interaction,/scans/azeroth/050.jpg
 051,Counterspell,true,starter integration,/scans/azeroth/051.jpg
 052,Fire Blast,true,starter integration,/scans/azeroth/052.jpg
 053,Fireball,true,starter integration,/scans/azeroth/053.jpg
@@ -88,39 +88,39 @@ number,name,playable,test,image
 087,Shadow Word: Pain,true,no set-specific test,/scans/azeroth/087.jpg
 088,Shadowform,false,no set-specific test,/scans/azeroth/088.jpg
 089,Smite,true,no set-specific test,/scans/azeroth/089.jpg
-090,Spiritual Healing,false,no set-specific test,/scans/azeroth/090.jpg
+090,Spiritual Healing,true,card interaction,/scans/azeroth/090.jpg
 091,Backstab,true,no set-specific test,/scans/azeroth/091.jpg
-092,Cold Blood,false,no set-specific test,/scans/azeroth/092.jpg
+092,Cold Blood,true,card interaction,/scans/azeroth/092.jpg
 093,Coup de Grâce,true,no set-specific test,/scans/azeroth/093.jpg
 094,Crippling Poison,true,card interaction,/scans/azeroth/094.jpg
 095,Deadly Poison,true,card interaction,/scans/azeroth/095.jpg
 096,Dismantle,true,no set-specific test,/scans/azeroth/096.jpg
-097,Eviscerate,false,no set-specific test,/scans/azeroth/097.jpg
-098,Expose Armor,false,no set-specific test,/scans/azeroth/098.jpg
+097,Eviscerate,true,card interaction,/scans/azeroth/097.jpg
+098,Expose Armor,true,card interaction,/scans/azeroth/098.jpg
 099,Gouge,true,no set-specific test,/scans/azeroth/099.jpg
 100,Lobotomize,false,no set-specific test,/scans/azeroth/100.jpg
-101,Premeditation,false,no set-specific test,/scans/azeroth/101.jpg
+101,Premeditation,true,card interaction,/scans/azeroth/101.jpg
 102,Sinister Strike,true,no set-specific test,/scans/azeroth/102.jpg
 103,Stealth,true,no set-specific test,/scans/azeroth/103.jpg
 104,Veil of Night,false,no set-specific test,/scans/azeroth/104.jpg
 105,Waylay,true,no set-specific test,/scans/azeroth/105.jpg
 106,Chain Lightning,true,starter integration,/scans/azeroth/106.jpg
-107,Earthbind Totem,false,no set-specific test,/scans/azeroth/107.jpg
+107,Earthbind Totem,true,card interaction,/scans/azeroth/107.jpg
 108,Elemental Focus,true,starter integration,/scans/azeroth/108.jpg
 109,Frost Shock,true,starter integration,/scans/azeroth/109.jpg
 110,Ghost Wolf,true,card interaction,/scans/azeroth/110.jpg
-111,Healing Stream Totem,false,no set-specific test,/scans/azeroth/111.jpg
+111,Healing Stream Totem,true,card interaction,/scans/azeroth/111.jpg
 112,Healing Wave,true,starter integration,/scans/azeroth/112.jpg
 113,Lightning Bolt,true,starter integration,/scans/azeroth/113.jpg
 114,Purge,true,starter integration,/scans/azeroth/114.jpg
 115,Rockbiter Weapon,true,card interaction,/scans/azeroth/115.jpg
-116,Searing Totem,false,no set-specific test,/scans/azeroth/116.jpg
-117,Totemic Call,false,no set-specific test,/scans/azeroth/117.jpg
-118,Windfury Totem,false,no set-specific test,/scans/azeroth/118.jpg
+116,Searing Totem,true,card interaction,/scans/azeroth/116.jpg
+117,Totemic Call,true,card interaction,/scans/azeroth/117.jpg
+118,Windfury Totem,true,card interaction,/scans/azeroth/118.jpg
 119,Windfury Weapon,true,card interaction,/scans/azeroth/119.jpg
 120,Corruption,true,card interaction,/scans/azeroth/120.jpg
 121,Curse of Agony,true,card interaction,/scans/azeroth/121.jpg
-122,Dark Pact,false,no set-specific test,/scans/azeroth/122.jpg
+122,Dark Pact,true,card interaction,/scans/azeroth/122.jpg
 123,Fear,true,no set-specific test,/scans/azeroth/123.jpg
 124,Forbidden Knowledge,false,no set-specific test,/scans/azeroth/124.jpg
 125,Grimdron,true,no set-specific test,/scans/azeroth/125.jpg
@@ -131,7 +131,7 @@ number,name,playable,test,image
 130,Sarmoth,true,no set-specific test,/scans/azeroth/130.jpg
 131,Sever the Cord,true,card interaction,/scans/azeroth/131.jpg
 132,Shadow Bolt,true,card interaction,/scans/azeroth/132.jpg
-133,Soul Link,false,no set-specific test,/scans/azeroth/133.jpg
+133,Soul Link,true,card interaction,/scans/azeroth/133.jpg
 134,Steal Essence,true,no set-specific test,/scans/azeroth/134.jpg
 135,Battle Shout,true,no set-specific test,/scans/azeroth/135.jpg
 136,Berserker Stance,true,card interaction,/scans/azeroth/136.jpg
@@ -141,11 +141,11 @@ number,name,playable,test,image
 140,Demoralizing Shout,true,no set-specific test,/scans/azeroth/140.jpg
 141,Execute,true,no set-specific test,/scans/azeroth/141.jpg
 142,Heroic Strike,true,no set-specific test,/scans/azeroth/142.jpg
-143,Last Stand,false,no set-specific test,/scans/azeroth/143.jpg
-144,Mocking Blow,false,no set-specific test,/scans/azeroth/144.jpg
-145,Mortal Strike,false,no set-specific test,/scans/azeroth/145.jpg
+143,Last Stand,true,card interaction,/scans/azeroth/143.jpg
+144,Mocking Blow,true,card interaction,/scans/azeroth/144.jpg
+145,Mortal Strike,true,card interaction,/scans/azeroth/145.jpg
 146,Rend,true,no set-specific test,/scans/azeroth/146.jpg
-147,Shield Bash,false,no set-specific test,/scans/azeroth/147.jpg
+147,Shield Bash,true,card interaction,/scans/azeroth/147.jpg
 148,Stalwart Protector,true,no set-specific test,/scans/azeroth/148.jpg
 149,Sunder Armor,true,no set-specific test,/scans/azeroth/149.jpg
 150,Face Smash,true,card interaction,/scans/azeroth/150.jpg
@@ -167,7 +167,7 @@ number,name,playable,test,image
 166,Rally the Troops,true,no set-specific test,/scans/azeroth/166.jpg
 167,Rise to the Challenge,true,card interaction,/scans/azeroth/167.jpg
 168,Shattering Blow,true,no set-specific test,/scans/azeroth/168.jpg
-169,Spirit Healer,false,no set-specific test,/scans/azeroth/169.jpg
+169,Spirit Healer,true,card interaction,/scans/azeroth/169.jpg
 170,Sudden Reversal,true,no set-specific test,/scans/azeroth/170.jpg
 171,Vanquish,true,starter integration,/scans/azeroth/171.jpg
 172,Withdraw,true,starter integration,/scans/azeroth/172.jpg
@@ -175,7 +175,7 @@ number,name,playable,test,image
 174,Adept Breton,true,no set-specific test,/scans/azeroth/174.jpg
 175,Anika Berlyn,true,starter integration,/scans/azeroth/175.jpg
 176,Apprentice Teep,true,starter integration,/scans/azeroth/176.jpg
-177,Augustus Corpsemonger,false,no set-specific test,/scans/azeroth/177.jpg
+177,Augustus Corpsemonger,true,card interaction,/scans/azeroth/177.jpg
 178,Bizzik Sparkcog,true,card interaction,/scans/azeroth/178.jpg
 179,Braxiss the Sleeper,true,starter integration,/scans/azeroth/179.jpg
 180,Crazy Igvand,true,starter integration,/scans/azeroth/180.jpg
@@ -199,7 +199,7 @@ number,name,playable,test,image
 198,Leeroy Jenkins,true,card interaction,/scans/azeroth/198.jpg
 199,Lhurg Venomblade,true,no set-specific test,/scans/azeroth/199.jpg
 200,Liba Wobblebonk,true,starter integration,/scans/azeroth/200.jpg
-201,Lord Grayson Shadowbreaker,false,no set-specific test,/scans/azeroth/201.jpg
+201,Lord Grayson Shadowbreaker,true,card interaction,/scans/azeroth/201.jpg
 202,Lorekeeper Darian,true,card interaction,/scans/azeroth/202.jpg
 203,Lt. Commander Dudefella,true,starter integration,/scans/azeroth/203.jpg
 204,Maxum Ironbrew,true,no set-specific test,/scans/azeroth/204.jpg
@@ -298,7 +298,7 @@ number,name,playable,test,image
 297,Lionheart Helm,true,no set-specific test,/scans/azeroth/297.jpg
 298,Mooncloth Robe,true,no set-specific test,/scans/azeroth/298.jpg
 299,Skullflame Shield,true,no set-specific test,/scans/azeroth/299.jpg
-300,Stronghold Gauntlets,false,no set-specific test,/scans/azeroth/300.jpg
+300,Stronghold Gauntlets,true,card interaction,/scans/azeroth/300.jpg
 301,Truesilver Breastplate,true,no set-specific test,/scans/azeroth/301.jpg
 302,Wall of the Dead,true,card interaction,/scans/azeroth/302.jpg
 303,Whitemane’s Chapeau,true,card interaction,/scans/azeroth/303.jpg
@@ -328,7 +328,7 @@ number,name,playable,test,image
 327,Hypnotic Blade,true,no set-specific test,/scans/azeroth/327.jpg
 328,Iceblade Hacker,true,no set-specific test,/scans/azeroth/328.jpg
 329,Illusionary Rod,true,card interaction,/scans/azeroth/329.jpg
-330,Inventor’s Focal Sword,false,no set-specific test,/scans/azeroth/330.jpg
+330,Inventor’s Focal Sword,true,card interaction,/scans/azeroth/330.jpg
 331,Krol Blade,true,starter integration,/scans/azeroth/331.jpg
 332,Rod of the Ogre Magi,true,no set-specific test,/scans/azeroth/332.jpg
 333,Scarlet Kris,true,no set-specific test,/scans/azeroth/333.jpg

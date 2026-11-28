@@ -32,7 +32,7 @@ module OngoingTriggers
     p = mine(seat)
     card = p[:deck].last
     return unless card
-    ability = %w[ability instant].include?(Duel::CARDS[card]['type'])
+    ability = ability_card?(card)
     options = ability ? ['Leave on top','Reveal and take'] : ['Leave on top']
     card_decision(seat,"Gift of the Elven Magi · #{card}",options) do |choice|
       if choice=='Reveal and take'
@@ -78,7 +78,7 @@ module OngoingTriggers
   end
 
   def ongoing_events(step,seat)
-    events=[]
+    events=talent_events(step,seat)
     if step==:ready && seat==@active
       mine(seat)[:armor].select { |a| a[:name]=='Horns of Eranikus' }.each do |a|
         events << {id:a[:id],link:['ongoing trigger',seat,a[:name],nil]}
@@ -108,6 +108,9 @@ module OngoingTriggers
   def resolve_ongoing_trigger(seat,name,detail)
     p = mine(seat)
     case name
+    when 'Healing Stream Totem' then field(seat).each { |c| heal(c,1) }
+    when 'Spirit Healer' then revive_wounded(@active)
+    when 'Last Stand' then last_stand_upkeep(seat,detail)
     when 'Illusionary Rod'
       hand = @suspended_hands.find { |h| h[:id]==detail }
       p[:hand].concat(@suspended_hands.delete(hand)[:cards]) if hand
@@ -162,7 +165,7 @@ module OngoingTriggers
       end
     when 'Whitemane’s Chapeau'
       grave=p[:grave]
-      choices=grave.select { |card| %w[instant ability].include?(Duel::CARDS[card]['type']) }.map { |card| grave.key(card) }
+      choices=grave.select { |card| ability_card?(card) }.map { |card| grave.key(card) }
       card_decision(seat,name,choices,optional:true) { |key| p[:hand] << grave.take(key) }
     end
   end

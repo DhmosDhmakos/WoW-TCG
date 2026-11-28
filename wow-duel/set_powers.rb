@@ -131,13 +131,19 @@ module SetPowers
     when 'area 1' then ally_damage(seat,field(1-seat).map { |c| [c,1] })
     when 'party heal 1' then field(seat).each { |c| heal(c,1) }
     when 'recover' then mine(seat)[:hand] << mine(seat)[:grave].take(id)
-    when 'destroy ability' then remove_attachment(@attachments.find { |a| a[:id] == id })
+    when 'destroy ability' then destroy_ability(id)
     when 'destroy equipment' then destroy_equipment(id)
     when 'bounce ability'
       ability = @attachments.find { |a| a[:id] == id }
-      @attachments.delete(ability)
-      mine(ability[:owner])[:hand] << ability[:name]
-    when 'heal all' then target[:damage] = 0
+      if ability
+        @attachments.delete(ability)
+        mine(ability[:owner])[:hand] << ability[:name]
+      elsif (totem=find(id))
+        owner=@players.find { |pl| pl[:allies].include?(totem) }
+        owner[:allies].delete(totem)
+        owner[:hand] << totem[:name]
+      end
+    when 'heal all' then heal(target,target[:damage])
     when 'heal 2', 'heal 3' then heal(target,power['effect'].split.last.to_i)
     when 'exhaust' then target[:ready] = false
     when 'damage 5' then ally_damage(seat,[[target,5]])
@@ -155,7 +161,7 @@ module SetPowers
   end
 
   def heal(c,amount)
-    c[:damage] = [0,c[:damage]-amount].max
+    c[:damage] = [0,c[:damage]-amount].max unless c[:unhealable_turn]==@turn
   end
 
   def refresh_army(p)
@@ -171,6 +177,7 @@ module SetPowers
       {atk: 'attack_bonus', hp: 'health_bonus'}.each do |stat,key|
         value = attached.sum { |a| Duel::CARDS[a[:name]].fetch(key,0) }
         if c.equal?(p[:hero])
+          value += 20*@attachments.count { |a| a[:owner]==seat && a[:name]=='Last Stand' } if stat==:hp
           value += 5*p[:items].count { |item| item[:name]=='Myrmidon’s Signet' } if stat==:hp
           if stat==:atk && @combat && @combat.first==c[:id]
             value += p[:items].count { |item| item[:name]=='Masons Fraternity Ring' }
@@ -269,6 +276,7 @@ module SetPowers
     allies = @players.flat_map { |p| p[:allies] }
     case card['target']
     when 'sacrifice and ally' then mine(seat)[:allies].product(allies).map { |a,b| "#{a[:id]}:#{b[:id]}" }
+    when 'pay X','finisher damage','finisher armor','totem modes','own pet','bash cost' then talent_targets(card,seat)
     when 'hero' then @players.map { |p| p[:hero][:id] }
     when 'two characters' then characters.map { |c| c[:id] }.permutation(2).map { |pair| pair.join(':') }
     when 'variable damage'
@@ -302,7 +310,7 @@ module SetPowers
     when 'poison victim' then characters.select { |c| c.dig(:hero_combat_hit,seat)==@turn }.map { |c| c[:id] }
     when 'opposing character' then field(1-seat).map { |c| c[:id] }
     when 'opposing ally' then mine(1-seat)[:allies].map { |c| c[:id] }
-    when 'purgeable' then @attachments.reject { |a| field(seat).any? { |c| c[:id] == a[:host] } }.map { |a| a[:id] }
+    when 'purgeable' then allies.select { |a| Duel::CARDS[a[:name]]['totem'] }.map { |a| a[:id] } + @attachments.reject { |a| field(seat).any? { |c| c[:id] == a[:host] } }.map { |a| a[:id] }
     when 'player' then %w[P1 P2]
     when 'undead ally' then allies.select { |a| Duel::CARDS.dig(a[:name],'traits').to_s.split.include?('Undead') }.map { |a| a[:id] }
     when 'exhausted ally' then allies.reject { |c| c[:ready] }.map { |c| c[:id] }
@@ -312,16 +320,20 @@ module SetPowers
     when 'friendly character' then field(seat).map { |c| c[:id] }
     when 'friendly ally' then mine(seat)[:allies].map { |c| c[:id] }
     when 'armor' then @players.flat_map { |p| p[:armor].map { |c| c[:id] } }
-    when 'armor or weapon' then @players.flat_map { |p| (p[:armor]+p[:weapons]).map { |e| e[:id] } }
-    when 'ability permanent' then @attachments.map { |c| c[:id] }
+    when 'armor or weapon' then @players.flat_map { |p| (p[:armor]+p[:weapons]).select { |e| equipment_targetable?(e,seat) }.map { |e| e[:id] } }
+    when 'ability permanent' then (@attachments+allies.select { |a| Duel::CARDS[a[:name]]['totem'] }).map { |c| c[:id] }
     when 'ability link'
-      @chain.filter_map { |op,_,name,_,id| id if op == 'play' && %w[ability instant].include?(Duel::CARDS[name]['type']) }
+      @chain.filter_map { |op,_,name,_,id| id if op == 'play' && ability_card?(name) }
     when 'none' then [nil]
     end
   end
 
   def attack_allowed?(attacker, defender)
     if attacker && defender
+      if attacker[:mocked_turn]==@turn && defender[:id]!=attacker[:mocked_by]
+        hero=find(attacker[:mocked_by])
+        return false if hero && attack_allowed?(attacker,hero)
+      end
       defending = @players.find { |p| (p[:allies]+[p[:hero]]).include?(defender) }
       return false if defending[:allies].any? { |a| a[:name]=='Lady Jaina Proudmoore' } && !@players.any? { |p| p[:hero].equal?(attacker) }
       forced = defending[:allies].select { |a| a[:name]=='Sarmoth' && !a[:keys].include?('Elusive') }
@@ -349,6 +361,11 @@ module SetPowers
   def resolve_set_spell(card, seat, name, id)
     p = mine(seat)
     multiple = ['chain targets','cleave targets','two ally clauses'].include?(card['target'])
+    if TalentsAndTotems::TALENT_EFFECTS.include?(card['effect'])
+      resolve_talent_spell(seat,name,id)
+      p[:grave] << name unless name=='Cold Snap'
+      return
+    end
     valid = if card['effect']=='sever'
               @players.any? { |pl| pl[:allies].include?(find(id)) }
             elsif card['target']=='variable damage'
@@ -498,7 +515,7 @@ module SetPowers
       i = @chain.index { |l| l[4] == id }
       interrupted = @chain.delete_at(i)
       mine(interrupted[1])[:grave] << interrupted[2]
-    when 'dispel' then remove_attachment(@attachments.find { |a| a[:id] == id })
+    when 'dispel' then destroy_ability(id)
     when 'shatter' then destroy_equipment(id)
     when 'charge'
       target[:ready] = false
@@ -540,7 +557,7 @@ module SetPowers
     when 'ping' then characters.map { |c| c[:id] }
     when 'bounce' then @players.flat_map { |p| p[:allies].map { |c| c[:id] } }
     when 'break armor' then @players.flat_map { |p| p[:armor].map { |c| c[:id] } }
-    when 'break equipment' then @players.flat_map { |p| equipment(p).map { |c| c[:id] } }
+    when 'break equipment' then @players.flat_map { |p| equipment(p).select { |e| equipment_targetable?(e,seat) }.map { |c| c[:id] } }
     end
   end
 
@@ -623,7 +640,10 @@ module SetPowers
     loop do
       enqueue_tick(@waiting_ticks.first) if @waiting_ticks.size == 1
       return @phase = :order_triggers unless @waiting_ticks.empty?
-      return window(@trigger_resume) if @trigger_groups.empty?
+      if @trigger_groups.empty?
+        window(@trigger_resume)
+        return choose_totem_targets
+      end
       @actor,@waiting_ticks = @trigger_groups.shift
     end
   end

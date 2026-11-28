@@ -7,6 +7,7 @@ require_relative 'quest_rewards'
 require_relative 'equipment_powers'
 require_relative 'ongoing_triggers'
 require_relative 'battle_triggers'
+require_relative 'talents_and_totems'
 
 class Duel
   include AzerothCombatPowers
@@ -16,6 +17,7 @@ class Duel
   include EquipmentPowers
   include OngoingTriggers
   include BattleTriggers
+  include TalentsAndTotems
 
   # A card's graveyard identity lasts for exactly one visit to that zone.
   class Graveyard < Array
@@ -64,6 +66,9 @@ class Duel
       raise ArgumentError, "Unsupported card: #{name}" unless CARDS.key?(name) && !CARDS[name]['token']
       raise ArgumentError, "Use 1–4 copies of #{name}" unless count.is_a?(Integer) && count.positive? && (count <= 4 || CARDS[name]['unlimited'])
       card = CARDS.fetch(name)
+      if card['talent_heroes'] && !card['talent_heroes'].include?(hero)
+        raise ArgumentError, "#{name} requires a matching talent specialization"
+      end
       faction, role = HERO_DATA.fetch(hero)
       raise ArgumentError, "#{name} requires another faction" if card['faction'] && card['faction'] != faction
       raise ArgumentError, "#{name} requires another class" if card['classes'] && !card['classes'].include?(role)
@@ -180,7 +185,9 @@ class Duel
           characters.each { |c| moves << "throw weapon|#{w}|#{c[:id]}" }
         end
       end
-      next unless funds(@actor)+mine.fetch(:card_discount,0) >= play_cost(card) && (basic? || card['instant'] || card['type'] == 'instant' || mine[:weapons].any? { |w| w[:name]=='Hand of Edward the Odd' })
+      affordable = funds(@actor)+mine.fetch(:card_discount,0) >= play_cost(card)
+      affordable ||= name=='Shield Bash' && ready_shields(@actor).any?
+      next unless affordable && (basic? || card['instant'] || card['type'] == 'instant' || mine[:weapons].any? { |w| w[:name]=='Hand of Edward the Odd' })
       next if name == 'On Your Feet' && @actor == @active
       if card['target']
         spell_targets(card,@actor).each { |id| moves << ['play',name,id].compact.join('|') }
@@ -188,7 +195,7 @@ class Duel
         moves << "play|#{name}"
       elsif card['effect'] == 'destroy equipment'
         @players.each do |p|
-          equipment(p).each { |e| moves << "play|#{name}|#{e[:id]}" }
+          equipment(p).select { |e| equipment_targetable?(e,@actor) }.each { |e| moves << "play|#{name}|#{e[:id]}" }
         end
       elsif ['destroy ally', 'return ally', 'exhaust ally'].include?(card['effect'])
         @players.flat_map { |p| p[:allies] }.each { |c| moves << "play|#{name}|#{c[:id]}" }
@@ -204,6 +211,9 @@ class Duel
         field(1-@actor).each { |d| moves << "attack|#{a[:id]}|#{d[:id]}" if attack_allowed?(a,d)  }
       end
     end
+    if basic? && moves.any? { |m| m.start_with?('attack|') && find(m.split('|')[1])[:mocked_turn]==@turn }
+      moves.delete('pass')
+    end
     moves
   end
 
@@ -215,6 +225,7 @@ class Duel
 
   def act(seat, move)
     raise ArgumentError, 'Illegal move' unless seat == @actor && legal.include?(move)
+    ready_graysons = @players.each_with_index.flat_map { |p,i| p[:allies].filter_map { |c| [i,c] if c[:name]=='Lord Grayson Shadowbreaker' && c[:ready] } }
     op, x, y = move.split('|')
     @revision += 1
     @passes = 0 unless op == 'pass'
@@ -365,6 +376,10 @@ class Duel
       when 'cash agate'
         remove_attachment(@attachments.find { |a| a[:id] == x })
         mine[:spent] += 1
+      when 'link soul' then find(y)[:damage]+=1
+      when 'consume allies'
+        find(x)[:ready]=false
+        select_grave_cost(seat,3,'ally')
       when 'gamble'
         find(x)[:ready]=false
         mine[:spent]+=1
@@ -416,6 +431,7 @@ class Duel
           y = target
         end
         cost = play_cost(CARDS.fetch(x))
+        y,cost = pay_talent_cost(seat,x,y,cost)
         cost += y.split(':').last.to_i if x=='Aimed Shot'
         mine[:spent] += [0,cost-(mine.delete(:card_discount)||0)].max
         mine[:hero][:damage] += 2 if x == 'Life Tap'
@@ -423,7 +439,10 @@ class Duel
       @chain << [op, seat, x, y, "L#{@revision}"]
       record_play(seat,x) if op=='play'
       @log << "P#{seat+1}: #{public_link(@chain.last)}"
-      queue_form_loss(seat) if op=='play' && %w[ability instant].include?(CARDS[x]['type']) && !CARDS[x]['feral']
+      queue_form_loss(seat) if op=='play' && ability_card?(x) && !CARDS[x]['feral']
+    end
+    ready_graysons.each do |owner,c|
+      battle_trigger(owner,c[:name],targets:characters.map { |obj| obj[:id] }) unless c[:ready]
     end
     check_damage
     announce_battle_triggers
@@ -431,8 +450,13 @@ class Duel
   end
 
   def record_play(seat,name)
-    if %w[ability instant].include?(CARDS[name]['type'])
+    if ability_card?(name)
       mine(seat)[:weapons].count { |w| w[:name]=='Headmaster’s Charge' }.times { battle_trigger(seat,'Headmaster’s Charge') }
+    end
+    if CARDS[name]['ability_tag']=='Holy'
+      @attachments.count { |a| a[:owner]==seat && a[:name]=='Spiritual Healing' }.times do
+        battle_trigger(seat,'Spiritual Healing',targets:characters.map { |c| c[:id] })
+      end
     end
     @plays << {revision:@revision,seat:seat,name:name}
     @plays.shift if @plays.size>48
@@ -456,7 +480,8 @@ class Duel
       c[:can_activate] = true
       skip = c.delete(:skip_ready)
       rooted = @attachments.any? { |a| a[:host] == c[:id] && a[:name] == 'Entangling Roots' }
-      c[:ready] = true unless skip || rooted
+      earthbound = c!=mine(@active)[:hero] && mine(1-@active)[:allies].any? { |a| a[:name]=='Earthbind Totem' }
+      c[:ready] = true unless skip || rooted || earthbound
     end
     window(:ready)
     collect_triggers(:ready)
@@ -664,6 +689,8 @@ class Duel
       when 'Truesilver Breastplate' then heal(p[:hero],1)
       when 'Skullflame Shield' then hero_damage(seat,field(1-seat).map { |c| [c,1] })
       end
+    when 'consume allies' then destroy_ally(find(y)) if find(y)
+    when 'link soul' then p[:hero][:shield]=p[:hero].fetch(:shield,0)+1
     when 'gamble' then landro_flip(seat)
     when 'purify grave'
       owner,key=y.split(':',2)
@@ -738,6 +765,9 @@ class Duel
       when 'Voss Treebender' then battle_trigger(seat,attacker[:name],targets:characters.map { |c| c[:id] })
       when 'Gartok Skullsplitter' then battle_trigger(seat,attacker[:name],targets:@players.flat_map { |pl| pl[:armor].map { |e| e[:id] } })
       end
+      if attacker[:attacked_turn]!=@turn
+        p[:allies].count { |a| a[:name]=='Windfury Totem' }.times { battle_trigger(seat,'Windfury Totem',x) }
+      end
       attacker[:attacked_turn]=@turn
       @strike_bonus,@striking = {},{}
       strike_window(:attack)
@@ -764,8 +794,11 @@ class Duel
         entering = p[:allies].last
         mine(1-seat)[:allies].count { |a| a[:name]=='Watcher Mal’wi' }.times { @chain << ['watcher damage',1-seat,entering[:id],nil] }
         @chain << ['leeroy entry',seat,entering[:id],nil] if x=='Leeroy Jenkins'
-        if card['pet'] || card['unique']
-          pets = p[:allies].select { |a| card['pet'] ? CARDS[a[:name]]['pet'] : a[:name]==x }
+        if card['pet'] || card['unique'] || card['totem']
+          pets = p[:allies].select do |a|
+            other = CARDS[a[:name]]
+            card['pet'] ? other['pet'] : (card['totem'] ? other['totem']==card['totem'] : a[:name]==x)
+          end
           if pets.size>1
             @conflict,@conflict_resume = pets,@phase
             @phase,@actor = :uniqueness,seat
@@ -793,7 +826,9 @@ class Duel
       else
         target = find(y)
         case card['effect']
-        when 'destroy equipment' then destroy_equipment(y)
+        when 'destroy equipment'
+          item=@players.flat_map { |pl| equipment(pl) }.find { |e| e[:id]==y }
+          destroy_equipment(y) if item && equipment_targetable?(item,seat)
         when 'area damage' then hero_damage(seat,field(1-seat).map { |c| [c,3] })
         when 'exhaust ally' then target[:ready] = false if target
         when 'return ally', 'destroy ally'

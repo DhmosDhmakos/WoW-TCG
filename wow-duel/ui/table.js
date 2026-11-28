@@ -81,7 +81,7 @@ function label(token) {
 function matches(parts) {return prefix.every((v,i)=>parts[i]===v);}
 function moveSteps(move){
   const parts=move.split("|");
-  if(parts.length===3 && parts[0]==="complete" && parts[2].includes("~"))return [...parts.slice(0,2),...parts[2].split("~")];
+  if(parts.length===3 && ["complete","play"].includes(parts[0]) && parts[2].includes("~"))return [...parts.slice(0,2),...parts[2].split("~")];
   if(parts.length===3 && /^(?:[AHP]\d+|damage|heal)(?::(?:[AHPE]\d+|\d+))+$/.test(parts[2]))
     return [...parts.slice(0,2),...parts[2].split(":")];
   return parts;

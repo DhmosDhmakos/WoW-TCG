@@ -91,7 +91,7 @@ module BattleTriggers
   end
 
   def battle_power_moves
-    moves=[]
+    moves=talent_power_moves
     mine[:allies].each do |a|
       id=a[:id]
       if a[:smash_turn]==@turn && a[:ready] && a[:can_activate]
@@ -131,6 +131,9 @@ module BattleTriggers
   def resolve_battle_trigger(seat,name,detail)
     p=mine(seat)
     case name
+    when 'Spiritual Healing','Lord Grayson Shadowbreaker' then heal(find(detail),2) if find(detail)
+    when 'Searing Totem' then ally_damage(seat,[[find(detail),1]]) if find(detail)
+    when 'Windfury Totem' then offer_payment(seat,name,1) { find(detail)[:ready]=true if find(detail) }
     when 'Circle of Life'
       owner,card=detail.split('|',2)
       owner=owner.to_i
