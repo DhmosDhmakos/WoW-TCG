@@ -313,7 +313,7 @@ function sourceNode(parts){
     return mat.querySelector('.card[data-token="'+ready[0].id+'"]');
   }
   if(op==="use armor" && !x)return mat.querySelector('.card[data-token="'+state.players[state.seat].armor.find(a=>a.ready)?.id+'"]');
-  if(!x || ["quest choice","recover pet"].includes(op))return null;
+  if(!x || ["quest choice","recover pet","choose effect"].includes(op))return null;
   const zone=handOps.has(op)?mat.querySelector(".hand"):op==="complete"?mat.querySelector(".resources"):app;
   return [...zone.querySelectorAll(".card")].find(b=>b.dataset.token===x && (handOps.has(op)||op==="complete"||!b.closest(".hand,.resources")));
 }
@@ -358,7 +358,10 @@ function actions() {
   }
   const buttons=el("div",undefined,"buttons");
   const moves=state.moves.map(moveSteps);
-  if(prefix.length){
+  if(state.choice_prompt){
+    box.append(el("p",state.choice_prompt,"notice"));
+    for(const move of state.moves)buttons.append(button(label(move.split("|")[1]),()=>submit(move)));
+  }else if(prefix.length){
     const candidates=moves.filter(matches);
     const tokens=candidates.map(m=>m[prefix.length]).filter(Boolean);
     const kind=tokens.every(v=>/^A\d+$/.test(v))?"an ally":tokens.every(v=>/^H\d+$/.test(v))?"a hero":tokens.every(v=>/^[AH]\d+$/.test(v))?"a hero or ally":"an option";

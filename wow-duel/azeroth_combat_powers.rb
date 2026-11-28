@@ -11,6 +11,8 @@ module AzerothCombatPowers
     p[:allies].each do |ally|
       active = ally[:ready] && ally[:can_activate]
       choices = case ally[:name]
+                when 'Nightbloom' then active && available>=1 ? [nil] : []
+                when 'Gellrin of the Gallows' then %w[P1 P2]
                 when 'Leeroy Jenkins' then [nil]
                 when 'Saltwater Snapjaw' then available >= 3 ? [nil] : []
                 when 'Fianna Spellbinder' then available >= 1 ? [nil] : []
@@ -35,6 +37,14 @@ module AzerothCombatPowers
     if p[:hero][:ready]
       @attachments.each { |a| moves << "invoke|#{a[:id]}" if a[:owner]==@actor && a[:name]=='Ghost Wolf' }
     end
+    @attachments.each do |a|
+      if a[:name]=='Blessing of Wisdom'
+        host=field(@actor).find { |c| c[:id]==a[:host] }
+        moves << "invoke|#{a[:id]}" if host && host[:ready] && (host.equal?(p[:hero]) || host[:can_activate])
+      elsif Duel::CARDS[a[:name]]['seal'] && a[:owner]==@actor && available>=1
+        moves << "invoke|#{a[:id]}"
+      end
+    end
     moves
   end
 
@@ -47,6 +57,14 @@ module AzerothCombatPowers
     name = source[:name]
     first,second = choice.to_s.split(':')
     case name
+    when 'Nightbloom'
+      source[:ready] = false
+      mine[:spent] += 1
+    when 'Gellrin of the Gallows' then mine[:allies].delete(source)
+    when 'Blessing of Wisdom' then find(source[:host])[:ready]=false
+    when 'Seal of Light','Seal of Wisdom'
+      remove_attachment(source)
+      mine[:spent] += 1
     when 'Ghost Wolf' then mine[:hero][:ready] = false
     when 'Fianna Spellbinder','Chromie'
       mine[:spent] += 1 if name=='Fianna Spellbinder'
@@ -72,6 +90,18 @@ module AzerothCombatPowers
     first,second = choice.to_s.split(':')
     source = find(key)
     case name
+    when 'Nightbloom'
+      card_decision(seat,'Nightbloom · Place a face-down resource?',mine(seat)[:hand].uniq,optional:true) do |card|
+        mine(seat)[:hand].delete_at(mine(seat)[:hand].index(card))
+        mine(seat)[:resources] << card
+        mine(seat)[:spent] += 1
+      end
+    when 'Gellrin of the Gallows'
+      owner = first=='P1' ? 0 : 1
+      quests=mine(owner)[:quests]
+      card_decision(owner,'Choose a quest to turn face down',quests.uniq) { |quest| quests.delete_at(quests.index(quest)) }
+    when 'Seal of Wisdom','Blessing of Wisdom' then draw_one(seat)
+    when 'Seal of Light' then heal(mine(seat)[:hero],4)
     when 'Ghost Wolf'
       end_combat if @combat && @combat.last==mine(seat)[:hero][:id] && mine(1-seat)[:allies].include?(find(@combat.first))
     when 'Leeroy Jenkins'

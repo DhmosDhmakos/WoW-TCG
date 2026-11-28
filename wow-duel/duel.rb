@@ -5,6 +5,7 @@ require_relative 'azeroth_combat_powers'
 require_relative 'damage_events'
 require_relative 'quest_rewards'
 require_relative 'equipment_powers'
+require_relative 'ongoing_triggers'
 
 class Duel
   include AzerothCombatPowers
@@ -12,6 +13,7 @@ class Duel
   include DamageEvents
   include QuestRewards
   include EquipmentPowers
+  include OngoingTriggers
 
   # A card's graveyard identity lasts for exactly one visit to that zone.
   class Graveyard < Array
@@ -112,6 +114,7 @@ class Duel
   def legal
     return [] if @result
     case @phase
+    when :card_choice then return @card_choice[:options].map { |v| "choose effect|#{v}" }
     when :recover_pet then return spell_targets({'target'=>'buried pet'},@actor).map { |key| "recover pet|#{key}" }
     when :reclaim then return ['pay to reclaim','decline reclaim']
     when :quest_choice,:quest_bottom then return @reward[:choices].map { |c| "quest choice|#{c}" }
@@ -224,6 +227,10 @@ class Duel
       else
         @log << "P#{seat+1} placed a face-down resource."
       end
+    when 'choose effect'
+      decision, @card_choice = @card_choice, nil
+      window(decision[:resume])
+      decision[:apply].call(x)
     when 'recover pet'
       mine[:hand] << mine[:grave].take(x)
       window(@pet_resume)
@@ -285,7 +292,7 @@ class Duel
         armor = mine[:armor].find { |a| a[:ready] && (!x || a[:id]==x) }
         armor[:ready] = false
         packet = @packets.find { |c, _| c.equal?(mine[:hero]) }
-        defense = CARDS[armor[:name]]['defense']
+        defense = CARDS[armor[:name]]['defense'] + armor.fetch(:bones,0)
         defense += @attachments.count { |a| a[:owner]==seat && a[:name]=='Natural Defenses' } unless forms(seat).empty?
         packet[1] = [0,packet[1]-defense].max
         @shield_decisions.unshift(seat) if packet[1].positive? && mine[:armor].any? { |a| a[:ready] }
@@ -306,6 +313,7 @@ class Duel
       if op == 'strike'
         w = strike_options(seat).find { |item| !x || item[:id]==x }
         @striking[seat] = w
+        strike_triggers(seat,w)
         w[:ready] = false
         mine[:spent] += strike_cost(mine,w)
         mine.delete(:strike_discount) unless CARDS[w[:name]]['slot']=='Ranged'
@@ -356,6 +364,8 @@ class Duel
       when 'cash agate'
         remove_attachment(@attachments.find { |a| a[:id] == x })
         mine[:spent] += 1
+      when 'add bone'
+        mine[:grave].take(y)
       when 'use equipment'
         item = equipment(mine).find { |a| a[:id]==x }
         pay_equipment(item)
@@ -602,6 +612,7 @@ class Duel
     op, seat, x, y = link
     p = mine(seat)
     case op
+    when 'ongoing trigger' then resolve_ongoing_trigger(seat,x,y)
     when 'invoke' then resolve_additional_power(seat,x,y)
     when 'fang restriction' then mine(x)[:fang_turn]=@turn
     when 'watcher damage' then ally_damage(seat,[[find(x),1]]) if find(x)
@@ -636,6 +647,9 @@ class Duel
       when 'Truesilver Breastplate' then heal(p[:hero],1)
       when 'Skullflame Shield' then hero_damage(seat,field(1-seat).map { |c| [c,1] })
       end
+    when 'add bone'
+      armor = p[:armor].find { |e| e[:id]==x }
+      armor[:bones] = armor.fetch(:bones,0)+1 if armor
     when 'use equipment' then resolve_equipment(seat,x,y)
     when 'use ally' then resolve_ally_power(seat,x,y)
     when 'hero power' then resolve_hero(seat,x,y)
@@ -690,6 +704,11 @@ class Duel
       return unless attack_allowed?(find(x),find(y))
       @combat = [x, y]
       find(x)[:ready] = false
+      attacker = find(x)
+      if attacker[:name]=='Windseer Tarus' && attacker[:attacked_turn]!=@turn
+        @chain << ['ongoing trigger',seat,'Windseer Tarus',x]
+      end
+      attacker[:attacked_turn]=@turn
       @strike_bonus,@striking = {},{}
       strike_window(:attack)
     when 'play'
@@ -699,6 +718,9 @@ class Duel
         zone = {'weapon'=>:weapons,'armor'=>:armor,'item'=>:items}.fetch(card['type'])
         @serial += 1
         p[zone] << {id: "E#{@serial}", name: x, ready: true}
+        if ['Herod’s Shoulder','Whitemane’s Chapeau'].include?(x)
+          @chain << ['ongoing trigger',seat,x,nil]
+        end
         conflicts = equipment_conflict(p)
         if conflicts.size > 1
           @conflict,@conflict_resume = conflicts,@phase
@@ -780,7 +802,7 @@ class Duel
       p[:grave].reject! { |name| CARDS.dig(name,'token') }
       @result = "Player #{2-i} wins by hero damage."  if p[:hero][:damage] >= p[:hero][:hp] && p[:allies].none? { |c| c[:name]=='Valthak Spiritdrinker' }
     end
-    @attachments.select { |a| a[:host] && !find(a[:host]) }.each { |a| remove_attachment(a) }
+    @attachments.select { |a| a[:host] && !find(a[:host]) && !@players.any? { |player| equipment(player).any? { |e| e[:id]==a[:host] } } }.each { |a| remove_attachment(a) }
   end
 
   def public_link(link)
@@ -794,6 +816,7 @@ class Duel
      hand: mine(seat)[:hand], resources: mine(seat)[:resources], chain: @chain.map { |l| public_link(l) },
      entry_name: ([:entry_target,:optional_entry].include?(@phase) ? @entry_name : nil), entry_target: (@phase == :optional_entry ? @entry_target : nil),
      plays: @plays.last(48), attachments: @attachments, links: @chain.map { |l| {id:l[4],label:public_link(l),owner:l[1]} },
+     choice_prompt: (@card_choice[:prompt] if @phase==:card_choice && seat==@actor),
      combat: @combat, pending_damage: @phase == :prevent ? @packets.map { |c,n| [c[:id],n] } : nil, log: @log.last(6), moves: seat == @actor ? legal : [],
      players: @players.each_with_index.map { |p,i| {field: field(i), hand: p[:hand].size, deck: p[:deck].size,
        quests: p[:quests], items:p[:items], armor: p[:armor], weapons: p[:weapons], power: p[:power],

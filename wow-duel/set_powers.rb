@@ -210,7 +210,7 @@ module SetPowers
       end
     end
     %w[Elusive Protector].zip(['Sentry Gwynn','Treesong']).each do |keyword,name|
-      present = keyword == 'Protector' && @attachments.any? { |a| a[:owner]==@players.index(p) && ['Stalwart Protector','Sacred Duty'].include?(a[:name]) }
+      present = keyword == 'Protector' && @attachments.any? { |a| a[:owner]==@players.index(p) && ['Stalwart Protector','Sacred Duty','Rockbiter Weapon'].include?(a[:name]) }
       present ||= keyword=='Protector' && !forms(seat).empty?
       present ||= keyword=='Protector' && p[:armor].any? { |a| a[:name]=='Draconian Deflector' }
       present ||= keyword=='Protector' && ['Boris Brightbeard','Warrax'].include?(p[:hero][:name]) && army.any? { |a| a[:name]=='King Magni Bronzebeard' }
@@ -301,6 +301,8 @@ module SetPowers
         grave.key(entry) if legal
       end
     when 'pet' then allies.select { |a| Duel::CARDS.dig(a[:name],'pet') }.map { |a| a[:id] }
+    when 'own melee' then mine(seat)[:weapons].reject { |w| Duel::CARDS[w[:name]]['slot']=='Ranged' }.map { |w| w[:id] }
+    when 'poison victim' then characters.select { |c| c.dig(:hero_combat_hit,seat)==@turn }.map { |c| c[:id] }
     when 'opposing character' then field(1-seat).map { |c| c[:id] }
     when 'opposing ally' then mine(1-seat)[:allies].map { |c| c[:id] }
     when 'purgeable' then @attachments.reject { |a| field(seat).any? { |c| c[:id] == a[:host] } }.map { |a| a[:id] }
@@ -362,6 +364,10 @@ module SetPowers
     end
     target = find(id)
     case card['effect']
+    when 'rapid fire'
+      p[:rapid_fires] = p.fetch(:rapid_turn,nil)==@turn ? p[:rapid_fires]+1 : 1
+      p[:rapid_turn] = @turn
+    when 'psychic scream' then return_allies(1-seat,3)
     when 'blink'
       draw_one(seat)
       end_combat if @combat && @combat.last==p[:hero][:id]
@@ -376,7 +382,7 @@ module SetPowers
       mode,key = id.split(':')
       mode == 'heal' ? heal(find(key),3) : hero_damage(seat,[[find(key),3]])
     when 'backstab'
-      dagger = p[:weapons].find { |w| ['Scarlet Kris','Hypnotic Blade','Barman Shanker','Heartseeker','Fang of the Crystal Spider'].include?(w[:name]) }
+      dagger = p[:weapons].find { |w| ['Scarlet Kris','Hypnotic Blade','Barman Shanker','Heartseeker','Fang of the Crystal Spider','Gift of the Elven Magi'].include?(w[:name]) }
       hero_damage(seat,[[target,3 + (dagger ? weapon_attack(p,dagger) : 0)]])
     when 'waylay'
       target[:ready] = false
@@ -438,7 +444,11 @@ module SetPowers
       end
       @serial += 1
       @attachments << {id:"P#{@serial}",name:name,owner:seat,host:nil}
-      limited = card['form'] ? forms(seat) : @attachments.select { |a| name=='Aspect of the Hawk' && a[:owner]==seat && a[:name]==name }
+      limited = if card['seal']
+                  @attachments.select { |a| a[:owner]==seat && Duel::CARDS[a[:name]]['seal'] }
+                else
+                  card['form'] ? forms(seat) : @attachments.select { |a| name=='Aspect of the Hawk' && a[:owner]==seat && a[:name]==name }
+                end
       if limited.size>1
         @conflict,@conflict_resume = limited,@phase
         @phase,@actor = :uniqueness,seat
@@ -553,7 +563,7 @@ module SetPowers
   def collect_triggers(step)
     @trigger_resume = step
     @trigger_groups = [@active,1-@active].map do |seat|
-      events = armor_triggers(step,seat)
+      events = armor_triggers(step,seat) + ongoing_events(step,seat)
       if step==:end
         due = @delayed_returns.select { |owner,_| owner==seat }
         @delayed_returns -= due

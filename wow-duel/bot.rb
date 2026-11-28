@@ -13,6 +13,11 @@ module Bot
         opp = view[:players][1-seat]
         target = (opp[:field]+opp[:weapons]+opp[:armor]).find { |c| c[:id] == id }
         op == 'decline_effect' ? 0 : (target ? 20 + target.fetch(:atk,0) : -5)
+      when 'choose effect'
+        next 20 if x.start_with?('Pay ') || x=='Reveal and take'
+        next -1 if ['Decline','Search without finding'].include?(x)
+        ally=own[:field].find { |c| c[:id]==x }
+        ally ? -ally[:atk] : 1
       when 'quest choice','recover pet'
         Duel::CARDS.fetch(x,{}).fetch('cost',0)
       when 'first', 'keep' then 10

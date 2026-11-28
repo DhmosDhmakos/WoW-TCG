@@ -79,6 +79,7 @@ module Terminal
         end
         puts "Hand: " + v[:hand].tally.map { |n,k| "#{k}× #{describe(n)}" }.join(' • ')
         puts "Chain (top last): #{v[:chain].join(' / ')}" unless v[:chain].empty?
+        puts v[:choice_prompt] if v[:choice_prompt]
         puts "Pending damage: #{v[:pending_damage].inspect}" if v[:pending_damage]
         puts "Combat: #{v[:combat].join(' → ')}" if v[:combat]
         puts v[:log].last(3)

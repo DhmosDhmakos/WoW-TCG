@@ -115,7 +115,7 @@ The engine suite includes seeded bot duels and focused rules cases. The network 
 
 ## Set implementation coverage
 
-The current checklist marks 273 of the 361 Heroes of Azeroth printings playable. The remaining 88 printings have scans and catalog entries and are pending rules implementation. Ta’zo now plays Fireball, Frostbolt and Counterspell. On the public board, attachments identify their host and eligible spells on the chain offer a Counter button. Ordered start-of-turn triggers resolve last-in, first-out.
+The current checklist marks 295 of the 361 Heroes of Azeroth printings playable. The remaining 66 printings have scans and catalog entries and are pending rules implementation. Ta’zo now plays Fireball, Frostbolt and Counterspell. On the public board, attachments identify their host and eligible spells on the chain offer a Counter button. Ordered start-of-turn triggers resolve last-in, first-out.
 
 For a custom terminal deck, copy a starter JSON file, set its hero and card counts, and run `ruby play.rb bot your-deck.json tazo.json`. Costs, faction and class restrictions are checked when loading decks. Ironforge Guards and Orgrimmar Grunts have the Unlimited tag. Run `ruby test_set_powers.rb` for the attachment, interruption, prevention and continuous-effect regressions.
 

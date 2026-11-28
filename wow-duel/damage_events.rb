@@ -18,6 +18,7 @@ module DamageEvents
     end
     return unless seat
     p = mine(seat)
+    ongoing_combat_damage(seat,other,target,hero) if @combat_damage
     p[:ally_hit_hero] = true if !hero && target.equal?(mine(1-seat)[:hero])
     if @combat_damage && !hero && Duel::CARDS.dig(other[:name],'traits').to_s.split.include?('Spider') && p[:allies].any? { |a| a[:name]=='Wilba' } && !mine(1-seat)[:hero].equal?(target)
       @chain << ['destroy damaged ally',seat,target[:id],nil]

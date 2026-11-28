@@ -3752,5 +3752,265 @@
     "strike": 3,
     "slot": "Melee",
     "two_handed": true
+  },
+  "Feral Rage": {
+    "cost": 5,
+    "printing": "Azeroth-21",
+    "type": "ability",
+    "classes": [
+      "Druid"
+    ],
+    "target": "none",
+    "effect": "ongoing",
+    "feral": true
+  },
+  "Rapid Fire": {
+    "cost": 2,
+    "printing": "Azeroth-43",
+    "type": "ability",
+    "classes": [
+      "Hunter"
+    ],
+    "target": "none",
+    "effect": "rapid fire"
+  },
+  "Track Humanoids": {
+    "cost": 2,
+    "printing": "Azeroth-46",
+    "type": "ability",
+    "classes": [
+      "Hunter"
+    ],
+    "target": "none",
+    "effect": "ongoing"
+  },
+  "Blessing of Wisdom": {
+    "cost": 5,
+    "printing": "Azeroth-64",
+    "type": "instant",
+    "classes": [
+      "Paladin"
+    ],
+    "target": "character",
+    "effect": "attach"
+  },
+  "Seal of Light": {
+    "cost": 3,
+    "printing": "Azeroth-73",
+    "type": "ability",
+    "classes": [
+      "Paladin"
+    ],
+    "target": "none",
+    "effect": "ongoing",
+    "seal": true
+  },
+  "Seal of Wisdom": {
+    "cost": 3,
+    "printing": "Azeroth-74",
+    "type": "ability",
+    "classes": [
+      "Paladin"
+    ],
+    "target": "none",
+    "effect": "ongoing",
+    "seal": true
+  },
+  "Psychic Scream": {
+    "cost": 6,
+    "printing": "Azeroth-85",
+    "type": "instant",
+    "classes": [
+      "Priest"
+    ],
+    "target": "none",
+    "effect": "psychic scream"
+  },
+  "Deadly Poison": {
+    "cost": 1,
+    "printing": "Azeroth-95",
+    "type": "instant",
+    "classes": [
+      "Rogue"
+    ],
+    "target": "poison victim",
+    "effect": "attach",
+    "tick": 2
+  },
+  "Rockbiter Weapon": {
+    "cost": 2,
+    "printing": "Azeroth-115",
+    "type": "instant",
+    "classes": [
+      "Shaman"
+    ],
+    "target": "own melee",
+    "effect": "attach"
+  },
+  "Windfury Weapon": {
+    "cost": 2,
+    "printing": "Azeroth-119",
+    "type": "instant",
+    "classes": [
+      "Shaman"
+    ],
+    "target": "own melee",
+    "effect": "attach"
+  },
+  "Curse of Agony": {
+    "cost": 5,
+    "printing": "Azeroth-121",
+    "type": "instant",
+    "classes": [
+      "Warlock"
+    ],
+    "target": "character",
+    "effect": "attach"
+  },
+  "Rain of Fire": {
+    "cost": 4,
+    "printing": "Azeroth-129",
+    "type": "ability",
+    "classes": [
+      "Warlock"
+    ],
+    "target": "none",
+    "effect": "ongoing"
+  },
+  "Nightbloom": {
+    "cost": 2,
+    "printing": "Azeroth-211",
+    "type": "ally",
+    "traits": "Night Elf Druid",
+    "attack": 1,
+    "school": "Nature",
+    "health": 1,
+    "keywords": [],
+    "faction": "Alliance"
+  },
+  "Gellrin of the Gallows": {
+    "cost": 2,
+    "printing": "Azeroth-239",
+    "type": "ally",
+    "traits": "Undead Warlock",
+    "attack": 3,
+    "school": "Shadow",
+    "health": 2,
+    "keywords": [],
+    "faction": "Horde"
+  },
+  "Windseer Tarus": {
+    "cost": 4,
+    "printing": "Azeroth-271",
+    "type": "ally",
+    "traits": "Tauren Shaman",
+    "attack": 3,
+    "school": "Melee",
+    "health": 3,
+    "keywords": [],
+    "faction": "Horde"
+  },
+  "Green Whelp Armor": {
+    "cost": 4,
+    "printing": "Azeroth-291",
+    "classes": [
+      "Druid",
+      "Rogue"
+    ],
+    "type": "armor",
+    "slot": "Chest",
+    "defense": 1
+  },
+  "Herod’s Shoulder": {
+    "cost": 3,
+    "printing": "Azeroth-293",
+    "classes": [
+      "Hunter",
+      "Paladin",
+      "Shaman",
+      "Warrior"
+    ],
+    "type": "armor",
+    "slot": "Shoulder",
+    "defense": 1
+  },
+  "Horns of Eranikus": {
+    "cost": 6,
+    "printing": "Azeroth-295",
+    "classes": [
+      "Hunter",
+      "Shaman"
+    ],
+    "type": "armor",
+    "slot": "Head",
+    "defense": 1
+  },
+  "Wall of the Dead": {
+    "cost": 2,
+    "printing": "Azeroth-302",
+    "classes": [
+      "Paladin",
+      "Shaman",
+      "Warrior"
+    ],
+    "type": "armor",
+    "slot": "Off-Hand",
+    "defense": 0
+  },
+  "Whitemane’s Chapeau": {
+    "cost": 4,
+    "printing": "Azeroth-303",
+    "classes": [
+      "Mage",
+      "Priest",
+      "Warlock"
+    ],
+    "type": "armor",
+    "slot": "Head",
+    "defense": 1
+  },
+  "Gift of the Elven Magi": {
+    "cost": 1,
+    "printing": "Azeroth-322",
+    "classes": [
+      "Druid",
+      "Mage",
+      "Priest",
+      "Shaman",
+      "Warlock"
+    ],
+    "type": "weapon",
+    "slot": "Melee",
+    "two_handed": false,
+    "attack": 1,
+    "strike": 4,
+    "equipment_power": {
+      "cost": 2,
+      "method": "both",
+      "target": "none",
+      "effect": "inspect ability"
+    }
+  },
+  "Illusionary Rod": {
+    "cost": 1,
+    "printing": "Azeroth-329",
+    "classes": [
+      "Druid",
+      "Mage",
+      "Priest",
+      "Shaman",
+      "Warlock"
+    ],
+    "type": "weapon",
+    "slot": "Melee",
+    "two_handed": true,
+    "attack": 1,
+    "strike": 3,
+    "equipment_power": {
+      "cost": 1,
+      "method": "both",
+      "target": "none",
+      "effect": "suspend hand"
+    }
   }
 }

@@ -20,6 +20,9 @@ module EquipmentPowers
 
   def equipment_moves
     equipment(mine).flat_map do |item|
+      if item[:name]=='Wall of the Dead'
+        next spell_targets({'target'=>'buried ally'},@actor).map { |key| "add bone|#{item[:id]}|#{key}" }
+      end
       power = Duel::CARDS[item[:name]]['equipment_power']
       next [] unless power && funds(@actor)>=power['cost']
       next [] if ['Hypnotic Blade','Piccolo of the Flaming Fire'].include?(item[:name]) && @actor!=@active
@@ -43,6 +46,12 @@ module EquipmentPowers
     power = Duel::CARDS[name].fetch('equipment_power')
     return unless spell_targets(power,seat).include?(id)
     case power['effect']
+    when 'inspect ability' then inspect_top_ability(seat)
+    when 'suspend hand'
+      return if p[:hand].empty?
+      @serial += 1
+      (@suspended_hands ||= []) << {seat:seat,id:"R#{@serial}",cards:p[:hand].dup}
+      p[:hand].clear
     when 'peasants' then 3.times { resolve(['play',seat,'Peasant',nil]) }
     when 'heal hand' then heal(p[:hero],p[:hand].size)
     when 'exhaust all' then characters.each { |c| c[:ready] = false }
@@ -81,6 +90,7 @@ module EquipmentPowers
 
   def weapon_attack(player,weapon)
     atk = Duel::CARDS[weapon[:name]]['attack'] + player.fetch(:weapon_boost,0) + weapon.fetch(:growth,0) + weapon.fetch(:strength,0)
+    atk += 2*@attachments.count { |a| a[:name]=='Rockbiter Weapon' && a[:host]==weapon[:id] }
     atk += player.fetch(:ranged_bonus,0) if Duel::CARDS[weapon[:name]]['slot']=='Ranged'
     atk += player[:armor].sum { |a| Duel::CARDS[a[:name]].fetch('weapon_attack',0) }
     if weapon[:name]=='Heartseeker' && @combat && @combat.first==player[:hero][:id] && find(@combat.last)&.dig(:damaged_turn)==@turn
