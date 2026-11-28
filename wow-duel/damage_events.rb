@@ -39,6 +39,8 @@ module DamageEvents
       @chain << ['destroy damaged ally',seat,target[:id],nil]
     end
     return unless hero
+    p[:fire_turn]=@turn if @damage_school=='fire'
+    @attachments.select { |a| a[:owner]==seat && a[:name]=='Veil of Night' }.each { |a| battle_trigger(seat,'expire attachment',a[:id]) }
     @attachments.select { |a| a[:name]=='Stealth' && a[:owner]==seat }.each do |a|
       @chain << ['break stealth',seat,a[:id],nil] unless @chain.include?(['break stealth',seat,a[:id],nil])
     end
@@ -54,6 +56,7 @@ module DamageEvents
     w = @striking[seat]
     return unless w
     case w[:name]
+    when 'The Cruel Hand of Timmy' then @chain << ['ongoing trigger',seat,w[:name],nil] unless ally
     when 'The Shatterer' then battle_trigger(seat,w[:name]) unless ally
     when 'Flame Wrath' then @chain << ['flame wrath',seat,nil,nil]
     when 'Brain Hacker'

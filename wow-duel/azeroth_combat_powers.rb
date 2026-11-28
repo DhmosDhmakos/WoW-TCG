@@ -17,14 +17,14 @@ module AzerothCombatPowers
                 when 'Saltwater Snapjaw' then available >= 3 ? [nil] : []
                 when 'Fianna Spellbinder' then available >= 1 ? [nil] : []
                 when 'Chromie' then active ? [nil] : []
-                when 'Panax the Unstable' then (0..available).to_a
+                when 'Panax the Unstable' then ally[:indestructible]==@turn ? [] : (0..available).to_a
                 when 'Lorekeeper Darian','Seva Shadowdancer'
                   next unless active
                   targets = ally[:name]=='Lorekeeper Darian' ? %w[P1 P2] : characters.map { |c| c[:id] }
                   targets.product((0..available).to_a).map { |pair| pair.join(':') }
                 when 'Bizzik Sparkcog','Mezzik Darkspark','Besh’iah'
                   next unless active || ally[:name]=='Besh’iah'
-                  sacrifices = p[:allies].map { |a| a[:id] }
+                  sacrifices = p[:allies].reject { |c| c[:indestructible]==@turn }.map { |a| a[:id] }
                   case ally[:name]
                   when 'Bizzik Sparkcog' then sacrifices
                   when 'Mezzik Darkspark' then sacrifices.product(characters.map { |a| a[:id] }).map { |pair| pair.join(':') }
@@ -40,7 +40,7 @@ module AzerothCombatPowers
     @attachments.each do |a|
       if a[:name]=='Blessing of Wisdom'
         host=field(@actor).find { |c| c[:id]==a[:host] }
-        moves << "invoke|#{a[:id]}" if host && host[:ready] && (host.equal?(p[:hero]) || host[:can_activate])
+        moves << "invoke|#{a[:id]}" if host && !host[:printed_name] && host[:ready] && (host.equal?(p[:hero]) || host[:can_activate])
       elsif Duel::CARDS[a[:name]]['seal'] && a[:owner]==@actor && available>=1
         moves << "invoke|#{a[:id]}"
       end
@@ -93,7 +93,7 @@ module AzerothCombatPowers
     when 'Nightbloom'
       card_decision(seat,'Nightbloom · Place a face-down resource?',mine(seat)[:hand].uniq,optional:true) do |card|
         mine(seat)[:hand].delete_at(mine(seat)[:hand].index(card))
-        mine(seat)[:resources] << card
+        mine(seat)[:resources].unshift(String.new(card))
         mine(seat)[:spent] += 1
       end
     when 'Gellrin of the Gallows'

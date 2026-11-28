@@ -37,7 +37,9 @@ module QuestRewards
     when 'The Love Potion' then choice.split('~').each { |id| find(id)[:ready] = false }
     when 'Battle of Darrowshire' then choice.split('~').each { |key| mine[:grave].take(key) }
     when 'Into the Maw of Madness'
-      mine[:resources].delete_at(mine[:resources].index(name))
+      quest=mine[:quests].find { |q| q==name }
+      i=mine[:resources].index { |card| card.equal?(quest) } || mine[:resources].index(name)
+      mine[:resources].delete_at(i)
       mine[:spent] -= 1 if choice=='exhausted resource'
       mine[:grave] << name
     end

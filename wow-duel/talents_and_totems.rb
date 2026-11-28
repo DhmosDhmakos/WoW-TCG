@@ -24,7 +24,7 @@ module TalentsAndTotems
     p=mine(seat)
     budget=funds(seat)+p.fetch(:card_discount,0)
     case card['target']
-    when 'own pet' then p[:allies].select { |a| Duel::CARDS[a[:name]]['pet'] }.map { |a| a[:id] }
+    when 'own pet' then p[:allies].select { |a| Duel::CARDS[printed_name(a)]['pet'] && a[:indestructible]!=@turn }.map { |a| a[:id] }
     when 'pay X' then (0..budget-card['cost']).map(&:to_s)
     when 'finisher damage','finisher armor'
       count=[5,p[:grave].count { |c| Duel::CARDS[c]['combo'] }].min
@@ -244,6 +244,9 @@ module TalentsAndTotems
             else characters
             end
     ids=options.map { |c| c[:id] }-[a[:host]]
-    card_decision(seat,'Inventor’s Focal Sword · Choose the new host',ids) { |id| a[:host]=id }
+    card_decision(seat,'Inventor’s Focal Sword · Choose the new host',ids) do |id|
+      a[:host]=id
+      control_ally(find(id),a[:owner],:attachment,a[:id]) if a[:name]=='Mind Control'
+    end
   end
 end

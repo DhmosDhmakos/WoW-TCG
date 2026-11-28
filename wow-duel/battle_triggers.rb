@@ -40,10 +40,11 @@ module BattleTriggers
   def destroy_ally(ally)
     seat=@players.index { |p| p[:allies].include?(ally) }
     return unless seat
+    return if ally[:indestructible]==@turn
     p=mine(seat)
     p[:allies].delete(ally)
-    grave=p[:grave]
-    grave << ally[:name]
+    grave=mine(ally.fetch(:owner,seat))[:grave]
+    grave << printed_name(ally)
     case ally[:name]
     when 'Masten Everspirit' then battle_trigger(seat,ally[:name],grave.key(grave.last))
     when 'Arnold Flem' then battle_trigger(seat,ally[:name])
@@ -51,7 +52,7 @@ module BattleTriggers
     end
     @attachments.each do |a|
       if a[:name]=='Circle of Life'
-        battle_trigger(a[:owner],a[:name],[seat,ally[:name]].join('|'))
+        battle_trigger(a[:owner],a[:name],[seat,printed_name(ally)].join('|'))
       elsif a[:name]=='Corruption' && a[:host]==ally[:id]
         battle_trigger(a[:owner],a[:name],seat)
       end
@@ -131,6 +132,11 @@ module BattleTriggers
   def resolve_battle_trigger(seat,name,detail)
     p=mine(seat)
     case name
+    when 'expire attachment'
+      a=@attachments.find { |e| e[:id]==detail }
+      remove_attachment(a) if a
+    when 'holy reflection' then hero_damage(seat,[[find(detail[0]),detail[1]]]) if find(detail[0])
+    when 'Barak the Shamed' then secret_number(seat,detail)
     when 'Spiritual Healing','Lord Grayson Shadowbreaker' then heal(find(detail),2) if find(detail)
     when 'Searing Totem' then ally_damage(seat,[[find(detail),1]]) if find(detail)
     when 'Windfury Totem' then offer_payment(seat,name,1) { find(detail)[:ready]=true if find(detail) }

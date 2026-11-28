@@ -20,7 +20,9 @@ class BrowserRoom
         raise ArgumentError, 'Choose two starter decks' unless names.is_a?(Array) && names.size == 2 && (names - DECKS).empty?
         mode = input.fetch('mode')
         raise ArgumentError, 'Choose an opponent' unless %w[bot friend].include?(mode)
+        carry=@table&.carry_equipment if @finished && @mode==mode
         @table = Table.new(names.map { |n| File.join(__dir__, "#{n}.json") }, bot: mode == 'bot', auto_pass: false)
+        @table.restore_equipment(carry) if carry
         @mode, @names, @finished = mode, names, false
         @number += 1
       when 'leave'

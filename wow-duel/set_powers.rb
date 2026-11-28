@@ -82,6 +82,7 @@ module SetPowers
     mine[:allies].flat_map do |ally|
       power = Duel::CARDS.dig(ally[:name],'power')
       next [] unless power && funds(@actor) >= power['cost']
+      next [] if power['method']=='sacrifice' && ally[:indestructible]==@turn
       next [] if power['method']=='own turn wound' && @active!=@actor
       if %w[activate wound].include?(power['method'])
         next [] unless ally[:ready] && ally[:can_activate]
@@ -127,7 +128,7 @@ module SetPowers
     when 'bounce'
       owner = @players.find { |player| player[:allies].include?(target) }
       owner[:allies].delete(target)
-      owner[:hand] << target[:name]
+      mine(target.fetch(:owner,@players.index(owner)))[:hand] << printed_name(target)
     when 'area 1' then ally_damage(seat,field(1-seat).map { |c| [c,1] })
     when 'party heal 1' then field(seat).each { |c| heal(c,1) }
     when 'recover' then mine(seat)[:hand] << mine(seat)[:grave].take(id)
@@ -141,7 +142,7 @@ module SetPowers
       elsif (totem=find(id))
         owner=@players.find { |pl| pl[:allies].include?(totem) }
         owner[:allies].delete(totem)
-        owner[:hand] << totem[:name]
+        mine(totem.fetch(:owner,@players.index(owner)))[:hand] << printed_name(totem)
       end
     when 'heal all' then heal(target,target[:damage])
     when 'heal 2', 'heal 3' then heal(target,power['effect'].split.last.to_i)
@@ -224,7 +225,7 @@ module SetPowers
       present ? (hero[:keys] |= [keyword]) : hero[:keys].delete(keyword)
     end
     hero = p[:hero]
-    stealth = @attachments.any? { |a| a[:owner]==seat && a[:name]=='Stealth' }
+    stealth = @attachments.any? { |a| a[:owner]==seat && ['Stealth','Veil of Night'].include?(a[:name]) }
     stealth ? (hero[:keys] |= ['Stealth']) : hero[:keys].delete('Stealth')
     orc = ['Gorebelly','Radak Doombringer'].include?(hero[:name])
     if orc && army.any? { |a| a[:name]=='Warlord Goretooth' }
@@ -246,7 +247,9 @@ module SetPowers
       intrinsic << 'Protector' if Duel::CARDS.dig(c[:name],'traits').to_s.split.include?('Dwarf') && army.any? { |a| a[:name]=='King Magni Bronzebeard' }
       intrinsic << 'Ferocity' if Duel::CARDS.dig(c[:name],'traits').to_s.split.include?('Orc') && army.any? { |a| a[:name]=='Warlord Goretooth' }
       # Preserve fixture-specific powers on cards whose identity was supplied by a caller.
-      if c.key?(:turn_bonus)
+      if c[:printed_name]
+        c[:keys]=[]
+      elsif c.key?(:turn_bonus)
         c[:keys] = (base + keywords + intrinsic + Array(c[:temporary_keys])).uniq
       end
       atk, health = case c[:name]
@@ -275,8 +278,10 @@ module SetPowers
   def spell_targets(card, seat)
     allies = @players.flat_map { |p| p[:allies] }
     case card['target']
-    when 'sacrifice and ally' then mine(seat)[:allies].product(allies).map { |a,b| "#{a[:id]}:#{b[:id]}" }
+    when 'sacrifice and ally' then mine(seat)[:allies].reject { |c| c[:indestructible]==@turn }.product(allies).map { |a,b| "#{a[:id]}:#{b[:id]}" }
     when 'pay X','finisher damage','finisher armor','totem modes','own pet','bash cost' then talent_targets(card,seat)
+    when 'resource' then resource_ids(0)+resource_ids(1)
+    when 'control ally' then allies.select { |a| Duel::CARDS[printed_name(a)]['cost']<=funds(seat)+mine(seat).fetch(:card_discount,0)-card['cost'] }.map { |a| a[:id] }
     when 'hero' then @players.map { |p| p[:hero][:id] }
     when 'two characters' then characters.map { |c| c[:id] }.permutation(2).map { |pair| pair.join(':') }
     when 'variable damage'
@@ -330,6 +335,7 @@ module SetPowers
 
   def attack_allowed?(attacker, defender)
     if attacker && defender
+      return false if attacker[:printed_name] || defender[:unattackable]==@turn
       if attacker[:mocked_turn]==@turn && defender[:id]!=attacker[:mocked_by]
         hero=find(attacker[:mocked_by])
         return false if hero && attack_allowed?(attacker,hero)
@@ -366,7 +372,9 @@ module SetPowers
       p[:grave] << name unless name=='Cold Snap'
       return
     end
-    valid = if card['effect']=='sever'
+    valid = if card['target']=='control ally'
+              find(id)
+            elsif card['effect']=='sever'
               @players.any? { |pl| pl[:allies].include?(find(id)) }
             elsif card['target']=='variable damage'
               find(id.split(':').first)
@@ -379,6 +387,18 @@ module SetPowers
     end
     target = find(id)
     case card['effect']
+    when 'holy shield'
+      (p[:holy_shields] ||= []) << {source:id,remaining:5,turn:@turn}
+    when 'divine shield'
+      p[:hero][:prevent_damage]=true
+      p[:hero][:untargetable]=@turn
+      cleanse_attachments(seat,p[:hero][:id])
+    when 'lobotomize'
+      destroy_resource(id)
+      if p[:hero][:keys].include?('Stealth') && (card=p[:deck].pop)
+        p[:resources].unshift(String.new(card))
+        p[:spent]+=1
+      end
     when 'shadow bolt'
       (target[:shadow_bolts] ||= []) << @turn
       hero_damage(seat,[[target,3]])
@@ -472,6 +492,11 @@ module SetPowers
       end
       @serial += 1
       @attachments << {id:"P#{@serial}",name:name,owner:seat,host:nil}
+      p[:hero][:untargetable]=@turn if name=='Veil of Night'
+      if name=='Forbidden Knowledge'
+        (@forbidden_pools ||= {})[@attachments.last[:id]]=p[:deck].dup
+        p[:deck].clear
+      end
       limited = if card['ongoing_slot']
                   @attachments.select { |a| a[:owner]==seat && Duel::CARDS[a[:name]]['ongoing_slot']==card['ongoing_slot'] }
                 elsif card['seal']
@@ -488,6 +513,7 @@ module SetPowers
     when 'attach'
       @serial += 1
       @attachments << {id: "P#{@serial}",name: name,owner: seat,host: id}
+      control_ally(target,seat,:attachment,@attachments.last[:id]) if name=='Mind Control'
       controller = field(seat).include?(target) ? seat : 1-seat
       draw_one(controller) if name=='Arcane Intellect'
       choose_discards(controller,1) if name=='Shadow Word: Pain'
@@ -526,7 +552,7 @@ module SetPowers
         destroy_ally(target)
       else
         owner[:allies].delete(target)
-        owner[:hand] << target[:name]
+        mine(target.fetch(:owner,@players.index(owner)))[:hand] << printed_name(target)
       end
     when 'freeze' then hero_damage(seat,[[target,3]], freeze_targets: true)
     when 'frost nova' then hero_damage(seat,field(1-seat).map { |c| [c,1] }, freeze_targets: true)
@@ -536,11 +562,19 @@ module SetPowers
 
   def draw_one(seat)
     return if @no_draw_turn == @turn || @result
+    if @attachments.any? { |a| a[:owner]==seat && a[:name]=='Forbidden Knowledge' }
+      (@pending_draws ||= []) << seat
+      return
+    end
     card = mine(seat)[:deck].pop
     card ? mine(seat)[:hand] << card : @result = "Player #{2-seat} wins by decking."
   end
 
   def choose_discards(seat,count)
+    if @pending_draws&.include?(seat)
+      @deferred_discard=[seat,count]
+      return
+    end
     return if count.zero? || mine(seat)[:hand].empty?
     @discard_remaining,@discard_resume = count,@phase
     @phase,@actor = :effect_discard,seat
@@ -568,7 +602,7 @@ module SetPowers
       c = find(id)
       owner = @players.find { |p| p[:allies].include?(c) }
       owner[:allies].delete(c)
-      owner[:hand] << c[:name]
+      mine(c.fetch(:owner,@players.index(owner)))[:hand] << printed_name(c)
     else
       destroy_equipment(id)
     end

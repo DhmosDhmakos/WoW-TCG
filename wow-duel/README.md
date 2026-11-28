@@ -6,7 +6,7 @@ A private Ruby simulator with a browser board and terminal client. The browser o
 
 Use **Set checklist** to browse all 361 numbered English front scans. Search by collector number or name, then use **View** for a larger image. During play, selecting a visible card opens its actions and an **Enlarge card** button. Opposing hand cards and face-down resources have a common back and public counts. Hero face and flip status appear in the board text.
 
-The included CSV lists collector number, name, rules availability, starter-test coverage and scan path. A playable flag means the engine accepts the card. Starter integration checks confirm deck construction and complete bot matches; individual powers can need further interaction tests. The remaining entries are available for reference. The English JPEG scans are 312 × 440 pixels, from https://wowcards.info/scans/azeroth/en/ (numbered 1.jpg through 361.jpg). The checklist uses the supplied Official Card Reference. The local copy works offline.
+The included CSV lists collector number, name, rules availability, starter-test coverage and scan path. A playable flag means the engine accepts the card. Starter integration checks confirm deck construction and complete bot matches; individual powers can need further interaction tests. The English JPEG scans are 312 × 440 pixels, from https://wowcards.info/scans/azeroth/en/ (numbered 1.jpg through 361.jpg). The checklist uses the supplied Official Card Reference. The local copy works offline.
 
 To import replacement JPEG scans, put numbered files such as `008.jpg` or `Azeroth-8.jpeg` in a folder and run:
 
@@ -115,7 +115,7 @@ The engine suite includes seeded bot duels and focused rules cases. The network 
 
 ## Set implementation coverage
 
-The current checklist marks 339 of the 361 Heroes of Azeroth printings playable. The remaining 22 printings have scans and catalog entries and are pending rules implementation. Ta’zo now plays Fireball, Frostbolt and Counterspell. On the public board, attachments identify their host and eligible spells on the chain offer a Counter button. Ordered start-of-turn triggers resolve last-in, first-out.
+The checklist marks all 361 Heroes of Azeroth printings playable. Each printing has a catalog entry and a card scan. Ta’zo now plays Fireball, Frostbolt and Counterspell. On the public board, attachments identify their host and eligible spells on the chain offer a Counter button. Ordered start-of-turn triggers resolve last-in, first-out.
 
 For a custom terminal deck, copy a starter JSON file, set its hero and card counts, and run `ruby play.rb bot your-deck.json tazo.json`. Costs, faction and class restrictions are checked when loading decks. Ironforge Guards and Orgrimmar Grunts have the Unlimited tag. Run `ruby test_set_powers.rb` for the attachment, interruption, prevention and continuous-effect regressions.
 

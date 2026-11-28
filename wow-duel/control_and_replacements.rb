@@ -1,0 +1,364 @@
+module ControlAndReplacements
+  def printed_name(ally) = ally[:printed_name] || ally[:name]
+
+  def resource_ids(seat)
+    p=mine(seat)
+    p[:resources].each_with_index.map do |card,index|
+      unless card.instance_variable_defined?(:@resource_key)
+        copy=String.new(card)
+        @resource_serial=(@resource_serial || 0)+1
+        copy.instance_variable_set(:@resource_key,"R#{seat+1}-#{@resource_serial}")
+        q=p[:quests].index { |name| name.equal?(card) }
+        p[:quests][q]=copy if q
+        p[:resources][index]=copy
+        card=copy
+      end
+      card.instance_variable_get(:@resource_key)
+    end
+  end
+
+  def public_resource_labels(viewer)
+    result={}
+    @players.each_with_index do |p,seat|
+      resource_ids(seat).each_with_index do |key,i|
+        card=p[:resources][i]
+        visible=viewer==seat || p[:quests].any? { |q| q.equal?(card) }
+        result[key]="P#{seat+1} · #{visible ? card : 'Face-down resource'} · #{i<p[:spent] ? 'exhausted' : 'ready'} · #{key}"
+      end
+    end
+    result
+  end
+
+  def destroy_resource(key)
+    @players.each_with_index do |p,seat|
+      i=resource_ids(seat).index(key)
+      next unless i
+      card=p[:resources].delete_at(i)
+      p[:quests].delete_if { |q| q.equal?(card) }
+      p[:spent]-=1 if i<p[:spent]
+      p[:grave] << String.new(card)
+      return
+    end
+  end
+
+  def final_power_moves
+    moves=[]
+    p=mine
+    p[:allies].each do |a|
+      if a[:name]=='Helwen' && a[:ready] && a[:can_activate]
+        @players.each { |pl| pl[:allies].each { |target| moves << "charm|#{a[:id]}|#{target[:id]}" } }
+      elsif a[:name]=='Kaal Soulreaper' && funds(@actor)>=7
+        moves << "unleash souls|#{a[:id]}"
+      end
+    end
+    equipment(p).each do |item|
+      case item[:name]
+      when 'Invulnerable Mail','Twig of the World Tree'
+        n=item[:name]=='Invulnerable Mail' ? 2 : 1
+        resource_ids(@actor).combination(n) { |keys| moves << "consume resources|#{item[:id]}|#{keys.join('~')}" }
+      when 'Hearthstone'
+        moves << "keep equipment|#{item[:id]}" if item[:ready] && funds(@actor)>=6
+      end
+    end
+    moves
+  end
+
+  def resolve(link)
+    previous=@resolving_card
+    op,seat,source,detail=link
+    name=case op
+         when 'use equipment' then source.split('~').first
+         when 'Ta’zo flip' then 'Ta’zo'
+         when 'flame wrath' then 'Flame Wrath'
+         when 'sacred duty heal' then 'Sacred Duty'
+         else source
+         end
+    data=Duel::CARDS[name] || {}
+    school=data['damage_school'] || ({'Ta’zo'=>'fire','Infernal fire'=>'fire','Dizdemona'=>'shadow','Radak Doombringer'=>'shadow','Omedus the Punisher'=>'shadow','Shadow Bolt'=>'shadow','Rain of Fire'=>'fire','Corruption'=>'shadow','Eye of Flame'=>'fire'})[name]
+    @resolving_card={name:name,seat:seat,school:school,ability:data['type'] && ability_card?(name),source:link[5],op:op}
+    # Targets chosen before a response can become illegal before resolution.
+    target_arg=(op=='Ta’zo flip' ? source : detail)
+    if protected_target?(seat,target_arg) && targeted_operation?(op)
+      if op=='play' && %w[chain\ targets cleave\ targets two\ characters two\ ally\ clauses].include?(data['target'])
+        forbidden=mine(1-seat)[:hero][:id]
+        link=link.dup
+        link[3]=detail.split(':').map { |id| id==forbidden ? 'illegal' : id }.join(':')
+      else
+        mine(seat)[:grave] << source if op=='play'
+        return
+      end
+    end
+    super(link)
+  ensure
+    @resolving_card=previous
+  end
+
+  def card_decision(seat,prompt,options,optional:false,&apply)
+    origin=@resolving_card
+    super(seat,prompt,options,optional:optional) do |value|
+      previous=@resolving_card
+      begin
+        @resolving_card=origin
+        apply.call(value)
+      ensure
+        @resolving_card=previous
+      end
+    end
+  end
+
+  def targeted_operation?(op)
+    ['play','use ally','use equipment','hero power','Ta’zo flip','charm','smash','consume allies','invoke','ally trigger','battle trigger','target entry','Abbie trigger'].include?(op)
+  end
+
+  def protected_target?(seat,value)
+    hero=mine(1-seat)[:hero]
+    hero[:untargetable]==@turn && value.is_a?(String) && value.split(/[|:~]/).include?(hero[:id])
+  end
+
+  def legal
+    moves=super
+    return moves unless mine(1-@actor)[:hero][:untargetable]==@turn
+    moves.reject do |move|
+      op,x,y=move.split('|')
+      targeted_operation?(op) && protected_target?(@actor,[x,y].compact.join('|'))
+    end
+  end
+
+  def spell_targets(card,seat)
+    targets=super
+    return targets unless targets && mine(1-seat)[:hero][:untargetable]==@turn
+    targets.reject { |id| protected_target?(seat,id) }
+  end
+
+  def battle_trigger(seat,name,detail=nil,targets:nil)
+    targets=targets.reject { |id| protected_target?(seat,id) } if targets
+    super(seat,name,detail,targets:targets)
+  end
+
+  def modified_packet(attacker,target,amount,victim,bypass)
+    context=@resolving_card || {}
+    source=attacker || find(context[:source])
+    hero_seat=@players.index { |p| p[:hero].equal?(source) }
+    if hero_seat
+      school=@combat_damage ? nil : context[:school]
+      @damage_school=school
+      p=mine(hero_seat)
+      amount+=p[:armor].count { |a| a[:name]=='Chromatic Cloak' } if !@combat_damage && context[:ability]
+      if school=='fire'
+        amount*=2**@attachments.count { |a| a[:owner]==hero_seat && a[:name]=='World in Flames' }
+      elsif school=='shadow'
+        amount+=@attachments.count { |a| a[:owner]==hero_seat && a[:name]=='Shadowform' }
+      end
+    end
+    amount=stance_damage(attacker,target,amount,bypass)
+    return amount if bypass
+    return 0 if @attachments.any? { |a| a[:name]=='Blessing of Protection' && [source&.dig(:id),target[:id]].include?(a[:host]) }
+    source_id=source&.dig(:id) || context[:source]
+    if source_id && target.equal?(mine(victim)[:hero])
+      Array(mine(victim)[:holy_shields]).each do |shield|
+        next unless shield[:turn]==@turn && shield[:source]==source_id
+        saved=[shield[:remaining],amount].min
+        shield[:remaining]-=saved
+        amount-=saved
+        battle_trigger(victim,'holy reflection',[source_id,saved]) if saved>0
+      end
+    end
+    amount
+  end
+
+  def heal(target,amount)
+    context=@resolving_card
+    if context && !['use ally','ally trigger'].include?(context[:op]) && context[:name] &&
+       (Duel::CARDS.dig(context[:name],'hero_heal') || ['Boris Brightbeard','Grennan Stormspeaker','Seal of Light','Spiritual Healing','Sacred Duty'].include?(context[:name]))
+      amount+=mine(context[:seat])[:armor].count { |a| a[:name]=='Hide of the Wild' } if amount>0
+    end
+    super(target,amount)
+  end
+
+  def control_ally(ally,seat,kind,source=nil)
+    return unless ally
+    (@control_serial ||= 0)
+    @control_serial+=1
+    (ally[:controls] ||= []) << {kind:kind,source:source,seat:seat,order:@control_serial}
+    synchronize_controls
+  end
+
+  def synchronize_controls
+    @players.flat_map { |pl| pl[:allies] }.each do |ally|
+      effects=ally[:controls]
+      if effects
+        effects.reject! do |e|
+          (e[:kind]==:attachment && !@attachments.any? { |a| a[:id]==e[:source] && a[:host]==ally[:id] }) ||
+            (e[:kind]==:charm && find(e[:source])&.dig(:ready)!=false)
+        end
+        owner=effects.last&.dig(:seat) || ally[:owner]
+        current=@players.index { |p| p[:allies].include?(ally) }
+        if owner && current!=owner
+          end_combat if @combat&.include?(ally[:id])
+          mine(current)[:allies].delete(ally)
+          mine(owner)[:allies] << ally
+          ally[:born]=@turn
+          ally[:can_activate]=false
+        end
+      end
+      sheep=@attachments.any? { |a| a[:name]=='Polymorph' && a[:host]==ally[:id] }
+      if sheep && !ally[:printed_name]
+        ally[:printed_name]=ally[:name]
+        ally[:name]='Sheep'
+        ally[:atk]-=ally.delete(:continuous_attack) || 0
+        ally[:hp]-=ally.delete(:continuous_health) || 0
+      elsif !sheep && ally[:printed_name]
+        ally[:name]=ally.delete(:printed_name)
+      end
+    end
+  end
+
+  def choose_helwen_ready
+    key=@helwen_ready.shift
+    return collect_triggers(:ready) unless key
+    card_decision(@active,'Helwen',['Ready','Stay exhausted']) do |choice|
+      find(key)[:ready]=true if choice=='Ready' && find(key)
+      synchronize_controls
+      choose_helwen_ready
+    end
+  end
+
+  def control_events(step,seat)
+    events=[]
+    if step==:end
+      @attachments.select { |a| a[:owner]==seat && a[:name]=='Blessing of Protection' }.each do |a|
+        events << {id:a[:id],link:['battle trigger',seat,'expire attachment',a[:id]]}
+      end
+    end
+    if seat==@active && [:ready,:end].include?(step)
+      mine(seat)[:allies].select { |a| a[:name]=='Infernal' }.each do |a|
+        events << {id:a[:id],link:['ongoing trigger',seat,step==:ready ? 'Infernal upkeep' : 'Infernal fire',a[:id]]}
+      end
+    end
+    events
+  end
+
+  def infernal_upkeep(seat,key)
+    p=mine(seat)
+    card_decision(seat,'Infernal · Discard or give control',['Give control']+p[:hand].uniq) do |choice|
+      if choice=='Give control'
+        control_ally(find(key),1-seat,:permanent)
+      else
+        p[:grave] << p[:hand].delete_at(p[:hand].index(choice))
+      end
+    end
+  end
+
+  def secret_number(seat,key)
+    enter_number(seat,0) do |first|
+      enter_number(1-seat,0) do |second|
+        @log << "Barak the Shamed: P#{seat+1} chose #{first}, P#{2-seat} chose #{second}."
+        settle=->(winner) do
+          control_ally(find(key),winner,:permanent)
+          mine(winner)[:hero][:damage]+= winner==seat ? first : second
+        end
+        if first==second
+          card_decision(seat,'Barak · Choose the winner of the tie',%w[P1 P2]) { |v| settle.call(v=='P1' ? 0 : 1) }
+        else
+          settle.call(first>second ? seat : 1-seat)
+        end
+      end
+    end
+  end
+
+  def enter_number(seat,number,&done)
+    card_decision(seat,"Barak · Your secret number is #{number}",['Confirm']+('0'..'9').to_a+['Clear']) do |digit|
+      if digit=='Confirm'
+        done.call(number)
+      else
+        enter_number(seat,digit=='Clear' ? 0 : number*10+digit.to_i,&done)
+      end
+    end
+  end
+
+  def resurrect_all
+    @revivals=@players.each_with_index.flat_map do |p,i|
+      p[:grave].dup.filter_map { |c| [i,p[:grave].take(p[:grave].key(c))] if Duel::CARDS[c]['type']=='ally' }
+    end
+    continue_revivals
+  end
+
+  def continue_revivals
+    while @revivals&.any? && %i[action attack defend end draw ready].include?(@phase)
+      owner,name=@revivals.shift
+      resolve(['play',owner,name,nil])
+    end
+  end
+
+  def flush_pending_draws
+    return if @result
+    unless @pending_draws&.any?
+      if @deferred_discard
+        args,@deferred_discard=@deferred_discard,nil
+        choose_discards(*args)
+      end
+      return
+    end
+    seat=@pending_draws.shift
+    pools=@attachments.select { |a| a[:owner]==seat && a[:name]=='Forbidden Knowledge' }
+    options=pools.flat_map do |a|
+      cards=@forbidden_pools[a[:id]]
+      cards.uniq.map { |n| ["#{a[:id]} · #{n}",[cards,n]] }
+    end.to_h
+    if options.empty?
+      flush_pending_draws
+      return
+    end
+    previous=@card_choice
+    card_decision(seat,'Forbidden Knowledge · Choose a card',options.keys) do |choice|
+      cards,name=options.fetch(choice)
+      mine(seat)[:hand] << cards.delete_at(cards.index(name))
+      @card_choice=previous
+    end
+  end
+
+  def roll_elixir(seat)
+    card_decision(seat,'Noggenfogger Elixir',mine(seat)[:allies].map { |a| a[:id] }) do |id|
+      face=@rng.rand(1..6)
+      @log << "Noggenfogger Elixir rolled #{face}."
+      case face
+      when 1,2 then find(id)[:indestructible]=@turn
+      when 3,4 then find(id)[:ready]=true
+      else find(id)[:unattackable]=@turn
+      end
+    end
+  end
+
+  attr_reader :carry_equipment
+  def start_concession(seat)
+    @carry_equipment=[[],[]]
+    select_carry(seat,seat) { select_carry(1-seat,seat) { @result="Player #{2-seat} wins by concession." } }
+  end
+
+  def select_carry(owner,conceding,&done)
+    items=equipment(mine(owner))-@carry_equipment[owner]
+    return done.call if items.empty?
+    card_decision(owner,'Hearthstone · Keep equipment for the next game',items.map { |e| e[:id] }+['Finish']) do |id|
+      if id=='Finish'
+        done.call
+      else
+        @carry_equipment[owner] << items.find { |e| e[:id]==id }
+        select_carry(owner,conceding,&done)
+      end
+    end
+  end
+
+  def restore_equipment(groups)
+    groups.each_with_index do |items,seat|
+      items.each do |original|
+        name=original[:name]
+        p=mine(seat)
+        i=p[:deck].index(name)
+        p[:deck].delete_at(i) if i
+        zone={'item'=>:items,'weapon'=>:weapons,'armor'=>:armor}.fetch(Duel::CARDS[name]['type'])
+        @serial+=1
+        p[zone] << original.merge(id:"E#{@serial}")
+      end
+    end
+  end
+end

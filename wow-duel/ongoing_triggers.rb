@@ -23,7 +23,7 @@ module OngoingTriggers
     card_decision(seat,"Psychic Scream · Choose an ally to return (#{count} remaining)",p[:allies].map { |a| a[:id] }) do |id|
       ally = find(id)
       p[:allies].delete(ally)
-      p[:hand] << ally[:name]
+      mine(ally.fetch(:owner,seat))[:hand] << printed_name(ally)
       return_allies(seat,count-1)
     end
   end
@@ -78,7 +78,7 @@ module OngoingTriggers
   end
 
   def ongoing_events(step,seat)
-    events=talent_events(step,seat)
+    events=talent_events(step,seat)+control_events(step,seat)
     if step==:ready && seat==@active
       mine(seat)[:armor].select { |a| a[:name]=='Horns of Eranikus' }.each do |a|
         events << {id:a[:id],link:['ongoing trigger',seat,a[:name],nil]}
@@ -108,6 +108,9 @@ module OngoingTriggers
   def resolve_ongoing_trigger(seat,name,detail)
     p = mine(seat)
     case name
+    when 'The Cruel Hand of Timmy' then card_decision(1-seat,name,resource_ids(1-seat)) { |key| destroy_resource(key) }
+    when 'Infernal upkeep' then infernal_upkeep(seat,detail)
+    when 'Infernal fire' then ally_damage(seat,field(1-seat).map { |a| [a,1] })
     when 'Healing Stream Totem' then field(seat).each { |c| heal(c,1) }
     when 'Spirit Healer' then revive_wounded(@active)
     when 'Last Stand' then last_stand_upkeep(seat,detail)
@@ -120,7 +123,7 @@ module OngoingTriggers
       offer_payment(seat,name,2) do
         ally=find(detail)
         if ally && mine(1-seat)[:allies].delete(ally)
-          mine(1-seat)[:hand] << ally[:name]
+          mine(ally.fetch(:owner,1-seat))[:hand] << printed_name(ally)
         end
       end
     when 'Horns of Eranikus','Feral Rage'

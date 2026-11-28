@@ -13,6 +13,9 @@ class Table
     @lock = Mutex.new
   end
 
+  def carry_equipment = @game.carry_equipment
+  def restore_equipment(groups) = @game.restore_equipment(groups)
+
   def request(seat, move = nil, revision = nil)
     @lock.synchronize do
       if move
@@ -80,6 +83,9 @@ module Terminal
         puts "Hand: " + v[:hand].tally.map { |n,k| "#{k}× #{describe(n)}" }.join(' • ')
         puts "Chain (top last): #{v[:chain].join(' / ')}" unless v[:chain].empty?
         puts v[:choice_prompt] if v[:choice_prompt]
+        if v[:moves].any? { |m| m.match?(/R[12]-\d+/) }
+          puts v.fetch(:resource_labels,{}).values
+        end
         puts "Pending damage: #{v[:pending_damage].inspect}" if v[:pending_damage]
         puts "Combat: #{v[:combat].join(' → ')}" if v[:combat]
         puts v[:log].last(3)

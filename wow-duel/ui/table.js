@@ -73,6 +73,7 @@ function info(name) {
 }
 function objects() { return [...state.players.flatMap(p=>[...p.field,...p.weapons,...p.armor,...(p.items||[])]), ...state.attachments, ...state.links.filter(l=>l.id).map(l=>({id:l.id,name:l.label}))]; }
 function label(token) {
+  if(state.resource_labels?.[token])return state.resource_labels[token];
   if (token.includes("~")) return token.split("~").map(label).join(" + ");
   if (token.includes(":")) return token.split(":").map(label).join(" → ");
   const obj = objects().find(c=>c.id===token);
@@ -81,7 +82,7 @@ function label(token) {
 function matches(parts) {return prefix.every((v,i)=>parts[i]===v);}
 function moveSteps(move){
   const parts=move.split("|");
-  if(parts.length===3 && ["complete","play"].includes(parts[0]) && parts[2].includes("~"))return [...parts.slice(0,2),...parts[2].split("~")];
+  if(parts.length===3 && ["complete","play","consume resources"].includes(parts[0]) && parts[2].includes("~"))return [...parts.slice(0,2),...parts[2].split("~")];
   if(parts.length===3 && /^(?:[AHP]\d+|damage|heal)(?::(?:[AHPE]\d+|\d+))+$/.test(parts[2]))
     return [...parts.slice(0,2),...parts[2].split(":")];
   return parts;
@@ -221,7 +222,7 @@ function zone(i) {
   const row=el("div",undefined,"row");field.append(row);
   for(const [n,c] of p.field.entries()){
     const face=card(c.name,c.id,n?"ALLY":"HERO",c.atk+" ATK · "+(c.hp-c.damage)+" HP",
-      (n?"":"hero ")+(c.ready?"":"exhausted"),n?c.keys.join(", "):(p.power?"Flipped":"Front face"));
+      (n?"":"hero ")+(c.ready?"":"exhausted"),n?(c.sheep?"Sheep · powers disabled":c.keys.join(", ")):(p.power?"Flipped":"Front face"));
     (n?row:hero).append(n?stack(face,c.id):face);
     if(!n && p.power>0){
       const back=faceImage(c.name,c.id);

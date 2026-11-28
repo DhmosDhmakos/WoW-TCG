@@ -11,6 +11,7 @@ module Azeroth
   ONGOING_TESTS = %w[021 043 046 064 073 074 085 095 115 119 121 129 211 239 271 291 293 295 302 303 322 329].freeze
   BATTLE_TESTS = %w[019 065 066 071 094 120 132 136 139 150 155 167 225 238 250 253 259 265 266 278 325 334].freeze
   TALENT_TESTS = %w[050 090 092 097 098 101 107 111 116 117 118 122 133 143 144 145 147 169 177 201 300 330].freeze
+  CONTROL_TESTS = %w[058 061 063 067 070 081 088 100 104 124 126 127 227 245 282 287 294 296 305 309 317 338].freeze
   STARTERS = %w[warrax tazo grennan graccus].flat_map do |deck|
     hero, main = Duel.load_deck(File.join(__dir__, "#{deck}.json"))
     [hero, *main.uniq]
@@ -20,7 +21,7 @@ module Azeroth
     CARDS.map do |card|
       id = format('%03d',card.fetch('number'))
       name = card.fetch('name')
-      coverage = if COMBAT_POWER_TESTS.include?(id) || ONGOING_TESTS.include?(id) || BATTLE_TESTS.include?(id) || TALENT_TESTS.include?(id)
+      coverage = if COMBAT_POWER_TESTS.include?(id) || ONGOING_TESTS.include?(id) || BATTLE_TESTS.include?(id) || TALENT_TESTS.include?(id) || CONTROL_TESTS.include?(id)
                    'card interaction'
                  elsif STARTERS.include?(name)
                    'starter integration'

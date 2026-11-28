@@ -890,7 +890,8 @@
     "damage": 2,
     "classes": [
       "Mage"
-    ]
+    ],
+    "damage_school": "fire"
   },
   "Flamestrike": {
     "type": "ability",
@@ -899,7 +900,8 @@
     "effect": "area damage",
     "classes": [
       "Mage"
-    ]
+    ],
+    "damage_school": "fire"
   },
   "Caught Off-Guard": {
     "type": "instant",
@@ -965,7 +967,8 @@
       "Mage"
     ],
     "hit": 4,
-    "tick": 1
+    "tick": 1,
+    "damage_school": "fire"
   },
   "Frostbolt": {
     "type": "instant",
@@ -999,7 +1002,8 @@
       "Mage"
     ],
     "hit": 6,
-    "tick": 2
+    "tick": 2,
+    "damage_school": "fire"
   },
   "Rend": {
     "type": "instant",
@@ -1080,7 +1084,8 @@
     "target": "character",
     "classes": [
       "Druid"
-    ]
+    ],
+    "hero_heal": true
   },
   "Innervate": {
     "type": "instant",
@@ -1126,7 +1131,8 @@
     "classes": [
       "Priest"
     ],
-    "ability_tag": "Holy"
+    "ability_tag": "Holy",
+    "hero_heal": true
   },
   "Heal": {
     "type": "ability",
@@ -1138,7 +1144,8 @@
     "classes": [
       "Priest"
     ],
-    "ability_tag": "Holy"
+    "ability_tag": "Holy",
+    "hero_heal": true
   },
   "Prayer of Healing": {
     "type": "ability",
@@ -1150,7 +1157,8 @@
     "classes": [
       "Priest"
     ],
-    "ability_tag": "Holy"
+    "ability_tag": "Holy",
+    "hero_heal": true
   },
   "Smite": {
     "type": "ability",
@@ -1464,7 +1472,8 @@
       "method": "activate",
       "target": "character",
       "effect": "damage 5"
-    }
+    },
+    "damage_school": "fire"
   },
   "Milo the Unmerciful": {
     "type": "ally",
@@ -1947,7 +1956,8 @@
     "end_heal": 1,
     "classes": [
       "Druid"
-    ]
+    ],
+    "hero_heal": true
   },
   "Starfire": {
     "type": "ability",
@@ -1979,7 +1989,8 @@
     "amount": 5,
     "classes": [
       "Paladin"
-    ]
+    ],
+    "hero_heal": true
   },
   "Mind Blast": {
     "type": "ability",
@@ -1990,7 +2001,8 @@
     "amount": 2,
     "classes": [
       "Priest"
-    ]
+    ],
+    "damage_school": "shadow"
   },
   "Mind Spike": {
     "type": "ability",
@@ -2001,7 +2013,8 @@
     "amount": 1,
     "classes": [
       "Priest"
-    ]
+    ],
+    "damage_school": "shadow"
   },
   "Power Word: Fortitude": {
     "type": "ability",
@@ -2046,7 +2059,8 @@
     "amount": 8,
     "classes": [
       "Shaman"
-    ]
+    ],
+    "hero_heal": true
   },
   "Lightning Bolt": {
     "type": "ability",
@@ -2100,7 +2114,9 @@
     "amount": 2,
     "classes": [
       "Warlock"
-    ]
+    ],
+    "damage_school": "shadow",
+    "hero_heal": true
   },
   "Call the Spirit": {
     "type": "ability",
@@ -2176,7 +2192,8 @@
     "printing": "Azeroth-27",
     "classes": [
       "Druid"
-    ]
+    ],
+    "hero_heal": true
   },
   "Touched by Light": {
     "type": "ability",
@@ -2188,7 +2205,8 @@
       "Paladin"
     ],
     "amount": 1,
-    "ability_tag": "Holy"
+    "ability_tag": "Holy",
+    "hero_heal": true
   },
   "Backstab": {
     "type": "instant",
@@ -2262,7 +2280,8 @@
       "cost": 1,
       "target": "character",
       "effect": "ping"
-    }
+    },
+    "damage_school": "shadow"
   },
   "Galway Steamwhistle": {
     "type": "ally",
@@ -2608,7 +2627,8 @@
       "method": "hero",
       "target": "character",
       "effect": "damage 3"
-    }
+    },
+    "damage_school": "fire"
   },
   "Mooncloth Robe": {
     "type": "armor",
@@ -2638,7 +2658,8 @@
     ],
     "printing": "Azeroth-299",
     "slot": "Off-Hand",
-    "defense": 2
+    "defense": 2,
+    "damage_school": "fire"
   },
   "Truesilver Breastplate": {
     "type": "armor",
@@ -2649,7 +2670,8 @@
     ],
     "printing": "Azeroth-301",
     "slot": "Chest",
-    "defense": 2
+    "defense": 2,
+    "hero_heal": true
   },
   "Barman Shanker": {
     "type": "weapon",
@@ -2678,7 +2700,8 @@
       "method": "both",
       "target": "character",
       "effect": "heal 2"
-    }
+    },
+    "hero_heal": true
   },
   "Hand of Edward the Odd": {
     "type": "weapon",
@@ -2837,7 +2860,8 @@
       "method": "activate",
       "target": "character",
       "effect": "ping"
-    }
+    },
+    "damage_school": "fire"
   },
   "Sarmoth": {
     "type": "ally",
@@ -3158,7 +3182,8 @@
     "printing": "Azeroth-339",
     "attack": 2,
     "strike": 2,
-    "two_handed": false
+    "two_handed": false,
+    "hero_heal": true
   },
   "Stealth": {
     "type": "ability",
@@ -3227,7 +3252,8 @@
       "method": "sacrifice",
       "effect": "heal hand",
       "target": "none"
-    }
+    },
+    "hero_heal": true
   },
   "Masons Fraternity Ring": {
     "type": "item",
@@ -3405,7 +3431,8 @@
     "cost": 3,
     "target": "none",
     "effect": "ongoing",
-    "printing": "Azeroth-72"
+    "printing": "Azeroth-72",
+    "hero_heal": true
   },
   "Blessing of Might": {
     "type": "instant",
@@ -3490,7 +3517,8 @@
     "printing": "Azeroth-87",
     "target": "character",
     "effect": "attach",
-    "tick": 1
+    "tick": 1,
+    "damage_school": "shadow"
   },
   "Hierophant Caydiem": {
     "type": "ally",
@@ -3603,7 +3631,8 @@
     "school": "Shadow",
     "traits": "Gnome Warlock",
     "keywords": [],
-    "faction": "Alliance"
+    "faction": "Alliance",
+    "damage_school": "shadow"
   },
   "Seva Shadowdancer": {
     "cost": 3,
@@ -3737,7 +3766,8 @@
     "attack": 2,
     "strike": 3,
     "slot": "Melee",
-    "two_handed": true
+    "two_handed": true,
+    "damage_school": "fire"
   },
   "Heartseeker": {
     "cost": 2,
@@ -3820,7 +3850,8 @@
     "target": "none",
     "effect": "ongoing",
     "seal": true,
-    "ability_tag": "Holy"
+    "ability_tag": "Holy",
+    "hero_heal": true
   },
   "Seal of Wisdom": {
     "cost": 3,
@@ -3883,7 +3914,8 @@
       "Warlock"
     ],
     "target": "character",
-    "effect": "attach"
+    "effect": "attach",
+    "damage_school": "shadow"
   },
   "Rain of Fire": {
     "cost": 4,
@@ -3893,7 +3925,8 @@
       "Warlock"
     ],
     "target": "none",
-    "effect": "ongoing"
+    "effect": "ongoing",
+    "damage_school": "fire"
   },
   "Nightbloom": {
     "cost": 2,
@@ -4093,7 +4126,8 @@
     "classes": [
       "Warlock"
     ],
-    "tick": 1
+    "tick": 1,
+    "damage_school": "shadow"
   },
   "Shadow Bolt": {
     "cost": 3,
@@ -4103,7 +4137,8 @@
     "effect": "shadow bolt",
     "classes": [
       "Warlock"
-    ]
+    ],
+    "damage_school": "shadow"
   },
   "Berserker Stance": {
     "cost": 3,
@@ -4160,7 +4195,8 @@
     "school": "Fire",
     "health": 2,
     "keywords": [],
-    "faction": "Horde"
+    "faction": "Horde",
+    "damage_school": "fire"
   },
   "Gartok Skullsplitter": {
     "cost": 1,
@@ -4298,7 +4334,8 @@
     "talent_heroes": [
       "Boris Brightbeard"
     ],
-    "ability_tag": "Holy"
+    "ability_tag": "Holy",
+    "hero_heal": true
   },
   "Cold Blood": {
     "cost": 1,
@@ -4392,7 +4429,8 @@
     "attack": 0,
     "health": 1,
     "school": "Fire",
-    "keywords": []
+    "keywords": [],
+    "damage_school": "fire"
   },
   "Totemic Call": {
     "cost": 4,
@@ -4402,7 +4440,8 @@
     "effect": "totemic call",
     "classes": [
       "Shaman"
-    ]
+    ],
+    "damage_school": "fire"
   },
   "Windfury Totem": {
     "cost": 4,
@@ -4555,5 +4594,303 @@
       "target": "ability permanent",
       "effect": "reattach"
     }
+  },
+  "Polymorph": {
+    "cost": 2,
+    "printing": "Azeroth-58",
+    "type": "ability",
+    "target": "ally",
+    "effect": "attach",
+    "classes": [
+      "Mage"
+    ]
+  },
+  "World in Flames": {
+    "cost": 8,
+    "printing": "Azeroth-61",
+    "type": "ability",
+    "target": "none",
+    "effect": "ongoing",
+    "classes": [
+      "Mage"
+    ]
+  },
+  "Blessing of Protection": {
+    "cost": 2,
+    "printing": "Azeroth-63",
+    "type": "instant",
+    "target": "friendly character",
+    "effect": "attach",
+    "classes": [
+      "Paladin"
+    ]
+  },
+  "Divine Shield": {
+    "cost": 3,
+    "printing": "Azeroth-67",
+    "type": "instant",
+    "target": "none",
+    "effect": "divine shield",
+    "classes": [
+      "Paladin"
+    ]
+  },
+  "Holy Shield": {
+    "cost": 2,
+    "printing": "Azeroth-70",
+    "type": "instant",
+    "target": "character",
+    "effect": "holy shield",
+    "classes": [
+      "Paladin"
+    ],
+    "talent_heroes": [
+      "Graccus"
+    ]
+  },
+  "Mind Control": {
+    "cost": 2,
+    "printing": "Azeroth-81",
+    "type": "ability",
+    "target": "control ally",
+    "effect": "attach",
+    "classes": [
+      "Priest"
+    ]
+  },
+  "Shadowform": {
+    "cost": 3,
+    "printing": "Azeroth-88",
+    "type": "ability",
+    "target": "none",
+    "effect": "ongoing",
+    "classes": [
+      "Priest"
+    ],
+    "talent_heroes": [
+      "Omedus the Punisher"
+    ],
+    "ongoing_slot": "Form"
+  },
+  "Lobotomize": {
+    "cost": 5,
+    "printing": "Azeroth-100",
+    "type": "ability",
+    "target": "resource",
+    "effect": "lobotomize",
+    "classes": [
+      "Rogue"
+    ]
+  },
+  "Veil of Night": {
+    "cost": 3,
+    "printing": "Azeroth-104",
+    "type": "instant",
+    "target": "none",
+    "effect": "ongoing",
+    "classes": [
+      "Rogue"
+    ]
+  },
+  "Forbidden Knowledge": {
+    "cost": 8,
+    "printing": "Azeroth-124",
+    "type": "ability",
+    "target": "none",
+    "effect": "ongoing",
+    "classes": [
+      "Warlock"
+    ]
+  },
+  "Helwen": {
+    "cost": 4,
+    "printing": "Azeroth-126",
+    "type": "ally",
+    "traits": "Succubus Demon",
+    "attack": 2,
+    "school": "Shadow",
+    "health": 2,
+    "keywords": [],
+    "pet": true,
+    "classes": [
+      "Warlock"
+    ]
+  },
+  "Infernal": {
+    "cost": 6,
+    "printing": "Azeroth-127",
+    "type": "ally",
+    "traits": "Infernal Demon",
+    "attack": 6,
+    "school": "Fire",
+    "health": 6,
+    "keywords": [],
+    "pet": true,
+    "classes": [
+      "Warlock"
+    ],
+    "damage_school": "fire"
+  },
+  "Barak the Shamed": {
+    "cost": 3,
+    "printing": "Azeroth-227",
+    "type": "ally",
+    "traits": "Orc Warrior",
+    "attack": 5,
+    "school": "Melee",
+    "health": 5,
+    "keywords": [],
+    "faction": "Horde",
+    "unique": false
+  },
+  "Kaal Soulreaper": {
+    "cost": 7,
+    "printing": "Azeroth-245",
+    "type": "ally",
+    "traits": "Orc Warlock",
+    "attack": 5,
+    "school": "Shadow",
+    "health": 6,
+    "keywords": [],
+    "faction": "Horde",
+    "unique": true
+  },
+  "Chromatic Cloak": {
+    "cost": 4,
+    "printing": "Azeroth-282",
+    "classes": [
+      "Druid",
+      "Mage",
+      "Paladin",
+      "Priest",
+      "Shaman",
+      "Warlock"
+    ],
+    "type": "armor",
+    "slot": "Back",
+    "defense": 0
+  },
+  "Eye of Flame": {
+    "cost": 2,
+    "printing": "Azeroth-287",
+    "classes": [
+      "Mage",
+      "Warlock"
+    ],
+    "type": "armor",
+    "slot": "Head",
+    "defense": 0,
+    "equipment_power": {
+      "cost": 1,
+      "method": "hero",
+      "target": "character",
+      "effect": "eye flame"
+    },
+    "damage_school": "fire"
+  },
+  "Hide of the Wild": {
+    "cost": 2,
+    "printing": "Azeroth-294",
+    "classes": [
+      "Druid",
+      "Paladin",
+      "Priest",
+      "Shaman"
+    ],
+    "type": "armor",
+    "slot": "Back",
+    "defense": 0,
+    "hero_heal": true
+  },
+  "Invulnerable Mail": {
+    "cost": 7,
+    "printing": "Azeroth-296",
+    "classes": [
+      "Hunter",
+      "Paladin",
+      "Shaman",
+      "Warrior"
+    ],
+    "type": "armor",
+    "slot": "Chest",
+    "defense": 6
+  },
+  "Hearthstone": {
+    "cost": 6,
+    "printing": "Azeroth-305",
+    "classes": [
+      "Druid",
+      "Hunter",
+      "Mage",
+      "Paladin",
+      "Priest",
+      "Rogue",
+      "Shaman",
+      "Warlock",
+      "Warrior"
+    ],
+    "type": "item"
+  },
+  "Noggenfogger Elixir": {
+    "cost": 2,
+    "printing": "Azeroth-309",
+    "classes": [
+      "Druid",
+      "Hunter",
+      "Mage",
+      "Paladin",
+      "Priest",
+      "Rogue",
+      "Shaman",
+      "Warlock",
+      "Warrior"
+    ],
+    "type": "item",
+    "equipment_power": {
+      "cost": 0,
+      "method": "sacrifice",
+      "target": "none",
+      "effect": "elixir"
+    }
+  },
+  "The Cruel Hand of Timmy": {
+    "cost": 5,
+    "printing": "Azeroth-317",
+    "classes": [
+      "Paladin",
+      "Rogue",
+      "Shaman",
+      "Warrior"
+    ],
+    "type": "weapon",
+    "slot": "Melee",
+    "attack": 2,
+    "strike": 3,
+    "two_handed": false
+  },
+  "Twig of the World Tree": {
+    "cost": 3,
+    "printing": "Azeroth-338",
+    "classes": [
+      "Druid",
+      "Paladin",
+      "Warrior"
+    ],
+    "type": "weapon",
+    "slot": "Melee",
+    "attack": 4,
+    "strike": 3,
+    "two_handed": true
+  },
+  "Sheep": {
+    "type": "ally",
+    "token": true,
+    "cost": 0,
+    "attack": 0,
+    "health": 1,
+    "traits": "Sheep",
+    "school": "Melee",
+    "keywords": [],
+    "cannot_attack": true
   }
 }

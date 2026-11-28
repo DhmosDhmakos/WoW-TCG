@@ -10,7 +10,8 @@ module EquipmentPowers
   end
 
   def equipment_conflict(p)
-    equipment(p).group_by { |item| Duel::CARDS[item[:name]].fetch('slot','Melee') }.each_value do |group|
+    limited=equipment(p).reject { |e| ['Hearthstone','Noggenfogger Elixir'].include?(e[:name]) }
+    limited.group_by { |item| Duel::CARDS[item[:name]].fetch('slot','Melee') }.each_value do |group|
       return group if group.size>Duel::CARDS[group.first[:name]].fetch('limit',1)
     end
     shield = p[:armor].find { |a| Duel::CARDS[a[:name]]['slot']=='Off-Hand' }
@@ -47,6 +48,8 @@ module EquipmentPowers
     return unless spell_targets(power,seat).include?(id)
     case power['effect']
     when 'reattach' then move_attachment(seat,id)
+    when 'eye flame' then hero_damage(seat,[[find(id),1]]) if p[:fire_turn]==@turn
+    when 'elixir' then roll_elixir(seat)
     when 'inspect ability' then inspect_top_ability(seat)
     when 'suspend hand'
       return if p[:hand].empty?
@@ -85,6 +88,7 @@ module EquipmentPowers
 
   def strike_cost(player,weapon)
     discount = Duel::CARDS[weapon[:name]]['slot']=='Ranged' ? 0 : player.fetch(:strike_discount,0)
+    discount += weapon.fetch(:twig_discount,0) if weapon[:discount_turn]==@turn
     discount += player[:armor].count { |a| a[:name]=='Edgemaster’s Handguards' }
     [0,Duel::CARDS[weapon[:name]]['strike']-discount].max
   end

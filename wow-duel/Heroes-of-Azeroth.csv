@@ -56,19 +56,19 @@ number,name,playable,test,image
 055,Frost Nova,true,no set-specific test,/scans/azeroth/055.jpg
 056,Frostbolt,true,starter integration,/scans/azeroth/056.jpg
 057,Mana Agate,true,no set-specific test,/scans/azeroth/057.jpg
-058,Polymorph,false,no set-specific test,/scans/azeroth/058.jpg
+058,Polymorph,true,card interaction,/scans/azeroth/058.jpg
 059,Pyroblast,true,no set-specific test,/scans/azeroth/059.jpg
 060,Winter’s Grasp,true,card interaction,/scans/azeroth/060.jpg
-061,World in Flames,false,no set-specific test,/scans/azeroth/061.jpg
+061,World in Flames,true,card interaction,/scans/azeroth/061.jpg
 062,Blessing of Might,true,starter integration,/scans/azeroth/062.jpg
-063,Blessing of Protection,false,no set-specific test,/scans/azeroth/063.jpg
+063,Blessing of Protection,true,card interaction,/scans/azeroth/063.jpg
 064,Blessing of Wisdom,true,card interaction,/scans/azeroth/064.jpg
 065,Cleanse,true,card interaction,/scans/azeroth/065.jpg
 066,Devotion Aura,true,card interaction,/scans/azeroth/066.jpg
-067,Divine Shield,false,no set-specific test,/scans/azeroth/067.jpg
+067,Divine Shield,true,card interaction,/scans/azeroth/067.jpg
 068,Hammer of Justice,true,starter integration,/scans/azeroth/068.jpg
 069,Holy Light,true,starter integration,/scans/azeroth/069.jpg
-070,Holy Shield,false,no set-specific test,/scans/azeroth/070.jpg
+070,Holy Shield,true,card interaction,/scans/azeroth/070.jpg
 071,Retribution Aura,true,card interaction,/scans/azeroth/071.jpg
 072,Sacred Duty,true,starter integration,/scans/azeroth/072.jpg
 073,Seal of Light,true,card interaction,/scans/azeroth/073.jpg
@@ -79,14 +79,14 @@ number,name,playable,test,image
 078,Flash Heal,true,no set-specific test,/scans/azeroth/078.jpg
 079,Heal,true,no set-specific test,/scans/azeroth/079.jpg
 080,Mind Blast,true,no set-specific test,/scans/azeroth/080.jpg
-081,Mind Control,false,no set-specific test,/scans/azeroth/081.jpg
+081,Mind Control,true,card interaction,/scans/azeroth/081.jpg
 082,Mind Spike,true,no set-specific test,/scans/azeroth/082.jpg
 083,Power Word: Fortitude,true,no set-specific test,/scans/azeroth/083.jpg
 084,Prayer of Healing,true,no set-specific test,/scans/azeroth/084.jpg
 085,Psychic Scream,true,card interaction,/scans/azeroth/085.jpg
 086,Resurrection,true,no set-specific test,/scans/azeroth/086.jpg
 087,Shadow Word: Pain,true,no set-specific test,/scans/azeroth/087.jpg
-088,Shadowform,false,no set-specific test,/scans/azeroth/088.jpg
+088,Shadowform,true,card interaction,/scans/azeroth/088.jpg
 089,Smite,true,no set-specific test,/scans/azeroth/089.jpg
 090,Spiritual Healing,true,card interaction,/scans/azeroth/090.jpg
 091,Backstab,true,no set-specific test,/scans/azeroth/091.jpg
@@ -98,11 +98,11 @@ number,name,playable,test,image
 097,Eviscerate,true,card interaction,/scans/azeroth/097.jpg
 098,Expose Armor,true,card interaction,/scans/azeroth/098.jpg
 099,Gouge,true,no set-specific test,/scans/azeroth/099.jpg
-100,Lobotomize,false,no set-specific test,/scans/azeroth/100.jpg
+100,Lobotomize,true,card interaction,/scans/azeroth/100.jpg
 101,Premeditation,true,card interaction,/scans/azeroth/101.jpg
 102,Sinister Strike,true,no set-specific test,/scans/azeroth/102.jpg
 103,Stealth,true,no set-specific test,/scans/azeroth/103.jpg
-104,Veil of Night,false,no set-specific test,/scans/azeroth/104.jpg
+104,Veil of Night,true,card interaction,/scans/azeroth/104.jpg
 105,Waylay,true,no set-specific test,/scans/azeroth/105.jpg
 106,Chain Lightning,true,starter integration,/scans/azeroth/106.jpg
 107,Earthbind Totem,true,card interaction,/scans/azeroth/107.jpg
@@ -122,10 +122,10 @@ number,name,playable,test,image
 121,Curse of Agony,true,card interaction,/scans/azeroth/121.jpg
 122,Dark Pact,true,card interaction,/scans/azeroth/122.jpg
 123,Fear,true,no set-specific test,/scans/azeroth/123.jpg
-124,Forbidden Knowledge,false,no set-specific test,/scans/azeroth/124.jpg
+124,Forbidden Knowledge,true,card interaction,/scans/azeroth/124.jpg
 125,Grimdron,true,no set-specific test,/scans/azeroth/125.jpg
-126,Helwen,false,no set-specific test,/scans/azeroth/126.jpg
-127,Infernal,false,no set-specific test,/scans/azeroth/127.jpg
+126,Helwen,true,card interaction,/scans/azeroth/126.jpg
+127,Infernal,true,card interaction,/scans/azeroth/127.jpg
 128,Life Tap,true,no set-specific test,/scans/azeroth/128.jpg
 129,Rain of Fire,true,card interaction,/scans/azeroth/129.jpg
 130,Sarmoth,true,no set-specific test,/scans/azeroth/130.jpg
@@ -225,7 +225,7 @@ number,name,playable,test,image
 224,Wyneth Harridan,true,no set-specific test,/scans/azeroth/224.jpg
 225,Arnold Flem,true,card interaction,/scans/azeroth/225.jpg
 226,Bala Silentblade,true,no set-specific test,/scans/azeroth/226.jpg
-227,Barak the Shamed,false,no set-specific test,/scans/azeroth/227.jpg
+227,Barak the Shamed,true,card interaction,/scans/azeroth/227.jpg
 228,Benethor Draigo,true,starter integration,/scans/azeroth/228.jpg
 229,Besh’iah,true,card interaction,/scans/azeroth/229.jpg
 230,Blood Guard Mal’wani,true,no set-specific test,/scans/azeroth/230.jpg
@@ -243,7 +243,7 @@ number,name,playable,test,image
 242,Hierophant Caydiem,true,no set-specific test,/scans/azeroth/242.jpg
 243,Hur Shieldsmasher,true,no set-specific test,/scans/azeroth/243.jpg
 244,Jin’lak Nightfang,true,no set-specific test,/scans/azeroth/244.jpg
-245,Kaal Soulreaper,false,no set-specific test,/scans/azeroth/245.jpg
+245,Kaal Soulreaper,true,card interaction,/scans/azeroth/245.jpg
 246,Kagra of the Crossroads,true,starter integration,/scans/azeroth/246.jpg
 247,Karkas Deathhowl,true,no set-specific test,/scans/azeroth/247.jpg
 248,Ka’tali Stonetusk,true,no set-specific test,/scans/azeroth/248.jpg
@@ -280,21 +280,21 @@ number,name,playable,test,image
 279,Saltwater Snapjaw,true,card interaction,/scans/azeroth/279.jpg
 280,Thunderhead Hippogryph,true,no set-specific test,/scans/azeroth/280.jpg
 281,Bad Mojo Mask,true,no set-specific test,/scans/azeroth/281.jpg
-282,Chromatic Cloak,false,no set-specific test,/scans/azeroth/282.jpg
+282,Chromatic Cloak,true,card interaction,/scans/azeroth/282.jpg
 283,Deathdealer Breastplate,true,no set-specific test,/scans/azeroth/283.jpg
 284,Devilsaur Leggings,true,no set-specific test,/scans/azeroth/284.jpg
 285,Draconian Deflector,true,starter integration,/scans/azeroth/285.jpg
 286,Edgemaster’s Handguards,true,no set-specific test,/scans/azeroth/286.jpg
-287,Eye of Flame,false,no set-specific test,/scans/azeroth/287.jpg
+287,Eye of Flame,true,card interaction,/scans/azeroth/287.jpg
 288,Eye of Rend,true,no set-specific test,/scans/azeroth/288.jpg
 289,Girdle of Uther,true,no set-specific test,/scans/azeroth/289.jpg
 290,Golem Skull Helm,true,starter integration,/scans/azeroth/290.jpg
 291,Green Whelp Armor,true,card interaction,/scans/azeroth/291.jpg
 292,Helm of Fire,true,no set-specific test,/scans/azeroth/292.jpg
 293,Herod’s Shoulder,true,card interaction,/scans/azeroth/293.jpg
-294,Hide of the Wild,false,no set-specific test,/scans/azeroth/294.jpg
+294,Hide of the Wild,true,card interaction,/scans/azeroth/294.jpg
 295,Horns of Eranikus,true,card interaction,/scans/azeroth/295.jpg
-296,Invulnerable Mail,false,no set-specific test,/scans/azeroth/296.jpg
+296,Invulnerable Mail,true,card interaction,/scans/azeroth/296.jpg
 297,Lionheart Helm,true,no set-specific test,/scans/azeroth/297.jpg
 298,Mooncloth Robe,true,no set-specific test,/scans/azeroth/298.jpg
 299,Skullflame Shield,true,no set-specific test,/scans/azeroth/299.jpg
@@ -303,11 +303,11 @@ number,name,playable,test,image
 302,Wall of the Dead,true,card interaction,/scans/azeroth/302.jpg
 303,Whitemane’s Chapeau,true,card interaction,/scans/azeroth/303.jpg
 304,Barov Peasant Caller,true,no set-specific test,/scans/azeroth/304.jpg
-305,Hearthstone,false,no set-specific test,/scans/azeroth/305.jpg
+305,Hearthstone,true,card interaction,/scans/azeroth/305.jpg
 306,Lei of Lilies,true,no set-specific test,/scans/azeroth/306.jpg
 307,Masons Fraternity Ring,true,no set-specific test,/scans/azeroth/307.jpg
 308,Myrmidon’s Signet,true,no set-specific test,/scans/azeroth/308.jpg
-309,Noggenfogger Elixir,false,no set-specific test,/scans/azeroth/309.jpg
+309,Noggenfogger Elixir,true,card interaction,/scans/azeroth/309.jpg
 310,Piccolo of the Flaming Fire,true,no set-specific test,/scans/azeroth/310.jpg
 311,Ancient Bone Bow,true,no set-specific test,/scans/azeroth/311.jpg
 312,Annihilator,true,no set-specific test,/scans/azeroth/312.jpg
@@ -315,7 +315,7 @@ number,name,playable,test,image
 314,Argent Crusader,true,card interaction,/scans/azeroth/314.jpg
 315,Barman Shanker,true,no set-specific test,/scans/azeroth/315.jpg
 316,Brain Hacker,true,no set-specific test,/scans/azeroth/316.jpg
-317,The Cruel Hand of Timmy,false,no set-specific test,/scans/azeroth/317.jpg
+317,The Cruel Hand of Timmy,true,card interaction,/scans/azeroth/317.jpg
 318,Destiny,true,no set-specific test,/scans/azeroth/318.jpg
 319,Dwarven Hand Cannon,true,no set-specific test,/scans/azeroth/319.jpg
 320,Fang of the Crystal Spider,true,card interaction,/scans/azeroth/320.jpg
@@ -336,7 +336,7 @@ number,name,playable,test,image
 335,Teebu’s Blazing Longsword,true,no set-specific test,/scans/azeroth/335.jpg
 336,Thrash Blade,true,no set-specific test,/scans/azeroth/336.jpg
 337,Truesilver Champion,true,card interaction,/scans/azeroth/337.jpg
-338,Twig of the World Tree,false,no set-specific test,/scans/azeroth/338.jpg
+338,Twig of the World Tree,true,card interaction,/scans/azeroth/338.jpg
 339,Wraith Scythe,true,no set-specific test,/scans/azeroth/339.jpg
 340,The Defias Brotherhood,true,starter integration,/scans/azeroth/340.jpg
 341,Dragonkin Menace,true,no set-specific test,/scans/azeroth/341.jpg
