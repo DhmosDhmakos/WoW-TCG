@@ -395,7 +395,7 @@ function actions() {
     for(const op of new Set(moves.filter(m=>!sourceNode(m)).map(m=>m[0])))
       buttons.append(button(label(op),()=>selectToken(op),op==="pass"?"primary":""));
   }
-  box.append(buttons,button("Exit game",confirmExit,"exit-control"));return box;
+  box.append(buttons);return box;
 }
 function turnTitle(){
   if(state.active==null || !state.turn)return "Match setup";
