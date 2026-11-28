@@ -58,3 +58,10 @@ body.in-duel{height:100dvh;min-height:0;display:flex;flex-direction:column;overf
 body>header{padding-right:110px}.in-duel>header{padding-right:110px}
 .hero-zone:has(.show-reverse){display:grid;grid-template-rows:auto minmax(0,1fr) auto;justify-items:center}
 .in-duel .hero-zone .flipped-hero{height:100%}.in-duel .hero-zone .show-reverse{font-size:10px;line-height:1.1;padding:2px;max-width:100%}
+@media(max-width:650px){
+  .in-duel .hero-zone:has(.show-reverse){position:relative;display:grid;grid-template-rows:minmax(0,1fr);padding:1px}
+  .in-duel .hero-zone:has(.show-reverse)>h4{display:none}
+  .in-duel .hero-zone .card.flipped-hero{height:100%;grid-area:1/1}
+  .in-duel .hero-zone .show-reverse{grid-area:1/1;align-self:end;justify-self:end;font-size:0;min-height:0;padding:1px;line-height:1}
+  .in-duel .hero-zone .show-reverse::after{content:"⤢";font-size:12px}
+}
