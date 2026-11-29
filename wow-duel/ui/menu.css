@@ -131,8 +131,11 @@ body:not(.in-duel){background:#24221e var(--panel-grain);font-family:Georgia,ser
 body:not(.in-duel) main{max-width:none;padding:6px}
 body:not(.in-duel) .lobby-shell{
   padding:0 0 22px;min-height:calc(100dvh - 96px);
-  background:radial-gradient(ellipse at 45% 35%,#ffe1a9cf,#c7a372c7 73%,#906d46cc), #d5b27b var(--panel-grain);
-  background-blend-mode:normal,soft-light;
+  /* Only the left half of this painting contains uninterrupted parchment. */
+  --vellum:url('/vellum.webp');
+  --paper-strip:linear-gradient(90deg,#83582f44,#ffedc17a 12%,#ffe9b570 86%,#8c663244),
+    var(--vellum) 14% 52% / 270% 780% no-repeat;
+  background:linear-gradient(270deg,#53341555,transparent 7%),#d5b27b var(--vellum) left center / 200% 100% no-repeat;
   border:4px ridge #997c41;box-shadow:inset 0 0 0 2px #584222,inset 0 0 25px #71532c;
 }
 .lobby-shell .menu-tabs{
@@ -170,3 +173,37 @@ body:not(.in-duel) .lobby-shell{
 .lobby-shell .setup>button,.lobby-shell .deck-tools>button,.lobby-shell .save-actions button {
   border-radius:0;border-color:var(--action-rim,var(--bar-edge))
 }
+
+/* Inked section slips share the grain of the ledger underneath them. */
+.lobby-shell .deck-group-title, .lobby-shell .setup .deck-gallery legend,
+.lobby-shell .friend-seat h3, .lobby-shell .deck-entries h3 {
+  background:var(--paper-strip);
+  border:0;
+  color:#38220e;
+  text-shadow:0 1px #ffebbd;
+  padding:4px 12px;
+  box-shadow:inset 0 1px #68432280,inset 0 -2px #76512870;
+  clip-path:polygon(2px 4%,22% 0,53% 3%,83% 0,100% 4%,calc(100% - 3px) 49%,100% 93%,74% 98%,41% 95%,12% 100%,0 93%,3px 51%);
+}
+.lobby-shell :is(.editor-heading,.deck-tools,.deck-list-head) {
+  background:var(--paper-strip);
+  color:#34210f;
+  text-shadow:0 1px #ffe4ad;
+  border:0;
+  box-shadow:inset 0 -1px #714b26;
+}
+.lobby-shell .editor-heading :is(h2,small), .lobby-shell .deck-tools label {
+  color:#39250f;
+  text-shadow:0 1px #ffe4ad;
+}
+.lobby-shell .deck-editor :is(input:not([type=checkbox]),select),
+.lobby-shell .setup input:is([type=text],[type=url]) {
+  background:var(--paper-strip);
+  background-color:#e6c58b;
+  color:#30200e;
+  border:1px solid #896237;
+  border-radius:4px 2px 5px 3px;
+  box-shadow:inset 0 1px 3px #69472355;
+}
+.lobby-shell .deck-editor input::placeholder {color:#574329;opacity:1}
+.lobby-shell .deck-editor select option {background:#edce98;color:#30200e}
