@@ -139,6 +139,7 @@ if $PROGRAM_NAME == __FILE__
   tunnel=MultiplayerTunnel.new(server.config[:Port],keys[1])
   room=BrowserRoom.new(tunnel:tunnel,multiplayer:launch)
   assets = {'/' => ['ui/index.html','text/html'], '/table.css' => ['ui/table.css','text/css'],
+            '/menu.css'=>['ui/menu.css','text/css'], '/castle-menu.webp'=>['ui/castle-menu.webp','image/webp'],
             '/editor.css'=>['ui/editor.css','text/css'], '/editor.js'=>['ui/editor.js','text/javascript'],
             '/table.js' => ['ui/table.js','text/javascript'], '/cards.json' => ['cards.json','application/json']}
   server.mount_proc('/') do |req,res|

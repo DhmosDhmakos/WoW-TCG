@@ -1,0 +1,69 @@
+/* Campaign menu palette and frame. */
+body:not(.in-duel) {
+  --gold: #f0c575;
+  --edge: #796646;
+  --mute: #ccc5b5;
+  color: #f3ead8;
+  background: linear-gradient(180deg,#07111d22,#10131e30 60%,#090d14aa),
+    #141c29 url('/castle-menu.webp') center top / cover fixed;
+}
+body:not(.in-duel) header {
+  background: linear-gradient(180deg,#192432f5,#0a1019ed);
+  border-bottom: 3px ridge #8c744a;
+  box-shadow: 0 3px 12px #000a;
+}
+body:not(.in-duel) header h1 {color:#f5d089;text-shadow:0 2px #000}
+body:not(.in-duel) .crest {
+  border-radius:4px 4px 48% 48%;
+  border:3px ridge #c4a369;
+  background:linear-gradient(100deg,#172537,#38587c 50%,#192e48);
+  color:#ffe3a4;text-shadow:1px 2px #080b0f;
+}
+.lobby-shell .menu-tabs {
+  justify-content:center;gap:4px;border:0;margin:0 auto 12px;
+}
+.lobby-shell .menu-tabs button, body:not(.in-duel) header button,
+.lobby-shell .setup>button, .lobby-shell .deck-tools>button, .lobby-shell .save-actions button {
+  background:linear-gradient(#48505a,#232934 48%,#181c24 52%,#333740);
+  color:#f3dfb4;border:2px ridge #938267;border-radius:2px;
+  box-shadow:0 2px 5px #0009;text-shadow:0 1px 2px #000;
+}
+.lobby-shell .menu-tabs button {
+  padding:7px clamp(18px,4vw,54px);font:small-caps bold 18px Georgia,serif;letter-spacing:.045em;
+}
+.lobby-shell .menu-tabs button[aria-current=page], .lobby-shell .setup .primary,
+.lobby-shell .save-actions .primary {
+  background:linear-gradient(#3c5876,#243b58 48%,#17283f 52%,#2b4058);
+  border-color:#c7a46b;color:#ffe1a1;
+}
+.lobby-shell .setup,.lobby-shell .card-library,.lobby-shell .deck-workbench {
+  background:linear-gradient(135deg,#29313aed,#0f1722f5 48%,#252a32f5);
+  border:4px ridge #897349;border-radius:2px;
+  box-shadow:inset 0 0 0 2px #0b1017,inset 0 0 14px #0009,0 8px 20px #000a;
+}
+.lobby-shell .setup {position:relative}
+.lobby-shell .setup::before,.lobby-shell .setup::after {
+  content:"";position:absolute;pointer-events:none;width:30px;height:30px;
+  border:double #b89a63;border-width:4px 0 0 4px;top:3px;left:3px;
+}
+.lobby-shell .setup::after {inset:auto 3px 3px auto;transform:rotate(180deg)}
+.lobby-shell .setup h2,.lobby-shell .editor-heading h2 {
+  color:#f4ce86;font-variant:small-caps;text-shadow:0 2px 2px #000;
+}
+.lobby-shell .setup legend,.lobby-shell .friend-seat h3 {color:#efd8a9}
+.lobby-shell .setup .deck-tiles label {
+  border-radius:2px;border-color:#56575a;
+  background:linear-gradient(145deg,#303640,#141c26);
+}
+.lobby-shell .setup .deck-tiles label:has(:checked) {
+  border-color:#dbb26a;background:linear-gradient(145deg,#414f60,#1b3046);
+  box-shadow:inset 0 0 0 1px #7d623b;
+}
+.lobby-shell .deck-identity,.lobby-shell .deck-list-head {background:linear-gradient(100deg,#293747,#18222f)}
+.lobby-shell .catalog-grid,.lobby-shell .deck-entries {background:#101720}
+.lobby-shell .deck-editor input:not([type=checkbox]),.lobby-shell .deck-editor select {
+  background:#151c25;color:#efe5cf;border-color:#74694f;
+}
+@media(min-width:761px) and (min-height:760px) {
+  .lobby-shell:has(.setup) {padding-top:clamp(12px,6vh,64px)}
+}
