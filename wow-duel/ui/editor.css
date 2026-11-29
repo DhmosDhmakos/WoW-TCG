@@ -61,3 +61,4 @@ body:has(.deck-editor) main{max-width:none;padding:8px clamp(10px,2vw,34px)}
 .deck-matchup .deck-tiles::-webkit-scrollbar{width:6px}
 .deck-matchup .deck-tiles::-webkit-scrollbar-thumb{background:transparent;border-radius:6px}
 .deck-matchup .deck-tiles:hover::-webkit-scrollbar-thumb{background:#81968a}
+.catalog-grid .test-card{position:absolute;top:4px;right:4px;font-size:11px;padding:4px;background:#101915eb}

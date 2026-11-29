@@ -1,6 +1,7 @@
 $LOAD_PATH.unshift(File.join(__dir__, 'vendor', 'webrick', 'lib'))
 require 'webrick'
 require_relative 'play'
+require_relative 'practice'
 require_relative 'azeroth'
 require_relative 'deck_collection'
 
@@ -21,6 +22,21 @@ class BrowserRoom
         return {errors:Duel.deck_errors(input['hero'],input['cards'])}
       when 'save deck'
         return @collection.save(seat,input)
+      when 'practice', 'restart practice'
+        raise ArgumentError, 'Only the host can start practice' unless seat.zero?
+        if input['action']=='restart practice'
+          raise ArgumentError, 'Scenario has changed' unless @table && @scenario && input['match']==@number
+          card,hero=@scenario.values_at(:card,:hero)
+        else
+          raise ArgumentError, 'A match is in progress' if @table && !@finished
+          card,hero=input.values_at('card','hero')
+        end
+        game=PracticeDuel.new(card,hero)
+        @table=Table.new([],bot:true,auto_pass:false,game:game)
+        @scenario={card:card,hero:game.mine(0)[:hero][:name]}
+        @mode,@finished,@names='bot',false,[]
+        @deck_labels=[card+" practice","Practice opponent"]
+        @number+=1
       when 'start'
         raise ArgumentError, 'Only the host can start the next match' unless seat.zero?
         raise ArgumentError, 'A match is in progress' if @table && !@finished
@@ -29,8 +45,9 @@ class BrowserRoom
         paths=names.map { |id| @collection.path(id) }
         mode = input.fetch('mode')
         raise ArgumentError, 'Choose an opponent' unless %w[bot friend].include?(mode)
-        carry=@table&.carry_equipment if @finished && @mode==mode
+        carry=@table&.carry_equipment if !@scenario && @finished && @mode==mode
         @table = Table.new(paths, bot: mode == 'bot', auto_pass: false)
+        @scenario=nil
         @table.restore_equipment(carry) if carry
         @deck_labels=paths.map { |p| JSON.parse(File.read(p))['name'] }
         @mode, @names, @finished = mode, names, false
@@ -49,7 +66,7 @@ class BrowserRoom
       moving = input['action'] == 'move'
       view = @table.request(seat, moving ? input.fetch('move') : nil, input['revision'])
       @finished = !!view[:result]
-      view.merge(deck_labels:@deck_labels,saved_decks:(@collection.saved(seat) if @finished),match: @number, decks: @names, mode: @mode)
+      view.merge(scenario:@scenario,deck_labels:@deck_labels,saved_decks:(@collection.saved(seat) if @finished),match: @number, decks: @names, mode: @mode)
     end
   end
 end

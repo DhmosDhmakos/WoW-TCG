@@ -445,7 +445,7 @@ class Duel
       end
       unless op=='keep equipment'
         link=[op, seat, x, y, "L#{@revision}"]
-        link << source_key if op=='use ally'
+        link[5]=source_key if op=='use ally'
         @chain << link
         record_play(seat,x) if op=='play'
         @log << "P#{seat+1}: #{public_link(link)}"
@@ -909,11 +909,36 @@ class Duel
     [op, x, y].compact.join(' ')
   end
 
+  def chain_view(link)
+    op,seat,x,y,id,origin=link
+    source=link[6] || origin
+    name=x
+    case op
+    when 'use equipment','invoke'
+      name,source=x.split('~')
+    when 'hero power','Warrax flip','Ta’zo flip','Blaine flip','battle cry','strength'
+      source=mine(seat)[:hero][:id]
+      name=mine(seat)[:hero][:name]
+      y=x if op.end_with?(' flip')
+    else
+      if x.is_a?(String) && x.match?(/\A[AHEP]\d+\z/)
+        source ||= x
+        name=(find(x) || equipment(mine(seat)).find { |e| e[:id]==x } || {})[:name]
+      end
+    end
+    if !source && op.end_with?('trigger')
+      candidates=(field(seat)+equipment(mine(seat))+@attachments.select { |a| a[:owner]==seat }).select { |a| a[:name]==name }
+      source=candidates.first[:id] if candidates.length==1
+    end
+    targets=y.to_s.split(/[:~]/).grep(/\A[AHEPL]\d+\z/).reject { |target| target==source && op.end_with?('trigger') }
+    {id:id,label:public_link(link),owner:seat,source:source,name:name,targets:targets}
+  end
+
   def view(seat)
     {turn: @turn, active: @active, actor: @actor, phase: @phase, revision: @revision, result: @result,
      hand: mine(seat)[:hand], resources: mine(seat)[:resources], chain: @chain.map { |l| public_link(l) },
      entry_name: ([:entry_target,:optional_entry].include?(@phase) ? @entry_name : nil), entry_target: (@phase == :optional_entry ? @entry_target : nil),
-     plays: @plays.last(48), attachments: @attachments, resource_labels: public_resource_labels(seat), links: @chain.map { |l| {id:l[4],label:public_link(l),owner:l[1]} },
+     plays: @plays.last(48), attachments: @attachments, resource_labels: public_resource_labels(seat), links: @chain.map { |l| chain_view(l) },
      choice_prompt: (@card_choice[:prompt] if @phase==:card_choice && seat==@actor),
      combat: @combat, pending_damage: @phase == :prevent ? @packets.map { |c,n| [c[:id],n] } : nil, log: @log.last(6), moves: seat == @actor ? legal : [],
      players: @players.each_with_index.map { |p,i| {field: field(i).map { |c| c[:printed_name] ? c.merge(name:c[:printed_name],sheep:true) : c }, hand: p[:hand].size, deck: p[:deck].size,

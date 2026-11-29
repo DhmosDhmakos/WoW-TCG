@@ -132,12 +132,48 @@ function card(name,token,kicker,stats,cls="",caption="") {
 }
 let drag = null, preview = null, passTimer, lastAuto = "";
 let auto = sessionStorage.getItem("autoPass") === "on";
+const pauseLabels={combat:"Before combat",end:"End of turn",chain:"Opponent adds to chain"};
+function pauseSettings(){
+  return new Set((sessionStorage.getItem("pause-"+state.seat) || "").split(",").filter(Boolean));
+}
+function activePause(){
+  const enabled=pauseSettings(),top=state.links?.at(-1);
+  if(enabled.has("combat") && (state.phase==="attack" || top?.label.startsWith("attack ")))return pauseLabels.combat;
+  if(enabled.has("end") && state.phase==="end")return pauseLabels.end;
+  if(enabled.has("chain") && top?.owner===1-state.seat)return pauseLabels.chain;
+}
+function editPauses(){
+  const d=modal("Pause auto-pass"),enabled=pauseSettings();
+  for(const [key,label] of Object.entries(pauseLabels)){
+    const row=el("label",undefined,"pause-option"),input=el("input");
+    input.type="checkbox";input.checked=enabled.has(key);
+    input.onchange=()=>{
+      if(input.checked)enabled.add(key);else enabled.delete(key);
+      sessionStorage.setItem("pause-"+state.seat,[...enabled].join(","));render();schedulePass();
+    };
+    row.append(input,label);d.append(row);
+  }
+}
+function reportIssue(){
+  const d=modal("Report issue"),card=el("input"),note=el("textarea");
+  card.setAttribute("aria-label","Card name");card.placeholder="Card name";
+  card.value=state.scenario?.card || state.links.at(-1)?.name || state.entry_name || "";
+  note.setAttribute("aria-label","What happened?");note.placeholder="What happened?";
+  const snapshot={turn:state.turn,phase:state.phase,seat:state.seat,priority:state.actor,revision:state.revision,
+    scenario:state.scenario,chain:state.links,prompt:state.choice_prompt,selection:[...prefix],eligibleMoves:state.moves,
+    combat:state.combat,log:state.log,recentActions:state.recent_actions};
+  d.append(card,note,button("Download report",()=>{
+    const blob=new Blob([JSON.stringify({...snapshot,card:card.value,notes:note.value},null,2)],{type:"application/json"});
+    const url=URL.createObjectURL(blob),a=el("a");a.href=url;a.download="wow-playtest-turn-"+snapshot.turn+".json";a.click();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);d.close();
+  }));
+}
 function schedulePass() {
   clearTimeout(passTimer);
-  if (!auto || !state || state.result || state.actor!==state.seat ||
+  if (!auto || !state || state.lobby || activePause() || state.result || state.actor!==state.seat ||
       state.moves?.length!==1 || state.moves[0]!=="pass" || lastAuto===stamp) return;
   passTimer=setTimeout(()=>{
-    if (busy || document.querySelector(".leave-dialog")) return schedulePass();
+    if (busy || document.querySelector("dialog[open]")) return schedulePass();
     lastAuto=stamp;
     submit("pass");
   },550);
@@ -360,6 +396,24 @@ function bindCards(){
   }
 }
 
+function defaultLink(){
+  if(prefix[0]==="play" && prefix[1]==="Chain Lightning")return {name:prefix[1],targets:prefix.slice(2)};
+  return state.links?.at(-1);
+}
+function markLink(link){
+  for(const node of app.querySelectorAll(".chain-origin,.chain-target")){
+    node.classList.remove("chain-origin","chain-target");node.querySelector(".chain-mark")?.remove();
+  }
+  if(!link)return;
+  for(const node of app.querySelectorAll(".mat .card[data-token]")){
+    const id=node.dataset.token,i=link.targets.indexOf(id);
+    if(id===link.source)node.classList.add("chain-origin");
+    if(i>=0){
+      node.classList.add("chain-target");
+      node.append(el("span",link.name==="Chain Lightning"?String(3-i):"Target","chain-mark"));
+    }
+  }
+}
 function actions() {
   const box=el("section",undefined,"panel turn-controls");
   if(state.result){box.append(el("h3",state.result)); if(!state.seat) box.append(button("Set up next duel",()=>{document.body.classList.remove("in-duel");app.replaceChildren(setup());}));return box;}
@@ -371,7 +425,16 @@ function actions() {
     box.append(el("p","Chain · top last","meta"));
     for(const l of state.links){
       const counter=state.moves.find(m=>m==="play|Counterspell|"+l.id);
-      box.append(counter?button("Counter "+l.label,()=>send({action:"move",match:state.match,revision:state.revision,move:counter})):el("p",l.label,"meta"));
+      const row=el("div",undefined,"chain-link");row.tabIndex=0;
+      const sourceName=l.name && (scans.has(l.name) || catalog[l.name]) ? l.name : null;
+      row.append(el("strong",sourceName || l.label));
+      if(sourceName)bindCardPreview(row,sourceName);
+      if(l.name && l.label!==l.name)row.title=l.label;
+      if(l.targets.length)row.append(el("span",l.targets.map((id,i)=>label(id)+(l.name==="Chain Lightning"?" ("+(3-i)+" damage)":"")).join(" → ")));
+      if(counter)row.append(button("Counter "+l.label,()=>submit(counter)));
+      row.onpointerenter=row.onfocus=()=>markLink(l);
+      row.onpointerleave=row.onblur=()=>markLink(defaultLink());
+      box.append(row);
     }
   }
   const buttons=el("div",undefined,"buttons");
@@ -445,11 +508,14 @@ function render(){
   const head=el("div",undefined,"bar tablehead");
   head.append(el("h2",turnTitle()+" · "+title(state.phase)),el("span",(state.deck_labels?.[state.seat] || decks[state.decks[state.seat]])+" · Seat "+(state.seat+1),"meta"));const toggle=button("Auto-pass "+(auto?"on":"off"),()=>{auto=!auto;sessionStorage.setItem("autoPass",auto?"on":"off");render();schedulePass();});
   toggle.setAttribute("aria-pressed",String(auto));toggle.title="Pass only when passing is your sole legal move";
-  head.append(el("strong",state.result?"Match complete":state.actor===state.seat?"You have priority":"Opponent has priority"),toggle);app.append(head);
+  head.append(el("strong",state.result?"Match complete":state.actor===state.seat?"You have priority":"Opponent has priority"),toggle,button("Pause settings",editPauses));
+  if(auto && state.actor===state.seat && activePause())head.append(el("span","Paused · "+activePause(),"notice"));
+  if(state.scenario)head.append(button("Restart scenario",()=>send({action:"restart practice",match:state.match})));
+  app.append(head);
   const layout=el("div",undefined,"layout"), board=el("div",undefined,"board");
   board.append(zone(1-state.seat),zone(state.seat));
-  const log=el("section",undefined,"panel history");log.append(el("h3","Table log"));const list=el("ol");state.log.forEach(t=>list.append(el("li",t)));log.append(list);
-  layout.append(board,log);app.append(layout);board.children[0].after(actions());bindCards();
+  const log=el("section",undefined,"panel history");log.append(el("h3","Table log"));const list=el("ol");state.log.forEach(t=>list.append(el("li",t)));log.append(list,button("Report issue",reportIssue));
+  layout.append(board,log);app.append(layout);board.children[0].after(actions());bindCards();markLink(defaultLink());
 }
 let polling=false;
 async function poll(){

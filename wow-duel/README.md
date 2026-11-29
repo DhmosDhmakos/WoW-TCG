@@ -134,3 +134,11 @@ Select **Elendril · Alliance Hunter** in the browser to play the 60-card Hunter
 Choose **Grennan Stormspeaker · Horde Shaman** for Elemental Focus and damage spells, or **Graccus · Alliance Paladin** for Protector, healing, and equipment. Both decks contain 60 Heroes of Azeroth cards plus their hero.
 
 To bring a WoW TCG Browser deck into the simulator, open it on the site, click **Print the deck**, and copy the printable list. Paste it into **Deck Editor → Import** or open a saved text file. The importer also reads named cards in Tabletop Simulator saved-object JSON. Review the supported card count and any missing cards or side-deck entries before choosing **Import supported cards**. The draft needs a supported hero, and the usual legality checks apply before saving it for play. **Export** produces a copyable or downloadable deck list in the site's printable format.
+
+### Playtesting tools
+
+In the host's Deck Editor, choose **Test this card** on a card to start solo practice. Practice chooses a compatible hero and prepares resources and targets. Searing Totem starts at its target choice. **Restart scenario** restores the opening position.
+
+The chain shows targets in order. Hover or focus a link to inspect the source and highlight its targets. Chain Lightning marks its targets with their damage amounts. **Pause settings** lets each seat stop auto-pass for combat, the end phase, or an opposing chain link. Manual **Pass priority** continues play.
+
+**Report issue** in the table log downloads a JSON snapshot of the current decision. Add the card name and what happened before downloading. The file includes that seat's legal moves and recent choices and may reveal cards from its hand.

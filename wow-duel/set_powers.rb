@@ -684,6 +684,8 @@ module SetPowers
 
   def enqueue_tick(event)
     @waiting_ticks.delete(event)
-    @chain << event[:link]
+    link=event[:link].dup
+    link[6]=event[:id] if event[:id].to_s.match?(/\A[AHEP]\d+\z/)
+    @chain << link
   end
 end

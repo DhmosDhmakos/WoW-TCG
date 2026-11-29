@@ -255,7 +255,9 @@ function buildEditor(root){
     const box=el("article",undefined,"deck-card"),art=button("",()=>zoom(n,imageFor(n)),"art-button");
     art.disabled=!imageFor(n);art.setAttribute("aria-label","Preview "+n);art.append(artwork(n));bindCardPreview(art,n,imageFor(n));
     const label=el("div",n,"deck-card-name");label.title=n;
-    box.append(art,label,controls(n));return box;
+    box.append(art,label,controls(n));
+    if(state.seat===0)box.append(button("Test this card",()=>send({action:"practice",card:n,hero:draft.hero}),"test-card"));
+    return box;
   }
   function renderCatalog(){
     hidePreview();

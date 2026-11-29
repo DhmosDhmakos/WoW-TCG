@@ -5,22 +5,32 @@ require 'timeout'
 require_relative 'bot'
 
 class Table
-  def initialize(paths, bot: false, auto_pass: true)
-    heroes, decks = paths.map { |path| Duel.load_deck(path) }.transpose
-    @game = Duel.new(decks, heroes: heroes)
+  def initialize(paths, bot: false, auto_pass: true, game: nil)
+    @game = game || begin
+      heroes, decks = paths.map { |path| Duel.load_deck(path) }.transpose
+      Duel.new(decks, heroes: heroes)
+    end
     @auto_pass = auto_pass
     @bot = bot
+    @recent_actions=[]
     @lock = Mutex.new
   end
 
   def carry_equipment = @game.carry_equipment
   def restore_equipment(groups) = @game.restore_equipment(groups)
 
+  def record_action(seat,move)
+    phase=@game.phase
+    @game.act(seat,move)
+    @recent_actions << {seat:seat,phase:phase,move:move,revision:@game.revision}
+    @recent_actions.shift if @recent_actions.length>32
+  end
+
   def request(seat, move = nil, revision = nil)
     @lock.synchronize do
       if move
         raise ArgumentError, 'This turn has already changed' unless revision == @game.revision
-        @game.act(seat, move)
+        record_action(seat,move)
       end
       until @game.result
         actor = @game.actor
@@ -31,9 +41,10 @@ class Table
                    Bot.choose(@game.view(actor), actor)
                  end
         break unless choice
-        @game.act(actor, choice)
+        record_action(actor,choice)
       end
-      @game.view(seat).merge(seat: seat)
+      recent=@recent_actions.map { |a| a[:seat]==seat ? a : a.merge(move:a[:move].split('|').first) }
+      @game.view(seat).merge(seat:seat,recent_actions:recent)
     end
   end
 end
