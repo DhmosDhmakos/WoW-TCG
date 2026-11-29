@@ -53,10 +53,17 @@ function playSetup() {
   const box = el("section",undefined,"setup");
   box.append(el("small","PRIVATE PLAYTEST"),el("h2",state.seat===0?"Set the table":"Waiting for the host"));
   if (state.seat===1) { box.append(el("p","Your board will open when the host starts a two-player match.")); return box; }
-  const [modeWrap,mode]=picker("Opponent",{bot:"Practice bot",friend:"Friend with a seat link"},"bot");
+  const mode=el("fieldset",undefined,"opponent-mode");
+  mode.append(el("legend","Opponent"));
+  for(const [value,text] of [["bot","Practice bot"],["friend","Friend with a seat link"]]){
+    const label=el("label"),radio=el("input");
+    radio.type="radio";radio.name="opponent-mode";radio.value=value;radio.checked=value==="bot";
+    label.append(radio,text);mode.append(label);
+  }
   const own=deckGallery("Your deck","player",preferredDeck || "warrax");
   const opp=deckGallery("Opponent’s deck","opponent","tazo");
-  box.append(modeWrap,own,opp,button("Start duel",()=>send({action:"start",mode:mode.value,decks:[own.querySelector(":checked").value,opp.querySelector(":checked").value]}),"primary"));
+  const lists=el("div",undefined,"deck-matchup");lists.append(own,opp);
+  box.append(mode,lists,button("Start duel",()=>send({action:"start",mode:mode.querySelector(":checked").value,decks:[own.querySelector(":checked").value,opp.querySelector(":checked").value]}),"primary"));
   return box;
 }
 function info(name) {

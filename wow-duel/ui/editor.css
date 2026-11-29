@@ -51,3 +51,13 @@ body:has(.deck-editor) main{max-width:none;padding:8px clamp(10px,2vw,34px)}
 .deck-tiles input{position:absolute;top:4px;left:4px;margin:0;accent-color:#dcb96c}
 .deck-tiles label:has(:checked){border-color:var(--gold);background:#364337}
 .deck-tiles label:focus-within{outline:2px solid white;outline-offset:1px}
+.opponent-mode{border:0;margin:0;padding:0;min-width:0}
+.opponent-mode legend{font-weight:600}
+.setup .opponent-mode label{display:inline-flex;align-items:center;gap:6px;margin:4px 16px 4px 0;cursor:pointer}
+.opponent-mode input{margin:0;accent-color:var(--gold)}
+.deck-matchup{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,2vw,24px)}
+.deck-matchup .deck-tiles{grid-template-columns:repeat(auto-fill,minmax(min(92px,100%),1fr));scrollbar-gutter:stable;scrollbar-width:thin;scrollbar-color:transparent transparent}
+.deck-matchup .deck-tiles:hover{scrollbar-color:#81968a transparent}
+.deck-matchup .deck-tiles::-webkit-scrollbar{width:6px}
+.deck-matchup .deck-tiles::-webkit-scrollbar-thumb{background:transparent;border-radius:6px}
+.deck-matchup .deck-tiles:hover::-webkit-scrollbar-thumb{background:#81968a}
