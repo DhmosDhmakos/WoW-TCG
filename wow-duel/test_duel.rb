@@ -3,7 +3,7 @@ require_relative 'play'
 
 class DuelTest < Minitest::Test
   def setup
-    @decks = %w[vanguard sentinels].map { |n| Duel.deck(File.join(__dir__, "#{n}.json")) }
+    @decks = %w[vanguard sentinels].map { |n| Duel.deck(File.join(__dir__, "test_fixtures", "#{n}.json")) }
     @g = Duel.new(@decks, rng: Random.new(8))
     2.times { |i| @g.mine(i)[:deck] = ['Cerwyn'] * 60 }
     step('first')

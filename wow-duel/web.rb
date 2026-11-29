@@ -7,7 +7,7 @@ require_relative 'azeroth'
 require_relative 'deck_collection'
 
 class BrowserRoom
-  DECKS = %w[warrax tazo grennan graccus elendril tinkers vanguard sentinels].freeze
+  DECKS = DeckRules::STARTER_IDS
   def initialize(tunnel:nil, multiplayer:false, deck_folder: ENV.fetch('DUEL_DECK_DIR') { File.join(Dir.home,'.wow-tcg','decks') })
     @collection=DeckCollection.new(DECKS,deck_folder)
     @mutex = Mutex.new
@@ -55,6 +55,15 @@ class BrowserRoom
         return @collection.editor_data
       when 'validate deck'
         return {errors:Duel.deck_errors(input['hero'],input['cards'])}
+      when 'delete deck'
+        id=input.fetch('id')
+        @collection.delete(seat,id,input['version'])
+        @choices.each_index do |i|
+          next unless @choices[i]==id
+          @choices[i]=i.zero? ? 'warrax' : 'tazo'
+          @ready[i]=false
+        end
+        return {saved_decks:@collection.saved(seat)}
       when 'save deck'
         saved=@collection.save(seat,input)
         @choices.each_index { |i| @ready[i]=false if @choices[i]==saved['id'] }

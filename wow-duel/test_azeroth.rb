@@ -14,7 +14,7 @@ class AzerothTest < Minitest::Test
     assert_equal 361,rows.map { |r| r[:name] }.uniq.size
     assert rows.all? { |row| row[:image] }
     decks.each do |hero, cards|
-      assert_equal 60,cards.size
+      assert_equal 32,cards.size
       ([hero]+cards.uniq).each { |n| assert rows.any? { |r| r[:name]==n && r[:playable] } }
     end
     [decks,decks.reverse].each do |pair|

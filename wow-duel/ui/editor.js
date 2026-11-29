@@ -2,7 +2,7 @@
 let menuPage="Play", savedDecks=[], preferredDeck="", editorData, editorRequest, editorGeneration=0;
 let draft, listMode="Pictures", query="", typeFilter="", costFilter="", setFilter="azeroth", factionFilter="", compatibleOnly=true;
 const draftKey=()=>"wow-duel.deck-draft."+state.seat;
-const starterHeroes={grennan:"Grennan Stormspeaker",graccus:"Graccus",elendril:"Elendril",warrax:"Warrax",tazo:"Ta’zo",tinkers:"Blaine Roberts",vanguard:"Anduin Lothar",sentinels:"Anduin Lothar"};
+const starterHeroes={grennan:"Grennan Stormspeaker",graccus:"Graccus",elendril:"Elendril",warrax:"Warrax",tazo:"Ta’zo",moonshadow:"Moonshadow",omedus:"Omedus the Punisher",timmo:"Timmo Shadestep",radak:"Radak Doombringer"};
 
 function deckGallery(label,seat,initial){
   const group=el("fieldset",undefined,"deck-gallery");
@@ -193,9 +193,10 @@ function buildEditor(root){
   const strip=el("div",undefined,"deck-list-head"),count=el("strong"),modes=el("div",undefined,"view-switch");
   const list=el("div",undefined,"deck-entries"),footer=el("div",undefined,"deck-footer"),validation=el("div",undefined,"deck-validation");
   validation.setAttribute("aria-live","polite");
-  const save=button("Save deck",()=>saveDeck(false),"primary"),copy=button("Save as copy",()=>saveDeck(true));
+  const save=button("Save deck",()=>saveDeck(false),"primary"),copy=button("Duplicate deck",()=>saveDeck(true));
+  const remove=button("Delete deck",deleteDeck);
   const message=el("span",undefined,"save-status");message.setAttribute("role","status");
-  const saveButtons=el("div",undefined,"save-actions");saveButtons.append(message,copy,save);
+  const saveButtons=el("div",undefined,"save-actions");saveButtons.append(message,remove,copy,save);
   footer.append(validation,saveButtons);strip.append(count,modes);
   right.append(tools,heroStrip,strip,list,footer);frame.append(browse,right);root.append(frame);
 
@@ -279,7 +280,7 @@ function buildEditor(root){
   }
   function renderList(){
     const items=Object.keys(draft.cards).sort((a,b)=>a.localeCompare(b));
-    count.textContent="Main deck · "+items.reduce((s,n)=>s+draft.cards[n],0)+" / 60 min";
+    count.textContent="Main deck · "+items.reduce((s,n)=>s+draft.cards[n],0);
     list.replaceChildren();modes.replaceChildren();
     for(const view of ["Pictures","Text"]){
       const b=button(view,()=>{listMode=view;renderList();});b.setAttribute("aria-pressed",String(view===listMode));modes.append(b);
@@ -300,7 +301,7 @@ function buildEditor(root){
   }
   function buttonState(){
     save.disabled=copy.disabled=saving || !legal || !draft.name.trim();
-    copy.hidden=!draft.id;
+    remove.hidden=!draft.id;remove.disabled=saving;
   }
   function validate(){
     const rev=++revision;
@@ -311,7 +312,7 @@ function buildEditor(root){
         if(rev!==revision || !root.contains(frame))return;
         legal=!errors.length;
         validation.classList.toggle("is-legal",legal);
-        validation.replaceChildren(el("strong",legal?"✓ Legal deck":"Deck needs changes"));
+        validation.replaceChildren(el("strong",legal?(Object.values(draft.cards).reduce((a,b)=>a+b,0)<60?"✓ Official starter list":"✓ Legal deck"):"Deck needs changes"));
         for(const error of errors)validation.append(el("div",error));
         buttonState();
       }catch(e){if(rev===revision)validation.textContent=e.message;}
@@ -320,14 +321,24 @@ function buildEditor(root){
   function edited(){
     draft.dirty=true;message.textContent=persistDraft()?"Draft saved in this browser":"Draft is open in this tab";validate();
   }
+  async function deleteDeck(){
+    if(!draft.id || saving || !confirm("Delete this saved deck and discard any changes?"))return;
+    saving=true;frame.inert=true;
+    try{
+      const result=await api({action:"delete deck",id:draft.id,version:draft.version});
+      if(preferredDeck===draft.id)preferredDeck="";
+      syncDeckChoices(result.saved_decks);makeDraft();root.replaceChildren();buildEditor(root);
+    }catch(e){message.textContent=e.message;}
+    finally{saving=false;frame.inert=false;}
+  }
   async function saveDeck(asCopy){
     if(!legal || saving)return;
     saving=true;buttonState();frame.inert=true;
     try{
-      const payload={...draft,id:asCopy?null:draft.id,action:"save deck"};
+      const payload={...draft,id:asCopy?null:draft.id,name:asCopy?draft.name.slice(0,73)+" (copy)":draft.name,action:"save deck"};
       const saved=await api(payload);
       syncDeckChoices([...savedDecks.filter(d=>d.id!==saved.id),saved]);
-      draft={...saved,dirty:false};persistDraft();preferredDeck=saved.id;
+      draft={...saved,dirty:false};name.value=draft.name;persistDraft();preferredDeck=saved.id;
       message.textContent="Saved · Available in Play";
     }catch(e){message.textContent=e.message;}
     finally{saving=false;frame.inert=false;buttonState();}

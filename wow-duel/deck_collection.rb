@@ -24,6 +24,19 @@ class DeckCollection
     end
   end
 
+  def delete(seat,id,version)
+    raise ArgumentError,'Starter decks are read-only' if @starters.include?(id)
+    path(id)
+    File.open(File.join(@folder,'.collection.lock'),File::RDWR|File::CREAT,0600) do |lock|
+      lock.flock(File::LOCK_EX)
+      file=path(id)
+      deck=JSON.parse(File.read(file))
+      raise ArgumentError,'This deck belongs to the other seat' unless deck['owner']==seat
+      raise ArgumentError,'Deck changed. Reload it before deleting.' unless deck['version']==version
+      File.delete(file)
+    end
+  end
+
   def save(seat,input)
     name=input['name']
     raise ArgumentError,'Give the deck a name of up to 80 characters' unless name.is_a?(String) && (1..80).cover?(name.strip.size)

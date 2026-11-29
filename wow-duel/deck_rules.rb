@@ -16,6 +16,16 @@ module DeckRules
     "#{name} requires #{allowed.join(' or ')}" if allowed && !allowed.include?(hero)
   end
 
+  STARTER_IDS=%w[moonshadow elendril tazo graccus omedus timmo grennan radak warrax].freeze
+
+  def starter_list?(hero,counts)
+    @starter_lists ||= STARTER_IDS.to_h do |id|
+      deck=JSON.parse(File.read(File.join(__dir__,"#{id}.json")))
+      [deck.fetch('hero'),deck.fetch('cards')]
+    end
+    @starter_lists.key?(hero) && @starter_lists[hero]==counts
+  end
+
   def deck_errors(hero,counts)
     errors=[]
     errors << 'Choose a supported hero' unless Duel::HERO_DATA.key?(hero)
@@ -34,7 +44,7 @@ module DeckRules
     if hero=='Anduin Lothar' && WARRIOR_TALENTS.values_at(*counts.keys).compact.uniq.size>1
       errors << 'Anduin Lothar can use only one talent specialization per deck'
     end
-    errors << "Add #{60-total} more main-deck #{60-total==1 ? 'card' : 'cards'} to reach 60" if total<60
+    errors << "Add #{60-total} more main-deck #{60-total==1 ? 'card' : 'cards'} to reach 60" if total<60 && !starter_list?(hero,counts)
     errors
   end
 end

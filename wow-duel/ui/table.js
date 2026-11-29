@@ -5,7 +5,7 @@ const errorLine = document.querySelector("#error");
 const key = new URLSearchParams(location.hash.slice(1)).get("seat") || sessionStorage.seat;
 if (key) sessionStorage.seat = key;
 if (location.hash) history.replaceState(null, "", location.pathname);
-const decks = {grennan:"Grennan Stormspeaker · Horde Shaman",graccus:"Graccus · Alliance Paladin",elendril:"Elendril · Alliance Hunter",warrax:"Warrax · Alliance Warrior",tazo:"Ta’zo · Horde Mage",tinkers:"Tinkers · Blaine Roberts", vanguard:"Vanguard · Anduin Lothar", sentinels:"Sentinels · Anduin Lothar"};
+const decks = {grennan:"Grennan Stormspeaker · Horde Shaman",graccus:"Graccus · Alliance Paladin",elendril:"Elendril · Alliance Hunter",warrax:"Warrax · Alliance Warrior",tazo:"Ta’zo · Horde Mage",moonshadow:"Moonshadow · Alliance Druid",omedus:"Omedus the Punisher · Horde Priest",timmo:"Timmo Shadestep · Alliance Rogue",radak:"Radak Doombringer · Horde Warlock"};
 const verbs = {first:"Go first", second:"Go second", keep:"Keep hand", mulligan:"Mulligan", play:"Play a card", resource:"Place face down", attack:"Attack", pass:"Pass priority", protect:"Protect", decline:"Decline protection", "Abbie trigger":"Choose Abbie’s targets", "Blaine flip":"Flip Blaine", "place quest":"Place quest face up", complete:"Complete quest", "battle cry":"Battle Cry", strength:"Strength", "throw weapon":"Pay by discarding a weapon", discard:"Discard", destroy:"Destroy equipment", strike:"Strike", skip:"Skip strike", "take damage":"Take damage", "use armor":"Use armor"};
 const title = s => s.replaceAll("_"," ").replace(/^./, c=>c.toUpperCase());
 let setCards = [], scans = new Map();

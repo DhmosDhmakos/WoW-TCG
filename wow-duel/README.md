@@ -1,6 +1,6 @@
 # WoW TCG Duel
 
-A private Ruby simulator with a browser board and terminal client. The browser opens with Warrax (Alliance Warrior) versus Ta’zo (Horde Mage), two 60-card decks built entirely from Heroes of Azeroth. Tinkers, Vanguard and Sentinels remain available in the deck selectors.
+A private Ruby simulator with a browser board and terminal client. Both clients offer all nine Heroes of Azeroth class starters. Each contains its hero and the original 32 main-deck cards. Decklists are transcribed from the [physical starter inventories](https://junk.alanv.org/?paged=3&tag=wow) and [Warrior and Warlock inventories](https://junk.alanv.org/?paged=2&tag=wow).
 
 ## Heroes of Azeroth collection
 
@@ -23,7 +23,7 @@ With Ruby 3.3 or newer, open a terminal in this folder and run:
 ruby web.rb
 ```
 
-Open the **Host** link printed in the terminal. For bot practice, select both decks and start. Select Tinkers to try the enter-play trigger matchup. Click a card to inspect it or choose a legal action from the decision panel. After choosing an attack or ability, select its target on the board or from the action buttons. The chain shows pending effects; pass priority to let them resolve. The browser needs no installation or external assets.
+Open the **Host** link printed in the terminal. For bot practice, select both decks and start. Click a card to inspect it or choose a legal action from the decision panel. After choosing an attack or ability, select its target on the board or from the action buttons. The chain shows pending effects; pass priority to let them resolve. The browser needs no installation or external assets.
 
 ### Host multiplayer
 
@@ -36,10 +36,6 @@ ruby web.rb --multiplayer
 The launcher starts the Ruby server and the installed `cloudflared` executable, then opens the host lobby in your browser. If the browser does not open, use the Host link in the terminal. Once the tunnel has an address, click **Copy friend invite** and send it privately. Your friend opens it in a browser. Each of you picks a deck and clicks **Ready**, then the host clicks **Start duel**. Changing decks clears that seat's ready status. Use **Rematch** after a finished game to keep the room and deck choices.
 
 Keep the host terminal open during play. Refreshing a tab reconnects to its seat. Stopping the launcher ends the room and its tunnel. Starting again creates a new invite. If you already launched `ruby web.rb`, choose **Friend with a seat link → Host multiplayer online**. If you use your own SSH tunnel, both players can instead use their respective printed seat links through the forwarded local port.
-
-### What to try with Tinkers
-
-Mias the Fair and Kirjen Fizzgar each put a draw effect on the chain when they enter play. Abbie Whizzleblade lets you pick two distinct characters after she enters play. The first gets +1 ATK and the second gets −1 ATK for the turn. Either player can respond once the targets are announced. An effect can resolve after its source is destroyed; if one of Abbie’s targets leaves play, the other still receives its modifier. Blaine can pay two and flip once to destroy target armor or item. Golem Skull Helm is an eligible target in this pool.
 
 ## Play against the bot in the terminal
 
@@ -71,10 +67,10 @@ The host process holds one match in memory. A player can reconnect with the same
 
 ## Build a deck
 
-For terminal games, copy `tinkers.json`, `vanguard.json` or `sentinels.json` and change the card names and counts. The exact playable names, types, costs, printings, and ally statistics are in `cards.json`. Use at least 60 cards and up to four of each name. The hero starts in play and is separate from that count.
+For terminal games, copy a starter such as `warrax.json` and change the card names and counts. The exact playable names, types, costs, printings, and ally statistics are in `cards.json`. Use at least 60 cards and up to four of each name. The hero starts in play and is separate from that count.
 
 ```sh
-ruby play.rb bot my-deck.json sentinels.json
+ruby play.rb bot my-deck.json tazo.json
 ruby play.rb host my-deck.json friends-deck.json
 ```
 
@@ -83,6 +79,8 @@ The host selects both deck files before hosting. Both decks can be different or 
 ## Browser deck editor
 
 Open **Deck Editor** in the lobby. Choose a hero and build a deck, or open a starter as a template. Search by name, collector number or printed attributes. Combine terms such as `orc warrior common` or `hunter ranged bow`. The type, cost, faction, set and hero-compatibility filters also apply. Use the plus and minus controls to change quantities. Hover or focus a card to preview it, or select its image to open it at full size. The decklist supports picture and text views.
+
+Open a starter or saved deck and choose **Duplicate deck** to save an independent copy. **Delete deck** removes your saved deck after confirmation. Exact official starter lists can be played at their printed size. Other decks use the 60-card Constructed minimum.
 
 The editor checks the same Constructed rules used when the server loads a deck. The hero starts separately from the 60-card minimum. A card normally has a four-copy limit. Unlimited cards use their printed exception. The editor also checks faction, class and talent restrictions.
 
@@ -132,10 +130,6 @@ The checklist marks all 361 Heroes of Azeroth printings playable. Each printing 
 For a custom terminal deck, copy a starter JSON file, set its hero and card counts, and run `ruby play.rb bot your-deck.json tazo.json`. Costs, faction and class restrictions are checked when loading decks. Ironforge Guards and Orgrimmar Grunts have the Unlimited tag. Run `ruby test_set_powers.rb` for the attachment, interruption, prevention and continuous-effect regressions.
 
 Custom decks can now use Graccus (Paladin), Dizdemona (Warlock), or Grennan Stormspeaker (Shaman). For Chain Lightning, select targets in damage order. Graveyard choices distinguish individual copies of the same card.
-
-Select **Elendril · Alliance Hunter** in the browser to play the 60-card Hunter deck. It includes Pets, Aimed Shot, and Ancient Bone Bow. When you control both a melee and a ranged weapon, choose which eligible weapon to strike with.
-
-Choose **Grennan Stormspeaker · Horde Shaman** for Elemental Focus and damage spells, or **Graccus · Alliance Paladin** for Protector, healing, and equipment. Both decks contain 60 Heroes of Azeroth cards plus their hero.
 
 To bring a WoW TCG Browser deck into the simulator, open it on the site, click **Print the deck**, and copy the printable list. Paste it into **Deck Editor → Import** or open a saved text file. The importer also reads named cards in Tabletop Simulator saved-object JSON. Review the supported card count and any missing cards or side-deck entries before choosing **Import supported cards**. The draft needs a supported hero, and the usual legality checks apply before saving it for play. **Export** produces a copyable or downloadable deck list in the site's printable format.
 

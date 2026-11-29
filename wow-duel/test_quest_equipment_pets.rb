@@ -203,7 +203,7 @@ class QuestEquipmentPetsTest < Minitest::Test
 
   def test_shaman_and_paladin_starters
     decks = %w[grennan graccus].map { |n| Duel.load_deck(File.join(__dir__,"#{n}.json")) }
-    assert_equal [60,60],decks.map { |_,cards| cards.size }
+    assert_equal [32,32],decks.map { |_,cards| cards.size }
     [decks,decks.reverse].each do |pair|
       heroes,lists = pair.transpose
       game = Duel.new(lists,heroes:heroes,rng:Random.new(12))

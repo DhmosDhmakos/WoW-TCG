@@ -2,7 +2,7 @@ require 'minitest/autorun'
 require_relative 'play'
 
 class TinkersTest < Minitest::Test
-  def loaded(name) = Duel.load_deck(File.join(__dir__, "#{name}.json"))
+  def loaded(name) = Duel.load_deck(File.join(__dir__, "test_fixtures", "#{name}.json"))
   def setup
     heroes, decks = [loaded('tinkers'),loaded('sentinels')].transpose
     @g = Duel.new(decks, heroes: heroes, rng: Random.new(8))

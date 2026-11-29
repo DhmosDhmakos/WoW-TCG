@@ -146,7 +146,7 @@ def serve(table, port)
 end
 
 if $PROGRAM_NAME == __FILE__
-  defaults = %w[vanguard sentinels].map { |n| File.join(__dir__, "#{n}.json") }
+  defaults = %w[warrax tazo].map { |n| File.join(__dir__, "#{n}.json") }
   mode = ARGV.shift || 'bot'
   port = Integer(ENV.fetch('DUEL_PORT', '4767'))
   case mode
