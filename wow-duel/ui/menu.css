@@ -5,18 +5,18 @@ body:not(.in-duel) {
   --mute: #ccc5b5;
   color: #f3ead8;
   background: linear-gradient(180deg,#07111d22,#10131e30 60%,#090d14aa),
-    #141c29 url('/castle-menu.webp') center top / cover fixed;
+    #141c29 url('/highlands.webp') center top / cover fixed;
 }
 body:not(.in-duel) header {
-  background: linear-gradient(180deg,#192432f5,#0a1019ed);
+  background: linear-gradient(180deg,#37322df5,#171614ed);
   border-bottom: 3px ridge #8c744a;
   box-shadow: 0 3px 12px #000a;
 }
 body:not(.in-duel) header h1 {color:#f5d089;text-shadow:0 2px #000}
 body:not(.in-duel) .crest {
-  border-radius:4px 4px 48% 48%;
+  border-radius:2px;
   border:3px ridge #c4a369;
-  background:linear-gradient(100deg,#172537,#38587c 50%,#192e48);
+  background:linear-gradient(100deg,#292724,#514738 50%,#211f1b);
   color:#ffe3a4;text-shadow:1px 2px #080b0f;
 }
 .lobby-shell .menu-tabs {
@@ -33,11 +33,11 @@ body:not(.in-duel) .crest {
 }
 .lobby-shell .menu-tabs button[aria-current=page], .lobby-shell .setup .primary,
 .lobby-shell .save-actions .primary {
-  background:linear-gradient(#3c5876,#243b58 48%,#17283f 52%,#2b4058);
+  background:linear-gradient(#69573e,#41382c 48%,#302920 52%,#554633);
   border-color:#c7a46b;color:#ffe1a1;
 }
 .lobby-shell .setup,.lobby-shell .card-library,.lobby-shell .deck-workbench {
-  background:linear-gradient(135deg,#29313aed,#0f1722f5 48%,#252a32f5);
+  background:linear-gradient(135deg,#33302bed,#171614f5 48%,#292722f5);
   border:4px ridge #897349;border-radius:2px;
   box-shadow:inset 0 0 0 2px #0b1017,inset 0 0 14px #0009,0 8px 20px #000a;
 }
@@ -56,10 +56,10 @@ body:not(.in-duel) .crest {
   background:linear-gradient(145deg,#303640,#141c26);
 }
 .lobby-shell .setup .deck-tiles label:has(:checked) {
-  border-color:#dbb26a;background:linear-gradient(145deg,#414f60,#1b3046);
+  border-color:#dbb26a;background:linear-gradient(145deg,#534633,#312c22);
   box-shadow:inset 0 0 0 1px #7d623b;
 }
-.lobby-shell .deck-identity,.lobby-shell .deck-list-head {background:linear-gradient(100deg,#293747,#18222f)}
+.lobby-shell .deck-identity,.lobby-shell .deck-list-head {background:linear-gradient(100deg,#40392f,#21201d)}
 .lobby-shell .catalog-grid,.lobby-shell .deck-entries {background:#101720}
 .lobby-shell .deck-editor input:not([type=checkbox]),.lobby-shell .deck-editor select {
   background:#151c25;color:#efe5cf;border-color:#74694f;
@@ -67,3 +67,34 @@ body:not(.in-duel) .crest {
 @media(min-width:761px) and (min-height:760px) {
   .lobby-shell:has(.setup) {padding-top:clamp(12px,6vh,64px)}
 }
+
+/* Riveted iron rails, timber backing and recessed trays on the duel table. */
+body.in-duel {
+  --gold:#f5ce80;--mute:#cec4b2;--edge:#685d4b;
+  background:linear-gradient(#100f0c9c,#12100cba),#211e18 url('/highlands.webp') center/cover;
+}
+.in-duel header,.in-duel .turn-controls,.in-duel .history,.in-duel .mat {
+  --rivet:radial-gradient(circle at 4px 4px,#baae94 0.6px,#655e52 1.5px,#161514 2.4px,transparent 3px);
+  background:var(--rivet) top left/10px 10px no-repeat,
+    var(--rivet) top right/10px 10px no-repeat,var(--rivet) bottom left/10px 10px no-repeat,
+    var(--rivet) bottom right/10px 10px no-repeat,
+    repeating-linear-gradient(2deg,#ffffff03 0 1px,transparent 2px 6px),
+    linear-gradient(115deg,#3b3833,#242320 40%,#302e29);
+  border:2px ridge #716959;border-radius:2px;
+  box-shadow:inset 0 0 0 1px #100f0e,0 1px 3px #080706;
+}
+.in-duel .mat.priority {border-color:#d6af68;box-shadow:inset 0 0 0 1px #7d5b28,0 0 4px #cba56488}
+.in-duel .mat .mat-zone,.in-duel .mat .hand {
+  background:linear-gradient(145deg,#171614,#24211d);
+  border:1px solid;border-color:#0c0b0a #555045 #5e5546 #141210;border-radius:1px;
+}
+.in-duel .mat .battlefield {background:linear-gradient(105deg,#282820,#303026 60%,#23241e)}
+.in-duel .mat .hero-zone,.in-duel .mat .gear {background:radial-gradient(ellipse at center,#342f24,#141310 85%)}
+.in-duel .mat h4,.in-duel .history h3 {color:#e5c783;text-shadow:0 1px 2px #000}
+.in-duel .turn-controls {border-left:4px ridge #a98c55}
+.in-duel .buttons button,.in-duel .tablehead button,.in-duel .history button {
+  background:linear-gradient(#48443c,#252420 55%,#38352e);
+  color:#f1e4cc;border:2px ridge #827966;border-radius:2px;
+}
+.in-duel .buttons button.primary {background:linear-gradient(#806a44,#443823);border-color:#c7aa71}
+.in-duel .mat .over-drop {outline:2px dashed var(--gold);outline-offset:-3px}
