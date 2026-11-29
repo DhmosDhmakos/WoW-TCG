@@ -604,7 +604,7 @@ function modal(titleText){
 }
 function zoom(name,src=scans.get(name)){
   hidePreview();
-  const d=modal(name),img=el("img");img.src=src;img.alt=name;img.className="largeScan";d.append(img);
+  const d=modal(name),img=el("img");img.src=src;img.alt=name;img.className="largeScan";d.append(img);return d;
 }
 function checklist(){
   const d=modal("Heroes of Azeroth"), search=el("input"), results=el("div");
