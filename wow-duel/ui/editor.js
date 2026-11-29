@@ -9,12 +9,14 @@ function deckGallery(label,seat,initial){
   group.append(el("legend",label));
   const grid=el("div",undefined,"deck-tiles");group.append(grid);
   function refresh(){
-    const choices=Object.entries(decks).map(([id,title])=>({id,name:title.split(" · ")[0],hero:starterHeroes[id]})).concat(savedDecks);
+    const starters=Object.entries(decks).map(([id,title])=>({id,name:title.split(" · ")[0],hero:starterHeroes[id]}));
+    const choices=[...savedDecks,...starters];
     const previous=grid.querySelector(":checked")?.value || initial;
     const selected=choices.some(d=>d.id===previous)?previous:(seat==="player"?"warrax":"tazo");
     const focused=grid.contains(document.activeElement)?document.activeElement.value:null;
     grid.replaceChildren();
     for(const deck of choices){
+      if(deck===savedDecks[0] || deck===starters[0])grid.append(el("h4",deck===starters[0]?"Starter decks":"Player-made decks","deck-group-title"));
       const tile=el("label"),radio=el("input"),img=el("img");
       radio.type="radio";radio.name="deck-"+seat;radio.value=deck.id;radio.checked=deck.id===selected;
       radio.setAttribute("aria-label",deck.name);img.src=faceImage(deck.hero);img.alt=deck.hero;tile.title=deck.hero;
@@ -286,18 +288,23 @@ function buildEditor(root){
       const b=button(view,()=>{listMode=view;renderList();});b.setAttribute("aria-pressed",String(view===listMode));modes.append(b);
     }
     if(!items.length)list.append(el("p","Add cards from the navigator to build your deck.","deck-empty"));
+    const entries=listMode==="Text"?el("div",undefined,"deck-columns"):list;
+    if(entries!==list)list.append(entries);
     for(const kind of ["ally","ability","instant","weapon","armor","item","quest"]){
       const group=items.filter(n=>catalog[n]?.type===kind);
       if(!group.length)continue;
-      list.append(el("h3",({ally:"Allies",ability:"Abilities",instant:"Instants",weapon:"Weapons",armor:"Armor",item:"Items",quest:"Quests"})[kind]+" · "+group.reduce((s,n)=>s+draft.cards[n],0)));
+      entries.append(el("h3",({ally:"Allies",ability:"Abilities",instant:"Instants",weapon:"Weapons",armor:"Armor",item:"Items",quest:"Quests"})[kind]+" · "+group.reduce((s,n)=>s+draft.cards[n],0)));
       const body=el("div",undefined,listMode==="Pictures"?"deck-pictures":"deck-text");
       for(const n of group){
         if(listMode==="Pictures")body.append(tile(n));
-        else {const row=el("div",undefined,"deck-text-row");const label=button(n,()=>previewCard(n));label.disabled=!imageFor(n);bindCardPreview(label,n,imageFor(n));row.append(label,controls(n));body.append(row);}
+        else {const row=el("div",undefined,"deck-text-row");const label=button(n,()=>previewCard(n),"text-card-name");label.disabled=!imageFor(n);bindCardPreview(label,n,imageFor(n));row.append(label,controls(n));body.append(row);}
       }
-      list.append(body);
+      entries.append(body);
     }
-    portrait.replaceChildren(artwork(draft.hero));
+    const heroName=draft.hero,src=imageFor(heroName);
+    const face=button("",()=>zoom(heroName,src),"hero-preview");
+    face.setAttribute("aria-label","Preview "+heroName);face.append(artwork(heroName));
+    bindCardPreview(face,heroName,src);portrait.replaceChildren(face);
   }
   function buttonState(){
     save.disabled=copy.disabled=saving || !legal || !draft.name.trim();

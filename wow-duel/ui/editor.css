@@ -64,3 +64,12 @@ body:has(.deck-editor) main{max-width:none;padding:8px clamp(10px,2vw,34px)}
 .friend-seat{align-self:start;display:grid;justify-items:start;gap:5px;margin-top:14px}
 .friend-seat h3{font-size:1rem;margin:0}.friend-seat img{width:76px;height:auto}
 .setup>button{margin-right:6px}
+.deck-group-title{grid-column:1/-1;margin:4px 0 0;font-size:13px;color:var(--mute)}
+.hero-preview{display:block;padding:0;border:0;background:none;width:100%;height:100%;cursor:zoom-in}
+.deck-columns{column-count:2;column-gap:14px;font-size:13px}
+.deck-columns .deck-text{display:contents}
+.deck-columns h3{break-after:avoid;margin:5px 0 2px}
+.deck-columns .deck-text-row{break-inside:avoid;padding:1px 0;gap:3px}
+.deck-columns .text-card-name{border:0;background:none;color:inherit;font:inherit;text-align:left;line-height:1.15;padding:0;min-width:0;overflow-wrap:anywhere;cursor:zoom-in}
+.deck-columns .copy-controls{min-width:0;padding:0;gap:3px;flex:none}
+.deck-columns .copy-controls button{min-width:19px;padding:1px 3px;font-size:13px}
