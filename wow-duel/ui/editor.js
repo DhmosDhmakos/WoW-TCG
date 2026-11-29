@@ -88,7 +88,7 @@ function parseDeckList(text,heroes,library){
     if(/^side\s*(deck|board)\b/i.test(line)){section="side";continue;}
     if(section==="side"){issues.push("Side deck · "+line);continue;}
     if(/^Hero:?$/i.test(line)){section="hero";continue;}
-    if(/^(Abilities|Allies|Weapons|Armor|Armors|Equipment|Items|Quests|Locations|Master Heroes|Main deck)(?:\s*\(\d+\))?:?$/i.test(line)){section="main";continue;}
+    if(/^(Ability\s*\/\s*Ally\s+Cards|Abilities|Allies|Weapons|Armor|Armors|Equipment|Items|Quests|Locations|Master Heroes|Main deck)(?:\s*\(\d+\))?:?$/i.test(line)){section="main";continue;}
     const entry=line.replace(/^Hero:\s*/i,"").match(/^(?:(\d+)\s*x?\s+)?(.+)$/i);
     const qty=Number(entry[1] || 1),printed=entry[2],id=key(printed);
     if(section==="hero" || /^Hero:/i.test(line) || heroNames.has(id)){
