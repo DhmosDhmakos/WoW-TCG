@@ -65,3 +65,7 @@ body>header{padding-right:110px}.in-duel>header{padding-right:110px}
   .in-duel .hero-zone .show-reverse{grid-area:1/1;align-self:end;justify-self:end;font-size:0;min-height:0;padding:1px;line-height:1}
   .in-duel .hero-zone .show-reverse::after{content:"⤢";font-size:12px}
 }
+dialog.quest-placement{box-sizing:border-box;width:min(17rem,92vw);padding:12px}
+.quest-placement .bar{align-items:center;flex-wrap:nowrap;gap:8px;margin-bottom:8px}
+.quest-placement h2{font-size:1rem;line-height:1.2;margin:0}
+.quest-placement button{padding:5px 9px}.quest-placement>button+button{margin-left:6px}

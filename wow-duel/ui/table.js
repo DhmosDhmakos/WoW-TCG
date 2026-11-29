@@ -196,6 +196,7 @@ app.addEventListener("drop",e=>{
     render();return;
   }
   if (moves.length===1) return submit(moves[0]);
+  if(questPlacement(moves))return;
   const d=modal("Choose an action"); d.classList.add("move-choice");
   for (const move of moves) d.append(button(move.split("|").map(label).join(" → "),()=>{d.close();submit(move);}));
 });
@@ -345,6 +346,7 @@ function bindCards(){
       hidePreview();
       if(prefix.length)return selectToken(b.dataset.token);
       if(ops.length===1)return chooseForCard(b,options[0]);
+      if(questPlacement(options.map(parts=>parts.join("|"))))return;
       const d=modal(b.querySelector("strong").textContent); d.classList.add("move-choice");
       for(const op of ops)d.append(button(label(op),()=>{d.close();chooseForCard(b,options.find(m=>m[0]===op));}));
     };
@@ -457,9 +459,25 @@ async function init(){
   try{ [catalog,setCards]=await Promise.all(["/cards.json","/set.json"].map(async url=>(await fetch(url)).json())); scans=new Map(setCards.map(c=>[c.name,c.image]));await poll();setInterval(poll,1100); }
   catch(e){ errorLine.textContent=e.message; }
 }
+function questPlacement(moves){
+  const name=moves[0].split("|")[1];
+  if(moves.length!==2 || !moves.includes("resource|"+name) || !moves.includes("place quest|"+name))return false;
+  const d=modal(name);d.classList.add("move-choice","quest-placement");
+  for(const [text,action] of [["Face up","place quest"],["Face down","resource"]]){
+    d.append(button(text,()=>{d.close();submit(action+"|"+name);}));
+  }
+  return true;
+}
 function modal(titleText){
   const d=el("dialog"),head=el("div",undefined,"bar");
   head.append(el("h2",titleText),button("Close",()=>d.close()));
+  function onBackdrop(e){
+    const r=d.getBoundingClientRect();
+    return e.target===d && (e.clientX<r.left || e.clientX>=r.right || e.clientY<r.top || e.clientY>=r.bottom);
+  }
+  let startedOutside=false;
+  d.onpointerdown=e=>{startedOutside=e.button===0 && onBackdrop(e);};
+  d.onclick=e=>{if(startedOutside && onBackdrop(e))d.close();startedOutside=false;};
   d.append(head);document.body.append(d);d.onclose=()=>d.remove();d.showModal();return d;
 }
 function zoom(name,src=scans.get(name)){
