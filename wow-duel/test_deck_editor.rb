@@ -35,7 +35,12 @@ class DeckEditorTest < Minitest::Test
       assert_raises(ArgumentError) { room.handle(1,update) }
       start={'action'=>'start','mode'=>'friend','decks'=>['warrax',saved['id']]}
       assert_raises(ArgumentError) { room.handle(0,start.merge('decks'=>['../cards','tazo'])) }
-      room.handle(0,start)
+      room.handle(0,{'action'=>'host multiplayer'})
+      room.handle(1,{'action'=>'choose deck','deck'=>saved['id']})
+      room.handle(0,{'action'=>'ready','deck'=>'warrax','ready'=>true})
+      assert_raises(ArgumentError) { room.handle(0,start) }
+      room.handle(1,{'action'=>'ready','deck'=>saved['id'],'ready'=>true})
+      room.handle(0,start.merge('decks'=>['tazo','tazo']))
       view=room.handle(1,{'action'=>'view'})
       assert_equal 'Renamed',view[:deck_labels][1]
       assert_equal 'Warrax',view[:players][1][:field].first[:name]

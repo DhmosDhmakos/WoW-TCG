@@ -23,15 +23,19 @@ With Ruby 3.3 or newer, open a terminal in this folder and run:
 ruby web.rb
 ```
 
-Open the **Host** link printed in the terminal. Choose either a bot or a friend, select both decks and start. Select Tinkers to try the enter-play trigger matchup. Click a card to inspect it or choose a legal action from the decision panel. After choosing an attack or ability, select its target on the board or from the action buttons. The chain shows pending effects; pass priority to let them resolve. The browser needs no installation or external assets.
+Open the **Host** link printed in the terminal. For bot practice, select both decks and start. Select Tinkers to try the enter-play trigger matchup. Click a card to inspect it or choose a legal action from the decision panel. After choosing an attack or ability, select its target on the board or from the action buttons. The chain shows pending effects; pass priority to let them resolve. The browser needs no installation or external assets.
 
-For a friend, select **Friend with a seat link**. Your friend opens an SSH tunnel to the machine running Ruby and keeps it open:
+### Host multiplayer
+
+On Windows, double-click **Host Multiplayer.bat** in this folder. On any supported platform, run:
 
 ```sh
-ssh -N -L 4770:127.0.0.1:4770 friend@your-ssh-host
+ruby web.rb --multiplayer
 ```
 
-Give them the **Friend** link from the host terminal privately. They open it in their own browser. The host link controls the host seat and match setup. Refreshing a tab reconnects to its seat. Keep the Ruby process running for the duration of the match. The host can start a fresh match after either player wins. To change the host port, set `DUEL_WEB_PORT` and adjust the tunnel accordingly.
+The launcher starts the Ruby server and the installed `cloudflared` executable, then opens the host lobby in your browser. If the browser does not open, use the Host link in the terminal. Once the tunnel has an address, click **Copy friend invite** and send it privately. Your friend opens it in a browser. Each of you picks a deck and clicks **Ready**, then the host clicks **Start duel**. Changing decks clears that seat's ready status. Use **Rematch** after a finished game to keep the room and deck choices.
+
+Keep the host terminal open during play. Refreshing a tab reconnects to its seat. Stopping the launcher ends the room and its tunnel. Starting again creates a new invite. If you already launched `ruby web.rb`, choose **Friend with a seat link → Host multiplayer online**. If you use your own SSH tunnel, both players can instead use their respective printed seat links through the forwarded local port.
 
 ### What to try with Tinkers
 

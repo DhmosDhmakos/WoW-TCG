@@ -29,7 +29,15 @@ async function api(body) {
 function update(data) {
   const sig = JSON.stringify([data.lobby,data.match,data.revision,data.seat]);
   if(data.saved_decks)syncDeckChoices(data.saved_decks);
-  if (sig === stamp) return;
+  if (sig === stamp){
+    const changed=JSON.stringify([state.friend_lobby,state.choices,state.ready,state.connected,state.tunnel])!==
+      JSON.stringify([data.friend_lobby,data.choices,data.ready,data.connected,data.tunnel]);
+    const multiplayerUpdate=state.friend_lobby || data.friend_lobby;
+    state=data;
+    if(changed && multiplayerUpdate && state.lobby && menuPage==="Play")app.querySelector(".setup")?.replaceWith(playSetup());
+    if(!state.lobby)connectionStatus();
+    return;
+  }
   const old=state, rects=new Map([...app.querySelectorAll("[data-token]")].map(b=>[b.dataset.token,b.getBoundingClientRect()]));
   document.querySelectorAll("dialog.move-choice").forEach(d=>d.close());
   app.querySelectorAll(".own .hand [data-token]").forEach(b=>rects.set(b.dataset.token,b.getBoundingClientRect()));
@@ -51,19 +59,56 @@ function picker(label, values, initial) {
 }
 function playSetup() {
   const box = el("section",undefined,"setup");
-  box.append(el("small","PRIVATE PLAYTEST"),el("h2",state.seat===0?"Set the table":"Waiting for the host"));
-  if (state.seat===1) { box.append(el("p","Your board will open when the host starts a two-player match.")); return box; }
-  const mode=el("fieldset",undefined,"opponent-mode");
-  mode.append(el("legend","Opponent"));
-  for(const [value,text] of [["bot","Practice bot"],["friend","Friend with a seat link"]]){
-    const label=el("label"),radio=el("input");
-    radio.type="radio";radio.name="opponent-mode";radio.value=value;radio.checked=value==="bot";
-    label.append(radio,text);mode.append(label);
+  box.append(el("small","PRIVATE PLAYTEST"),el("h2",state.seat===0?"Set the table":state.friend_lobby?"Choose your deck":"Waiting for the host"));
+  if(state.seat===1 && !state.friend_lobby){
+    box.append(el("p","Waiting for the host to choose multiplayer."));return box;
+  }
+  if(state.seat===0){
+    const mode=el("fieldset",undefined,"opponent-mode");
+    mode.append(el("legend","Opponent"));
+    for(const [value,text] of [["bot","Practice bot"],["friend","Friend with a seat link"]]){
+      const label=el("label"),radio=el("input");
+      radio.type="radio";radio.name="opponent-mode";radio.checked=(value==="friend")===state.friend_lobby;
+      radio.onchange=()=>send({action:value==="friend"?"host multiplayer":"practice lobby"});
+      label.append(radio,text);mode.append(label);
+    }
+    box.append(mode);
+  }
+  if(state.friend_lobby){
+    const seat=state.seat,other=1-seat;
+    const own=deckGallery("Your deck","player",state.choices[seat]);
+    own.onchange=e=>send({action:"choose deck",deck:e.target.value});
+    const otherId=state.choices[other],custom=savedDecks.find(d=>d.id===otherId);
+    const otherName=custom?.name || decks[otherId]?.split(" · ")[0];
+    const opponent=el("section",undefined,"friend-seat"),img=el("img");
+    img.src=faceImage(custom?.hero || starterHeroes[otherId]);img.alt=custom?.hero || starterHeroes[otherId];
+    opponent.append(el("h3","Opponent’s deck"),img,el("strong",otherName),
+      el("span",!state.connected[other]?"Waiting for connection":state.ready[other]?"Connected · Ready":"Connected · Choosing a deck"));
+    const lists=el("div",undefined,"deck-matchup");lists.append(own,opponent);
+    box.append(lists,button(state.ready[seat]?"Ready ✓ · Undo":"Ready",()=>send({action:"ready",deck:state.choices[seat],ready:!state.ready[seat]})));
+    if(seat===0){
+      const start=button("Start duel",()=>send({action:"start",mode:"friend"}),"primary");
+      start.disabled=!state.ready.every(Boolean) || !state.connected.every(Boolean);box.append(start);
+      const tunnel=state.tunnel;
+      if(tunnel?.invite){
+        box.append(button("Copy friend invite",async e=>{
+          try{await navigator.clipboard.writeText(tunnel.invite);e.target.textContent="Invite copied";}
+          catch{const d=modal("Copy friend invite"),field=el("input");field.value=tunnel.invite;field.readOnly=true;d.append(field);field.select();}
+        }));
+      }else if(tunnel){
+        if(tunnel.status==="starting")box.append(el("p","Connecting to Cloudflare…"));
+        else{
+          if(tunnel.status!=="offline")box.append(el("p",tunnel.status));
+          box.append(button("Host multiplayer online",()=>send({action:"open tunnel"})));
+        }
+      }
+    }
+    return box;
   }
   const own=deckGallery("Your deck","player",preferredDeck || "warrax");
   const opp=deckGallery("Opponent’s deck","opponent","tazo");
   const lists=el("div",undefined,"deck-matchup");lists.append(own,opp);
-  box.append(mode,lists,button("Start duel",()=>send({action:"start",mode:mode.querySelector(":checked").value,decks:[own.querySelector(":checked").value,opp.querySelector(":checked").value]}),"primary"));
+  box.append(lists,button("Start duel",()=>send({action:"start",mode:"bot",decks:[own.querySelector(":checked").value,opp.querySelector(":checked").value]}),"primary"));
   return box;
 }
 function info(name) {
@@ -416,7 +461,7 @@ function markLink(link){
 }
 function actions() {
   const box=el("section",undefined,"panel turn-controls");
-  if(state.result){box.append(el("h3",state.result)); if(!state.seat) box.append(button("Set up next duel",()=>{document.body.classList.remove("in-duel");app.replaceChildren(setup());}));return box;}
+  if(state.result){box.append(el("h3",state.result)); if(!state.seat) box.append(button("Rematch",()=>send({action:"rematch",match:state.match})));return box;}
   box.append(el("small",state.actor===state.seat?"YOUR DECISION":"PRIORITY"),el("h3",state.actor===state.seat?title(state.phase):"Opponent is deciding"));
   if(state.entry_name) box.append(el("p",state.entry_name+(state.entry_target?" → "+label(state.entry_target):" · Choose a target"),"notice"));
   if(state.combat) box.append(el("p",state.combat.map(label).join(" → "),"notice"));
@@ -498,13 +543,17 @@ function confirmExit(){
       button("Keep playing",()=>d.close()),button("Exit game",()=>{d.close();send({action:"leave",match:state.match});}));
   }
 document.querySelector("#exit-game").onclick=confirmExit;
+function connectionStatus(){
+  statusLine.textContent=state.mode==="bot"?"Practice · Bot opponent":
+    state.connected?.[1-state.seat]?"Friend connected":"Waiting for friend to reconnect";
+}
 function render(){
   document.querySelector("#exit-game").disabled=!!state.lobby;
   hidePreview();
   document.body.classList.toggle("in-duel",!state.lobby);
   app.replaceChildren();
   if(state.lobby){document.querySelector(".leave-dialog")?.close();statusLine.textContent="Private table";app.append(setup());return;}
-  statusLine.textContent=state.mode==="bot"?"Practice · Bot opponent":"Private · Two players";
+  connectionStatus();
   const head=el("div",undefined,"bar tablehead");
   head.append(el("h2",turnTitle()+" · "+title(state.phase)),el("span",(state.deck_labels?.[state.seat] || decks[state.decks[state.seat]])+" · Seat "+(state.seat+1),"meta"));const toggle=button("Auto-pass "+(auto?"on":"off"),()=>{auto=!auto;sessionStorage.setItem("autoPass",auto?"on":"off");render();schedulePass();});
   toggle.setAttribute("aria-pressed",String(auto));toggle.title="Pass only when passing is your sole legal move";
@@ -524,8 +573,8 @@ async function poll(){
   polling=true;
   try {
     const data=await api({action:"view"});
-    if (!busy && !drag && previous===stamp) update(data);
-  } catch(e){ errorLine.textContent=e.message; }
+    if (!busy && !drag && previous===stamp){update(data);if(errorLine.dataset.connection){errorLine.textContent="";delete errorLine.dataset.connection;}}
+  } catch(e){ errorLine.dataset.connection="1";errorLine.textContent="Reconnecting… Check that the host server and tunnel are still running. "+e.message; }
   finally {polling=false;}
 }
 async function init(){

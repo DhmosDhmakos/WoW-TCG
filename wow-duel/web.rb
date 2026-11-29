@@ -2,26 +2,63 @@ $LOAD_PATH.unshift(File.join(__dir__, 'vendor', 'webrick', 'lib'))
 require 'webrick'
 require_relative 'play'
 require_relative 'practice'
+require_relative 'multiplayer_tunnel'
 require_relative 'azeroth'
 require_relative 'deck_collection'
 
 class BrowserRoom
   DECKS = %w[warrax tazo grennan graccus elendril tinkers vanguard sentinels].freeze
-  def initialize(deck_folder: ENV.fetch('DUEL_DECK_DIR') { File.join(Dir.home,'.wow-tcg','decks') })
+  def initialize(tunnel:nil, multiplayer:false, deck_folder: ENV.fetch('DUEL_DECK_DIR') { File.join(Dir.home,'.wow-tcg','decks') })
     @collection=DeckCollection.new(DECKS,deck_folder)
     @mutex = Mutex.new
     @number = 0
+    @tunnel=tunnel
+    @friend_lobby=multiplayer
+    @choices=%w[warrax tazo]
+    @ready=[false,false]
+    @seen=[nil,nil]
   end
 
   def handle(seat, input)
     @mutex.synchronize do
+      now=Process.clock_gettime(Process::CLOCK_MONOTONIC)
+      @seen[seat]=now
+      connected=@seen.map { |t| !!(t && now-t<12) }
       case input.fetch('action')
+      when 'host multiplayer','practice lobby','open tunnel','choose deck','ready'
+        raise ArgumentError,'A match is in progress' if @table && !@between
+        case input['action']
+        when 'host multiplayer','practice lobby','open tunnel'
+          raise ArgumentError,'Only the host can change the room' unless seat.zero?
+          @tunnel&.start if input['action']=='open tunnel'
+          unless input['action']=='open tunnel'
+            @friend_lobby=input['action']=='host multiplayer'
+            @ready=[false,false]
+          end
+        when 'choose deck'
+          raise ArgumentError,'Choose multiplayer first' unless @friend_lobby
+          id=input.fetch('deck')
+          @collection.path(id)
+          if @choices[seat]!=id
+            @choices[seat]=id
+            @ready[seat]=false
+          end
+        when 'ready'
+          raise ArgumentError,'Deck selection changed' unless @friend_lobby && input['deck']==@choices[seat]
+          @ready[seat]=input['ready']==true
+        end
+      when 'rematch'
+        raise ArgumentError,'Match has changed' unless @finished && @number==input['match'] && seat.zero?
+        @between=true
+        @ready=[false,false]
       when 'editor'
         return @collection.editor_data
       when 'validate deck'
         return {errors:Duel.deck_errors(input['hero'],input['cards'])}
       when 'save deck'
-        return @collection.save(seat,input)
+        saved=@collection.save(seat,input)
+        @choices.each_index { |i| @ready[i]=false if @choices[i]==saved['id'] }
+        return saved
       when 'practice', 'restart practice'
         raise ArgumentError, 'Only the host can start practice' unless seat.zero?
         if input['action']=='restart practice'
@@ -36,11 +73,17 @@ class BrowserRoom
         @scenario={card:card,hero:game.mine(0)[:hero][:name]}
         @mode,@finished,@names='bot',false,[]
         @deck_labels=[card+" practice","Practice opponent"]
+        @between=false
         @number+=1
       when 'start'
         raise ArgumentError, 'Only the host can start the next match' unless seat.zero?
         raise ArgumentError, 'A match is in progress' if @table && !@finished
-        names = input.fetch('decks')
+        if input['mode']=='friend'
+          raise ArgumentError,'Both players must be connected and ready' unless @friend_lobby && @ready.all? && connected.all?
+          names=@choices.dup
+        else
+          names=input.fetch('decks')
+        end
         raise ArgumentError, 'Choose two decks' unless names.is_a?(Array) && names.size==2
         paths=names.map { |id| @collection.path(id) }
         mode = input.fetch('mode')
@@ -51,22 +94,29 @@ class BrowserRoom
         @table.restore_equipment(carry) if carry
         @deck_labels=paths.map { |p| JSON.parse(File.read(p))['name'] }
         @mode, @names, @finished = mode, names, false
+        @between=false
+        @ready=[false,false]
         @number += 1
       when 'leave'
         raise ArgumentError, 'Match has changed' unless @table && input['match']==@number
         raise ArgumentError, 'Bot controls this seat' if seat==1 && @mode=='bot'
         @table = nil
+        @between=@finished=false
+        @ready=[false,false]
       when 'move'
         raise ArgumentError, 'Match has changed' unless @table && input['match'] == @number
         raise ArgumentError, 'Bot controls this seat' if seat == 1 && @mode == 'bot'
       when 'view'
       else raise ArgumentError, 'Unknown action'
       end
-      return {lobby: true, seat: seat, saved_decks:@collection.saved(seat)} unless @table && (seat == 0 || @mode == 'friend')
+      if @between || !@table || (seat==1 && @mode!='friend')
+        return {lobby:true,seat:seat,saved_decks:@collection.saved(seat),friend_lobby:@friend_lobby,
+          choices:@choices.dup,ready:@ready.dup,connected:connected,tunnel:(@tunnel&.view if seat.zero?)}
+      end
       moving = input['action'] == 'move'
       view = @table.request(seat, moving ? input.fetch('move') : nil, input['revision'])
       @finished = !!view[:result]
-      view.merge(scenario:@scenario,deck_labels:@deck_labels,saved_decks:(@collection.saved(seat) if @finished),match: @number, decks: @names, mode: @mode)
+      view.merge(connected:connected,scenario:@scenario,deck_labels:@deck_labels,saved_decks:(@collection.saved(seat) if @finished),match: @number, decks: @names, mode: @mode)
     end
   end
 end
@@ -74,9 +124,11 @@ end
 if $PROGRAM_NAME == __FILE__
   port = Integer(ENV.fetch('DUEL_WEB_PORT','4770'))
   keys = Array.new(2) { SecureRandom.hex(24) }
-  room = BrowserRoom.new
   server = WEBrick::HTTPServer.new(BindAddress: '127.0.0.1', Port: port, AccessLog: [],
                                    Logger: WEBrick::Log.new($stderr, WEBrick::Log::WARN))
+  launch=ARGV.include?('--multiplayer')
+  tunnel=MultiplayerTunnel.new(server.config[:Port],keys[1])
+  room=BrowserRoom.new(tunnel:tunnel,multiplayer:launch)
   assets = {'/' => ['ui/index.html','text/html'], '/table.css' => ['ui/table.css','text/css'],
             '/editor.css'=>['ui/editor.css','text/css'], '/editor.js'=>['ui/editor.js','text/javascript'],
             '/table.js' => ['ui/table.js','text/javascript'], '/cards.json' => ['cards.json','application/json']}
@@ -123,5 +175,25 @@ if $PROGRAM_NAME == __FILE__
   $stdout.flush
   trap('INT') { server.shutdown }
   trap('TERM') { server.shutdown }
-  server.start
+  if launch
+    tunnel.start
+    url="http://127.0.0.1:#{server.config[:Port]}/#seat=#{keys[0]}"
+    opener=if Gem.win_platform?
+             ['rundll32','url.dll,FileProtocolHandler']
+           elsif RUBY_PLATFORM.include?('darwin')
+             ['open']
+           else
+             ['xdg-open']
+           end
+    begin
+      Process.detach(Process.spawn(*opener,url,out:File::NULL,err:File::NULL))
+    rescue SystemCallError
+      puts 'Open the Host link above in your browser.'
+    end
+  end
+  begin
+    server.start
+  ensure
+    tunnel.close
+  end
 end
