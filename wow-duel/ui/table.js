@@ -112,9 +112,7 @@ function card(name,token,kicker,stats,cls="",caption="") {
   b.append(el("small",kicker),el("strong",name));
   if(caption) b.append(el("span",caption,"muted"));
   b.append(el("span",stats,"stats")); b.dataset.token=token;
-  b.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse")showPreview(b,name);});
-  b.addEventListener("pointerleave",hidePreview);
-  b.addEventListener("focus",()=>showPreview(b,name)); b.addEventListener("blur",hidePreview);
+  bindCardPreview(b,name);
   b.draggable=state.moves.some(m=>{const [op,x]=m.split("|");return x===token && ["play","resource","place quest","attack"].includes(op);});
   b.ondragstart=e=>{
     hidePreview(); drag={token,node:b,hand:!!b.closest(".hand"),revision:state.revision};
@@ -141,11 +139,15 @@ function submit(move) {
   if (state.moves.includes(move)) send({action:"move",match:state.match,revision:state.revision,move});
 }
 function hidePreview() { preview?.remove(); preview=null; }
-function showPreview(b,name) {
+function bindCardPreview(b,name,src) {
+  b.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse")showPreview(b,name,src);});
+  b.addEventListener("pointerleave",hidePreview);
+  b.addEventListener("focus",()=>showPreview(b,name,src)); b.addEventListener("blur",hidePreview);
+}
+function showPreview(b,name,src=faceImage(name,b.dataset.token)) {
   hidePreview();
   if (drag) return;
   preview=el("aside",undefined,"card-preview");
-  const src=faceImage(name,b.dataset.token);
   if (src) {
     const img=el("img"); img.width=312;img.height=440;img.src=src; img.alt=name; preview.append(img);
   } else preview.append(el("strong",name),el("p",info(name)));
@@ -452,6 +454,7 @@ function modal(titleText){
   d.append(head);document.body.append(d);d.onclose=()=>d.remove();d.showModal();return d;
 }
 function zoom(name,src=scans.get(name)){
+  hidePreview();
   const d=modal(name),img=el("img");img.src=src;img.alt=name;img.className="largeScan";d.append(img);
 }
 function checklist(){

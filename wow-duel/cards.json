@@ -10,7 +10,8 @@
       "Protector"
     ],
     "printing": "Alliance Paladin- 9C, Alliance Rogue-12C, Worldbreaker-129C",
-    "faction": "Alliance"
+    "faction": "Alliance",
+    "rarity": "Common"
   },
   "Apprentice Teep": {
     "type": "ally",
@@ -23,7 +24,8 @@
       "Elusive"
     ],
     "printing": "Alliance Paladin- 12C, Alliance Hunter-15C, Alliance Priest-9C, Azeroth-176C, Class-127C",
-    "faction": "Alliance"
+    "faction": "Alliance",
+    "rarity": "Common"
   },
   "Axar": {
     "type": "ally",
@@ -36,7 +38,8 @@
       "Elusive"
     ],
     "printing": "Alliance Mage-13C, Elements- 109C",
-    "faction": "Alliance"
+    "faction": "Alliance",
+    "rarity": "Common"
   },
   "Bayner Cogbertson": {
     "type": "ally",
@@ -47,7 +50,8 @@
     "traits": "Gnome Mage",
     "keywords": [],
     "printing": "Worldbreaker- 134C",
-    "faction": "Alliance"
+    "faction": "Alliance",
+    "rarity": "Common"
   },
   "Braxiss the Sleeper": {
     "type": "ally",
@@ -60,7 +64,8 @@
       "Elusive"
     ],
     "printing": "Alliance Druid- 11U, Azeroth-179U, Class-129U",
-    "faction": "Alliance"
+    "faction": "Alliance",
+    "rarity": "Uncommon"
   },
   "Burdok Brewshot": {
     "type": "ally",
@@ -71,7 +76,8 @@
     "traits": "Dwarf Hunter",
     "keywords": [],
     "printing": "Throne-100C",
-    "faction": "Alliance"
+    "faction": "Alliance",
+    "rarity": "Common"
   },
   "Cerwyn": {
     "type": "ally",
@@ -82,7 +88,8 @@
     "traits": "Night Elf Druid",
     "keywords": [],
     "printing": "Alliance Druid-12C, Alliance Hunter-12C, Alliance Mage-14C, Alliance Priest- 11C, Alliance Warlock-8C, Class-130C, Dark Portal-159C",
-    "faction": "Alliance"
+    "faction": "Alliance",
+    "rarity": "Common"
   },
   "Corin Stallnorth": {
     "type": "ally",
@@ -93,7 +100,8 @@
     "traits": "Worgen Warrior",
     "keywords": [],
     "printing": "Jaina-10C, Throne- 101C",
-    "faction": "Alliance"
+    "faction": "Alliance",
+    "rarity": "Common"
   },
   "Crazy Igvand": {
     "type": "ally",
@@ -106,7 +114,8 @@
       "Protector"
     ],
     "printing": "Alliance Hunter-13C, Azeroth-180C",
-    "faction": "Alliance"
+    "faction": "Alliance",
+    "rarity": "Common"
   },
   "Dar the Beastmaster": {
     "type": "ally",
@@ -117,7 +126,8 @@
     "traits": "Worgen Hunter",
     "keywords": [],
     "printing": "Crown-79C",
-    "faction": "Alliance"
+    "faction": "Alliance",
+    "rarity": "Common"
   },
   "Darkshire Deathsworn": {
     "type": "ally",
@@ -130,7 +140,8 @@
       "Protector"
     ],
     "printing": "Alliance Priest-10C, Ancients-85C",
-    "faction": "Alliance"
+    "faction": "Alliance",
+    "rarity": "Common"
   },
   "Darktwister Kern": {
     "type": "ally",
@@ -141,7 +152,8 @@
     "traits": "Human Priest",
     "keywords": [],
     "printing": "Alliance Druid- 13C, Alliance Warrior-9C, Alliance Priest- 11C, Icecrown-102C",
-    "faction": "Alliance"
+    "faction": "Alliance",
+    "rarity": "Common"
   },
   "Disciple of the Light": {
     "type": "ally",
@@ -154,7 +166,8 @@
       "Protector"
     ],
     "printing": "Reign-74C",
-    "faction": "Alliance"
+    "faction": "Alliance",
+    "rarity": "Common"
   },
   "Dradam Chillblade": {
     "type": "ally",
@@ -167,7 +180,8 @@
       "Protector"
     ],
     "printing": "Jaina-12C, Throne-104C",
-    "faction": "Alliance"
+    "faction": "Alliance",
+    "rarity": "Common"
   },
   "Erama": {
     "type": "ally",
@@ -178,7 +192,8 @@
     "traits": "Draenei Paladin",
     "keywords": [],
     "printing": "Elements-115C",
-    "faction": "Alliance"
+    "faction": "Alliance",
+    "rarity": "Common"
   },
   "Flamesinger Zara": {
     "type": "ally",
@@ -191,7 +206,8 @@
       "Elusive"
     ],
     "printing": "Crown-83C",
-    "faction": "Alliance"
+    "faction": "Alliance",
+    "rarity": "Common"
   },
   "Gabble": {
     "type": "ally",
@@ -204,7 +220,8 @@
       "Elusive"
     ],
     "printing": "Alliance Mage-16C, Legion- 148C",
-    "faction": "Alliance"
+    "faction": "Alliance",
+    "rarity": "Common"
   },
   "Gareth Ironshot": {
     "type": "ally",
@@ -217,7 +234,8 @@
       "Long-Range"
     ],
     "printing": "Class-131C, Legion- 149C",
-    "faction": "Alliance"
+    "faction": "Alliance",
+    "rarity": "Common"
   },
   "Hira": {
     "type": "ally",
@@ -228,7 +246,8 @@
     "traits": "Draenei Shaman",
     "keywords": [],
     "printing": "Alliance Druid-17C, Alliance Hunter-16C, Alliance Priest-15C, Alliance Rogue-13C, Worldbreaker-140C",
-    "faction": "Alliance"
+    "faction": "Alliance",
+    "rarity": "Common"
   },
   "Human Footman": {
     "type": "ally",
@@ -239,7 +258,8 @@
     "traits": "Human Warrior",
     "keywords": [],
     "printing": "Betrayal-71C",
-    "faction": "Alliance"
+    "faction": "Alliance",
+    "rarity": "Common"
   },
   "Hunrik Blackiron": {
     "type": "ally",
@@ -250,7 +270,8 @@
     "traits": "Dwarf Warlock",
     "keywords": [],
     "printing": "Jaina-14C, Throne-113C",
-    "faction": "Alliance"
+    "faction": "Alliance",
+    "rarity": "Common"
   },
   "Jewelcrafter Zanaz": {
     "type": "ally",
@@ -261,7 +282,8 @@
     "traits": "Draenei Priest",
     "keywords": [],
     "printing": "Class-137C, Outland-123C",
-    "faction": "Alliance"
+    "faction": "Alliance",
+    "rarity": "Common"
   },
   "Jinie Swizzleshade": {
     "type": "ally",
@@ -274,7 +296,8 @@
       "Elusive"
     ],
     "printing": "Alliance DK-12C, Alliance Priest-17C, Alliance Rogue-15C, Alliance Warlock-16C, Worldbreaker-142C",
-    "faction": "Alliance"
+    "faction": "Alliance",
+    "rarity": "Common"
   },
   "Kalaan": {
     "type": "ally",
@@ -285,7 +308,8 @@
     "traits": "Draenei Hunter",
     "keywords": [],
     "printing": "Tomb-86C",
-    "faction": "Alliance"
+    "faction": "Alliance",
+    "rarity": "Common"
   },
   "Kalam Blacksteel": {
     "type": "ally",
@@ -298,7 +322,8 @@
       "Protector"
     ],
     "printing": "Crown-89C, Jaina- 15C",
-    "faction": "Alliance"
+    "faction": "Alliance",
+    "rarity": "Common"
   },
   "Kara Vesstal": {
     "type": "ally",
@@ -309,7 +334,8 @@
     "traits": "Human Mage",
     "keywords": [],
     "printing": "Jaina-16C, Throne- 116C",
-    "faction": "Alliance"
+    "faction": "Alliance",
+    "rarity": "Common"
   },
   "Kelsa Wildfire": {
     "type": "ally",
@@ -322,7 +348,8 @@
       "Ferocity"
     ],
     "printing": "Alliance DK-13C, Alliance Warlock-17C, Alliance Warrior-10C, Alliance Shaman-15C, Twilight-116C",
-    "faction": "Alliance"
+    "faction": "Alliance",
+    "rarity": "Common"
   },
   "Knight Karia": {
     "type": "ally",
@@ -335,7 +362,8 @@
       "Protector"
     ],
     "printing": "Alliance DK-14C, Alliance Warrior-11C, Twilight-117C",
-    "faction": "Alliance"
+    "faction": "Alliance",
+    "rarity": "Common"
   },
   "Kor Cindervein": {
     "type": "ally",
@@ -346,7 +374,8 @@
     "traits": "Dwarf Paladin",
     "keywords": [],
     "printing": "Alliance Paladin- 15C, Azeroth-192C, Class-140C",
-    "faction": "Alliance"
+    "faction": "Alliance",
+    "rarity": "Common"
   },
   "Larrisa Valorshield": {
     "type": "ally",
@@ -359,7 +388,8 @@
       "Protector"
     ],
     "printing": "Throne-119C",
-    "faction": "Alliance"
+    "faction": "Alliance",
+    "rarity": "Common"
   },
   "Latro Abiectus": {
     "type": "ally",
@@ -372,7 +402,8 @@
       "Elusive"
     ],
     "printing": "Alliance DK-16C, Alliance Shaman-17C, Azeroth-197C, Class- 143C",
-    "faction": "Alliance"
+    "faction": "Alliance",
+    "rarity": "Common"
   },
   "Lucy Elizabeth": {
     "type": "ally",
@@ -385,7 +416,8 @@
       "Protector"
     ],
     "printing": "Crown-91C",
-    "faction": "Alliance"
+    "faction": "Alliance",
+    "rarity": "Common"
   },
   "Nami Dabpox": {
     "type": "ally",
@@ -398,7 +430,8 @@
       "Elusive"
     ],
     "printing": "Alliance Warlock-19C, Worldbreaker-153C",
-    "faction": "Alliance"
+    "faction": "Alliance",
+    "rarity": "Common"
   },
   "Night Elf Moon Priestess": {
     "type": "ally",
@@ -409,7 +442,8 @@
     "traits": "Night Elf Priest",
     "keywords": [],
     "printing": "Betrayal- 83C",
-    "faction": "Alliance"
+    "faction": "Alliance",
+    "rarity": "Common"
   },
   "Northshire Crusader": {
     "type": "ally",
@@ -422,7 +456,8 @@
       "Protector"
     ],
     "printing": "Alliance Priest-16C, Ancients-104C",
-    "faction": "Alliance"
+    "faction": "Alliance",
+    "rarity": "Common"
   },
   "Olaf Steelbreaker": {
     "type": "ally",
@@ -435,7 +470,8 @@
       "Protector"
     ],
     "printing": "Alliance DK-17C, Citadel Raid-63C, Class-147C, Scourgewar- 150C",
-    "faction": "Alliance"
+    "faction": "Alliance",
+    "rarity": "Common"
   },
   "Orono the Great": {
     "type": "ally",
@@ -446,7 +482,8 @@
     "traits": "Draenei Shaman",
     "keywords": [],
     "printing": "Alliance Paladin- 16U, Alliance Priest-19U, Class-148U, Drums Starter-3U",
-    "faction": "Alliance"
+    "faction": "Alliance",
+    "rarity": "Uncommon"
   },
   "Patricia Potter": {
     "type": "ally",
@@ -457,7 +494,8 @@
     "traits": "Human Warlock",
     "keywords": [],
     "printing": "Alliance DK-18C, Alliance Priest-21C, Alliance Warlock-21C, Alliance Warrior-16C, Elements-122C",
-    "faction": "Alliance"
+    "faction": "Alliance",
+    "rarity": "Common"
   },
   "Petreus Roffe": {
     "type": "ally",
@@ -470,7 +508,8 @@
       "Protector"
     ],
     "printing": "Alliance DK-19C, Alliance Priest-22C, Alliance Priest-17C, Citadel Raid-64C, Class-150C, Scourgewar- 151C",
-    "faction": "Alliance"
+    "faction": "Alliance",
+    "rarity": "Common"
   },
   "Rodrigo": {
     "type": "ally",
@@ -481,7 +520,8 @@
     "traits": "Human Paladin",
     "keywords": [],
     "printing": "Alliance Hunter-20C, Class-154C, Outland-140C",
-    "faction": "Alliance"
+    "faction": "Alliance",
+    "rarity": "Common"
   },
   "Roger Ulric": {
     "type": "ally",
@@ -492,7 +532,8 @@
     "traits": "Worgen Hunter",
     "keywords": [],
     "printing": "Alliance Rogue-18C, Alliance Shaman-18C, Twilight-122C",
-    "faction": "Alliance"
+    "faction": "Alliance",
+    "rarity": "Common"
   },
   "Sha’lin Nightwind": {
     "type": "ally",
@@ -505,7 +546,8 @@
       "Elusive"
     ],
     "printing": "Alliance Druid- 20C, Azeroth-217C, Class-158C",
-    "faction": "Alliance"
+    "faction": "Alliance",
+    "rarity": "Common"
   },
   "Shanis Bladefall": {
     "type": "ally",
@@ -518,7 +560,8 @@
       "Protector"
     ],
     "printing": "Alliance Shaman- 19C, Alliance Warrior-17C, Worldbreaker-159C",
-    "faction": "Alliance"
+    "faction": "Alliance",
+    "rarity": "Common"
   },
   "Shaylith Swiftblade": {
     "type": "ally",
@@ -531,7 +574,8 @@
       "Elusive"
     ],
     "printing": "Throne-127C",
-    "faction": "Alliance"
+    "faction": "Alliance",
+    "rarity": "Common"
   },
   "Targus Roughblade": {
     "type": "ally",
@@ -544,7 +588,8 @@
       "Stealth"
     ],
     "printing": "Alliance Shaman-7C, Crown-93C",
-    "faction": "Alliance"
+    "faction": "Alliance",
+    "rarity": "Common"
   },
   "Teldrassil Tracker": {
     "type": "ally",
@@ -557,7 +602,8 @@
       "Elusive"
     ],
     "printing": "Ancients-113C",
-    "faction": "Alliance"
+    "faction": "Alliance",
+    "rarity": "Common"
   },
   "Teldrassil Wildguard": {
     "type": "ally",
@@ -568,7 +614,8 @@
     "traits": "Night Elf Druid",
     "keywords": [],
     "printing": "Ancients- 114C",
-    "faction": "Alliance"
+    "faction": "Alliance",
+    "rarity": "Common"
   },
   "Tommi Spazzratchet": {
     "type": "ally",
@@ -581,7 +628,8 @@
       "Stealth"
     ],
     "printing": "Alliance Rogue-16C, Crown-96C",
-    "faction": "Alliance"
+    "faction": "Alliance",
+    "rarity": "Common"
   },
   "Trixie Boltclunker": {
     "type": "ally",
@@ -594,7 +642,8 @@
       "Protector"
     ],
     "printing": "Alliance Mage- 21C, Alliance Paladin-18C, Alliance Rogue-20C, Alliance Shaman-22C, Class-159C, Scourgewar- 158C",
-    "faction": "Alliance"
+    "faction": "Alliance",
+    "rarity": "Common"
   },
   "Valanos": {
     "type": "ally",
@@ -605,7 +654,8 @@
     "traits": "Draenei Hunter",
     "keywords": [],
     "printing": "Alliance Hunter-20C, Class- 160C, Dark Portal-193C",
-    "faction": "Alliance"
+    "faction": "Alliance",
+    "rarity": "Common"
   },
   "Vincent Brayden": {
     "type": "ally",
@@ -618,7 +668,8 @@
       "Protector"
     ],
     "printing": "Elements-128C",
-    "faction": "Alliance"
+    "faction": "Alliance",
+    "rarity": "Common"
   },
   "Vindicator Enkallus": {
     "type": "ally",
@@ -631,7 +682,8 @@
       "Protector"
     ],
     "printing": "Class-163C, Dark Portal-195C",
-    "faction": "Alliance"
+    "faction": "Alliance",
+    "rarity": "Common"
   },
   "Heroic Throw": {
     "type": "ability",
@@ -640,13 +692,21 @@
     "printing": "Icecrown-84U",
     "classes": [
       "Warrior"
+    ],
+    "rarity": "Uncommon",
+    "search_tags": [
+      "Arms"
     ]
   },
   "Quick Strike": {
     "type": "instant",
     "cost": 3,
     "damage": 2,
-    "printing": "Azeroth-165C"
+    "printing": "Azeroth-165C",
+    "rarity": "Common",
+    "search_tags": [
+      "Melee"
+    ]
   },
   "Requite": {
     "type": "ability",
@@ -655,13 +715,18 @@
     "printing": "Wrathgate-91C",
     "classes": [
       "Warrior"
+    ],
+    "rarity": "Common",
+    "search_tags": [
+      "Fury"
     ]
   },
   "Flash of Steel": {
     "type": "ability",
     "cost": 4,
     "damage": 3,
-    "printing": "Dark Portal-142C"
+    "printing": "Dark Portal-142C",
+    "rarity": "Common"
   },
   "Krol Blade": {
     "type": "weapon",
@@ -674,6 +739,12 @@
       "Paladin",
       "Rogue",
       "Warrior"
+    ],
+    "rarity": "Uncommon",
+    "search_tags": [
+      "1H Weapon",
+      "Sword",
+      "Melee"
     ]
   },
   "Arcanite Reaper": {
@@ -687,7 +758,13 @@
       "Paladin",
       "Warrior"
     ],
-    "two_handed": true
+    "two_handed": true,
+    "rarity": "Rare",
+    "search_tags": [
+      "2H Weapon",
+      "Axe",
+      "Melee"
+    ]
   },
   "Fel Iron Hatchet": {
     "type": "weapon",
@@ -700,19 +777,26 @@
       "Paladin",
       "Shaman",
       "Warrior"
+    ],
+    "rarity": "Uncommon",
+    "search_tags": [
+      "1H Weapon",
+      "Axe"
     ]
   },
   "Archival Purposes": {
     "type": "quest",
     "cost": 4,
     "draw": 1,
-    "printing": "Ancients-232C"
+    "printing": "Ancients-232C",
+    "rarity": "Common"
   },
   "Gahz’ridian": {
     "type": "quest",
     "cost": 5,
     "draw": 2,
-    "printing": "Outland-235C"
+    "printing": "Outland-235C",
+    "rarity": "Common"
   },
   "Golem Skull Helm": {
     "type": "armor",
@@ -723,7 +807,12 @@
       "Paladin",
       "Warrior"
     ],
-    "slot": "Head"
+    "slot": "Head",
+    "rarity": "Uncommon",
+    "search_tags": [
+      "Armor",
+      "Plate"
+    ]
   },
   "Demolish": {
     "type": "ability",
@@ -733,13 +822,18 @@
     "classes": [
       "Rogue",
       "Warrior"
+    ],
+    "rarity": "Common",
+    "search_tags": [
+      "Combat"
     ]
   },
   "Defensive Breach": {
     "type": "instant",
     "cost": 5,
     "effect": "destroy equipment",
-    "printing": "Outland-103C"
+    "printing": "Outland-103C",
+    "rarity": "Common"
   },
   "Abbie Whizzleblade": {
     "type": "ally",
@@ -751,7 +845,8 @@
     "printing": "Twilight-105C",
     "keywords": [],
     "enters": "shift",
-    "faction": "Alliance"
+    "faction": "Alliance",
+    "rarity": "Common"
   },
   "Kirjen Fizzgar": {
     "type": "ally",
@@ -763,7 +858,8 @@
     "printing": "Worldbreaker-146C",
     "keywords": [],
     "enters": "draw",
-    "faction": "Alliance"
+    "faction": "Alliance",
+    "rarity": "Common"
   },
   "Mias the Fair": {
     "type": "ally",
@@ -775,7 +871,8 @@
     "printing": "Reign-88C",
     "keywords": [],
     "enters": "draw",
-    "faction": "Alliance"
+    "faction": "Alliance",
+    "rarity": "Common"
   },
   "Benethor Draigo": {
     "type": "ally",
@@ -784,7 +881,8 @@
     "health": 2,
     "keywords": [],
     "faction": "Horde",
-    "printing": "Azeroth-228"
+    "printing": "Azeroth-228",
+    "rarity": "Common"
   },
   "Kagra of the Crossroads": {
     "type": "ally",
@@ -795,7 +893,8 @@
       "Ferocity"
     ],
     "faction": "Horde",
-    "printing": "Azeroth-246"
+    "printing": "Azeroth-246",
+    "rarity": "Common"
   },
   "Moko Hunts-at-Dawn": {
     "type": "ally",
@@ -806,7 +905,8 @@
       "Ferocity"
     ],
     "faction": "Horde",
-    "printing": "Azeroth-252"
+    "printing": "Azeroth-252",
+    "rarity": "Uncommon"
   },
   "Vaerik Proudhoof": {
     "type": "ally",
@@ -815,7 +915,8 @@
     "health": 3,
     "keywords": [],
     "faction": "Horde",
-    "printing": "Azeroth-262"
+    "printing": "Azeroth-262",
+    "rarity": "Common"
   },
   "Vesh’ral": {
     "type": "ally",
@@ -826,7 +927,8 @@
       "Ferocity"
     ],
     "faction": "Horde",
-    "printing": "Azeroth-264"
+    "printing": "Azeroth-264",
+    "rarity": "Common"
   },
   "Guardian Steelhorn": {
     "type": "ally",
@@ -838,7 +940,8 @@
     ],
     "faction": "Horde",
     "printing": "Azeroth-240",
-    "cannot_attack": true
+    "cannot_attack": true,
+    "rarity": "Common"
   },
   "Anika Berlyn": {
     "type": "ally",
@@ -847,7 +950,8 @@
     "health": 6,
     "keywords": [],
     "faction": "Alliance",
-    "printing": "Azeroth-175"
+    "printing": "Azeroth-175",
+    "rarity": "Common"
   },
   "Warden Tonarin": {
     "type": "ally",
@@ -859,7 +963,8 @@
       "Protector"
     ],
     "faction": "Alliance",
-    "printing": "Azeroth-222"
+    "printing": "Azeroth-222",
+    "rarity": "Common"
   },
   "Parvink": {
     "type": "ally",
@@ -871,7 +976,8 @@
     ],
     "faction": "Alliance",
     "printing": "Azeroth-212",
-    "enters": "draw"
+    "enters": "draw",
+    "rarity": "Common"
   },
   "Liba Wobblebonk": {
     "type": "ally",
@@ -881,7 +987,8 @@
     "keywords": [],
     "faction": "Alliance",
     "printing": "Azeroth-200",
-    "enters": "draw"
+    "enters": "draw",
+    "rarity": "Common"
   },
   "Fire Blast": {
     "type": "instant",
@@ -891,7 +998,11 @@
     "classes": [
       "Mage"
     ],
-    "damage_school": "fire"
+    "damage_school": "fire",
+    "rarity": "Common",
+    "search_tags": [
+      "Fire"
+    ]
   },
   "Flamestrike": {
     "type": "ability",
@@ -901,51 +1012,62 @@
     "classes": [
       "Mage"
     ],
-    "damage_school": "fire"
+    "damage_school": "fire",
+    "rarity": "Rare",
+    "search_tags": [
+      "Fire"
+    ]
   },
   "Caught Off-Guard": {
     "type": "instant",
     "cost": 1,
     "printing": "Azeroth-158",
-    "effect": "reduce attack"
+    "effect": "reduce attack",
+    "rarity": "Common"
   },
   "Exhaustion": {
     "type": "instant",
     "cost": 2,
     "printing": "Azeroth-159",
-    "effect": "exhaust ally"
+    "effect": "exhaust ally",
+    "rarity": "Common"
   },
   "Vanquish": {
     "type": "ability",
     "cost": 4,
     "printing": "Azeroth-171",
-    "effect": "destroy ally"
+    "effect": "destroy ally",
+    "rarity": "Common"
   },
   "Withdraw": {
     "type": "instant",
     "cost": 3,
     "printing": "Azeroth-172",
-    "effect": "return ally"
+    "effect": "return ally",
+    "rarity": "Common"
   },
   "Shattering Blow": {
     "type": "ability",
     "cost": 4,
     "printing": "Azeroth-168",
-    "effect": "destroy equipment"
+    "effect": "destroy equipment",
+    "rarity": "Common"
   },
   "In Dreams": {
     "type": "quest",
     "cost": 8,
     "printing": "Azeroth-352",
     "draw": 3,
-    "rules": "Pay (8) to complete this quest. Reward: Draw three cards."
+    "rules": "Pay (8) to complete this quest. Reward: Draw three cards.",
+    "rarity": "Common"
   },
   "Your Fortune Awaits You": {
     "type": "quest",
     "cost": 3,
     "printing": "Azeroth-360",
     "draw": 1,
-    "rules": "Pay (3) to complete this quest. Reward: Draw a card."
+    "rules": "Pay (3) to complete this quest. Reward: Draw a card.",
+    "rarity": "Common"
   },
   "Counterspell": {
     "type": "instant",
@@ -955,6 +1077,10 @@
     "printing": "Azeroth-51",
     "classes": [
       "Mage"
+    ],
+    "rarity": "Rare",
+    "search_tags": [
+      "Arcane"
     ]
   },
   "Fireball": {
@@ -968,7 +1094,11 @@
     ],
     "hit": 4,
     "tick": 1,
-    "damage_school": "fire"
+    "damage_school": "fire",
+    "rarity": "Uncommon",
+    "search_tags": [
+      "Fire"
+    ]
   },
   "Frostbolt": {
     "type": "instant",
@@ -979,7 +1109,11 @@
     "classes": [
       "Mage"
     ],
-    "ability_tag": "Frost"
+    "ability_tag": "Frost",
+    "rarity": "Uncommon",
+    "search_tags": [
+      "Frost"
+    ]
   },
   "Frost Nova": {
     "type": "instant",
@@ -990,7 +1124,11 @@
     "classes": [
       "Mage"
     ],
-    "ability_tag": "Frost"
+    "ability_tag": "Frost",
+    "rarity": "Rare",
+    "search_tags": [
+      "Frost"
+    ]
   },
   "Pyroblast": {
     "type": "ability",
@@ -1003,7 +1141,11 @@
     ],
     "hit": 6,
     "tick": 2,
-    "damage_school": "fire"
+    "damage_school": "fire",
+    "rarity": "Rare",
+    "search_tags": [
+      "Fire"
+    ]
   },
   "Rend": {
     "type": "instant",
@@ -1015,28 +1157,36 @@
       "Warrior"
     ],
     "hit": 0,
-    "tick": 1
+    "tick": 1,
+    "rarity": "Common",
+    "search_tags": [
+      "Arms",
+      "Melee"
+    ]
   },
   "Guard Duty": {
     "type": "instant",
     "cost": 2,
     "target": "ally",
     "effect": "attach",
-    "printing": "Azeroth-161"
+    "printing": "Azeroth-161",
+    "rarity": "Common"
   },
   "Interest You in a Pint?": {
     "type": "ability",
     "cost": 3,
     "target": "ally",
     "effect": "attach",
-    "printing": "Azeroth-162"
+    "printing": "Azeroth-162",
+    "rarity": "Common"
   },
   "Burn Away": {
     "type": "ability",
     "cost": 3,
     "target": "ability permanent",
     "effect": "dispel",
-    "printing": "Azeroth-156"
+    "printing": "Azeroth-156",
+    "rarity": "Common"
   },
   "Sunder Armor": {
     "type": "instant",
@@ -1046,6 +1196,10 @@
     "printing": "Azeroth-149",
     "classes": [
       "Warrior"
+    ],
+    "rarity": "Uncommon",
+    "search_tags": [
+      "Protection"
     ]
   },
   "Charge": {
@@ -1056,6 +1210,10 @@
     "printing": "Azeroth-137",
     "classes": [
       "Warrior"
+    ],
+    "rarity": "Uncommon",
+    "search_tags": [
+      "Arms"
     ]
   },
   "Execute": {
@@ -1066,6 +1224,10 @@
     "printing": "Azeroth-141",
     "classes": [
       "Warrior"
+    ],
+    "rarity": "Common",
+    "search_tags": [
+      "Fury"
     ]
   },
   "Fall Back": {
@@ -1073,7 +1235,8 @@
     "cost": 2,
     "target": "friendly ally",
     "effect": "rescue",
-    "printing": "Azeroth-160"
+    "printing": "Azeroth-160",
+    "rarity": "Common"
   },
   "Healing Touch": {
     "type": "ability",
@@ -1085,7 +1248,11 @@
     "classes": [
       "Druid"
     ],
-    "hero_heal": true
+    "hero_heal": true,
+    "rarity": "Uncommon",
+    "search_tags": [
+      "Restoration"
+    ]
   },
   "Innervate": {
     "type": "instant",
@@ -1096,6 +1263,10 @@
     "target": "player",
     "classes": [
       "Druid"
+    ],
+    "rarity": "Rare",
+    "search_tags": [
+      "Restoration"
     ]
   },
   "Chastise": {
@@ -1108,7 +1279,11 @@
     "classes": [
       "Priest"
     ],
-    "ability_tag": "Holy"
+    "ability_tag": "Holy",
+    "rarity": "Uncommon",
+    "search_tags": [
+      "Holy"
+    ]
   },
   "Dispel Magic": {
     "type": "instant",
@@ -1119,6 +1294,10 @@
     "target": "ability permanent",
     "classes": [
       "Priest"
+    ],
+    "rarity": "Uncommon",
+    "search_tags": [
+      "Discipline"
     ]
   },
   "Flash Heal": {
@@ -1132,7 +1311,11 @@
       "Priest"
     ],
     "ability_tag": "Holy",
-    "hero_heal": true
+    "hero_heal": true,
+    "rarity": "Common",
+    "search_tags": [
+      "Holy"
+    ]
   },
   "Heal": {
     "type": "ability",
@@ -1145,7 +1328,11 @@
       "Priest"
     ],
     "ability_tag": "Holy",
-    "hero_heal": true
+    "hero_heal": true,
+    "rarity": "Uncommon",
+    "search_tags": [
+      "Holy"
+    ]
   },
   "Prayer of Healing": {
     "type": "ability",
@@ -1158,7 +1345,11 @@
       "Priest"
     ],
     "ability_tag": "Holy",
-    "hero_heal": true
+    "hero_heal": true,
+    "rarity": "Uncommon",
+    "search_tags": [
+      "Holy"
+    ]
   },
   "Smite": {
     "type": "ability",
@@ -1170,7 +1361,11 @@
     "classes": [
       "Priest"
     ],
-    "ability_tag": "Holy"
+    "ability_tag": "Holy",
+    "rarity": "Rare",
+    "search_tags": [
+      "Holy"
+    ]
   },
   "Coup de Grâce": {
     "type": "ability",
@@ -1181,6 +1376,10 @@
     "target": "exhausted ally",
     "classes": [
       "Rogue"
+    ],
+    "rarity": "Common",
+    "search_tags": [
+      "Assassination"
     ]
   },
   "Dismantle": {
@@ -1191,6 +1390,10 @@
     "printing": "Azeroth-96",
     "classes": [
       "Rogue"
+    ],
+    "rarity": "Uncommon",
+    "search_tags": [
+      "Combat"
     ]
   },
   "Gouge": {
@@ -1203,7 +1406,11 @@
     "classes": [
       "Rogue"
     ],
-    "combo": true
+    "combo": true,
+    "rarity": "Common",
+    "search_tags": [
+      "Combat"
+    ]
   },
   "Sneak": {
     "type": "instant",
@@ -1212,7 +1419,8 @@
     "amount": 0,
     "printing": "Azeroth-152",
     "target": "ally",
-    "faction": "Alliance"
+    "faction": "Alliance",
+    "rarity": "Common"
   },
   "Into the Fray": {
     "type": "ability",
@@ -1221,7 +1429,8 @@
     "amount": 0,
     "printing": "Azeroth-153",
     "target": "friendly ally",
-    "faction": "Horde"
+    "faction": "Horde",
+    "rarity": "Common"
   },
   "On Your Feet": {
     "type": "instant",
@@ -1229,7 +1438,8 @@
     "effect": "ready protector",
     "amount": 0,
     "printing": "Azeroth-164",
-    "target": "friendly ally"
+    "target": "friendly ally",
+    "rarity": "Common"
   },
   "Grint Sundershot": {
     "type": "ally",
@@ -1239,7 +1449,8 @@
     "keywords": [],
     "printing": "Azeroth-186",
     "faction": "Alliance",
-    "unlimited": false
+    "unlimited": false,
+    "rarity": "Common"
   },
   "Hannah the Unstoppable": {
     "type": "ally",
@@ -1249,7 +1460,8 @@
     "keywords": [],
     "printing": "Azeroth-187",
     "faction": "Alliance",
-    "unlimited": false
+    "unlimited": false,
+    "rarity": "Common"
   },
   "Sentry Gwynn": {
     "type": "ally",
@@ -1259,7 +1471,8 @@
     "keywords": [],
     "printing": "Azeroth-215",
     "faction": "Alliance",
-    "unlimited": false
+    "unlimited": false,
+    "rarity": "Rare"
   },
   "Treesong": {
     "type": "ally",
@@ -1269,7 +1482,8 @@
     "keywords": [],
     "printing": "Azeroth-220",
     "faction": "Alliance",
-    "unlimited": false
+    "unlimited": false,
+    "rarity": "Uncommon"
   },
   "Ironforge Guards": {
     "type": "ally",
@@ -1279,7 +1493,8 @@
     "keywords": [],
     "printing": "Azeroth-188",
     "faction": "Alliance",
-    "unlimited": true
+    "unlimited": true,
+    "rarity": "Common"
   },
   "Orgrimmar Grunts": {
     "type": "ally",
@@ -1289,7 +1504,8 @@
     "keywords": [],
     "printing": "Azeroth-254",
     "faction": "Horde",
-    "unlimited": true
+    "unlimited": true,
+    "rarity": "Common"
   },
   "Scarlet Kris": {
     "type": "weapon",
@@ -1302,7 +1518,13 @@
       "Shaman",
       "Warrior"
     ],
-    "printing": "Azeroth-333U"
+    "printing": "Azeroth-333U",
+    "rarity": "Uncommon",
+    "search_tags": [
+      "1H Weapon",
+      "Dagger",
+      "Melee"
+    ]
   },
   "Kailis Truearc": {
     "type": "ally",
@@ -1313,7 +1535,8 @@
     "school": "Ranged",
     "health": 1,
     "keywords": [],
-    "printing": "Azeroth-189"
+    "printing": "Azeroth-189",
+    "rarity": "Rare"
   },
   "Tracker Gallen": {
     "type": "ally",
@@ -1324,7 +1547,8 @@
     "school": "Ranged",
     "health": 2,
     "keywords": [],
-    "printing": "Azeroth-219"
+    "printing": "Azeroth-219",
+    "rarity": "Common"
   },
   "Blood Guard Mal’wani": {
     "type": "ally",
@@ -1335,7 +1559,8 @@
     "school": "Melee",
     "health": 5,
     "keywords": [],
-    "printing": "Azeroth-230"
+    "printing": "Azeroth-230",
+    "rarity": "Common"
   },
   "Halnar Stands-Alone": {
     "type": "ally",
@@ -1346,7 +1571,8 @@
     "school": "Melee",
     "health": 2,
     "keywords": [],
-    "printing": "Azeroth-241"
+    "printing": "Azeroth-241",
+    "rarity": "Rare"
   },
   "Tewa Wildmane": {
     "type": "ally",
@@ -1357,7 +1583,8 @@
     "school": "Nature",
     "health": 0,
     "keywords": [],
-    "printing": "Azeroth-261"
+    "printing": "Azeroth-261",
+    "rarity": "Rare"
   },
   "Ya’mon": {
     "type": "ally",
@@ -1368,7 +1595,8 @@
     "school": "Melee",
     "health": 6,
     "keywords": [],
-    "printing": "Azeroth-273"
+    "printing": "Azeroth-273",
+    "rarity": "Rare"
   },
   "Dorric the Martyr": {
     "type": "ally",
@@ -1385,7 +1613,8 @@
       "method": "sacrifice",
       "target": "ally",
       "effect": "heal all"
-    }
+    },
+    "rarity": "Common"
   },
   "Freya Lightsworn": {
     "type": "ally",
@@ -1402,7 +1631,8 @@
       "method": "activate",
       "target": "character",
       "effect": "heal 3"
-    }
+    },
+    "rarity": "Common"
   },
   "Galahandra, Keeper of the Silent Grove": {
     "type": "ally",
@@ -1421,7 +1651,8 @@
       "method": "activate",
       "target": "ally",
       "effect": "exhaust"
-    }
+    },
+    "rarity": "Common"
   },
   "Kena Shadowbrand": {
     "type": "ally",
@@ -1438,7 +1669,8 @@
       "method": "wound",
       "target": "none",
       "effect": "draw"
-    }
+    },
+    "rarity": "Common"
   },
   "Lhurg Venomblade": {
     "type": "ally",
@@ -1455,7 +1687,8 @@
       "method": "activate",
       "target": "exhausted ally",
       "effect": "destroy"
-    }
+    },
+    "rarity": "Rare"
   },
   "Melgwy Pingzot": {
     "type": "ally",
@@ -1473,7 +1706,11 @@
       "target": "character",
       "effect": "damage 5"
     },
-    "damage_school": "fire"
+    "damage_school": "fire",
+    "rarity": "Uncommon",
+    "search_tags": [
+      "Fire"
+    ]
   },
   "Milo the Unmerciful": {
     "type": "ally",
@@ -1490,7 +1727,8 @@
       "method": "activate",
       "target": "armor",
       "effect": "exhaust armor"
-    }
+    },
+    "rarity": "Common"
   },
   "Deacon Johanna": {
     "type": "ally",
@@ -1507,7 +1745,8 @@
       "method": "once",
       "target": "character",
       "effect": "heal 2"
-    }
+    },
+    "rarity": "Uncommon"
   },
   "Elder Moorf": {
     "type": "ally",
@@ -1524,7 +1763,8 @@
       "method": "once",
       "target": "ally",
       "effect": "buff 2"
-    }
+    },
+    "rarity": "Uncommon"
   },
   "Jin’lak Nightfang": {
     "type": "ally",
@@ -1541,7 +1781,8 @@
       "method": "repeat",
       "target": "character",
       "effect": "no protection"
-    }
+    },
+    "rarity": "Common"
   },
   "Battle Shout": {
     "type": "instant",
@@ -1551,6 +1792,10 @@
     "printing": "Azeroth-135",
     "classes": [
       "Warrior"
+    ],
+    "rarity": "Common",
+    "search_tags": [
+      "Fury"
     ]
   },
   "Demoralizing Shout": {
@@ -1561,6 +1806,10 @@
     "printing": "Azeroth-140",
     "classes": [
       "Warrior"
+    ],
+    "rarity": "Uncommon",
+    "search_tags": [
+      "Fury"
     ]
   },
   "Stalwart Protector": {
@@ -1571,6 +1820,10 @@
     "printing": "Azeroth-148",
     "classes": [
       "Warrior"
+    ],
+    "rarity": "Uncommon",
+    "search_tags": [
+      "Protection"
     ]
   },
   "From the Shadows": {
@@ -1579,7 +1832,8 @@
     "target": "none",
     "effect": "ongoing",
     "printing": "Azeroth-151",
-    "faction": "Alliance"
+    "faction": "Alliance",
+    "rarity": "Rare"
   },
   "Lust for Battle": {
     "type": "ability",
@@ -1587,7 +1841,8 @@
     "target": "none",
     "effect": "ongoing",
     "printing": "Azeroth-154",
-    "faction": "Horde"
+    "faction": "Horde",
+    "rarity": "Rare"
   },
   "Mana Agate": {
     "type": "ability",
@@ -1597,6 +1852,10 @@
     "printing": "Azeroth-57",
     "classes": [
       "Mage"
+    ],
+    "rarity": "Uncommon",
+    "search_tags": [
+      "Arcane"
     ]
   },
   "Rally the Troops": {
@@ -1604,7 +1863,8 @@
     "cost": 3,
     "target": "none",
     "effect": "rally",
-    "printing": "Azeroth-166"
+    "printing": "Azeroth-166",
+    "rarity": "Common"
   },
   "Adept Breton": {
     "type": "ally",
@@ -1619,7 +1879,11 @@
       "method": "activate",
       "target": "none",
       "effect": "area 1"
-    }
+    },
+    "rarity": "Uncommon",
+    "search_tags": [
+      "Arcane"
+    ]
   },
   "Lady Courtney Noel": {
     "type": "ally",
@@ -1634,7 +1898,8 @@
       "method": "activate",
       "target": "none",
       "effect": "party heal 1"
-    }
+    },
+    "rarity": "Common"
   },
   "Thunderhead Hippogryph": {
     "type": "ally",
@@ -1642,7 +1907,8 @@
     "health": 3,
     "cost": 4,
     "keywords": [],
-    "printing": "Azeroth-280"
+    "printing": "Azeroth-280",
+    "rarity": "Rare"
   },
   "Blueleaf Tubers": {
     "type": "quest",
@@ -1650,7 +1916,8 @@
     "draw": 0,
     "quest_effect": "recycle",
     "printing": "Azeroth-349C",
-    "rules": "Pay (2) to complete this quest. Reward: Shuffle your graveyard into your deck."
+    "rules": "Pay (2) to complete this quest. Reward: Shuffle your graveyard into your deck.",
+    "rarity": "Common"
   },
   "Heroic Strike": {
     "type": "ability",
@@ -1660,7 +1927,11 @@
     "classes": [
       "Warrior"
     ],
-    "printing": "Azeroth-142U"
+    "printing": "Azeroth-142U",
+    "rarity": "Uncommon",
+    "search_tags": [
+      "Arms"
+    ]
   },
   "Sinister Strike": {
     "type": "instant",
@@ -1671,7 +1942,12 @@
       "Rogue"
     ],
     "printing": "Azeroth-102C",
-    "combo": true
+    "combo": true,
+    "rarity": "Common",
+    "search_tags": [
+      "Combat",
+      "Melee"
+    ]
   },
   "Annihilator": {
     "type": "weapon",
@@ -1684,7 +1960,13 @@
       "Shaman",
       "Warrior"
     ],
-    "printing": "Azeroth-312U"
+    "printing": "Azeroth-312U",
+    "rarity": "Uncommon",
+    "search_tags": [
+      "1H Weapon",
+      "Axe",
+      "Melee"
+    ]
   },
   "A Donation of Wool": {
     "type": "quest",
@@ -1692,7 +1974,8 @@
     "draw": 1,
     "quest_effect": "discard",
     "printing": "Azeroth-351C",
-    "rules": "Pay (1) to complete this quest. Reward: Draw a card, then discard a card."
+    "rules": "Pay (1) to complete this quest. Reward: Draw a card, then discard a card.",
+    "rarity": "Common"
   },
   "Kryton Barleybeard": {
     "type": "ally",
@@ -1707,7 +1990,8 @@
       "target": "ability permanent",
       "effect": "bounce ability"
     },
-    "printing": "Azeroth-193U"
+    "printing": "Azeroth-193U",
+    "rarity": "Uncommon"
   },
   "Donna Calister": {
     "type": "ally",
@@ -1722,7 +2006,8 @@
     ],
     "printing": "Azeroth-181",
     "trigger": "enemy attack",
-    "trigger_effect": "ready self"
+    "trigger_effect": "ready self",
+    "rarity": "Uncommon"
   },
   "Maxum Ironbrew": {
     "type": "ally",
@@ -1735,7 +2020,8 @@
     "keywords": [],
     "printing": "Azeroth-204",
     "trigger": "defend",
-    "trigger_effect": "heal self 2"
+    "trigger_effect": "heal self 2",
+    "rarity": "Common"
   },
   "Stylean Silversteel": {
     "type": "ally",
@@ -1748,7 +2034,8 @@
     "keywords": [],
     "printing": "Azeroth-218",
     "trigger": "enter",
-    "trigger_effect": "heal party 3"
+    "trigger_effect": "heal party 3",
+    "rarity": "Common"
   },
   "Fa’tafi": {
     "type": "ally",
@@ -1763,7 +2050,8 @@
     ],
     "printing": "Azeroth-236",
     "trigger": "each start",
-    "trigger_effect": "heal self 1"
+    "trigger_effect": "heal self 1",
+    "rarity": "Common"
   },
   "Ka’tali Stonetusk": {
     "type": "ally",
@@ -1778,7 +2066,8 @@
     ],
     "printing": "Azeroth-248",
     "trigger": "own start",
-    "trigger_effect": "heal self 1"
+    "trigger_effect": "heal self 1",
+    "rarity": "Common"
   },
   "Kulan Earthguard": {
     "type": "ally",
@@ -1793,7 +2082,8 @@
     ],
     "printing": "Azeroth-249",
     "trigger": "own end",
-    "trigger_effect": "ready self"
+    "trigger_effect": "ready self",
+    "rarity": "Common"
   },
   "Wazzuli Wildmender": {
     "type": "ally",
@@ -1806,7 +2096,8 @@
     "keywords": [],
     "printing": "Azeroth-270",
     "trigger": "own start",
-    "trigger_effect": "heal party 1"
+    "trigger_effect": "heal party 1",
+    "rarity": "Common"
   },
   "Rak Skyfury": {
     "type": "ally",
@@ -1819,7 +2110,8 @@
     "keywords": [],
     "printing": "Azeroth-257",
     "trigger": "enter",
-    "trigger_effect": "ready arms"
+    "trigger_effect": "ready arms",
+    "rarity": "Uncommon"
   },
   "Taz’dingo": {
     "type": "ally",
@@ -1832,7 +2124,11 @@
     "keywords": [],
     "printing": "Azeroth-260",
     "trigger": "enter",
-    "trigger_effect": "ping"
+    "trigger_effect": "ping",
+    "rarity": "Common",
+    "search_tags": [
+      "Ranged"
+    ]
   },
   "Hur Shieldsmasher": {
     "type": "ally",
@@ -1845,7 +2141,8 @@
     "keywords": [],
     "printing": "Azeroth-243",
     "trigger": "enter",
-    "trigger_effect": "break armor"
+    "trigger_effect": "break armor",
+    "rarity": "Common"
   },
   "Zygore Bladebreaker": {
     "type": "ally",
@@ -1858,7 +2155,8 @@
     "keywords": [],
     "printing": "Azeroth-275",
     "trigger": "enter",
-    "trigger_effect": "break equipment"
+    "trigger_effect": "break equipment",
+    "rarity": "Common"
   },
   "Karkas Deathhowl": {
     "type": "ally",
@@ -1871,7 +2169,8 @@
     "keywords": [],
     "printing": "Azeroth-247",
     "trigger": "enter",
-    "trigger_effect": "bounce"
+    "trigger_effect": "bounce",
+    "rarity": "Common"
   },
   "Lafiel": {
     "type": "ally",
@@ -1888,7 +2187,8 @@
       "method": "activate",
       "target": "ability permanent",
       "effect": "destroy ability"
-    }
+    },
+    "rarity": "Common"
   },
   "Moira Darkheart": {
     "type": "ally",
@@ -1905,7 +2205,8 @@
       "method": "sacrifice",
       "target": "armor or weapon",
       "effect": "destroy equipment"
-    }
+    },
+    "rarity": "Common"
   },
   "Confessor Mildred": {
     "type": "ally",
@@ -1922,7 +2223,8 @@
       "method": "sacrifice",
       "target": "ability permanent",
       "effect": "destroy ability"
-    }
+    },
+    "rarity": "Common"
   },
   "Entangling Roots": {
     "type": "ability",
@@ -1932,6 +2234,10 @@
     "effect": "attach",
     "classes": [
       "Druid"
+    ],
+    "rarity": "Common",
+    "search_tags": [
+      "Balance"
     ]
   },
   "Mark of the Wild": {
@@ -1944,6 +2250,10 @@
     "health_bonus": 2,
     "classes": [
       "Druid"
+    ],
+    "rarity": "Common",
+    "search_tags": [
+      "Restoration"
     ]
   },
   "Primal Mending": {
@@ -1957,7 +2267,11 @@
     "classes": [
       "Druid"
     ],
-    "hero_heal": true
+    "hero_heal": true,
+    "rarity": "Uncommon",
+    "search_tags": [
+      "Restoration"
+    ]
   },
   "Starfire": {
     "type": "ability",
@@ -1968,6 +2282,11 @@
     "amount": 5,
     "classes": [
       "Druid"
+    ],
+    "rarity": "Rare",
+    "search_tags": [
+      "Balance",
+      "Arcane"
     ]
   },
   "Hammer of Justice": {
@@ -1978,6 +2297,10 @@
     "effect": "gouge and draw",
     "classes": [
       "Paladin"
+    ],
+    "rarity": "Common",
+    "search_tags": [
+      "Protection"
     ]
   },
   "Holy Light": {
@@ -1990,7 +2313,11 @@
     "classes": [
       "Paladin"
     ],
-    "hero_heal": true
+    "hero_heal": true,
+    "rarity": "Common",
+    "search_tags": [
+      "Holy"
+    ]
   },
   "Mind Blast": {
     "type": "ability",
@@ -2002,7 +2329,11 @@
     "classes": [
       "Priest"
     ],
-    "damage_school": "shadow"
+    "damage_school": "shadow",
+    "rarity": "Rare",
+    "search_tags": [
+      "Shadow"
+    ]
   },
   "Mind Spike": {
     "type": "ability",
@@ -2014,7 +2345,11 @@
     "classes": [
       "Priest"
     ],
-    "damage_school": "shadow"
+    "damage_school": "shadow",
+    "rarity": "Common",
+    "search_tags": [
+      "Shadow"
+    ]
   },
   "Power Word: Fortitude": {
     "type": "ability",
@@ -2025,6 +2360,10 @@
     "health_bonus": 5,
     "classes": [
       "Priest"
+    ],
+    "rarity": "Common",
+    "search_tags": [
+      "Discipline"
     ]
   },
   "Resurrection": {
@@ -2036,7 +2375,11 @@
     "classes": [
       "Priest"
     ],
-    "ability_tag": "Holy"
+    "ability_tag": "Holy",
+    "rarity": "Rare",
+    "search_tags": [
+      "Holy"
+    ]
   },
   "Frost Shock": {
     "type": "instant",
@@ -2048,7 +2391,12 @@
     "classes": [
       "Shaman"
     ],
-    "elemental": true
+    "elemental": true,
+    "rarity": "Common",
+    "search_tags": [
+      "Elemental",
+      "Frost"
+    ]
   },
   "Healing Wave": {
     "type": "ability",
@@ -2060,7 +2408,11 @@
     "classes": [
       "Shaman"
     ],
-    "hero_heal": true
+    "hero_heal": true,
+    "rarity": "Common",
+    "search_tags": [
+      "Restoration"
+    ]
   },
   "Lightning Bolt": {
     "type": "ability",
@@ -2072,7 +2424,12 @@
     "classes": [
       "Shaman"
     ],
-    "elemental": true
+    "elemental": true,
+    "rarity": "Common",
+    "search_tags": [
+      "Elemental",
+      "Nature"
+    ]
   },
   "Purge": {
     "type": "instant",
@@ -2083,7 +2440,11 @@
     "classes": [
       "Shaman"
     ],
-    "elemental": true
+    "elemental": true,
+    "rarity": "Uncommon",
+    "search_tags": [
+      "Elemental"
+    ]
   },
   "Fear": {
     "type": "ability",
@@ -2093,6 +2454,10 @@
     "effect": "rescue",
     "classes": [
       "Warlock"
+    ],
+    "rarity": "Common",
+    "search_tags": [
+      "Affliction"
     ]
   },
   "Life Tap": {
@@ -2103,7 +2468,8 @@
     "effect": "life tap",
     "classes": [
       "Warlock"
-    ]
+    ],
+    "rarity": "Uncommon"
   },
   "Steal Essence": {
     "type": "instant",
@@ -2116,14 +2482,20 @@
       "Warlock"
     ],
     "damage_school": "shadow",
-    "hero_heal": true
+    "hero_heal": true,
+    "rarity": "Uncommon",
+    "search_tags": [
+      "Affliction",
+      "Shadow"
+    ]
   },
   "Call the Spirit": {
     "type": "ability",
     "cost": 2,
     "printing": "Azeroth-157",
     "target": "buried ally",
-    "effect": "recover"
+    "effect": "recover",
+    "rarity": "Common"
   },
   "Chasing A-Me 01": {
     "type": "quest",
@@ -2131,7 +2503,8 @@
     "printing": "Azeroth-350",
     "draw": 0,
     "quest_target": "buried ally",
-    "rules": "Pay (3) to complete this quest. Reward: Put target ally from your graveyard into your hand."
+    "rules": "Pay (3) to complete this quest. Reward: Put target ally from your graveyard into your hand.",
+    "rarity": "Common"
   },
   "Sunken Treasure": {
     "type": "quest",
@@ -2139,7 +2512,8 @@
     "printing": "Azeroth-358",
     "draw": 0,
     "quest_target": "buried equipment",
-    "rules": "Pay (3) to complete this quest. Reward: Put target equipment from your graveyard into your hand."
+    "rules": "Pay (3) to complete this quest. Reward: Put target equipment from your graveyard into your hand.",
+    "rarity": "Common"
   },
   "Medoc Spiritwarden": {
     "type": "ally",
@@ -2156,7 +2530,8 @@
       "cost": 0,
       "target": "buried ally",
       "effect": "recover"
-    }
+    },
+    "rarity": "Uncommon"
   },
   "Dark Cleric Jocasta": {
     "type": "ally",
@@ -2169,7 +2544,8 @@
     "faction": "Horde",
     "keywords": [],
     "trigger": "enter",
-    "trigger_effect": "recover ally"
+    "trigger_effect": "recover ally",
+    "rarity": "Uncommon"
   },
   "Mias the Putrid": {
     "type": "ally",
@@ -2182,7 +2558,8 @@
     "faction": "Horde",
     "keywords": [],
     "trigger": "enter",
-    "trigger_effect": "discard one"
+    "trigger_effect": "discard one",
+    "rarity": "Common"
   },
   "Natural Selection": {
     "type": "instant",
@@ -2193,7 +2570,12 @@
     "classes": [
       "Druid"
     ],
-    "hero_heal": true
+    "hero_heal": true,
+    "rarity": "Common",
+    "search_tags": [
+      "Restoration",
+      "Nature"
+    ]
   },
   "Touched by Light": {
     "type": "ability",
@@ -2206,7 +2588,11 @@
     ],
     "amount": 1,
     "ability_tag": "Holy",
-    "hero_heal": true
+    "hero_heal": true,
+    "rarity": "Uncommon",
+    "search_tags": [
+      "Holy"
+    ]
   },
   "Backstab": {
     "type": "instant",
@@ -2217,7 +2603,12 @@
     "classes": [
       "Rogue"
     ],
-    "combo": true
+    "combo": true,
+    "rarity": "Rare",
+    "search_tags": [
+      "Combat",
+      "Melee"
+    ]
   },
   "Waylay": {
     "type": "instant",
@@ -2228,7 +2619,12 @@
     "classes": [
       "Rogue"
     ],
-    "combo": true
+    "combo": true,
+    "rarity": "Uncommon",
+    "search_tags": [
+      "Assassination",
+      "Melee"
+    ]
   },
   "Chain Lightning": {
     "type": "ability",
@@ -2239,7 +2635,12 @@
     "classes": [
       "Shaman"
     ],
-    "elemental": true
+    "elemental": true,
+    "rarity": "Rare",
+    "search_tags": [
+      "Elemental",
+      "Nature"
+    ]
   },
   "Cleave": {
     "type": "ability",
@@ -2249,6 +2650,11 @@
     "printing": "Azeroth-138",
     "classes": [
       "Warrior"
+    ],
+    "rarity": "Rare",
+    "search_tags": [
+      "Fury",
+      "Melee"
     ]
   },
   "Lie in Wait": {
@@ -2256,14 +2662,16 @@
     "cost": 1,
     "target": "two ally clauses",
     "effect": "ambush",
-    "printing": "Azeroth-163"
+    "printing": "Azeroth-163",
+    "rarity": "Common"
   },
   "Sudden Reversal": {
     "type": "instant",
     "cost": 1,
     "target": "ally",
     "effect": "defensive attack",
-    "printing": "Azeroth-170"
+    "printing": "Azeroth-170",
+    "rarity": "Common"
   },
   "Acolyte Demia": {
     "type": "ally",
@@ -2281,7 +2689,11 @@
       "target": "character",
       "effect": "ping"
     },
-    "damage_school": "shadow"
+    "damage_school": "shadow",
+    "rarity": "Uncommon",
+    "search_tags": [
+      "Shadow"
+    ]
   },
   "Galway Steamwhistle": {
     "type": "ally",
@@ -2298,7 +2710,8 @@
       "cost": 0,
       "target": "none",
       "effect": "ready arms"
-    }
+    },
+    "rarity": "Uncommon"
   },
   "Nerra Lifeboon": {
     "type": "ally",
@@ -2309,7 +2722,8 @@
     "school": "Melee",
     "health": 4,
     "faction": "Alliance",
-    "keywords": []
+    "keywords": [],
+    "rarity": "Common"
   },
   "Ryn Dreamstrider": {
     "type": "ally",
@@ -2328,7 +2742,8 @@
       "cost": 0,
       "target": "character",
       "effect": "attack buff"
-    }
+    },
+    "rarity": "Common"
   },
   "Tristan Rapidstrike": {
     "type": "ally",
@@ -2342,7 +2757,8 @@
     "keywords": [
       "Protector"
     ],
-    "instant": true
+    "instant": true,
+    "rarity": "Common"
   },
   "Wyneth Harridan": {
     "type": "ally",
@@ -2361,7 +2777,8 @@
       "cost": 3,
       "target": "undead ally",
       "effect": "destroy"
-    }
+    },
+    "rarity": "Rare"
   },
   "Bala Silentblade": {
     "type": "ally",
@@ -2372,7 +2789,8 @@
     "school": "Melee",
     "health": 4,
     "faction": "Horde",
-    "keywords": []
+    "keywords": [],
+    "rarity": "Common"
   },
   "Pugg": {
     "type": "ally",
@@ -2383,7 +2801,8 @@
     "school": "Melee",
     "health": 2,
     "faction": "Horde",
-    "keywords": []
+    "keywords": [],
+    "rarity": "Uncommon"
   },
   "Valthak Spiritdrinker": {
     "type": "ally",
@@ -2394,7 +2813,8 @@
     "school": "Shadow",
     "health": 4,
     "faction": "Horde",
-    "keywords": []
+    "keywords": [],
+    "rarity": "Rare"
   },
   "Wormwood": {
     "type": "ally",
@@ -2411,7 +2831,8 @@
       "cost": 1,
       "target": "ally",
       "effect": "bounce"
-    }
+    },
+    "rarity": "Uncommon"
   },
   "Zorm Stonefury": {
     "type": "ally",
@@ -2422,7 +2843,8 @@
     "school": "Melee",
     "health": 1,
     "faction": "Horde",
-    "keywords": []
+    "keywords": [],
+    "rarity": "Common"
   },
   "The Defias Brotherhood": {
     "type": "quest",
@@ -2430,7 +2852,8 @@
     "cost": 1,
     "draw": 2,
     "faction": "Alliance",
-    "rules": "If you control four or more allies: Pay (1) to complete this quest. Reward: Draw two cards."
+    "rules": "If you control four or more allies: Pay (1) to complete this quest. Reward: Draw two cards.",
+    "rarity": "Common"
   },
   "Dragonkin Menace": {
     "type": "quest",
@@ -2438,7 +2861,8 @@
     "cost": 3,
     "draw": 0,
     "faction": "Alliance",
-    "rules": "On an opponent’s turn: Pay (3) to complete this quest. Reward: Ready a hero or ally you control."
+    "rules": "On an opponent’s turn: Pay (3) to complete this quest. Reward: Ready a hero or ally you control.",
+    "rarity": "Uncommon"
   },
   "The Missing Diplomat": {
     "type": "quest",
@@ -2446,7 +2870,8 @@
     "cost": 4,
     "draw": 0,
     "faction": "Alliance",
-    "rules": "On your turn: Pay (4) to complete this quest. Reward: Search your deck for an ally, reveal it, and put it into your hand."
+    "rules": "On your turn: Pay (4) to complete this quest. Reward: Search your deck for an ally, reveal it, and put it into your hand.",
+    "rarity": "Uncommon"
   },
   "Counterattack!": {
     "type": "quest",
@@ -2454,7 +2879,8 @@
     "cost": 3,
     "draw": 2,
     "faction": "Horde",
-    "rules": "If an opponent controls more allies than you: Pay (3) to complete this quest. Reward: Draw two cards."
+    "rules": "If an opponent controls more allies than you: Pay (3) to complete this quest. Reward: Draw two cards.",
+    "rarity": "Uncommon"
   },
   "For the Horde!": {
     "type": "quest",
@@ -2462,7 +2888,8 @@
     "cost": 1,
     "draw": 0,
     "faction": "Horde",
-    "rules": "Pay (1) to complete this quest. Reward: Horde allies you control have +1 ATK while attacking this turn."
+    "rules": "Pay (1) to complete this quest. Reward: Horde allies you control have +1 ATK while attacking this turn.",
+    "rarity": "Uncommon"
   },
   "Torek’s Assault": {
     "type": "quest",
@@ -2470,63 +2897,72 @@
     "cost": 1,
     "draw": 1,
     "faction": "Horde",
-    "rules": "If an opposing hero was dealt damage by an ally you controlled this turn: Pay (1) to complete this quest. Reward: Draw a card."
+    "rules": "If an opposing hero was dealt damage by an ally you controlled this turn: Pay (1) to complete this quest. Reward: Draw a card.",
+    "rarity": "Common"
   },
   "Battle of Darrowshire": {
     "type": "quest",
     "printing": "Azeroth-347",
     "cost": 1,
     "draw": 1,
-    "rules": "Remove three allies in your graveyard from the game and pay (1) to complete this quest. Reward: Draw a card."
+    "rules": "Remove three allies in your graveyard from the game and pay (1) to complete this quest. Reward: Draw a card.",
+    "rarity": "Common"
   },
   "Big Game Hunter": {
     "type": "quest",
     "printing": "Azeroth-348",
     "cost": 2,
     "draw": 0,
-    "rules": "Pay (2) to complete this quest. Reward: Reveal the top four cards of your deck. Put a revealed equipment into your hand and the rest on the bottom of your deck."
+    "rules": "Pay (2) to complete this quest. Reward: Reveal the top four cards of your deck. Put a revealed equipment into your hand and the rest on the bottom of your deck.",
+    "rarity": "Common"
   },
   "Into the Maw of Madness": {
     "type": "quest",
     "printing": "Azeroth-353",
     "cost": 0,
     "draw": 1,
-    "rules": "Destroy this quest to complete it. Reward: Draw a card."
+    "rules": "Destroy this quest to complete it. Reward: Draw a card.",
+    "rarity": "Common"
   },
   "It’s a Secret to Everybody": {
     "type": "quest",
     "printing": "Azeroth-354",
     "cost": 1,
     "draw": 0,
-    "rules": "Pay (1) to complete this quest. Reward: Look at the top three cards of your deck. Put one on top of your deck and the rest on the bottom."
+    "rules": "Pay (1) to complete this quest. Reward: Look at the top three cards of your deck. Put one on top of your deck and the rest on the bottom.",
+    "rarity": "Common"
   },
   "Kibler’s Exotic Pets": {
     "type": "quest",
     "printing": "Azeroth-355",
     "cost": 2,
     "draw": 0,
-    "rules": "Pay (2) to complete this quest. Reward: Reveal the top three cards of your deck. Put a revealed ally into your hand and the rest on the bottom of your deck."
+    "rules": "Pay (2) to complete this quest. Reward: Reveal the top three cards of your deck. Put a revealed ally into your hand and the rest on the bottom of your deck.",
+    "rarity": "Common"
   },
   "The Love Potion": {
     "type": "quest",
     "printing": "Azeroth-356",
     "cost": 1,
     "draw": 1,
-    "rules": "Exhaust two allies you control and pay (1) to complete this quest. Reward: Draw a card."
+    "rules": "Exhaust two allies you control and pay (1) to complete this quest. Reward: Draw a card.",
+    "rarity": "Common"
   },
   "The Princess Trapped": {
     "type": "quest",
     "printing": "Azeroth-357",
     "cost": 2,
     "draw": 0,
-    "rules": "Pay (2) to complete this quest. Reward: Reveal the top two cards of your deck. Target opponent chooses one. Put that card into your hand and the other one on the bottom of your deck."
+    "rules": "Pay (2) to complete this quest. Reward: Reveal the top two cards of your deck. Target opponent chooses one. Put that card into your hand and the other one on the bottom of your deck.",
+    "rarity": "Common"
   },
   "Zapped Giants": {
     "type": "quest",
     "printing": "Azeroth-361",
     "cost": 2,
     "draw": 0,
-    "rules": "Pay (2) to complete this quest. Reward: Reveal the top three cards of your deck. Put a revealed ability into your hand and the rest on the bottom of your deck."
+    "rules": "Pay (2) to complete this quest. Reward: Reveal the top three cards of your deck. Put a revealed ability into your hand and the rest on the bottom of your deck.",
+    "rarity": "Common"
   },
   "Bad Mojo Mask": {
     "type": "armor",
@@ -2537,7 +2973,12 @@
     ],
     "printing": "Azeroth-281",
     "slot": "Head",
-    "defense": 0
+    "defense": 0,
+    "rarity": "Rare",
+    "search_tags": [
+      "Armor",
+      "Cloth"
+    ]
   },
   "Deathdealer Breastplate": {
     "type": "armor",
@@ -2551,7 +2992,12 @@
     "printing": "Azeroth-283",
     "slot": "Chest",
     "defense": 1,
-    "weapon_attack": 2
+    "weapon_attack": 2,
+    "rarity": "Rare",
+    "search_tags": [
+      "Armor",
+      "Mail"
+    ]
   },
   "Draconian Deflector": {
     "type": "armor",
@@ -2563,7 +3009,12 @@
     ],
     "printing": "Azeroth-285",
     "slot": "Off-Hand",
-    "defense": 4
+    "defense": 4,
+    "rarity": "Uncommon",
+    "search_tags": [
+      "Armor",
+      "Shield"
+    ]
   },
   "Edgemaster’s Handguards": {
     "type": "armor",
@@ -2576,7 +3027,12 @@
     ],
     "printing": "Azeroth-286",
     "slot": "Hands",
-    "defense": 1
+    "defense": 1,
+    "rarity": "Uncommon",
+    "search_tags": [
+      "Armor",
+      "Mail"
+    ]
   },
   "Eye of Rend": {
     "type": "armor",
@@ -2589,7 +3045,12 @@
     "printing": "Azeroth-288",
     "slot": "Head",
     "defense": 0,
-    "weapon_attack": 1
+    "weapon_attack": 1,
+    "rarity": "Uncommon",
+    "search_tags": [
+      "Armor",
+      "Leather"
+    ]
   },
   "Girdle of Uther": {
     "type": "armor",
@@ -2606,7 +3067,12 @@
       "method": "exhaust",
       "target": "none",
       "effect": "ready arms"
-    }
+    },
+    "rarity": "Rare",
+    "search_tags": [
+      "Armor",
+      "Plate"
+    ]
   },
   "Helm of Fire": {
     "type": "armor",
@@ -2628,7 +3094,13 @@
       "target": "character",
       "effect": "damage 3"
     },
-    "damage_school": "fire"
+    "damage_school": "fire",
+    "rarity": "Rare",
+    "search_tags": [
+      "Armor",
+      "Leather",
+      "Fire"
+    ]
   },
   "Mooncloth Robe": {
     "type": "armor",
@@ -2646,7 +3118,12 @@
       "method": "both",
       "target": "none",
       "effect": "draw"
-    }
+    },
+    "rarity": "Rare",
+    "search_tags": [
+      "Armor",
+      "Cloth"
+    ]
   },
   "Skullflame Shield": {
     "type": "armor",
@@ -2659,7 +3136,13 @@
     "printing": "Azeroth-299",
     "slot": "Off-Hand",
     "defense": 2,
-    "damage_school": "fire"
+    "damage_school": "fire",
+    "rarity": "Epic",
+    "search_tags": [
+      "Armor",
+      "Shield",
+      "Fire"
+    ]
   },
   "Truesilver Breastplate": {
     "type": "armor",
@@ -2671,7 +3154,12 @@
     "printing": "Azeroth-301",
     "slot": "Chest",
     "defense": 2,
-    "hero_heal": true
+    "hero_heal": true,
+    "rarity": "Uncommon",
+    "search_tags": [
+      "Armor",
+      "Plate"
+    ]
   },
   "Barman Shanker": {
     "type": "weapon",
@@ -2681,7 +3169,13 @@
     ],
     "printing": "Azeroth-315",
     "attack": 2,
-    "strike": 2
+    "strike": 2,
+    "rarity": "Uncommon",
+    "search_tags": [
+      "1H Weapon",
+      "Dagger",
+      "Melee"
+    ]
   },
   "The Hammer of Grace": {
     "type": "weapon",
@@ -2701,7 +3195,13 @@
       "target": "character",
       "effect": "heal 2"
     },
-    "hero_heal": true
+    "hero_heal": true,
+    "rarity": "Uncommon",
+    "search_tags": [
+      "1H Weapon",
+      "Mace",
+      "Melee"
+    ]
   },
   "Hand of Edward the Odd": {
     "type": "weapon",
@@ -2714,7 +3214,13 @@
     ],
     "printing": "Azeroth-324",
     "attack": 1,
-    "strike": 3
+    "strike": 3,
+    "rarity": "Epic",
+    "search_tags": [
+      "1H Weapon",
+      "Mace",
+      "Melee"
+    ]
   },
   "Hypnotic Blade": {
     "type": "weapon",
@@ -2734,7 +3240,13 @@
       "method": "both",
       "target": "player",
       "effect": "discard one"
-    }
+    },
+    "rarity": "Rare",
+    "search_tags": [
+      "1H Weapon",
+      "Dagger",
+      "Melee"
+    ]
   },
   "Rod of the Ogre Magi": {
     "type": "weapon",
@@ -2755,7 +3267,13 @@
       "target": "character",
       "effect": "damage 1"
     },
-    "two_handed": true
+    "two_handed": true,
+    "rarity": "Uncommon",
+    "search_tags": [
+      "2H Weapon",
+      "Staff",
+      "Melee"
+    ]
   },
   "Teebu’s Blazing Longsword": {
     "type": "weapon",
@@ -2774,7 +3292,13 @@
       "method": "pay",
       "target": "none",
       "effect": "grow"
-    }
+    },
+    "rarity": "Epic",
+    "search_tags": [
+      "1H Weapon",
+      "Sword",
+      "Melee"
+    ]
   },
   "Bloodclaw": {
     "type": "ally",
@@ -2788,7 +3312,8 @@
       "Hunter"
     ],
     "cost": 1,
-    "printing": "Azeroth-36"
+    "printing": "Azeroth-36",
+    "rarity": "Common"
   },
   "Fury": {
     "type": "ally",
@@ -2804,7 +3329,8 @@
       "Hunter"
     ],
     "cost": 5,
-    "printing": "Azeroth-38"
+    "printing": "Azeroth-38",
+    "rarity": "Rare"
   },
   "Old Bones": {
     "type": "ally",
@@ -2818,7 +3344,8 @@
       "Hunter"
     ],
     "cost": 4,
-    "printing": "Azeroth-42"
+    "printing": "Azeroth-42",
+    "rarity": "Uncommon"
   },
   "Rayder": {
     "type": "ally",
@@ -2838,7 +3365,8 @@
       "method": "activate",
       "target": "none",
       "effect": "pack"
-    }
+    },
+    "rarity": "Uncommon"
   },
   "Grimdron": {
     "type": "ally",
@@ -2861,7 +3389,11 @@
       "target": "character",
       "effect": "ping"
     },
-    "damage_school": "fire"
+    "damage_school": "fire",
+    "rarity": "Uncommon",
+    "search_tags": [
+      "Fire"
+    ]
   },
   "Sarmoth": {
     "type": "ally",
@@ -2875,7 +3407,8 @@
       "Warlock"
     ],
     "cost": 3,
-    "printing": "Azeroth-130"
+    "printing": "Azeroth-130",
+    "rarity": "Common"
   },
   "Arcane Shot": {
     "type": "instant",
@@ -2886,7 +3419,12 @@
     ],
     "cost": 2,
     "printing": "Azeroth-33",
-    "amount": 1
+    "amount": 1,
+    "rarity": "Common",
+    "search_tags": [
+      "Marksmanship",
+      "Arcane"
+    ]
   },
   "Eagle Eye": {
     "type": "instant",
@@ -2896,7 +3434,11 @@
       "Hunter"
     ],
     "cost": 2,
-    "printing": "Azeroth-37"
+    "printing": "Azeroth-37",
+    "rarity": "Uncommon",
+    "search_tags": [
+      "Beast"
+    ]
   },
   "Marked for Death": {
     "type": "instant",
@@ -2906,7 +3448,11 @@
       "Hunter"
     ],
     "cost": 2,
-    "printing": "Azeroth-39"
+    "printing": "Azeroth-39",
+    "rarity": "Uncommon",
+    "search_tags": [
+      "Marksmanship"
+    ]
   },
   "Master of the Hunt": {
     "type": "ability",
@@ -2916,7 +3462,11 @@
       "Hunter"
     ],
     "cost": 3,
-    "printing": "Azeroth-40"
+    "printing": "Azeroth-40",
+    "rarity": "Rare",
+    "search_tags": [
+      "Beast"
+    ]
   },
   "Multi-Shot": {
     "type": "instant",
@@ -2926,7 +3476,12 @@
       "Hunter"
     ],
     "cost": 5,
-    "printing": "Azeroth-41"
+    "printing": "Azeroth-41",
+    "rarity": "Rare",
+    "search_tags": [
+      "Marksmanship",
+      "Ranged"
+    ]
   },
   "Ravenous Bite": {
     "type": "instant",
@@ -2937,7 +3492,11 @@
     ],
     "cost": 2,
     "printing": "Azeroth-44",
-    "amount": 3
+    "amount": 3,
+    "rarity": "Common",
+    "search_tags": [
+      "Beast"
+    ]
   },
   "Bash": {
     "type": "instant",
@@ -2949,7 +3508,11 @@
     "cost": 2,
     "printing": "Azeroth-17",
     "feral": true,
-    "form": "Bear"
+    "form": "Bear",
+    "rarity": "Uncommon",
+    "search_tags": [
+      "Feral"
+    ]
   },
   "Maul": {
     "type": "instant",
@@ -2961,7 +3524,11 @@
     "cost": 2,
     "printing": "Azeroth-25",
     "feral": true,
-    "form": "Bear"
+    "form": "Bear",
+    "rarity": "Uncommon",
+    "search_tags": [
+      "Feral"
+    ]
   },
   "Natural Defenses": {
     "type": "instant",
@@ -2972,7 +3539,11 @@
     ],
     "cost": 1,
     "printing": "Azeroth-26",
-    "feral": true
+    "feral": true,
+    "rarity": "Rare",
+    "search_tags": [
+      "Feral"
+    ]
   },
   "Predatory Strikes": {
     "type": "ability",
@@ -2984,7 +3555,11 @@
     "cost": 1,
     "printing": "Azeroth-29",
     "feral": true,
-    "required_hero": "Thangal"
+    "required_hero": "Thangal",
+    "rarity": "Rare",
+    "search_tags": [
+      "Feral"
+    ]
   },
   "Aspect of the Hawk": {
     "type": "ability",
@@ -2994,7 +3569,12 @@
       "Hunter"
     ],
     "cost": 3,
-    "printing": "Azeroth-34"
+    "printing": "Azeroth-34",
+    "rarity": "Rare",
+    "search_tags": [
+      "Beast",
+      "Ranged"
+    ]
   },
   "Bestial Wrath": {
     "type": "instant",
@@ -3005,7 +3585,11 @@
     ],
     "cost": 1,
     "printing": "Azeroth-35",
-    "required_hero": "Sen’zir Beastwalker"
+    "required_hero": "Sen’zir Beastwalker",
+    "rarity": "Rare",
+    "search_tags": [
+      "Beast"
+    ]
   },
   "Ancient Bone Bow": {
     "type": "weapon",
@@ -3016,7 +3600,13 @@
     ],
     "attack": 2,
     "strike": 2,
-    "printing": "Azeroth-311"
+    "printing": "Azeroth-311",
+    "rarity": "Uncommon",
+    "search_tags": [
+      "Weapon",
+      "Bow",
+      "Ranged"
+    ]
   },
   "Dwarven Hand Cannon": {
     "type": "weapon",
@@ -3033,7 +3623,13 @@
       "method": "pay",
       "target": "none",
       "effect": "grow"
-    }
+    },
+    "rarity": "Epic",
+    "search_tags": [
+      "Weapon",
+      "Gun",
+      "Ranged"
+    ]
   },
   "Lady Jaina Proudmoore": {
     "type": "ally",
@@ -3045,7 +3641,8 @@
     "school": "Frost",
     "traits": "Human Mage",
     "keywords": [],
-    "printing": "Azeroth-195"
+    "printing": "Azeroth-195",
+    "rarity": "Epic"
   },
   "Warchief Thrall": {
     "type": "ally",
@@ -3057,7 +3654,8 @@
     "school": "Melee",
     "traits": "Orc Shaman",
     "keywords": [],
-    "printing": "Azeroth-267"
+    "printing": "Azeroth-267",
+    "rarity": "Epic"
   },
   "Warlord Goretooth": {
     "type": "ally",
@@ -3069,7 +3667,8 @@
     "school": "Melee",
     "traits": "Orc Warrior",
     "keywords": [],
-    "printing": "Azeroth-268"
+    "printing": "Azeroth-268",
+    "rarity": "Epic"
   },
   "Aimed Shot": {
     "type": "ability",
@@ -3080,7 +3679,12 @@
     "printing": "Azeroth-32",
     "effect": "aimed shot",
     "target": "variable damage",
-    "required_hero": "Elendril"
+    "required_hero": "Elendril",
+    "rarity": "Rare",
+    "search_tags": [
+      "Marksmanship",
+      "Ranged"
+    ]
   },
   "Nature’s Swiftness": {
     "type": "ability",
@@ -3091,7 +3695,11 @@
     "printing": "Azeroth-28",
     "effect": "discount",
     "target": "none",
-    "required_hero": "Moonshadow"
+    "required_hero": "Moonshadow",
+    "rarity": "Rare",
+    "search_tags": [
+      "Restoration"
+    ]
   },
   "Devilsaur Leggings": {
     "type": "armor",
@@ -3103,7 +3711,12 @@
     ],
     "printing": "Azeroth-284",
     "slot": "Legs",
-    "defense": 1
+    "defense": 1,
+    "rarity": "Uncommon",
+    "search_tags": [
+      "Armor",
+      "Leather"
+    ]
   },
   "Lionheart Helm": {
     "type": "armor",
@@ -3114,7 +3727,12 @@
     ],
     "printing": "Azeroth-297",
     "slot": "Head",
-    "defense": 2
+    "defense": 2,
+    "rarity": "Uncommon",
+    "search_tags": [
+      "Armor",
+      "Plate"
+    ]
   },
   "Brain Hacker": {
     "type": "weapon",
@@ -3127,7 +3745,13 @@
     "printing": "Azeroth-316",
     "attack": 3,
     "strike": 2,
-    "two_handed": true
+    "two_handed": true,
+    "rarity": "Uncommon",
+    "search_tags": [
+      "2H Weapon",
+      "Axe",
+      "Melee"
+    ]
   },
   "Destiny": {
     "type": "weapon",
@@ -3140,7 +3764,13 @@
     "printing": "Azeroth-318",
     "attack": 1,
     "strike": 2,
-    "two_handed": true
+    "two_handed": true,
+    "rarity": "Epic",
+    "search_tags": [
+      "2H Weapon",
+      "Sword",
+      "Melee"
+    ]
   },
   "Iceblade Hacker": {
     "type": "weapon",
@@ -3154,7 +3784,13 @@
     "printing": "Azeroth-328",
     "attack": 2,
     "strike": 2,
-    "two_handed": false
+    "two_handed": false,
+    "rarity": "Uncommon",
+    "search_tags": [
+      "1H Weapon",
+      "Axe",
+      "Melee"
+    ]
   },
   "Thrash Blade": {
     "type": "weapon",
@@ -3168,7 +3804,13 @@
     "printing": "Azeroth-336",
     "attack": 2,
     "strike": 2,
-    "two_handed": false
+    "two_handed": false,
+    "rarity": "Rare",
+    "search_tags": [
+      "1H Weapon",
+      "Sword",
+      "Melee"
+    ]
   },
   "Wraith Scythe": {
     "type": "weapon",
@@ -3183,7 +3825,13 @@
     "attack": 2,
     "strike": 2,
     "two_handed": false,
-    "hero_heal": true
+    "hero_heal": true,
+    "rarity": "Rare",
+    "search_tags": [
+      "1H Weapon",
+      "Axe",
+      "Melee"
+    ]
   },
   "Stealth": {
     "type": "ability",
@@ -3194,7 +3842,11 @@
     "target": "none",
     "effect": "ongoing",
     "printing": "Azeroth-103",
-    "reclaim": true
+    "reclaim": true,
+    "rarity": "Uncommon",
+    "search_tags": [
+      "Subtlety"
+    ]
   },
   "Bear Form": {
     "type": "instant",
@@ -3207,7 +3859,11 @@
     "target": "none",
     "effect": "ongoing",
     "printing": "Azeroth-18",
-    "reclaim": true
+    "reclaim": true,
+    "rarity": "Uncommon",
+    "search_tags": [
+      "Feral"
+    ]
   },
   "Barov Peasant Caller": {
     "type": "item",
@@ -3231,7 +3887,12 @@
       "method": "exhaust sacrifice",
       "effect": "peasants",
       "target": "none"
-    }
+    },
+    "rarity": "Rare",
+    "search_tags": [
+      "Item",
+      "Melee"
+    ]
   },
   "Lei of Lilies": {
     "type": "item",
@@ -3253,7 +3914,11 @@
       "effect": "heal hand",
       "target": "none"
     },
-    "hero_heal": true
+    "hero_heal": true,
+    "rarity": "Epic",
+    "search_tags": [
+      "Item"
+    ]
   },
   "Masons Fraternity Ring": {
     "type": "item",
@@ -3268,7 +3933,11 @@
       "Shaman",
       "Warrior"
     ],
-    "printing": "Azeroth-307"
+    "printing": "Azeroth-307",
+    "rarity": "Uncommon",
+    "search_tags": [
+      "Item"
+    ]
   },
   "Myrmidon’s Signet": {
     "type": "item",
@@ -3282,7 +3951,11 @@
       "Shaman",
       "Warrior"
     ],
-    "printing": "Azeroth-308"
+    "printing": "Azeroth-308",
+    "rarity": "Uncommon",
+    "search_tags": [
+      "Item"
+    ]
   },
   "Piccolo of the Flaming Fire": {
     "type": "item",
@@ -3306,21 +3979,27 @@
       "method": "exhaust",
       "effect": "exhaust all",
       "target": "none"
-    }
+    },
+    "rarity": "Rare",
+    "search_tags": [
+      "Item"
+    ]
   },
   "Are We There, Yeti?": {
     "type": "quest",
     "cost": 6,
     "draw": 0,
     "printing": "Azeroth-346",
-    "rules": "Pay (6) to complete this quest. Reward: Put three 1 [Melee] / 1 [Health] Mechanical Yeti ally tokens into play."
+    "rules": "Pay (6) to complete this quest. Reward: Put three 1 [Melee] / 1 [Health] Mechanical Yeti ally tokens into play.",
+    "rarity": "Uncommon"
   },
   "Tooga’s Quest": {
     "type": "quest",
     "cost": 3,
     "draw": 0,
     "printing": "Azeroth-359",
-    "rules": "On your turn: Pay (3) to complete this quest. Reward: Put a 1 [Melee] / 1 [Health] Unique Turtle ally token named Tooga into play. At the start of your next turn, remove that ally from the game. If you do, draw two cards."
+    "rules": "On your turn: Pay (3) to complete this quest. Reward: Put a 1 [Melee] / 1 [Health] Unique Turtle ally token named Tooga into play. At the start of your next turn, remove that ally from the game. If you do, draw two cards.",
+    "rarity": "Rare"
   },
   "Tooga": {
     "type": "ally",
@@ -3392,7 +4071,8 @@
     "printing": "Azeroth-191",
     "unique": true,
     "trigger": "each end",
-    "trigger_effect": "make dwarf"
+    "trigger_effect": "make dwarf",
+    "rarity": "Epic"
   },
   "Wilba": {
     "type": "ally",
@@ -3409,7 +4089,8 @@
       "cost": 3,
       "target": "none",
       "effect": "make spider"
-    }
+    },
+    "rarity": "Rare"
   },
   "Elemental Focus": {
     "type": "ability",
@@ -3421,7 +4102,11 @@
     "effect": "ongoing",
     "printing": "Azeroth-108",
     "elemental": true,
-    "required_hero": "Grennan Stormspeaker"
+    "required_hero": "Grennan Stormspeaker",
+    "rarity": "Rare",
+    "search_tags": [
+      "Elemental"
+    ]
   },
   "Sacred Duty": {
     "type": "ability",
@@ -3432,7 +4117,11 @@
     "target": "none",
     "effect": "ongoing",
     "printing": "Azeroth-72",
-    "hero_heal": true
+    "hero_heal": true,
+    "rarity": "Common",
+    "search_tags": [
+      "Protection"
+    ]
   },
   "Blessing of Might": {
     "type": "instant",
@@ -3442,7 +4131,11 @@
     "cost": 2,
     "target": "character",
     "effect": "attach",
-    "printing": "Azeroth-62"
+    "printing": "Azeroth-62",
+    "rarity": "Uncommon",
+    "search_tags": [
+      "Retribution"
+    ]
   },
   "Lt. Commander Dudefella": {
     "type": "ally",
@@ -3459,7 +4152,11 @@
       "cost": 1,
       "target": "character",
       "effect": "frost ping"
-    }
+    },
+    "rarity": "Rare",
+    "search_tags": [
+      "Frost"
+    ]
   },
   "Randipan": {
     "type": "ally",
@@ -3470,7 +4167,8 @@
     "school": "Melee",
     "faction": "Alliance",
     "keywords": [],
-    "printing": "Azeroth-213"
+    "printing": "Azeroth-213",
+    "rarity": "Uncommon"
   },
   "Samuel Grey": {
     "type": "ally",
@@ -3481,7 +4179,8 @@
     "school": "Melee",
     "faction": "Horde",
     "keywords": [],
-    "printing": "Azeroth-258"
+    "printing": "Azeroth-258",
+    "rarity": "Uncommon"
   },
   "Zy’lah Manslayer": {
     "type": "ally",
@@ -3495,7 +4194,8 @@
       "Protector"
     ],
     "printing": "Azeroth-276",
-    "trigger_effect": "ready self"
+    "trigger_effect": "ready self",
+    "rarity": "Rare"
   },
   "Arcane Intellect": {
     "type": "instant",
@@ -3506,7 +4206,11 @@
     "printing": "Azeroth-47",
     "target": "hero",
     "effect": "attach",
-    "hand_bonus": 3
+    "hand_bonus": 3,
+    "rarity": "Uncommon",
+    "search_tags": [
+      "Arcane"
+    ]
   },
   "Shadow Word: Pain": {
     "type": "instant",
@@ -3518,7 +4222,11 @@
     "target": "character",
     "effect": "attach",
     "tick": 1,
-    "damage_school": "shadow"
+    "damage_school": "shadow",
+    "rarity": "Uncommon",
+    "search_tags": [
+      "Shadow"
+    ]
   },
   "Hierophant Caydiem": {
     "type": "ally",
@@ -3535,7 +4243,11 @@
       "cost": 3,
       "target": "two characters",
       "effect": "damage and heal"
-    }
+    },
+    "rarity": "Uncommon",
+    "search_tags": [
+      "Nature"
+    ]
   },
   "Blink": {
     "cost": 2,
@@ -3545,7 +4257,11 @@
       "Mage"
     ],
     "target": "none",
-    "effect": "blink"
+    "effect": "blink",
+    "rarity": "Common",
+    "search_tags": [
+      "Arcane"
+    ]
   },
   "Brain Freeze": {
     "cost": 3,
@@ -3556,7 +4272,11 @@
     ],
     "target": "none",
     "effect": "stop draws",
-    "ability_tag": "Frost"
+    "ability_tag": "Frost",
+    "rarity": "Rare",
+    "search_tags": [
+      "Frost"
+    ]
   },
   "Winter’s Grasp": {
     "cost": 3,
@@ -3567,7 +4287,11 @@
     ],
     "target": "none",
     "effect": "ongoing",
-    "ability_tag": "Frost"
+    "ability_tag": "Frost",
+    "rarity": "Uncommon",
+    "search_tags": [
+      "Frost"
+    ]
   },
   "Ghost Wolf": {
     "cost": 2,
@@ -3577,7 +4301,11 @@
       "Shaman"
     ],
     "target": "none",
-    "effect": "ongoing"
+    "effect": "ongoing",
+    "rarity": "Uncommon",
+    "search_tags": [
+      "Enhancement"
+    ]
   },
   "Sever the Cord": {
     "cost": 2,
@@ -3587,7 +4315,11 @@
       "Warlock"
     ],
     "target": "sacrifice and ally",
-    "effect": "sever"
+    "effect": "sever",
+    "rarity": "Common",
+    "search_tags": [
+      "Demonology"
+    ]
   },
   "Bizzik Sparkcog": {
     "cost": 4,
@@ -3598,7 +4330,8 @@
     "school": "Fire",
     "traits": "Gnome Warlock",
     "keywords": [],
-    "faction": "Alliance"
+    "faction": "Alliance",
+    "rarity": "Uncommon"
   },
   "Leeroy Jenkins": {
     "cost": 4,
@@ -3609,7 +4342,8 @@
     "school": "Melee",
     "traits": "Human Paladin",
     "keywords": [],
-    "faction": "Alliance"
+    "faction": "Alliance",
+    "rarity": "Epic"
   },
   "Lorekeeper Darian": {
     "cost": 6,
@@ -3620,7 +4354,8 @@
     "school": "Arcane",
     "traits": "Human Mage",
     "keywords": [],
-    "faction": "Alliance"
+    "faction": "Alliance",
+    "rarity": "Rare"
   },
   "Mezzik Darkspark": {
     "cost": 1,
@@ -3632,7 +4367,11 @@
     "traits": "Gnome Warlock",
     "keywords": [],
     "faction": "Alliance",
-    "damage_school": "shadow"
+    "damage_school": "shadow",
+    "rarity": "Uncommon",
+    "search_tags": [
+      "Shadow"
+    ]
   },
   "Seva Shadowdancer": {
     "cost": 3,
@@ -3645,7 +4384,8 @@
     "keywords": [
       "Elusive"
     ],
-    "faction": "Alliance"
+    "faction": "Alliance",
+    "rarity": "Rare"
   },
   "Besh’iah": {
     "cost": 6,
@@ -3656,7 +4396,8 @@
     "school": "Shadow",
     "traits": "Troll Priest",
     "keywords": [],
-    "faction": "Horde"
+    "faction": "Horde",
+    "rarity": "Common"
   },
   "Brigg": {
     "cost": 1,
@@ -3667,7 +4408,8 @@
     "school": "Melee",
     "traits": "Orc Warrior",
     "keywords": [],
-    "faction": "Horde"
+    "faction": "Horde",
+    "rarity": "Common"
   },
   "Fianna Spellbinder": {
     "cost": 3,
@@ -3678,7 +4420,8 @@
     "school": "Frost",
     "traits": "Blood Elf Mage",
     "keywords": [],
-    "faction": "Horde"
+    "faction": "Horde",
+    "rarity": "Epic"
   },
   "Panax the Unstable": {
     "cost": 5,
@@ -3689,7 +4432,11 @@
     "school": "Arcane",
     "traits": "Undead Mage",
     "keywords": [],
-    "faction": "Horde"
+    "faction": "Horde",
+    "rarity": "Rare",
+    "search_tags": [
+      "Arcane"
+    ]
   },
   "Watcher Mal’wi": {
     "cost": 4,
@@ -3700,7 +4447,11 @@
     "school": "Ranged",
     "traits": "Troll Hunter",
     "keywords": [],
-    "faction": "Horde"
+    "faction": "Horde",
+    "rarity": "Common",
+    "search_tags": [
+      "Ranged"
+    ]
   },
   "Chromie": {
     "cost": 6,
@@ -3711,7 +4462,8 @@
     "school": "Melee",
     "traits": "Dragonkin",
     "keywords": [],
-    "unique": true
+    "unique": true,
+    "rarity": "Epic"
   },
   "Saltwater Snapjaw": {
     "cost": 3,
@@ -3721,7 +4473,8 @@
     "health": 3,
     "school": "Melee",
     "traits": "Turtle",
-    "keywords": []
+    "keywords": [],
+    "rarity": "Rare"
   },
   "Argent Crusader": {
     "cost": 3,
@@ -3737,7 +4490,13 @@
     "attack": 1,
     "strike": 5,
     "slot": "Melee",
-    "two_handed": true
+    "two_handed": true,
+    "rarity": "Rare",
+    "search_tags": [
+      "2H Weapon",
+      "Staff",
+      "Melee"
+    ]
   },
   "Fang of the Crystal Spider": {
     "cost": 2,
@@ -3752,7 +4511,13 @@
     "attack": 1,
     "strike": 2,
     "slot": "Melee",
-    "two_handed": false
+    "two_handed": false,
+    "rarity": "Rare",
+    "search_tags": [
+      "1H Weapon",
+      "Dagger",
+      "Melee"
+    ]
   },
   "Flame Wrath": {
     "cost": 4,
@@ -3767,7 +4532,14 @@
     "strike": 3,
     "slot": "Melee",
     "two_handed": true,
-    "damage_school": "fire"
+    "damage_school": "fire",
+    "rarity": "Rare",
+    "search_tags": [
+      "2H Weapon",
+      "Polearm",
+      "Melee",
+      "Fire"
+    ]
   },
   "Heartseeker": {
     "cost": 2,
@@ -3782,7 +4554,13 @@
     "attack": 1,
     "strike": 1,
     "slot": "Melee",
-    "two_handed": false
+    "two_handed": false,
+    "rarity": "Uncommon",
+    "search_tags": [
+      "1H Weapon",
+      "Dagger",
+      "Melee"
+    ]
   },
   "Truesilver Champion": {
     "cost": 5,
@@ -3796,7 +4574,13 @@
     "attack": 4,
     "strike": 3,
     "slot": "Melee",
-    "two_handed": true
+    "two_handed": true,
+    "rarity": "Rare",
+    "search_tags": [
+      "2H Weapon",
+      "Sword",
+      "Melee"
+    ]
   },
   "Feral Rage": {
     "cost": 5,
@@ -3807,7 +4591,11 @@
     ],
     "target": "none",
     "effect": "ongoing",
-    "feral": true
+    "feral": true,
+    "rarity": "Rare",
+    "search_tags": [
+      "Feral"
+    ]
   },
   "Rapid Fire": {
     "cost": 2,
@@ -3817,7 +4605,11 @@
       "Hunter"
     ],
     "target": "none",
-    "effect": "rapid fire"
+    "effect": "rapid fire",
+    "rarity": "Rare",
+    "search_tags": [
+      "Marksmanship"
+    ]
   },
   "Track Humanoids": {
     "cost": 2,
@@ -3827,7 +4619,11 @@
       "Hunter"
     ],
     "target": "none",
-    "effect": "ongoing"
+    "effect": "ongoing",
+    "rarity": "Uncommon",
+    "search_tags": [
+      "Survival"
+    ]
   },
   "Blessing of Wisdom": {
     "cost": 5,
@@ -3838,7 +4634,11 @@
     ],
     "target": "character",
     "effect": "attach",
-    "ability_tag": "Holy"
+    "ability_tag": "Holy",
+    "rarity": "Rare",
+    "search_tags": [
+      "Holy"
+    ]
   },
   "Seal of Light": {
     "cost": 3,
@@ -3851,7 +4651,11 @@
     "effect": "ongoing",
     "seal": true,
     "ability_tag": "Holy",
-    "hero_heal": true
+    "hero_heal": true,
+    "rarity": "Uncommon",
+    "search_tags": [
+      "Holy"
+    ]
   },
   "Seal of Wisdom": {
     "cost": 3,
@@ -3863,7 +4667,11 @@
     "target": "none",
     "effect": "ongoing",
     "seal": true,
-    "ability_tag": "Holy"
+    "ability_tag": "Holy",
+    "rarity": "Rare",
+    "search_tags": [
+      "Holy"
+    ]
   },
   "Psychic Scream": {
     "cost": 6,
@@ -3873,7 +4681,11 @@
       "Priest"
     ],
     "target": "none",
-    "effect": "psychic scream"
+    "effect": "psychic scream",
+    "rarity": "Rare",
+    "search_tags": [
+      "Shadow"
+    ]
   },
   "Deadly Poison": {
     "cost": 1,
@@ -3884,7 +4696,12 @@
     ],
     "target": "poison victim",
     "effect": "attach",
-    "tick": 2
+    "tick": 2,
+    "rarity": "Uncommon",
+    "search_tags": [
+      "Poison",
+      "Nature"
+    ]
   },
   "Rockbiter Weapon": {
     "cost": 2,
@@ -3894,7 +4711,11 @@
       "Shaman"
     ],
     "target": "own melee",
-    "effect": "attach"
+    "effect": "attach",
+    "rarity": "Rare",
+    "search_tags": [
+      "Enhancement"
+    ]
   },
   "Windfury Weapon": {
     "cost": 2,
@@ -3904,7 +4725,11 @@
       "Shaman"
     ],
     "target": "own melee",
-    "effect": "attach"
+    "effect": "attach",
+    "rarity": "Rare",
+    "search_tags": [
+      "Enhancement"
+    ]
   },
   "Curse of Agony": {
     "cost": 5,
@@ -3915,7 +4740,12 @@
     ],
     "target": "character",
     "effect": "attach",
-    "damage_school": "shadow"
+    "damage_school": "shadow",
+    "rarity": "Rare",
+    "search_tags": [
+      "Affliction",
+      "Shadow"
+    ]
   },
   "Rain of Fire": {
     "cost": 4,
@@ -3926,7 +4756,12 @@
     ],
     "target": "none",
     "effect": "ongoing",
-    "damage_school": "fire"
+    "damage_school": "fire",
+    "rarity": "Rare",
+    "search_tags": [
+      "Destruction",
+      "Fire"
+    ]
   },
   "Nightbloom": {
     "cost": 2,
@@ -3937,7 +4772,8 @@
     "school": "Nature",
     "health": 1,
     "keywords": [],
-    "faction": "Alliance"
+    "faction": "Alliance",
+    "rarity": "Rare"
   },
   "Gellrin of the Gallows": {
     "cost": 2,
@@ -3948,7 +4784,8 @@
     "school": "Shadow",
     "health": 2,
     "keywords": [],
-    "faction": "Horde"
+    "faction": "Horde",
+    "rarity": "Rare"
   },
   "Windseer Tarus": {
     "cost": 4,
@@ -3959,7 +4796,8 @@
     "school": "Melee",
     "health": 3,
     "keywords": [],
-    "faction": "Horde"
+    "faction": "Horde",
+    "rarity": "Uncommon"
   },
   "Green Whelp Armor": {
     "cost": 4,
@@ -3970,7 +4808,12 @@
     ],
     "type": "armor",
     "slot": "Chest",
-    "defense": 1
+    "defense": 1,
+    "rarity": "Uncommon",
+    "search_tags": [
+      "Armor",
+      "Leather"
+    ]
   },
   "Herod’s Shoulder": {
     "cost": 3,
@@ -3983,7 +4826,12 @@
     ],
     "type": "armor",
     "slot": "Shoulder",
-    "defense": 1
+    "defense": 1,
+    "rarity": "Rare",
+    "search_tags": [
+      "Armor",
+      "Mail"
+    ]
   },
   "Horns of Eranikus": {
     "cost": 6,
@@ -3994,7 +4842,12 @@
     ],
     "type": "armor",
     "slot": "Head",
-    "defense": 1
+    "defense": 1,
+    "rarity": "Rare",
+    "search_tags": [
+      "Armor",
+      "Mail"
+    ]
   },
   "Wall of the Dead": {
     "cost": 2,
@@ -4006,7 +4859,12 @@
     ],
     "type": "armor",
     "slot": "Off-Hand",
-    "defense": 0
+    "defense": 0,
+    "rarity": "Epic",
+    "search_tags": [
+      "Armor",
+      "Shield"
+    ]
   },
   "Whitemane’s Chapeau": {
     "cost": 4,
@@ -4018,7 +4876,12 @@
     ],
     "type": "armor",
     "slot": "Head",
-    "defense": 1
+    "defense": 1,
+    "rarity": "Uncommon",
+    "search_tags": [
+      "Armor",
+      "Cloth"
+    ]
   },
   "Gift of the Elven Magi": {
     "cost": 1,
@@ -4040,7 +4903,13 @@
       "method": "both",
       "target": "none",
       "effect": "inspect ability"
-    }
+    },
+    "rarity": "Rare",
+    "search_tags": [
+      "1H Weapon",
+      "Dagger",
+      "Melee"
+    ]
   },
   "Illusionary Rod": {
     "cost": 1,
@@ -4062,7 +4931,13 @@
       "method": "both",
       "target": "none",
       "effect": "suspend hand"
-    }
+    },
+    "rarity": "Uncommon",
+    "search_tags": [
+      "2H Weapon",
+      "Staff",
+      "Melee"
+    ]
   },
   "Circle of Life": {
     "cost": 8,
@@ -4072,6 +4947,10 @@
     "effect": "ongoing",
     "classes": [
       "Druid"
+    ],
+    "rarity": "Rare",
+    "search_tags": [
+      "Restoration"
     ]
   },
   "Cleanse": {
@@ -4083,7 +4962,11 @@
     "classes": [
       "Paladin"
     ],
-    "ability_tag": "Holy"
+    "ability_tag": "Holy",
+    "rarity": "Uncommon",
+    "search_tags": [
+      "Holy"
+    ]
   },
   "Devotion Aura": {
     "cost": 5,
@@ -4094,7 +4977,11 @@
     "classes": [
       "Paladin"
     ],
-    "ongoing_slot": "Aura"
+    "ongoing_slot": "Aura",
+    "rarity": "Rare",
+    "search_tags": [
+      "Protection"
+    ]
   },
   "Retribution Aura": {
     "cost": 5,
@@ -4105,7 +4992,12 @@
     "classes": [
       "Paladin"
     ],
-    "ongoing_slot": "Aura"
+    "ongoing_slot": "Aura",
+    "rarity": "Rare",
+    "search_tags": [
+      "Retribution",
+      "Holy"
+    ]
   },
   "Crippling Poison": {
     "cost": 1,
@@ -4115,6 +5007,10 @@
     "effect": "attach",
     "classes": [
       "Rogue"
+    ],
+    "rarity": "Uncommon",
+    "search_tags": [
+      "Poison"
     ]
   },
   "Corruption": {
@@ -4127,7 +5023,12 @@
       "Warlock"
     ],
     "tick": 1,
-    "damage_school": "shadow"
+    "damage_school": "shadow",
+    "rarity": "Uncommon",
+    "search_tags": [
+      "Affliction",
+      "Shadow"
+    ]
   },
   "Shadow Bolt": {
     "cost": 3,
@@ -4138,7 +5039,12 @@
     "classes": [
       "Warlock"
     ],
-    "damage_school": "shadow"
+    "damage_school": "shadow",
+    "rarity": "Uncommon",
+    "search_tags": [
+      "Destruction",
+      "Shadow"
+    ]
   },
   "Berserker Stance": {
     "cost": 3,
@@ -4149,7 +5055,11 @@
     "classes": [
       "Warrior"
     ],
-    "ongoing_slot": "Stance"
+    "ongoing_slot": "Stance",
+    "rarity": "Rare",
+    "search_tags": [
+      "Fury"
+    ]
   },
   "Defensive Stance": {
     "cost": 3,
@@ -4160,7 +5070,11 @@
     "classes": [
       "Warrior"
     ],
-    "ongoing_slot": "Stance"
+    "ongoing_slot": "Stance",
+    "rarity": "Rare",
+    "search_tags": [
+      "Protection"
+    ]
   },
   "Face Smash": {
     "cost": 4,
@@ -4168,7 +5082,8 @@
     "type": "instant",
     "target": "ally",
     "effect": "face smash",
-    "faction": "Alliance"
+    "faction": "Alliance",
+    "rarity": "Common"
   },
   "Skewer": {
     "cost": 4,
@@ -4176,7 +5091,11 @@
     "type": "instant",
     "target": "ally",
     "effect": "skewer",
-    "faction": "Horde"
+    "faction": "Horde",
+    "rarity": "Common",
+    "search_tags": [
+      "Melee"
+    ]
   },
   "Rise to the Challenge": {
     "cost": 15,
@@ -4184,7 +5103,8 @@
     "type": "ability",
     "target": "none",
     "effect": "rise",
-    "health_bonus": 10
+    "health_bonus": 10,
+    "rarity": "Epic"
   },
   "Arnold Flem": {
     "cost": 4,
@@ -4196,7 +5116,11 @@
     "health": 2,
     "keywords": [],
     "faction": "Horde",
-    "damage_school": "fire"
+    "damage_school": "fire",
+    "rarity": "Uncommon",
+    "search_tags": [
+      "Fire"
+    ]
   },
   "Gartok Skullsplitter": {
     "cost": 1,
@@ -4207,7 +5131,8 @@
     "school": "Melee",
     "health": 1,
     "keywords": [],
-    "faction": "Horde"
+    "faction": "Horde",
+    "rarity": "Common"
   },
   "Masten Everspirit": {
     "cost": 5,
@@ -4218,7 +5143,8 @@
     "school": "Nature",
     "health": 2,
     "keywords": [],
-    "faction": "Horde"
+    "faction": "Horde",
+    "rarity": "Rare"
   },
   "Ophelia Barrows": {
     "cost": 4,
@@ -4231,7 +5157,8 @@
     "keywords": [
       "Protector"
     ],
-    "faction": "Horde"
+    "faction": "Horde",
+    "rarity": "Common"
   },
   "Skorn, Mistress of Shadow": {
     "cost": 5,
@@ -4242,7 +5169,11 @@
     "school": "Shadow",
     "health": 2,
     "keywords": [],
-    "faction": "Horde"
+    "faction": "Horde",
+    "rarity": "Rare",
+    "search_tags": [
+      "Shadow"
+    ]
   },
   "Vexra Darkfall": {
     "cost": 5,
@@ -4253,7 +5184,11 @@
     "school": "Arcane",
     "health": 2,
     "keywords": [],
-    "faction": "Horde"
+    "faction": "Horde",
+    "rarity": "Uncommon",
+    "search_tags": [
+      "Arcane"
+    ]
   },
   "Voss Treebender": {
     "cost": 1,
@@ -4264,7 +5199,8 @@
     "school": "Nature",
     "health": 1,
     "keywords": [],
-    "faction": "Horde"
+    "faction": "Horde",
+    "rarity": "Common"
   },
   "Landro Longshot": {
     "cost": 2,
@@ -4275,7 +5211,8 @@
     "school": "Melee",
     "health": 3,
     "keywords": [],
-    "unique": true
+    "unique": true,
+    "rarity": "Rare"
   },
   "Headmaster’s Charge": {
     "cost": 5,
@@ -4291,7 +5228,13 @@
     ],
     "two_handed": true,
     "attack": 1,
-    "strike": 4
+    "strike": 4,
+    "rarity": "Epic",
+    "search_tags": [
+      "2H Weapon",
+      "Staff",
+      "Melee"
+    ]
   },
   "The Shatterer": {
     "cost": 4,
@@ -4306,7 +5249,13 @@
     ],
     "two_handed": false,
     "attack": 3,
-    "strike": 2
+    "strike": 2,
+    "rarity": "Uncommon",
+    "search_tags": [
+      "1H Weapon",
+      "Mace",
+      "Melee"
+    ]
   },
   "Cold Snap": {
     "cost": 2,
@@ -4320,7 +5269,11 @@
     "talent_heroes": [
       "Litori Frostburn"
     ],
-    "ability_tag": "Frost"
+    "ability_tag": "Frost",
+    "rarity": "Rare",
+    "search_tags": [
+      "Frost"
+    ]
   },
   "Spiritual Healing": {
     "cost": 2,
@@ -4335,7 +5288,11 @@
       "Boris Brightbeard"
     ],
     "ability_tag": "Holy",
-    "hero_heal": true
+    "hero_heal": true,
+    "rarity": "Rare",
+    "search_tags": [
+      "Holy"
+    ]
   },
   "Cold Blood": {
     "cost": 1,
@@ -4348,6 +5305,10 @@
     ],
     "talent_heroes": [
       "Timmo Shadestep"
+    ],
+    "rarity": "Rare",
+    "search_tags": [
+      "Assassination"
     ]
   },
   "Eviscerate": {
@@ -4358,6 +5319,11 @@
     "effect": "eviscerate",
     "classes": [
       "Rogue"
+    ],
+    "rarity": "Rare",
+    "search_tags": [
+      "Assassination",
+      "Melee"
     ]
   },
   "Expose Armor": {
@@ -4368,6 +5334,10 @@
     "effect": "expose armor",
     "classes": [
       "Rogue"
+    ],
+    "rarity": "Rare",
+    "search_tags": [
+      "Assassination"
     ]
   },
   "Premeditation": {
@@ -4381,6 +5351,10 @@
     ],
     "talent_heroes": [
       "Kayleitha"
+    ],
+    "rarity": "Rare",
+    "search_tags": [
+      "Subtlety"
     ]
   },
   "Earthbind Totem": {
@@ -4397,7 +5371,11 @@
     "attack": 0,
     "health": 1,
     "school": "Melee",
-    "keywords": []
+    "keywords": [],
+    "rarity": "Uncommon",
+    "search_tags": [
+      "Elemental"
+    ]
   },
   "Healing Stream Totem": {
     "cost": 1,
@@ -4413,7 +5391,11 @@
     "attack": 0,
     "health": 1,
     "school": "Frost",
-    "keywords": []
+    "keywords": [],
+    "rarity": "Uncommon",
+    "search_tags": [
+      "Restoration"
+    ]
   },
   "Searing Totem": {
     "cost": 2,
@@ -4430,7 +5412,12 @@
     "health": 1,
     "school": "Fire",
     "keywords": [],
-    "damage_school": "fire"
+    "damage_school": "fire",
+    "rarity": "Uncommon",
+    "search_tags": [
+      "Elemental",
+      "Fire"
+    ]
   },
   "Totemic Call": {
     "cost": 4,
@@ -4441,7 +5428,12 @@
     "classes": [
       "Shaman"
     ],
-    "damage_school": "fire"
+    "damage_school": "fire",
+    "rarity": "Rare",
+    "search_tags": [
+      "Elemental",
+      "Fire"
+    ]
   },
   "Windfury Totem": {
     "cost": 4,
@@ -4457,7 +5449,11 @@
     "attack": 0,
     "health": 1,
     "school": "Nature",
-    "keywords": []
+    "keywords": [],
+    "rarity": "Rare",
+    "search_tags": [
+      "Enhancement"
+    ]
   },
   "Dark Pact": {
     "cost": 2,
@@ -4470,6 +5466,10 @@
     ],
     "talent_heroes": [
       "Dizdemona"
+    ],
+    "rarity": "Rare",
+    "search_tags": [
+      "Affliction"
     ]
   },
   "Soul Link": {
@@ -4483,6 +5483,10 @@
     ],
     "talent_heroes": [
       "Radak Doombringer"
+    ],
+    "rarity": "Rare",
+    "search_tags": [
+      "Demonology"
     ]
   },
   "Last Stand": {
@@ -4497,6 +5501,10 @@
     "talent_heroes": [
       "Warrax",
       "Blaine Roberts"
+    ],
+    "rarity": "Rare",
+    "search_tags": [
+      "Protection"
     ]
   },
   "Mocking Blow": {
@@ -4507,6 +5515,11 @@
     "effect": "mocking blow",
     "classes": [
       "Warrior"
+    ],
+    "rarity": "Rare",
+    "search_tags": [
+      "Arms",
+      "Melee"
     ]
   },
   "Mortal Strike": {
@@ -4520,6 +5533,11 @@
     ],
     "talent_heroes": [
       "Gorebelly"
+    ],
+    "rarity": "Rare",
+    "search_tags": [
+      "Arms",
+      "Melee"
     ]
   },
   "Shield Bash": {
@@ -4530,6 +5548,11 @@
     "effect": "shield bash",
     "classes": [
       "Warrior"
+    ],
+    "rarity": "Rare",
+    "search_tags": [
+      "Protection",
+      "Melee"
     ]
   },
   "Spirit Healer": {
@@ -4537,7 +5560,8 @@
     "printing": "Azeroth-169",
     "type": "ability",
     "target": "none",
-    "effect": "ongoing"
+    "effect": "ongoing",
+    "rarity": "Epic"
   },
   "Augustus Corpsemonger": {
     "cost": 5,
@@ -4548,7 +5572,8 @@
     "school": "Shadow",
     "health": 4,
     "keywords": [],
-    "faction": "Alliance"
+    "faction": "Alliance",
+    "rarity": "Rare"
   },
   "Lord Grayson Shadowbreaker": {
     "cost": 7,
@@ -4562,7 +5587,8 @@
       "Protector"
     ],
     "faction": "Alliance",
-    "unique": true
+    "unique": true,
+    "rarity": "Epic"
   },
   "Stronghold Gauntlets": {
     "cost": 3,
@@ -4574,7 +5600,12 @@
       "Paladin",
       "Warrior"
     ],
-    "weapon_attack": 1
+    "weapon_attack": 1,
+    "rarity": "Epic",
+    "search_tags": [
+      "Armor",
+      "Plate"
+    ]
   },
   "Inventor’s Focal Sword": {
     "cost": 3,
@@ -4593,7 +5624,13 @@
       "method": "exhaust",
       "target": "ability permanent",
       "effect": "reattach"
-    }
+    },
+    "rarity": "Rare",
+    "search_tags": [
+      "1H Weapon",
+      "Sword",
+      "Melee"
+    ]
   },
   "Polymorph": {
     "cost": 2,
@@ -4603,6 +5640,10 @@
     "effect": "attach",
     "classes": [
       "Mage"
+    ],
+    "rarity": "Common",
+    "search_tags": [
+      "Arcane"
     ]
   },
   "World in Flames": {
@@ -4613,6 +5654,10 @@
     "effect": "ongoing",
     "classes": [
       "Mage"
+    ],
+    "rarity": "Rare",
+    "search_tags": [
+      "Fire"
     ]
   },
   "Blessing of Protection": {
@@ -4623,6 +5668,10 @@
     "effect": "attach",
     "classes": [
       "Paladin"
+    ],
+    "rarity": "Uncommon",
+    "search_tags": [
+      "Protection"
     ]
   },
   "Divine Shield": {
@@ -4633,6 +5682,10 @@
     "effect": "divine shield",
     "classes": [
       "Paladin"
+    ],
+    "rarity": "Rare",
+    "search_tags": [
+      "Protection"
     ]
   },
   "Holy Shield": {
@@ -4646,6 +5699,11 @@
     ],
     "talent_heroes": [
       "Graccus"
+    ],
+    "rarity": "Rare",
+    "search_tags": [
+      "Protection",
+      "Holy"
     ]
   },
   "Mind Control": {
@@ -4656,6 +5714,10 @@
     "effect": "attach",
     "classes": [
       "Priest"
+    ],
+    "rarity": "Rare",
+    "search_tags": [
+      "Shadow"
     ]
   },
   "Shadowform": {
@@ -4670,7 +5732,11 @@
     "talent_heroes": [
       "Omedus the Punisher"
     ],
-    "ongoing_slot": "Form"
+    "ongoing_slot": "Form",
+    "rarity": "Rare",
+    "search_tags": [
+      "Shadow"
+    ]
   },
   "Lobotomize": {
     "cost": 5,
@@ -4680,6 +5746,10 @@
     "effect": "lobotomize",
     "classes": [
       "Rogue"
+    ],
+    "rarity": "Rare",
+    "search_tags": [
+      "Combat"
     ]
   },
   "Veil of Night": {
@@ -4690,6 +5760,10 @@
     "effect": "ongoing",
     "classes": [
       "Rogue"
+    ],
+    "rarity": "Rare",
+    "search_tags": [
+      "Subtlety"
     ]
   },
   "Forbidden Knowledge": {
@@ -4700,6 +5774,10 @@
     "effect": "ongoing",
     "classes": [
       "Warlock"
+    ],
+    "rarity": "Rare",
+    "search_tags": [
+      "Demonology"
     ]
   },
   "Helwen": {
@@ -4714,7 +5792,8 @@
     "pet": true,
     "classes": [
       "Warlock"
-    ]
+    ],
+    "rarity": "Rare"
   },
   "Infernal": {
     "cost": 6,
@@ -4729,7 +5808,11 @@
     "classes": [
       "Warlock"
     ],
-    "damage_school": "fire"
+    "damage_school": "fire",
+    "rarity": "Rare",
+    "search_tags": [
+      "Fire"
+    ]
   },
   "Barak the Shamed": {
     "cost": 3,
@@ -4741,7 +5824,8 @@
     "health": 5,
     "keywords": [],
     "faction": "Horde",
-    "unique": false
+    "unique": false,
+    "rarity": "Rare"
   },
   "Kaal Soulreaper": {
     "cost": 7,
@@ -4753,7 +5837,8 @@
     "health": 6,
     "keywords": [],
     "faction": "Horde",
-    "unique": true
+    "unique": true,
+    "rarity": "Epic"
   },
   "Chromatic Cloak": {
     "cost": 4,
@@ -4768,7 +5853,12 @@
     ],
     "type": "armor",
     "slot": "Back",
-    "defense": 0
+    "defense": 0,
+    "rarity": "Uncommon",
+    "search_tags": [
+      "Armor",
+      "Cloth"
+    ]
   },
   "Eye of Flame": {
     "cost": 2,
@@ -4786,7 +5876,13 @@
       "target": "character",
       "effect": "eye flame"
     },
-    "damage_school": "fire"
+    "damage_school": "fire",
+    "rarity": "Rare",
+    "search_tags": [
+      "Armor",
+      "Cloth",
+      "Fire"
+    ]
   },
   "Hide of the Wild": {
     "cost": 2,
@@ -4800,7 +5896,12 @@
     "type": "armor",
     "slot": "Back",
     "defense": 0,
-    "hero_heal": true
+    "hero_heal": true,
+    "rarity": "Uncommon",
+    "search_tags": [
+      "Armor",
+      "Cloth"
+    ]
   },
   "Invulnerable Mail": {
     "cost": 7,
@@ -4813,7 +5914,12 @@
     ],
     "type": "armor",
     "slot": "Chest",
-    "defense": 6
+    "defense": 6,
+    "rarity": "Epic",
+    "search_tags": [
+      "Armor",
+      "Mail"
+    ]
   },
   "Hearthstone": {
     "cost": 6,
@@ -4829,7 +5935,11 @@
       "Warlock",
       "Warrior"
     ],
-    "type": "item"
+    "type": "item",
+    "rarity": "Epic",
+    "search_tags": [
+      "Item"
+    ]
   },
   "Noggenfogger Elixir": {
     "cost": 2,
@@ -4851,7 +5961,12 @@
       "method": "sacrifice",
       "target": "none",
       "effect": "elixir"
-    }
+    },
+    "rarity": "Rare",
+    "search_tags": [
+      "Item",
+      "Potion Destroy this item >>> Choose an ally you control and roll a die. <p> 1–2: That ally can’t be destroyed this turn. <p> 3–4: Ready that ally. <p> 5–6: That ally can’t be attacked this turn."
+    ]
   },
   "The Cruel Hand of Timmy": {
     "cost": 5,
@@ -4866,7 +5981,13 @@
     "slot": "Melee",
     "attack": 2,
     "strike": 3,
-    "two_handed": false
+    "two_handed": false,
+    "rarity": "Rare",
+    "search_tags": [
+      "1H Weapon",
+      "Mace",
+      "Melee"
+    ]
   },
   "Twig of the World Tree": {
     "cost": 3,
@@ -4880,7 +6001,13 @@
     "slot": "Melee",
     "attack": 4,
     "strike": 3,
-    "two_handed": true
+    "two_handed": true,
+    "rarity": "Rare",
+    "search_tags": [
+      "2H Weapon",
+      "Mace",
+      "Melee"
+    ]
   },
   "Sheep": {
     "type": "ally",

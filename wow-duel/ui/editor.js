@@ -56,7 +56,7 @@ function buildEditor(root){
   const frame=el("section",undefined,"deck-editor"), browse=el("section",undefined,"card-library"), right=el("section",undefined,"deck-workbench");
   const heading=el("div",undefined,"editor-heading");
   heading.append(el("h2","Card navigator"),el("span","Card collection","edition"));
-  const search=el("input"); search.type="search";search.placeholder="Search cards by name or number";search.setAttribute("aria-label","Search cards");search.value=query;
+  const search=el("input"); search.type="search";search.placeholder="Search by name, class, race, faction, damage type, rarity, slot…";search.setAttribute("aria-label","Search cards");search.value=query;
   const searchBox=el("div",undefined,"card-search");searchBox.append(search);
   const filters=el("div",undefined,"catalog-filters");
   const [tw,type]=picker("Type",{"":"All types",ally:"Ally",ability:"Ability",instant:"Instant",weapon:"Weapon",armor:"Armor",item:"Item",quest:"Quest"},typeFilter);
@@ -88,6 +88,19 @@ function buildEditor(root){
 
   const rows=new Map(setCards.map(c=>[c.name,c]));
   const available=Object.keys(catalog).filter(n=>!catalog[n].token).sort((a,b)=>a.localeCompare(b));
+  function words(value){
+    return String(value).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase()
+      .replace(/[’']/g,"").match(/[a-z0-9]+/g) || [];
+  }
+  const searchIndex=new Map(available.map(name=>{
+    const c=catalog[name],row=rows.get(name);
+    const fields=[name,row?.number,c.printing,c.type,c.cost,c.classes,c.traits,c.faction || "neutral",
+      c.school,c.damage_school,c.rarity,c.slot,c.search_tags,c.ability_tag,c.keywords,
+      c.instant && "instant",c.totem && "totem",c.pet && "pet",c.unlimited && "unlimited"];
+    return [name,words(fields.flat().filter(v=>v || v===0).join(" "))];
+  }));
+  grid.addEventListener("scroll",hidePreview);
+  list.addEventListener("scroll",hidePreview);
   let timer,revision=0,saving=false,legal=false;
   function replaceDraft(fn){
     if(draft.dirty && Object.keys(draft.cards).length && !window.confirm("Replace this draft? Saved decks will still be available.")){open.value="";return;}
@@ -127,18 +140,19 @@ function buildEditor(root){
   }
   function tile(n){
     const box=el("article",undefined,"deck-card"),art=button("",()=>zoom(n,imageFor(n)),"art-button");
-    art.setAttribute("aria-label","Preview "+n);art.append(artwork(n));art.disabled=!imageFor(n);
+    art.disabled=!imageFor(n);art.setAttribute("aria-label","Preview "+n);art.append(artwork(n));bindCardPreview(art,n,imageFor(n));
     const label=el("div",n,"deck-card-name");label.title=n;
     box.append(art,label,controls(n));return box;
   }
   function renderCatalog(){
-    const q=query.trim().toLocaleLowerCase();
+    hidePreview();
+    const terms=words(query);
     const names=available.filter(n=>{
-      const c=catalog[n],number=rows.get(n)?.number || "";
+      const c=catalog[n];
       return (!setFilter || (setFilter==="azeroth" ? rows.has(n) : !rows.has(n))) &&
         (!factionFilter || (c.faction || "neutral")===factionFilter) && (!compatibleOnly || !reason(n)) && (!typeFilter || c.type===typeFilter || typeFilter==="ability" && (c.type==="instant" || c.totem) || typeFilter==="instant" && c.instant) &&
         (!costFilter || (costFilter==="7+" ? c.cost>=7 : c.cost===Number(costFilter))) &&
-        (!q || n.toLocaleLowerCase().includes(q) || number.includes(q));
+        terms.every(term=>searchIndex.get(n).some(word=>word.startsWith(term)));
     });
     libraryCount.textContent=names.length+" cards";
     grid.replaceChildren(...names.map(tile));
@@ -159,7 +173,7 @@ function buildEditor(root){
       const body=el("div",undefined,listMode==="Pictures"?"deck-pictures":"deck-text");
       for(const n of group){
         if(listMode==="Pictures")body.append(tile(n));
-        else {const row=el("div",undefined,"deck-text-row");row.append(el("span",n),controls(n));body.append(row);}
+        else {const row=el("div",undefined,"deck-text-row");const label=el("span",n);label.tabIndex=0;bindCardPreview(label,n,imageFor(n));row.append(label,controls(n));body.append(row);}
       }
       list.append(body);
     }

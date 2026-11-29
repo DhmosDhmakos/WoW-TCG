@@ -78,7 +78,7 @@ The host selects both deck files before hosting. Both decks can be different or 
 
 ## Browser deck editor
 
-Open **Deck Editor** in the lobby. Choose a hero and build a deck, or open a starter as a template. The card navigator can filter by name or collector number, type, cost, faction, set, and hero compatibility. Use the plus and minus controls to change quantities. Select a card image for a larger preview. The decklist supports picture and text views.
+Open **Deck Editor** in the lobby. Choose a hero and build a deck, or open a starter as a template. Search by name, collector number or printed attributes. Combine terms such as `orc warrior common` or `hunter ranged bow`. The type, cost, faction, set and hero-compatibility filters also apply. Use the plus and minus controls to change quantities. Hover or focus a card to preview it, or select its image to open it at full size. The decklist supports picture and text views.
 
 The editor checks the same Constructed rules used when the server loads a deck. The hero starts separately from the 60-card minimum. A card normally has a four-copy limit. Unlimited cards use their printed exception. The editor also checks faction, class and talent restrictions.
 
