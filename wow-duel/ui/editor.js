@@ -2,19 +2,38 @@
 let menuPage="Play", savedDecks=[], preferredDeck="", editorData, editorRequest, editorGeneration=0;
 let draft, listMode="Pictures", query="", typeFilter="", costFilter="", setFilter="azeroth", factionFilter="", compatibleOnly=true;
 const draftKey=()=>"wow-duel.deck-draft."+state.seat;
-const deckOptions=()=>({...decks,...Object.fromEntries(savedDecks.map(d=>[d.id,d.name+" · "+d.hero]))});
+const starterHeroes={grennan:"Grennan Stormspeaker",graccus:"Graccus",elendril:"Elendril",warrax:"Warrax",tazo:"Ta’zo",tinkers:"Blaine Roberts",vanguard:"Anduin Lothar",sentinels:"Anduin Lothar"};
 
+function deckGallery(label,seat,initial){
+  const group=el("fieldset",undefined,"deck-gallery");
+  group.append(el("legend",label));
+  const grid=el("div",undefined,"deck-tiles");group.append(grid);
+  function refresh(){
+    const choices=Object.entries(decks).map(([id,title])=>({id,name:title.split(" · ")[0],hero:starterHeroes[id]})).concat(savedDecks);
+    const previous=grid.querySelector(":checked")?.value || initial;
+    const selected=choices.some(d=>d.id===previous)?previous:(seat==="player"?"warrax":"tazo");
+    const focused=grid.contains(document.activeElement)?document.activeElement.value:null;
+    grid.replaceChildren();
+    for(const deck of choices){
+      const tile=el("label"),radio=el("input"),img=el("img");
+      radio.type="radio";radio.name="deck-"+seat;radio.value=deck.id;radio.checked=deck.id===selected;
+      radio.setAttribute("aria-label",deck.name);img.src=faceImage(deck.hero);img.alt=deck.hero;tile.title=deck.hero;
+      tile.append(radio,img,el("span",deck.name));grid.append(tile);
+      if(deck.id===focused)radio.focus({preventScroll:true});
+    }
+  }
+  group.addEventListener("decksupdated",refresh);refresh();return group;
+}
 function syncDeckChoices(rows){
   if(JSON.stringify(savedDecks)===JSON.stringify(rows))return;
   savedDecks=rows;
-  for(const field of ["Your deck","Opponent’s deck","Open deck"]){
-    const select=document.querySelector('select[aria-label="'+field+'"]');
-    if(!select)continue;
-    const value=select.value;
-    select.querySelectorAll('option[value^="custom-"]').forEach(o=>o.remove());
-    for(const d of rows.filter(d=>field!=="Open deck" || d.cards))select.add(new Option(d.name+" · "+d.hero,d.id));
-    select.value=value;
-  }
+  document.querySelectorAll(".deck-gallery").forEach(group=>group.dispatchEvent(new Event("decksupdated")));
+  const select=document.querySelector('select[aria-label="Open deck"]');
+  if(!select)return;
+  const value=select.value;
+  select.querySelectorAll('option[value^="custom-"]').forEach(o=>o.remove());
+  for(const d of rows.filter(d=>d.cards))select.add(new Option(d.name+" · "+d.hero,d.id));
+  select.value=value;
 }
 function setup(){
   const shell=el("div",undefined,"lobby-shell"), nav=el("nav",undefined,"menu-tabs"), content=el("div");

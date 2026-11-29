@@ -42,3 +42,12 @@ body:has(.deck-editor) main{max-width:none;padding:8px clamp(10px,2vw,34px)}
 .catalog-grid .deck-card-name{position:absolute;clip-path:inset(100%);width:1px;height:1px}
 .catalog-grid .copy-controls{position:absolute;bottom:4px;left:50%;transform:translateX(-50%);background:#101915ed;border:1px solid #68786b;border-radius:6px;gap:8px;color:white}
 @media(max-width:420px){.catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.setup:has(.deck-gallery){max-width:1040px;margin:2vh auto;padding:clamp(16px,3vw,32px)}
+.deck-gallery{min-width:0;border:0;padding:0;margin:14px 0}
+.deck-gallery legend{font-weight:600;margin-bottom:6px}
+.deck-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;max-height:310px;overflow:auto;padding:4px}
+.setup .deck-tiles label{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;margin:0;padding:5px;border:2px solid var(--edge);border-radius:6px;background:#152720;color:var(--ink);cursor:pointer;text-align:center;overflow-wrap:anywhere}
+.deck-tiles img{width:100%;height:88px;object-fit:contain}
+.deck-tiles input{position:absolute;top:4px;left:4px;margin:0;accent-color:#dcb96c}
+.deck-tiles label:has(:checked){border-color:var(--gold);background:#364337}
+.deck-tiles label:focus-within{outline:2px solid white;outline-offset:1px}

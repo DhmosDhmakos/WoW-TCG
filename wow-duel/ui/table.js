@@ -54,9 +54,9 @@ function playSetup() {
   box.append(el("small","PRIVATE PLAYTEST"),el("h2",state.seat===0?"Set the table":"Waiting for the host"));
   if (state.seat===1) { box.append(el("p","Your board will open when the host starts a two-player match.")); return box; }
   const [modeWrap,mode]=picker("Opponent",{bot:"Practice bot",friend:"Friend with a seat link"},"bot");
-  const [ownWrap,own]=picker("Your deck",deckOptions(),preferredDeck || "warrax");
-  const [oppWrap,opp]=picker("Opponent’s deck",deckOptions(),"tazo");
-  box.append(modeWrap,ownWrap,oppWrap,button("Start duel",()=>send({action:"start",mode:mode.value,decks:[own.value,opp.value]}),"primary"));
+  const own=deckGallery("Your deck","player",preferredDeck || "warrax");
+  const opp=deckGallery("Opponent’s deck","opponent","tazo");
+  box.append(modeWrap,own,opp,button("Start duel",()=>send({action:"start",mode:mode.value,decks:[own.querySelector(":checked").value,opp.querySelector(":checked").value]}),"primary"));
   return box;
 }
 function info(name) {
