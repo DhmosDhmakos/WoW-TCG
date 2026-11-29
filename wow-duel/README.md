@@ -141,7 +141,7 @@ To bring a WoW TCG Browser deck into the simulator, open it on the site, click *
 
 ### Playtesting tools
 
-In the host's Deck Editor, choose **Test this card** on a card to start solo practice. Practice chooses a compatible hero and prepares resources and targets. Searing Totem starts at its target choice. **Restart scenario** restores the opening position.
+In the host's Deck Editor, open a card’s full preview and choose **Test this card** to start solo practice. Practice chooses a compatible hero and prepares resources and targets. Searing Totem starts at its target choice. **Restart scenario** restores the opening position.
 
 The chain shows targets in order. Hover or focus a link to inspect the source and highlight its targets. Chain Lightning marks its targets with their damage amounts. **Pause settings** lets each seat stop auto-pass for combat, the end phase, or an opposing chain link. Manual **Pass priority** continues play.
 

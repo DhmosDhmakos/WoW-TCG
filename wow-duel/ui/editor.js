@@ -256,12 +256,11 @@ function buildEditor(root){
     const d=zoom(n,imageFor(n));
     if(state.seat===0)d.querySelector(".bar").append(button("Test this card",()=>{d.close();practice(n);}));
   }
-  function tile(n,navigator=false){
+  function tile(n){
     const box=el("article",undefined,"deck-card"),art=button("",()=>previewCard(n),"art-button");
     art.disabled=!imageFor(n);art.setAttribute("aria-label","Preview "+n);art.append(artwork(n));bindCardPreview(art,n,imageFor(n));
     const label=el("div",n,"deck-card-name");label.title=n;
     box.append(art,label,controls(n));
-    if(navigator && state.seat===0)box.append(button("Test this card",()=>practice(n),"test-card"));
     return box;
   }
   function renderCatalog(){
@@ -275,7 +274,7 @@ function buildEditor(root){
         terms.every(term=>searchIndex.get(n).some(word=>word.startsWith(term)));
     });
     libraryCount.textContent=names.length+" cards";
-    grid.replaceChildren(...names.map(n=>tile(n,true)));
+    grid.replaceChildren(...names.map(tile));
     if(!names.length)grid.append(el("p","No cards match these filters.","meta"));
   }
   function renderList(){
