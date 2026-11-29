@@ -140,3 +140,17 @@ In the host's Deck Editor, open a card’s full preview and choose **Test this c
 The chain shows targets in order. Hover or focus a link to inspect the source and highlight its targets. Chain Lightning marks its targets with their damage amounts. **Pause settings** lets each seat stop auto-pass for combat, the end phase, or an opposing chain link. Manual **Pass priority** continues play.
 
 **Report issue** in the table log downloads a JSON snapshot of the current decision. Add the card name and what happened before downloading. The file includes that seat's legal moves and recent choices and may reveal cards from its hand.
+
+## Preparing another set
+
+The developer tool `set_intake.rb` builds an implementation queue from a local [Cardcarp WoW checkout](https://github.com/yeahben/cardcarp-wow). It uses the raw YAML files with Ruby's standard library. Run from `wow-duel`:
+
+```sh
+git clone https://github.com/yeahben/cardcarp-wow.git ../cardcarp-wow
+ruby set_intake.rb ../cardcarp-wow standard/01-azeroth/02-through-the-dark-portal > dark-portal-review.json
+ruby test_set_intake.rb
+```
+
+Each output entry represents one rules blueprint and lists its printings in the selected set. The original blueprint can come from an earlier release. Record the Cardcarp commit with your batch (`git -C ../cardcarp-wow rev-parse HEAD`) so another contributor can reproduce it.
+
+Start with **review ally candidate** entries. Compare the suggested catalog record with the scan and official rulings, then add the approved entry to `cards.json` and exercise it in the simulator. For **compare existing implementation**, compare the full blueprint with the existing card before reusing its behavior. **Name collision** needs a distinct identity before either card can be enabled in the name-keyed engine. For **implement mechanics**, use the preserved paragraphs, symbols and stats to identify an existing effect or implement and test the missing rule. Review errata and restrictions separately. Generating the queue leaves the live catalog and deck legality unchanged.
