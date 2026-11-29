@@ -131,7 +131,8 @@ body:not(.in-duel){background:#24221e var(--panel-grain);font-family:Georgia,ser
 body:not(.in-duel) main{max-width:none;padding:6px}
 body:not(.in-duel) .lobby-shell{
   padding:0 0 22px;min-height:calc(100dvh - 96px);
-  background:#d5b27b url('/vellum.webp') center/cover;
+  background:radial-gradient(ellipse at 45% 35%,#ffe1a9cf,#c7a372c7 73%,#906d46cc), #d5b27b var(--panel-grain);
+  background-blend-mode:normal,soft-light;
   border:4px ridge #997c41;box-shadow:inset 0 0 0 2px #584222,inset 0 0 25px #71532c;
 }
 .lobby-shell .menu-tabs{
@@ -141,7 +142,7 @@ body:not(.in-duel) .lobby-shell{
 .lobby-shell .menu-tabs button{border:1px solid #584327;background:linear-gradient(#261e16,#57432f,#30261d);color:#f0c66a}
 .lobby-shell .menu-tabs button[aria-current=page]{color:#422d11;background:linear-gradient(#ac8755,#e2c18a);text-shadow:0 1px #ffe7ad;border-color:#ccb079}
 .lobby-shell .setup,.lobby-shell .setup:has(.deck-gallery){
-  max-width:none;margin:0;padding:8px 16px;background:transparent;border:none;box-shadow:none;color:#322514;
+  max-width:1120px;margin:0 auto;padding:8px 16px;background:transparent;border:none;box-shadow:none;color:#322514;
 }
 .lobby-shell .setup::before,.lobby-shell .setup::after{display:none}
 .lobby-shell .setup small{display:none}
@@ -152,4 +153,20 @@ body:not(.in-duel) .lobby-shell{
 .lobby-shell .deck-editor{margin:0 6px}
 .lobby-shell :is(.deck-tools,.editor-heading,.deck-list-head){background:linear-gradient(#504835,#312d24);border-bottom:2px ridge #b39350;color:#f7dfac}
 .lobby-shell :is(.card-library,.deck-workbench){border:3px ridge #c0a05b}
-@media(min-width:1000px){.lobby-shell .setup .deck-matchup{width:69%}}
+/* Shared campaign bars echo the deck-group headers. */
+.lobby-shell {--bar-face:linear-gradient(#443b2c,#342e24);--bar-edge:#c59a4a;--bar-text:#ffe0a0}
+.lobby-shell .deck-group-title,.lobby-shell .setup .deck-gallery legend,
+.lobby-shell .friend-seat h3,.lobby-shell :is(.editor-heading,.deck-tools,.deck-list-head,.deck-entries h3),
+.lobby-shell .menu-tabs button:not([aria-current=page]),.lobby-shell .view-switch button {
+  background:var(--bar-face);color:var(--bar-text);border:1px solid var(--bar-edge);
+  box-shadow:inset 0 0 0 1px #5b492c,inset 0 2px #dec08855;
+  text-shadow:0 1px 1px #17110b;border-radius:0;font-family:Georgia,serif
+}
+.lobby-shell .deck-group-title,.lobby-shell .setup .deck-gallery legend,.lobby-shell .friend-seat h3,
+.lobby-shell .deck-entries h3 {padding:2px 7px}
+.lobby-shell .setup .deck-gallery legend,.lobby-shell .friend-seat h3 {width:100%}
+.lobby-shell .friend-seat{justify-items:stretch;color:#362a1a}
+.lobby-shell .view-switch button[aria-pressed=true]{background:#6c5130;color:white}
+.lobby-shell .setup>button,.lobby-shell .deck-tools>button,.lobby-shell .save-actions button {
+  border-radius:0;border-color:var(--action-rim,var(--bar-edge))
+}
