@@ -52,6 +52,69 @@ async function openEditor(root){
   }
   root.replaceChildren();buildEditor(root);
 }
+function parseDeckList(text,heroes,library){
+  const key=s=>s.trim().normalize("NFC").replace(/[’‘]/g,"'").replace(/\s+/g," ").toLowerCase();
+  const lookup=names=>new Map(names.map(n=>[key(n),n]));
+  const heroNames=lookup(heroes),cardNames=lookup(library);
+  const cards={},issues=[];
+  let name="Imported deck",hero="",section="",blocked=false;
+  if(text.trimStart().startsWith("{")){
+    try{
+      const data=JSON.parse(text),lines=[];
+      function collect(obj,side=false){
+        if(!obj || typeof obj!=="object")throw Error();
+        const title=String(obj.Nickname || "").trim();
+        if(Array.isArray(obj.ContainedObjects)){
+          const reserve=side || /side\s*(deck|board)/i.test(title);
+          for(const child of obj.ContainedObjects)collect(child,reserve);
+        }else if(/^Card(?:Custom)?$/.test(obj.Name)){
+          if(!title)throw Error();
+          if(side)issues.push("Side deck · "+title);
+          else lines.push(title);
+        }
+      }
+      for(const item of data.ObjectStates)collect(item);
+      if(!lines.length)throw Error();
+      text=lines.join("\n");
+    }catch{
+      return {name,hero,cards,issues:["Expected a Tabletop Simulator saved object containing named cards."],blocked:true};
+    }
+  }
+  for(const raw of text.split(/\r?\n/)){
+    const line=raw.trim();
+    if(!line)continue;
+    if(/^Deck name:/i.test(line)){name=line.slice(10).trim() || name;continue;}
+    if(/^(Print images|Print Text only|\(Remove top and bottom margins|Total cards in deck:)/i.test(line))continue;
+    if(/^side\s*(deck|board)\b/i.test(line)){section="side";continue;}
+    if(section==="side"){issues.push("Side deck · "+line);continue;}
+    if(/^Hero:?$/i.test(line)){section="hero";continue;}
+    if(/^(Abilities|Allies|Weapons|Armor|Armors|Equipment|Items|Quests|Locations|Master Heroes|Main deck)(?:\s*\(\d+\))?:?$/i.test(line)){section="main";continue;}
+    const entry=line.replace(/^Hero:\s*/i,"").match(/^(?:(\d+)\s*x?\s+)?(.+)$/i);
+    const qty=Number(entry[1] || 1),printed=entry[2],id=key(printed);
+    if(section==="hero" || /^Hero:/i.test(line) || heroNames.has(id)){
+      if(hero || !heroNames.has(id) || qty!==1){issues.push("Unsupported or duplicate hero · "+printed);blocked=true;}
+      else hero=heroNames.get(id);
+      section="main";continue;
+    }
+    const card=cardNames.get(id);
+    if(!card){issues.push("Unavailable · "+line);continue;}
+    if(!Number.isSafeInteger(qty) || qty<1 || !Number.isSafeInteger(qty+(cards[card]||0))){
+      issues.push("Invalid quantity · "+line);blocked=true;continue;
+    }
+    cards[card]=(cards[card] || 0)+qty;
+  }
+  if(!hero){issues.push("Include a supported hero.");blocked=true;}
+  return {name,hero,cards,issues,blocked};
+}
+function printDeckList(deck){
+  const groups={ally:"Allies",ability:"Abilities",instant:"Abilities",armor:"Armor",weapon:"Weapons",item:"Items",quest:"Quests"};
+  const lines=["Deck name: "+deck.name,"Hero",deck.hero];
+  for(const title of new Set(Object.values(groups))){
+    const entries=Object.entries(deck.cards).filter(([n])=>groups[catalog[n]?.type]===title).sort(([a],[b])=>a.localeCompare(b));
+    if(entries.length)lines.push("",title+" ("+entries.reduce((s,[,q])=>s+q,0)+")",...entries.map(([n,q])=>q+"x "+n));
+  }
+  return lines.join("\n");
+}
 function buildEditor(root){
   const frame=el("section",undefined,"deck-editor"), browse=el("section",undefined,"card-library"), right=el("section",undefined,"deck-workbench");
   const heading=el("div",undefined,"editor-heading");
@@ -71,7 +134,38 @@ function buildEditor(root){
   const tools=el("div",undefined,"deck-tools");
   const [ow,open]=picker("Open deck",{"":"Choose a deck…",...decks,...Object.fromEntries(savedDecks.filter(d=>d.cards).map(d=>[d.id,d.name+" · "+d.hero]))},"");
   const reset=button("New deck",()=>replaceDraft(()=>makeDraft()));
-  tools.append(ow,reset);
+  tools.append(ow,reset,button("Import",()=>exchange(true)),button("Export",()=>exchange(false)));
+  function exchange(importing){
+    const d=modal(importing?"Import deck list":"Export deck list"),area=el("textarea");
+    area.rows=15;area.cols=48;area.setAttribute("aria-label","Deck list");
+    area.style.maxWidth="100%";
+    d.append(el("p",importing?"In WoW TCG Browser, open the deck and choose Print the deck. Paste the list from the print window.":"Copy the printable deck list or save it as a text file."),area);
+    if(!importing){
+      area.value=printDeckList(draft);area.readOnly=true;area.select();
+      const file=el("a","Download .txt");
+      const url=URL.createObjectURL(new Blob([area.value],{type:"text/plain;charset=utf-8"}));
+      file.href=url;file.download=draft.name+".txt";d.append(file);
+      d.addEventListener("close",()=>URL.revokeObjectURL(url),{once:true});return;
+    }
+    const report=el("div"),apply=button("Import supported cards",()=>{
+      const result=read();if(result.blocked)return;
+      replaceDraft(()=>{makeDraft(result);d.close();});
+    });
+    function read(){return parseDeckList(area.value,Object.keys(editorData.heroes),available);}
+    function review(){
+      const result=read();
+      report.replaceChildren(el("strong",(result.hero || "Choose a supported hero")+" · "+Object.values(result.cards).reduce((a,b)=>a+b,0)+" supported cards"));
+      for(const issue of result.issues)report.append(el("div",issue));
+      apply.disabled=result.blocked;
+    }
+    const file=el("input");file.type="file";file.accept=".txt,.json";file.setAttribute("aria-label","Open deck file");
+    file.onchange=async()=>{
+      if(!file.files.length)return;
+      try{area.value=await file.files[0].text();review();}
+      catch{report.textContent="Could not read the file.";apply.disabled=true;}
+    };
+    area.oninput=review;d.append(file,report,apply);review();area.focus();
+  }
   const heroStrip=el("div",undefined,"deck-identity"),portrait=el("div",undefined,"hero-portrait");
   const identity=el("div",undefined,"identity-fields"),nameLabel=el("label","Deck name"),name=el("input");
   name.maxLength=80;name.value=draft.name;nameLabel.append(name);

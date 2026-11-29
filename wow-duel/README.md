@@ -132,3 +132,5 @@ Custom decks can now use Graccus (Paladin), Dizdemona (Warlock), or Grennan Stor
 Select **Elendril · Alliance Hunter** in the browser to play the 60-card Hunter deck. It includes Pets, Aimed Shot, and Ancient Bone Bow. When you control both a melee and a ranged weapon, choose which eligible weapon to strike with.
 
 Choose **Grennan Stormspeaker · Horde Shaman** for Elemental Focus and damage spells, or **Graccus · Alliance Paladin** for Protector, healing, and equipment. Both decks contain 60 Heroes of Azeroth cards plus their hero.
+
+To bring a WoW TCG Browser deck into the simulator, open it on the site, click **Print the deck**, and copy the printable list. Paste it into **Deck Editor → Import** or open a saved text file. The importer also reads named cards in Tabletop Simulator saved-object JSON. Review the supported card count and any missing cards or side-deck entries before choosing **Import supported cards**. The draft needs a supported hero, and the usual legality checks apply before saving it for play. **Export** produces a copyable or downloadable deck list in the site's printable format.

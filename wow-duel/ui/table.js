@@ -34,7 +34,7 @@ function update(data) {
   document.querySelectorAll("dialog.move-choice").forEach(d=>d.close());
   app.querySelectorAll(".own .hand [data-token]").forEach(b=>rects.set(b.dataset.token,b.getBoundingClientRect()));
   hidePreview(); finishDrag();
-  stamp = sig; state = data; prefix = data.phase === "trigger_targets" && data.actor === data.seat ? ["Abbie trigger"] : []; focus = ""; render(); if(data.players) animateChanges(old,data,rects); schedulePass();
+  stamp = sig; state = data; prefix = data.choice_prompt ? ["choose effect"] : data.phase === "trigger_targets" && data.actor === data.seat ? ["Abbie trigger"] : []; focus = ""; render(); if(data.players) animateChanges(old,data,rects); schedulePass();
 }
 async function send(body) {
   if (busy) return;
@@ -101,7 +101,7 @@ function faceImage(name,token){
   return front && owner?.power>0 ? front.replace(/\.jpg$/,"-back.jpg") : front;
 }
 function inspect(token) {
-  if (prefix.length && state.moves.some(m=>{const a=moveSteps(m);return matches(a)&&a[prefix.length]===token;})) {selectToken(token); return;}
+  if (!state.choice_prompt && prefix.length && state.moves.some(m=>{const a=moveSteps(m);return matches(a)&&a[prefix.length]===token;})) {selectToken(token); return;}
   const obj=objects().find(c=>c.id===token); const name=obj?.name||token;
   if(faceImage(name,token))zoom(name,faceImage(name,token));
 }
@@ -327,11 +327,16 @@ function chooseForCard(b,parts){
   if(state.moves.includes(prefix.join("|")))return submit(prefix.join("|"));
   render();
 }
+function boardChoice(b){
+  // Named hand and quest choices can also refer to hidden zones. Only object IDs
+  // uniquely identify a visible target across the table.
+  return /^[A-Z]+\d+$/.test(b.dataset.token) && !b.closest(".hand,.resources");
+}
 function bindCards(){
   const moves=state.moves.map(moveSteps);
   const buttons=[...app.querySelectorAll(".mat .card")];
   for(const b of buttons){
-    const options=prefix.length?moves.filter(m=>matches(m)&&m[prefix.length]===b.dataset.token):moves.filter(m=>sourceNode(m)===b || (handOps.has(m[0]) && b.closest(".own .hand") && b.dataset.token===m[1]));
+    const options=prefix.length?moves.filter(m=>matches(m)&&m[prefix.length]===b.dataset.token && (!state.choice_prompt || boardChoice(b))):moves.filter(m=>sourceNode(m)===b || (handOps.has(m[0]) && b.closest(".own .hand") && b.dataset.token===m[1]));
     if(!options.length)continue;
     const ops=[...new Set(options.map(m=>m[0]))];
     b.classList.add("actionable");
@@ -364,7 +369,11 @@ function actions() {
   const moves=state.moves.map(moveSteps);
   if(state.choice_prompt){
     box.append(el("p",state.choice_prompt,"notice"));
-    for(const move of state.moves)buttons.append(button(label(move.split("|")[1]),()=>submit(move)));
+    const shown=new Set([...app.querySelectorAll(".mat .card")].filter(boardChoice).map(b=>b.dataset.token));
+    for(const move of state.moves){
+      const token=move.split("|")[1];
+      if(!shown.has(token))buttons.append(button(label(token),()=>submit(move)));
+    }
   }else if(prefix.length){
     const candidates=moves.filter(matches);
     const tokens=candidates.map(m=>m[prefix.length]).filter(Boolean);
