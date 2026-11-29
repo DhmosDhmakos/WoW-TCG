@@ -98,3 +98,31 @@ body.in-duel {
 }
 .in-duel .buttons button.primary {background:linear-gradient(#806a44,#443823);border-color:#c7aa71}
 .in-duel .mat .over-drop {outline:2px dashed var(--gold);outline-offset:-3px}
+
+body:not(.in-duel) #exit-game {display:none}
+:root {
+  --panel-grain:repeating-linear-gradient(97deg,#dbb37b09 0 1px,transparent 1px 5px,#0002 6px,transparent 8px 13px),
+    repeating-linear-gradient(5deg,#d4c2a10a 0 1px,transparent 1px 4px);
+  --corner-pin:radial-gradient(circle at 45% 36%,#eee0b4 0 8%,#a7946c 15%,#554634 31%,#201d17 44%,#090907 50%,transparent 55%);
+}
+.lobby-shell :is(.setup,.card-library,.deck-workbench),dialog {
+  background:var(--corner-pin) left top/12px 12px no-repeat,var(--corner-pin) right top/12px 12px no-repeat,
+    var(--corner-pin) left bottom/12px 12px no-repeat,var(--corner-pin) right bottom/12px 12px no-repeat,
+    var(--panel-grain),radial-gradient(ellipse at top left,#3d3931,#24231f 58%,#161716);
+  border:4px ridge #978466;
+  box-shadow:inset 0 0 0 1px #14110e,inset 0 0 0 2px #736049,inset 0 0 15px #000b,0 5px 14px #000a;
+}
+.lobby-shell :is(.catalog-grid,.deck-entries),.in-duel .mat .battlefield {
+  background-image:var(--panel-grain),linear-gradient(115deg,#22241f,#181b19);
+}
+.lobby-shell :is(.deck-tools,.deck-list-head,.deck-footer) {
+  border-color:#6d604d;box-shadow:inset 0 1px #b7a17e24,inset 0 -1px #090a09;
+}
+.lobby-shell .action-delete {--action-top:#78463e;--action-base:#412322;--action-rim:#b68374}
+.lobby-shell .action-save,.lobby-shell .action-create {--action-top:#4b6150;--action-base:#253a2d;--action-rim:#879d80}
+.lobby-shell .action-transfer {--action-top:#455d68;--action-base:#25353d;--action-rim:#82969c}
+.lobby-shell .action-copy {--action-top:#64546b;--action-base:#382e40;--action-rim:#a296ad}
+.lobby-shell :is(.save-actions,.deck-tools) button:is(.action-save,.action-create,.action-copy,.action-transfer,.action-delete) {
+  background:linear-gradient(var(--action-top),var(--action-base) 65%,var(--action-top));
+  border-color:var(--action-rim);color:#fff2dc;
+}

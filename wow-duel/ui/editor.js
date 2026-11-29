@@ -154,8 +154,8 @@ function buildEditor(root){
 
   const tools=el("div",undefined,"deck-tools");
   const [ow,open]=picker("Open deck",{"":"Choose a deck…",...decks,...Object.fromEntries(savedDecks.filter(d=>d.cards).map(d=>[d.id,d.name+" · "+d.hero]))},"");
-  const reset=button("New deck",()=>replaceDraft(()=>makeDraft()));
-  tools.append(ow,reset,button("Import",()=>exchange(true)),button("Export",()=>exchange(false)));
+  const reset=button("New deck",()=>replaceDraft(()=>makeDraft()),"action-create");
+  tools.append(ow,reset,button("Import",()=>exchange(true),"action-transfer"),button("Export",()=>exchange(false),"action-transfer"));
   function exchange(importing){
     const d=modal(importing?"Import deck list":"Export deck list"),area=el("textarea");
     area.rows=15;area.cols=48;area.setAttribute("aria-label","Deck list");
@@ -195,8 +195,8 @@ function buildEditor(root){
   const strip=el("div",undefined,"deck-list-head"),count=el("strong"),modes=el("div",undefined,"view-switch");
   const list=el("div",undefined,"deck-entries"),footer=el("div",undefined,"deck-footer"),validation=el("div",undefined,"deck-validation");
   validation.setAttribute("aria-live","polite");
-  const save=button("Save deck",()=>saveDeck(false),"primary"),copy=button("Duplicate deck",()=>saveDeck(true));
-  const remove=button("Delete deck",deleteDeck);
+  const save=button("Save deck",()=>saveDeck(false),"primary action-save"),copy=button("Duplicate deck",()=>saveDeck(true),"action-copy");
+  const remove=button("Delete deck",deleteDeck,"action-delete");
   const message=el("span",undefined,"save-status");message.setAttribute("role","status");
   const saveButtons=el("div",undefined,"save-actions");saveButtons.append(message,remove,copy,save);
   footer.append(validation,saveButtons);strip.append(count,modes);
