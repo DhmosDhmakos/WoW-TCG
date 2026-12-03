@@ -111,7 +111,7 @@ module EquipmentPowers
   end
 
   def weapon_attack(player,weapon)
-    atk = Duel::CARDS[weapon[:name]]['attack'] + player.fetch(:weapon_boost,0) + weapon.fetch(:growth,0) + weapon.fetch(:strength,0)
+    atk = weapon.fetch(:girdle,0) + Duel::CARDS[weapon[:name]]['attack'] + player.fetch(:weapon_boost,0) + weapon.fetch(:growth,0) + weapon.fetch(:strength,0)
     atk += 2*@attachments.count { |a| a[:name]=='Rockbiter Weapon' && a[:host]==weapon[:id] }
     atk += player.fetch(:ranged_bonus,0) if Duel::CARDS[weapon[:name]]['slot']=='Ranged'
     atk += player[:armor].sum { |a| Duel::CARDS[a[:name]].fetch('weapon_attack',0) }

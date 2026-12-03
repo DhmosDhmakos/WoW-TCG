@@ -67,7 +67,7 @@ module ControlAndReplacements
     previous=@resolving_card
     op,seat,source,detail=link
     name=case op
-         when 'use equipment' then source.split('~').first
+         when 'invoke','use equipment' then source.split('~').first
          when 'Ta’zo flip' then 'Ta’zo'
          when 'flame wrath' then 'Flame Wrath'
          when 'sacred duty heal' then 'Sacred Duty'
@@ -75,9 +75,10 @@ module ControlAndReplacements
          end
     data=Duel::CARDS[name] || {}
     school=data['damage_school'] || ({'Morova of the Sands'=>'nature','Daspien Bladedancer'=>'melee','Ta’zo'=>'fire','Infernal fire'=>'fire','Dizdemona'=>'shadow','Radak Doombringer'=>'shadow','Omedus the Punisher'=>'shadow','Shadow Bolt'=>'shadow','Rain of Fire'=>'fire','Corruption'=>'shadow','Eye of Flame'=>'fire'})[name]
-    @resolving_card={name:name,seat:seat,school:school,ability:data['type'] && ability_card?(name),source:link[5],op:op}
+    @resolving_card={name:name,seat:seat,school:school,ability:data['type'] && ability_card?(name),source:(op=='invoke' ? source.split('~').last : link[5]),op:op}
     # Targets chosen before a response can become illegal before resolution.
     target_arg=(op=='Ta’zo flip' ? source : detail)
+    target_arg=portal_target_argument(op,name,target_arg)
     if protected_target?(seat,target_arg) && targeted_operation?(op)
       if op=='play' && %w[chain\ targets cleave\ targets two\ characters two\ ally\ clauses].include?(data['target'])
 
@@ -123,7 +124,9 @@ module ControlAndReplacements
 
     moves.reject do |move|
       op,x,y=move.split('|')
-      targeted_operation?(op) && protected_target?(@actor,['target entry','Ta’zo flip'].include?(op) ? x : y)
+      name=op=='invoke' ? portal_permanent(x)&.dig(:name) : x
+      arg=['target entry','Ta’zo flip'].include?(op) ? x : y
+      targeted_operation?(op) && protected_target?(@actor,portal_target_argument(op,name,arg))
     end
   end
 
@@ -148,6 +151,10 @@ module ControlAndReplacements
       p=mine(hero_seat)
       amount+=p[:armor].count { |a| a[:name]=='Chromatic Cloak' } if !@combat_damage && context[:ability]
       amount += 2*@attachments.count { |a| a[:owner]==hero_seat && a[:name]=='Fel Armor' } if !@combat_damage && context[:ability] && amount.positive?
+      if school=='nature' && p[:stormstrike]==@turn && amount>0
+        amount+=2
+        p.delete(:stormstrike)
+      end
       if school=='fire'
         amount*=2**@attachments.count { |a| a[:owner]==hero_seat && a[:name]=='World in Flames' }
       elsif school=='shadow'
@@ -156,6 +163,13 @@ module ControlAndReplacements
     end
     amount=stance_damage(attacker,target,amount,bypass)
     return amount if bypass
+    if amount.positive?
+      ward=@attachments.find { |a| (a[:name]=='Power Word: Shield' && a[:host]==target[:id]) || (a[:name]=='Inner Fire' && a[:owner]==victim && target==mine(victim)[:hero]) }
+      if ward
+        battle_trigger(ward[:owner],'consume ward',ward[:id])
+        return 0
+      end
+    end
     return 0 if target.equal?(mine(victim)[:hero]) && @attachments.any? { |a| a[:owner]==victim && a[:name]=='Ice Block' }
     return 0 if @combat_damage && target[:name]=='Brother Rhone' && attacker && @combat.first==attacker[:id] && !hero_seat
     if !@combat_damage && context[:ability]

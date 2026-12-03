@@ -27,6 +27,7 @@ module BattleTriggers
     targets=event[:targets]
     if targets
       available=characters.map { |c| c[:id] } + @players.flat_map { |p| equipment(p).map { |e| e[:id] } }
+      available.concat(portal_graves.map(&:first)) if ['Argent Defender','Leeza, Tomb Robber'].include?(name)
       targets=targets & available
       return if targets.empty?
       if targets.size>1
@@ -47,6 +48,9 @@ module BattleTriggers
     p[:allies].delete(ally)
     grave=mine(ally.fetch(:owner,seat))[:grave]
     grave << printed_name(ally)
+    unless Duel::CARDS[printed_name(ally)]['token']
+      mine(1-seat).fetch(:recombobulation,0).times { battle_trigger(1-seat,'Operation Recombobulation') }
+    end
     @players.each_with_index do |pl,owner|
       pl[:armor].count { |e| e[:name]=='Vambraces of the Sadist' }.times { battle_trigger(owner,'Vambraces of the Sadist',Duel::CARDS[printed_name(ally)]['cost'],targets:[p[:hero][:id]]) }
     end

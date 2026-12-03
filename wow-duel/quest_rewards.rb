@@ -17,6 +17,8 @@ module QuestRewards
     allies = mine[:allies]
     if card['both_modes_heroes']
       ids = case name
+            when 'Manhunt','Thwarting Kolkar Aggression' then %w[P1 P2]
+            when 'A New Plague' then allies.empty? ? [] : [nil]
             when 'Hidden Enemies','The Perfect Stout' then spell_targets({'target'=>'ally'},@actor)
             else [nil]
             end
@@ -25,6 +27,11 @@ module QuestRewards
       return choices
     end
     case name
+    when 'Lazy Peons'
+      ids=resource_ids(@actor)
+      return mine[:resources].each_with_index.filter_map { |r,i| ids[i] if r==name && i>=mine[:spent] && mine[:quests].any? { |q| q.equal?(r) } }
+    when 'Alas, Andorhal'
+      return [nil]+portal_graves.group_by { |row| row[1].object_id }.values.flat_map { |rows| (1..[rows.size,3].min).flat_map { |n| rows.map(&:first).combination(n).map { |keys| keys.join('~') } } }
     when "Raene's Cleansing" then return [] unless mine[:completed_quest_turn]==@turn
     when 'Zalazane','As the Crow Flies' then return %w[P1 P2]
     when 'Felendren the Banished' then return allies.reject { |a| Duel::CARDS[printed_name(a)]['token'] }.map { |a| a[:id] }
@@ -53,6 +60,12 @@ module QuestRewards
 
   def pay_quest_extra(name,choice)
     case name
+    when 'Lazy Peons'
+      index=resource_ids(@actor).index(choice)
+      q=mine[:resources].delete_at(index)
+      mine[:resources].insert(mine[:spent],q)
+      mine[:spent]+=1
+      mine[:quests].delete_if { |v| v.equal?(q) }
     when 'Felendren the Banished' then mine[:allies].delete(find(choice))
     when 'Samophlange' then equipment(mine).find { |e| e[:id]==choice }[:ready]=false
     when 'The Love Potion' then choice.split('~').each { |id| find(id)[:ready] = false }
@@ -77,6 +90,17 @@ module QuestRewards
   def begin_reward(seat,name,selection=nil)
     p = mine(seat)
     case name
+    when 'Alas, Andorhal'
+      selection.to_s.split('~').each do |key|
+        row=portal_graves.find { |r| r.first==key }
+        row[1].take(row[1].key(row[2])) if row
+      end
+      return
+    when 'Operation Recombobulation'
+      p[:recombobulation]=p.fetch(:recombobulation,0)+1
+      return
+    when 'Manhunt','A New Plague','Poison Water','Thwarting Kolkar Aggression'
+      return portal_modal_reward(seat,name,selection)
     when 'Crown of the Earth','Inoculation','The Perfect Stout',"A Refugee's Quandary",'Hidden Enemies',"Solanian's Belongings"
       return modal_quest_reward(seat,name,selection)
     when 'Zalazane' then return choose_discards(selection=='P1' ? 0 : 1,1)

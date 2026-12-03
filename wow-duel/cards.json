@@ -9135,5 +9135,623 @@
     "trigger": "defend",
     "trigger_effect": "meatwall",
     "damage_school": "melee"
+  },
+  "Swiftshift": {
+    "type": "instant",
+    "cost": 4,
+    "rarity": "Rare",
+    "printing": "Dark Portal-27R",
+    "classes": [
+      "Druid"
+    ],
+    "effect": "swiftshift",
+    "target": "none",
+    "ability_tag": "Feral",
+    "feral": true
+  },
+  "Thorns": {
+    "type": "instant",
+    "cost": 4,
+    "rarity": "Rare",
+    "printing": "Dark Portal-28R",
+    "classes": [
+      "Druid"
+    ],
+    "effect": "attach",
+    "target": "character",
+    "ability_tag": "Balance",
+    "damage_school": "nature"
+  },
+  "Travel Form": {
+    "type": "instant",
+    "cost": 2,
+    "rarity": "Rare",
+    "printing": "Dark Portal-29R",
+    "classes": [
+      "Druid"
+    ],
+    "effect": "ongoing",
+    "target": "none",
+    "ability_tag": "Feral",
+    "form": "Travel",
+    "feral": true
+  },
+  "Conjured Sparkling Water": {
+    "type": "ability",
+    "cost": 3,
+    "rarity": "Uncommon",
+    "printing": "Dark Portal-47U",
+    "classes": [
+      "Mage"
+    ],
+    "effect": "ongoing",
+    "target": "none",
+    "ability_tag": "Arcane"
+  },
+  "Evocation": {
+    "type": "ability",
+    "cost": 1,
+    "rarity": "Rare",
+    "printing": "Dark Portal-50R",
+    "classes": [
+      "Mage"
+    ],
+    "effect": "ongoing",
+    "target": "none",
+    "ability_tag": "Arcane"
+  },
+  "Blessing of Sacrifice": {
+    "type": "instant",
+    "cost": 5,
+    "rarity": "Rare",
+    "printing": "Dark Portal-56R",
+    "classes": [
+      "Paladin"
+    ],
+    "effect": "attach",
+    "target": "friendly ally",
+    "ability_tag": "Protection Blessing"
+  },
+  "Clarity of Thought": {
+    "type": "ability",
+    "cost": 4,
+    "rarity": "Uncommon",
+    "printing": "Dark Portal-68U",
+    "classes": [
+      "Priest"
+    ],
+    "effect": "ongoing",
+    "target": "none",
+    "ability_tag": "Holy"
+  },
+  "Inner Fire": {
+    "type": "ability",
+    "cost": 4,
+    "rarity": "Rare",
+    "printing": "Dark Portal-71R",
+    "classes": [
+      "Priest"
+    ],
+    "effect": "ongoing",
+    "target": "none",
+    "ability_tag": "Discipline"
+  },
+  "Inner Focus": {
+    "type": "ability",
+    "cost": 3,
+    "rarity": "Rare",
+    "printing": "Dark Portal-72R",
+    "classes": [
+      "Priest"
+    ],
+    "effect": "ongoing",
+    "target": "none",
+    "ability_tag": "Discipline Talent",
+    "talent_heroes": [
+      "Anchorite Kalinna"
+    ]
+  },
+  "Lightwell": {
+    "type": "ability",
+    "cost": 3,
+    "rarity": "Rare",
+    "printing": "Dark Portal-73R",
+    "classes": [
+      "Priest"
+    ],
+    "effect": "ongoing",
+    "target": "none",
+    "ability_tag": "Holy Talent",
+    "talent_heroes": [
+      "Mojo Mender Ja'nah",
+      "Boris Brightbeard"
+    ]
+  },
+  "Mind Vision": {
+    "type": "ability",
+    "cost": 1,
+    "rarity": "Common",
+    "printing": "Dark Portal-75C",
+    "classes": [
+      "Priest"
+    ],
+    "effect": "ongoing",
+    "target": "opponent",
+    "ability_tag": "Shadow"
+  },
+  "Power Word: Shield": {
+    "type": "instant",
+    "cost": 1,
+    "rarity": "Common",
+    "printing": "Dark Portal-76C",
+    "classes": [
+      "Priest"
+    ],
+    "effect": "attach",
+    "target": "character",
+    "ability_tag": "Discipline"
+  },
+  "Vanish": {
+    "type": "instant",
+    "cost": 1,
+    "rarity": "Uncommon",
+    "printing": "Dark Portal-90U",
+    "classes": [
+      "Rogue"
+    ],
+    "effect": "ongoing",
+    "target": "none",
+    "ability_tag": "Subtlety"
+  },
+  "Lightning Shield": {
+    "type": "instant",
+    "cost": 4,
+    "rarity": "Rare",
+    "printing": "Dark Portal-97R",
+    "classes": [
+      "Shaman"
+    ],
+    "effect": "ongoing",
+    "target": "none",
+    "ability_tag": "Enhancement",
+    "damage_school": "nature"
+  },
+  "Stormstrike": {
+    "type": "instant",
+    "cost": 1,
+    "rarity": "Rare",
+    "printing": "Dark Portal-101R",
+    "classes": [
+      "Shaman"
+    ],
+    "effect": "stormstrike",
+    "target": "none",
+    "ability_tag": "Enhancement Talent",
+    "talent_heroes": [
+      "Haruka Skycaller"
+    ]
+  },
+  "Mortal Delights": {
+    "type": "ability",
+    "cost": 3,
+    "rarity": "Uncommon",
+    "printing": "Dark Portal-110U",
+    "classes": [
+      "Warlock"
+    ],
+    "effect": "ongoing",
+    "target": "none",
+    "ability_tag": "Affliction"
+  },
+  "Ritual Sacrifice": {
+    "type": "ability",
+    "cost": 2,
+    "rarity": "Common",
+    "printing": "Dark Portal-112C",
+    "classes": [
+      "Warlock"
+    ],
+    "effect": "ongoing",
+    "target": "none",
+    "ability_tag": "Demonology",
+    "damage_school": "shadow"
+  },
+  "Challenging Shout": {
+    "type": "instant",
+    "cost": 2,
+    "rarity": "Uncommon",
+    "printing": "Dark Portal-117U",
+    "classes": [
+      "Warrior"
+    ],
+    "effect": "challenging shout",
+    "target": "none",
+    "ability_tag": "Fury Shout"
+  },
+  "Crushing Blow": {
+    "type": "ability",
+    "cost": 4,
+    "rarity": "Common",
+    "printing": "Dark Portal-120C",
+    "classes": [
+      "Warrior"
+    ],
+    "effect": "crushing blow",
+    "target": "armor and weapon",
+    "ability_tag": "Fury"
+  },
+  "Revenge": {
+    "type": "instant",
+    "cost": 1,
+    "rarity": "Uncommon",
+    "printing": "Dark Portal-123U",
+    "classes": [
+      "Warrior"
+    ],
+    "effect": "revenge",
+    "target": "missed attacker",
+    "ability_tag": "Protection"
+  },
+  "Vigilance": {
+    "type": "ability",
+    "cost": 3,
+    "rarity": "Common",
+    "printing": "Dark Portal-126C",
+    "classes": [
+      "Warrior"
+    ],
+    "effect": "ongoing",
+    "target": "none",
+    "ability_tag": "Protection"
+  },
+  "Heroic Presence": {
+    "type": "ability",
+    "cost": 3,
+    "rarity": "Uncommon",
+    "printing": "Dark Portal-130U",
+    "effect": "ongoing",
+    "target": "none",
+    "faction": "Alliance",
+    "talent_heroes": [
+      "Phadalus the Enlightened",
+      "Anchorite Kalinna"
+    ]
+  },
+  "Stoneform": {
+    "type": "instant",
+    "cost": 2,
+    "rarity": "Uncommon",
+    "printing": "Dark Portal-132U",
+    "effect": "ongoing",
+    "target": "none",
+    "faction": "Alliance",
+    "talent_heroes": [
+      "Boris Brightbeard",
+      "Warrax",
+      "Savin Lightguard",
+      "Grumpherys"
+    ]
+  },
+  "Cannibalize": {
+    "type": "ability",
+    "cost": 2,
+    "rarity": "Uncommon",
+    "printing": "Dark Portal-136U",
+    "effect": "cannibalize",
+    "target": "none",
+    "faction": "Horde",
+    "talent_heroes": [
+      "Omedus the Punisher",
+      "Kayleitha",
+      "Morganis Blackvein",
+      "Pagatha Soulbinder"
+    ],
+    "hero_heal": true
+  },
+  "Rest and Relaxation": {
+    "type": "ability",
+    "cost": 4,
+    "rarity": "Rare",
+    "printing": "Dark Portal-148R",
+    "effect": "ongoing",
+    "target": "none"
+  },
+  "\"Chipper\" Ironbane": {
+    "type": "ally",
+    "cost": 2,
+    "rarity": "Common",
+    "printing": "Dark Portal-160C",
+    "attack": 3,
+    "health": 1,
+    "school": "Melee",
+    "traits": "Dwarf Warrior",
+    "keywords": [],
+    "faction": "Alliance"
+  },
+  "Gertha, The Old Crone": {
+    "type": "ally",
+    "cost": 3,
+    "rarity": "Uncommon",
+    "printing": "Dark Portal-164U",
+    "attack": 1,
+    "health": 3,
+    "school": "Shadow",
+    "traits": "Gnome Warlock",
+    "keywords": [],
+    "faction": "Alliance"
+  },
+  "Lynda Steele": {
+    "type": "ally",
+    "cost": 5,
+    "rarity": "Common",
+    "printing": "Dark Portal-178C",
+    "attack": 3,
+    "health": 5,
+    "school": "Melee",
+    "traits": "Human Warrior",
+    "keywords": [
+      "Protector"
+    ],
+    "faction": "Alliance"
+  },
+  "Vestia Abiectus": {
+    "type": "ally",
+    "cost": 3,
+    "rarity": "Common",
+    "printing": "Dark Portal-194C",
+    "attack": 2,
+    "health": 3,
+    "school": "Holy",
+    "traits": "Night Elf Priest",
+    "keywords": [],
+    "faction": "Alliance"
+  },
+  "Wisp": {
+    "type": "ally",
+    "cost": 1,
+    "rarity": "Uncommon",
+    "printing": "Dark Portal-197U",
+    "attack": 0,
+    "health": 1,
+    "school": "Nature",
+    "traits": "Wisp",
+    "keywords": [],
+    "faction": "Alliance"
+  },
+  "Dark Cleric Ismantal": {
+    "type": "ally",
+    "cost": 3,
+    "rarity": "Uncommon",
+    "printing": "Dark Portal-204U",
+    "attack": 1,
+    "health": 3,
+    "school": "Shadow",
+    "traits": "Undead Priest",
+    "keywords": [],
+    "faction": "Horde",
+    "damage_school": "shadow"
+  },
+  "Leeza, Tomb Robber": {
+    "type": "ally",
+    "cost": 2,
+    "rarity": "Common",
+    "printing": "Dark Portal-221C",
+    "attack": 2,
+    "health": 2,
+    "school": "Melee",
+    "traits": "Undead Rogue",
+    "keywords": [
+      "Stealth"
+    ],
+    "faction": "Horde"
+  },
+  "Naolin Sunsurge": {
+    "type": "ally",
+    "cost": 4,
+    "rarity": "Rare",
+    "printing": "Dark Portal-225R",
+    "attack": 3,
+    "health": 2,
+    "school": "Arcane",
+    "traits": "Blood Elf Mage",
+    "keywords": [],
+    "faction": "Horde",
+    "talent_heroes": [
+      "Aleyah Dawnborn",
+      "Daspien Bladedancer"
+    ]
+  },
+  "Stone Guard Rashun": {
+    "type": "ally",
+    "cost": 5,
+    "rarity": "Rare",
+    "printing": "Dark Portal-234R",
+    "attack": 5,
+    "health": 5,
+    "school": "Melee",
+    "traits": "Tauren Shaman",
+    "keywords": [],
+    "faction": "Horde",
+    "talent_heroes": [
+      "Grennan Stormspeaker",
+      "Thangal",
+      "Bulkas Wildhorn",
+      "Morova of the Sands"
+    ]
+  },
+  "Field Repair Bot 74A": {
+    "type": "ally",
+    "cost": 1,
+    "rarity": "Uncommon",
+    "printing": "Dark Portal-243U",
+    "attack": 0,
+    "health": 2,
+    "school": "Melee",
+    "traits": "Repair Bot",
+    "keywords": [],
+    "unique": true
+  },
+  "Argent Defender": {
+    "type": "armor",
+    "cost": 3,
+    "rarity": "Uncommon",
+    "printing": "Dark Portal-248U",
+    "classes": [
+      "Paladin",
+      "Shaman",
+      "Warrior"
+    ],
+    "slot": "Off-Hand",
+    "defense": 2,
+    "search_tags": [
+      "Shield"
+    ]
+  },
+  "Onslaught Girdle": {
+    "type": "armor",
+    "cost": 4,
+    "rarity": "Rare",
+    "printing": "Dark Portal-258R",
+    "classes": [
+      "Paladin",
+      "Warrior"
+    ],
+    "slot": "Waist",
+    "defense": 2,
+    "search_tags": [
+      "Plate"
+    ]
+  },
+  "The Lobotomizer": {
+    "type": "weapon",
+    "cost": 5,
+    "rarity": "Uncommon",
+    "printing": "Dark Portal-278U",
+    "classes": [
+      "Hunter",
+      "Rogue",
+      "Shaman",
+      "Warrior"
+    ],
+    "attack": 1,
+    "strike": 0,
+    "search_tags": [
+      "Dagger"
+    ]
+  },
+  "Staff of Dominance": {
+    "type": "weapon",
+    "cost": 4,
+    "rarity": "Rare",
+    "printing": "Dark Portal-282R",
+    "classes": [
+      "Druid",
+      "Mage",
+      "Priest",
+      "Shaman",
+      "Warlock"
+    ],
+    "attack": 1,
+    "strike": 5,
+    "two_handed": true,
+    "enters_exhausted": true,
+    "search_tags": [
+      "Staff"
+    ]
+  },
+  "Manhunt": {
+    "type": "quest",
+    "cost": 3,
+    "rarity": "Common",
+    "printing": "Dark Portal-291C",
+    "draw": 0,
+    "faction": "Alliance",
+    "your_turn": true,
+    "both_modes_heroes": [
+      "Graccus",
+      "Blaine Roberts",
+      "Anduin Lothar",
+      "Litori Frostburn",
+      "Victoria Jaton",
+      "Zenith Shadowforce"
+    ]
+  },
+  "Operation Recombobulation": {
+    "type": "quest",
+    "cost": 4,
+    "rarity": "Rare",
+    "printing": "Dark Portal-292R",
+    "draw": 0,
+    "faction": "Alliance",
+    "talent_heroes": [
+      "Timmo Shadestep",
+      "Dizdemona",
+      "Ruby Gemsparkle"
+    ]
+  },
+  "Lazy Peons": {
+    "type": "quest",
+    "cost": 0,
+    "rarity": "Common",
+    "printing": "Dark Portal-303C",
+    "draw": 1,
+    "faction": "Horde",
+    "talent_heroes": [
+      "Gorebelly",
+      "Radak Doombringer",
+      "Haruka Skycaller",
+      "Azarak Wolfsblood"
+    ]
+  },
+  "A New Plague": {
+    "type": "quest",
+    "cost": 4,
+    "rarity": "Common",
+    "printing": "Dark Portal-304C",
+    "draw": 0,
+    "faction": "Horde",
+    "your_turn": true,
+    "both_modes_heroes": [
+      "Omedus the Punisher",
+      "Kayleitha",
+      "Morganis Blackvein",
+      "Pagatha Soulbinder"
+    ]
+  },
+  "Poison Water": {
+    "type": "quest",
+    "cost": 3,
+    "rarity": "Common",
+    "printing": "Dark Portal-305C",
+    "draw": 0,
+    "faction": "Horde",
+    "both_modes_heroes": [
+      "Grennan Stormspeaker",
+      "Thangal",
+      "Bulkas Wildhorn",
+      "Morova of the Sands"
+    ]
+  },
+  "Thwarting Kolkar Aggression": {
+    "type": "quest",
+    "cost": 3,
+    "rarity": "Common",
+    "printing": "Dark Portal-309C",
+    "draw": 0,
+    "faction": "Horde",
+    "your_turn": true,
+    "both_modes_heroes": [
+      "Ta’zo",
+      "Sen’zir Beastwalker",
+      "Mojo Mender Ja'nah"
+    ]
+  },
+  "Alas, Andorhal": {
+    "type": "quest",
+    "cost": 2,
+    "rarity": "Common",
+    "printing": "Dark Portal-311C",
+    "draw": 0,
+    "your_turn": true
   }
 }

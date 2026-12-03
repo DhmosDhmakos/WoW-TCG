@@ -136,7 +136,7 @@ function matches(parts) {return prefix.every((v,i)=>parts[i]===v);}
 function moveSteps(move){
   const parts=move.split("|");
   if(parts.length===3 && ["complete","play","consume resources"].includes(parts[0]) && parts[2].includes("~"))return [...parts.slice(0,2),...parts[2].split("~")];
-  if(parts.length===3 && /^(?:[AHP]\d+|damage|heal)(?::(?:[AHPE]\d+|\d+))+$/.test(parts[2]))
+  if(parts.length===3 && /^(?:[AHPE]\d+|damage|heal)(?::(?:[AHPE]\d+|\d+))+$/.test(parts[2]))
     return [...parts.slice(0,2),...parts[2].split(":")];
   return parts;
 }
@@ -324,7 +324,7 @@ function zone(i) {
   }
   gearRow.append(...attachments(p.field[0].id));
   for(const a of state.attachments.filter(a=>!a.host && a.owner===i))
-    row.append(card(a.name,a.id,"ABILITY",a.host?"On "+label(a.host):"Ongoing"));
+    row.append(card(a.name,a.id,"ABILITY",a.ready===false?"Exhausted":"Ongoing",a.ready===false?"exhausted":"",a.counters==null?"":a.counters+" counters"));
   for(const e of [...p.armor,...p.weapons,...p.items||[]]) gearRow.append(stack(card(e.name,e.id,catalog[e.name].type.toUpperCase(),e.ready?"Ready":"Exhausted",e.ready?"":"exhausted"),e.id));
   resources.append(el("span",p.available+" / "+p.resources+" ready","meta"));
   if(own){
@@ -346,7 +346,8 @@ function zone(i) {
   const d=el("details");d.append(el("summary",p.grave.length+" cards"),el("p",p.grave.join(" · ")||"Empty"));grave.append(d);
   piles.append(deck,grave);
   const h=own?hand():area("Opponent’s hand","hand");
-  if(!own) h.append(el("span",p.hand+" hidden cards","back"));
+  if(!own && p.revealed_hand)for(const n of p.revealed_hand)h.append(card(n,n,"HAND","Revealed"));
+  else if(!own)h.append(el("span",p.hand+" hidden cards","back"));
   box.append(bar,h,resources,hero,gear,field,piles);return box;
 }
 function animateChanges(old,next,oldRects) {

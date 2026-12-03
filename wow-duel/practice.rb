@@ -25,6 +25,25 @@ class PracticeDuel < Duel
       p[:grave] << 'Brigg'
       refresh_army(p)
     end
+    foe=mine(1)[:allies].first
+    if CARDS[card]['requires_stealth']
+      mine(0)[:hero][:temporary_keys]=['Stealth']
+      refresh_army(mine(0))
+    end
+    case CARDS[card]['target']
+    when 'attacking ally','attacker of hero'
+      @active=1
+      @combat=[foe[:id],'H1']
+      @phase=:attack
+    when 'protecting ally'
+      @combat=[mine(0)[:hero][:id],foe[:id]]
+      @protecting_id=foe[:id]
+      @phase=:defend
+    when 'large ally' then resolve(['play',1,'Lynda Steele',nil])
+    when 'missed attacker' then foe[:attacked_hero_turn]=@turn
+    when 'exhausted character' then foe[:ready]=false
+    when 'wounded hero' then mine(1)[:hero][:hero_combat_hit]={0=>@turn}
+    end
     case card
     when 'Counterspell'
       @chain << ['play',1,'Fireball','H1',"L#{@revision}"]

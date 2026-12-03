@@ -355,7 +355,8 @@ module SetPowers
       end
     end
     %w[Elusive Protector].zip(['Sentry Gwynn','Treesong']).each do |keyword,name|
-      present = keyword == 'Protector' && @attachments.any? { |a| a[:owner]==@players.index(p) && ['Undaunted Defense','Stalwart Protector','Sacred Duty','Rockbiter Weapon','Defensive Stance'].include?(a[:name]) }
+      present = keyword == 'Protector' && @attachments.any? { |a| a[:owner]==@players.index(p) && ['Undaunted Defense','Stalwart Protector','Sacred Duty','Rockbiter Weapon','Defensive Stance','Vigilance'].include?(a[:name]) }
+      present ||= keyword=='Elusive' && p[:vanish_turn]==@turn
       present ||= keyword=='Elusive' && @attachments.any? { |a| a[:owner]==seat && a[:name]=='Shadowmeld' }
       present ||= keyword=='Protector' && forms(seat).any? { |a| Duel::CARDS[a[:name]]['form']=='Bear' }
       present ||= keyword=='Protector' && p[:armor].any? { |a| a[:name]=='Draconian Deflector' }
@@ -366,7 +367,7 @@ module SetPowers
       present ? (hero[:keys] |= [keyword]) : hero[:keys].delete(keyword)
     end
     hero = p[:hero]
-    stealth = @attachments.any? { |a| a[:owner]==seat && ['Stealth','Veil of Night','Master of Deception'].include?(a[:name]) }
+    stealth = @attachments.any? { |a| a[:owner]==seat && ['Stealth','Veil of Night','Master of Deception','Vanish'].include?(a[:name]) }
     stealth ||= Array(hero[:temporary_keys]).include?('Stealth')
     stealth ? (hero[:keys] |= ['Stealth']) : hero[:keys].delete('Stealth')
     orc = ['Gorebelly','Radak Doombringer'].include?(hero[:name])
@@ -480,6 +481,11 @@ module SetPowers
     when 'large ally' then allies.select { |a| Duel::CARDS.fetch(printed_name(a)).fetch('cost') >= 4 }.map { |a| a[:id] }
     when 'damaged character' then characters.select { |c| c[:damage].positive? }.map { |c| c[:id] }
     when 'attacker of hero' then @combat && @combat.last==mine(seat)[:hero][:id] ? [@combat.first] : []
+    when 'armor and weapon'
+      pools=[:armor,:weapons].map { |zone| @players.flat_map { |p| p[zone].select { |e| equipment_targetable?(e,seat) }.map { |e| e[:id] } } }
+      pools.flatten+pools[0].product(pools[1]).map { |pair| pair.join(':') }
+    when 'missed attacker'
+      @combat ? [] : allies.select { |a| a[:attacked_hero_turn]==@turn && a.fetch(:hit_hero,{})[mine(seat)[:hero][:id]]!=@turn && mine(1-seat)[:allies].include?(a) }.map { |a| a[:id] }
     when 'capped damage' then characters.flat_map { |c| (0..[funds(seat)+mine(seat).fetch(:card_discount,0),5].min).map { |x| "#{c[:id]}:#{x}" } }
     when 'one or two allies'
       ids=allies.map { |a| a[:id] }
@@ -502,6 +508,9 @@ module SetPowers
 
   def attack_allowed?(attacker, defender)
     if attacker && defender
+      seat=field(0).include?(attacker) ? 0 : 1
+      return false if mine(seat)[:shout_turn]==@turn && defender!=mine(1-seat)[:hero] && attack_allowed?(attacker,mine(1-seat)[:hero])
+
       return false if @attachments.any? { |a| a[:host]==attacker[:id] && ['Deep Freeze','Cyclone'].include?(a[:name]) }
       return false if attacker.fetch(:wing_clip,{}).fetch(defender[:id],nil)==@turn
       return false if attacker[:printed_name] || defender[:unattackable]==@turn
@@ -522,12 +531,12 @@ module SetPowers
   def forms(seat) = @attachments.select { |a| a[:owner]==seat && Duel::CARDS[a[:name]]['form'] }
 
   def queue_form_loss(seat)
-    @chain << ['lose form',seat,nil,nil] unless forms(seat).empty?
+    @chain << ['lose form',seat,nil,nil] if forms(seat).any? { |a| a[:name]!='Travel Form' }
   end
 
   def remove_attachment(a)
     @attachments.delete(a)
-    grave = mine(a[:owner])[:grave]
+    grave = mine(a.fetch(:original_owner,a[:owner]))[:grave]
     grave << a[:name]
     @chain << ['offer reclaim',a[:owner],grave.key(grave.last),nil] if Duel::CARDS[a[:name]]['reclaim']
   end
@@ -555,7 +564,7 @@ module SetPowers
             elsif ['variable damage','capped damage'].include?(card['target'])
               find(id.split(':').first)
             else
-              multiple || card['target']=='one or two allies' || card['effect']=='shock and soothe' || spell_targets(card,seat).include?(id)
+              multiple || ['armor and weapon','one or two allies'].include?(card['target']) || card['effect']=='shock and soothe' || spell_targets(card,seat).include?(id)
             end
     unless valid
       p[:grave] << name
@@ -563,6 +572,33 @@ module SetPowers
     end
     target = find(id)
     case card['effect']
+    when 'swiftshift'
+      options=[:deck,:grave].flat_map { |zone| p[zone].uniq.select { |n| Duel::CARDS[n]['form'] }.map { |n| "#{zone} · #{n}" } }
+      card_decision(seat,name,options+['Search deck without finding','Skip search']) do |pick|
+        zone,n=pick.split(' · ',2)
+        if n
+          cards=p[zone.to_sym]
+          p[:hand]<<cards.delete_at(cards.index(n))
+          @log<<"#{name} reveals #{n}."
+        end
+        p[:deck].shuffle!(random:@rng) if zone=='deck' || pick=='Search deck without finding'
+      end
+    when 'stormstrike'
+      p[:hero][:ready]=true
+      weapons=p[:weapons].reject { |w| Duel::CARDS[w[:name]]['slot']=='Ranged' }
+      card_decision(seat,name,weapons.map { |w| w[:id] }) { |key| portal_permanent(key)[:ready]=true }
+      p[:stormstrike]=@turn
+    when 'challenging shout' then mine(1-seat)[:shout_turn]=@turn
+    when 'crushing blow'
+      valid=spell_targets({'target'=>'armor or weapon'},seat)
+      id.split(':').each { |key| destroy_equipment(key) if valid.include?(key) }
+    when 'revenge' then destroy_ally(target)
+    when 'cannibalize'
+      entries=portal_graves.select { |_,_,n| Duel::CARDS[n]['type']=='ally' }
+      portal_choices(name,seat,entries.map(&:first)) do |keys|
+        keys.each { |key| _,g,n=entries.find { |row| row.first==key }; g.take(g.key(n)) }
+        heal(p[:hero],2*keys.size)
+      end
     when 'holy shield'
       (p[:holy_shields] ||= []) << {source:id,remaining:5,turn:@turn}
     when 'divine shield'
@@ -776,6 +812,14 @@ module SetPowers
       end
       @serial += 1
       @attachments << {id:"P#{@serial}",name:name,owner:seat,host:nil}
+      @attachments.last[:counters]=3 if ['Inner Fire','Lightning Shield'].include?(name)
+      if name=='Vanish'
+        p[:vanish_turn]=@turn
+        end_combat if @combat && @combat.last==p[:hero][:id]
+      elsif name=='Stoneform'
+        options=@attachments.select { |a| a[:host]==p[:hero][:id] }.map { |a| a[:id] }
+        portal_choices(name,seat,options) { |ids| ids.each { |key| destroy_ability(key) } }
+      end
       p[:hero][:untargetable]=@turn if name=='Veil of Night'
       hero_damage(seat,[[target,3]]) if name=='Claw'
       if name=='Forbidden Knowledge'

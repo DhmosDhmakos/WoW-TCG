@@ -17,10 +17,23 @@ module DamageEvents
     else
       seat,hero = @damage_source
     end
+    damage_source=other || (hero && !seat.nil? ? mine(seat)[:hero] : find(@resolving_card&.dig(:source)))
+    if damage_source
+      victim=field(0).include?(target) ? 0 : 1
+      @attachments.each do |a|
+        if a[:name]=='Thorns' && @combat_damage && a[:host]==target[:id]
+          battle_trigger(victim,'Thorns',[target[:id],damage_source[:id]])
+        elsif a[:name]=='Lightning Shield' && a[:owner]==victim && target==mine(victim)[:hero]
+          battle_trigger(victim,'Lightning Shield',[a[:id],damage_source[:id]])
+        end
+      end
+    end
     battle_damage_triggers(target,amount,other)
     return unless seat
     p = mine(seat)
     ongoing_combat_damage(seat,other,target,hero) if @combat_damage
+    battle_trigger(seat,'Vestia Abiectus') if @combat_damage && other&.dig(:name)=='Vestia Abiectus'
+    portal_grave_trigger(seat,'Leeza, Tomb Robber') if @combat_damage && other&.dig(:name)=='Leeza, Tomb Robber'
     p[:ally_hit_hero] = true if !hero && target.equal?(mine(1-seat)[:hero])
     if @combat_damage && !hero && Duel::CARDS.dig(other[:name],'traits').to_s.split.include?('Spider') && p[:allies].any? { |a| a[:name]=='Wilba' } && !mine(1-seat)[:hero].equal?(target)
       @chain << ['destroy damaged ally',seat,target[:id],nil]
@@ -52,7 +65,7 @@ module DamageEvents
     end
     return unless hero
     p[:fire_turn]=@turn if @damage_school=='fire'
-    @attachments.select { |a| a[:owner]==seat && a[:name]=='Veil of Night' }.each { |a| battle_trigger(seat,'expire attachment',a[:id]) }
+    @attachments.select { |a| a[:owner]==seat && ['Veil of Night','Vanish'].include?(a[:name]) }.each { |a| battle_trigger(seat,'expire attachment',a[:id]) }
     @attachments.select { |a| a[:name]=='Stealth' && a[:owner]==seat }.each do |a|
       @chain << ['break stealth',seat,a[:id],nil] unless @chain.include?(['break stealth',seat,a[:id],nil])
     end

@@ -135,6 +135,98 @@ class DarkPortalTest < Minitest::Test
     assert_equal spent+3,@game.mine[:spent]
   end
 
+  def test_crushing_blow_offers_each_mode_and_resolves_surviving_target
+    cast('Argent Defender')
+    cast('Heartseeker')
+    armor,staff=@game.mine[:armor].last,@game.mine[:weapons].last
+    @game.mine[:hand]<<'Crushing Blow'
+    [armor[:id],staff[:id],[armor[:id],staff[:id]].join(':')].each do |target|
+      assert_includes @game.legal,"play|Crushing Blow|#{target}"
+    end
+    step("play|Crushing Blow|#{armor[:id]}:#{staff[:id]}")
+    @game.destroy_equipment(staff[:id])
+    passes
+    assert_empty @game.mine[:armor]
+    assert_includes @game.mine[:grave],'Crushing Blow'
+  end
+
+  def test_lazy_peons_enters_exhausted_and_pays_with_its_own_resource
+    p=@game.mine
+    p[:hand]<<'Lazy Peons'
+    spent=p[:spent]
+    step('place quest|Lazy Peons')
+    assert_equal spent+1,p[:spent]
+    refute @game.legal.any? { |m| m.start_with?('complete|Lazy Peons') }
+    p[:spent]=0
+    before=p[:hand].size
+    step(@game.legal.find { |m| m.start_with?('complete|Lazy Peons') })
+    assert_equal 1,p[:spent]
+    passes
+    assert_equal before+1,p[:hand].size
+    assert_empty p[:quests]
+  end
+
+  def test_mind_vision_displays_opposing_hand_until_next_play_trigger_resolves
+    cast('Mind Vision','P2')
+    assert_equal @game.mine(1)[:hand],@game.view(0)[:players][1][:revealed_hand]
+    refute @game.view(1)[:players][0][:revealed_hand]
+    before=@game.mine[:hand].size
+    @game.mine[:hand]<<'Wisp'
+    step('play|Wisp')
+    passes
+    assert_nil @game.view(0)[:players][1][:revealed_hand]
+    assert_equal before+1,@game.mine[:hand].size
+    passes
+    assert_equal 'Wisp',@game.mine[:allies].last[:name]
+  end
+
+  def test_wards_prevent_damage_and_use_charges
+    cast('Inner Fire')
+    ward=@game.view(0)[:attachments].last
+    3.downto(1) do |charges|
+      assert_equal charges,ward[:counters]
+      cast('Wrath','H1')
+      assert_equal 0,@game.find('H1')[:damage]
+      passes
+    end
+    assert_includes @game.mine[:grave],'Inner Fire'
+    cast('Wrath','H1')
+    assert_equal 3,@game.find('H1')[:damage]
+    cast('Power Word: Shield','H1')
+    cast('Wrath','H1')
+    passes
+    assert_equal 3,@game.find('H1')[:damage]
+    assert_includes @game.mine[:grave],'Power Word: Shield'
+  end
+
+  def test_ritual_sacrifice_pays_before_opponent_can_respond
+    cast('Wisp')
+    ally=@game.mine[:allies].last
+    cast('Ritual Sacrifice')
+    source=@game.view(0)[:attachments].last
+    step("invoke|#{source[:id]}|#{ally[:id]}:H2")
+    assert_empty @game.mine[:allies]
+    assert_equal 0,@game.find('H2')[:damage]
+    passes
+    assert_equal 1,@game.find('H2')[:damage]
+  end
+
+  def test_travel_form_discount_is_consumed_by_one_quest
+    cast('Travel Form')
+    source=@game.view(0)[:attachments].last
+    step("invoke|#{source[:id]}")
+    refute @game.mine[:hero][:ready]
+    passes
+    @game.mine[:quests]<<'Alas, Andorhal'
+    spent=@game.mine[:spent]
+    step('complete|Alas, Andorhal')
+    assert_equal spent+1,@game.mine[:spent]
+    passes
+    @game.mine[:quests]<<'Alas, Andorhal'
+    step('complete|Alas, Andorhal')
+    assert_equal spent+3,@game.mine[:spent]
+  end
+
   def test_every_playable_printing_has_a_bundled_scan
     DarkPortal.rows.select { |row| row[:playable] }.each do |row|
       front = "/scans/dark-portal/#{row[:number]}.jpg"

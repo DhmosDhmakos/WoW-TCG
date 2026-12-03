@@ -85,6 +85,15 @@ module OngoingTriggers
 
   def ongoing_events(step,seat)
     events=talent_events(step,seat)+control_events(step,seat)
+    p=mine(seat)
+    if seat==@active && step==:ready
+      p[:grave].select { |n| n=='Wisp' }.each do |n|
+        id=p[:grave].key(n)
+        events << {id:id,link:['battle trigger',seat,'Wisp',id]}
+      end
+    elsif seat==@active && step==:end && p[:ability_turn]!=@turn
+      p[:allies].select { |a| a[:name]=='Naolin Sunsurge' }.each { |a| events << {id:a[:id],link:['battle trigger',seat,a[:name],a[:id]]} }
+    end
     @attachments.select { |a| a[:owner]==seat }.each do |a|
       due = case a[:name]
             when 'Spirit Bond' then step==:ready && seat==@active && mine(seat)[:allies].any? { |ally| Duel::CARDS[ally[:name]]['pet'] }
