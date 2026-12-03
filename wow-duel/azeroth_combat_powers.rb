@@ -1,7 +1,7 @@
 module AzerothCombatPowers
   def attack_tax(attacker, seat)
     return 0 if attacker.equal?(mine(seat)[:hero])
-    @attachments.count { |a| a[:owner]!=seat && a[:name]=='Winter’s Grasp' }
+    mine(1-seat)[:allies].count { |a| a[:name]=='Grace of Air Totem' } + @attachments.count { |a| a[:owner]!=seat && a[:name]=='Winter’s Grasp' }
   end
 
   def additional_power_moves

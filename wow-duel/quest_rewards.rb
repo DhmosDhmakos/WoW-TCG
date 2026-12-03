@@ -15,6 +15,7 @@ module QuestRewards
     return [] if mine(1-@actor)[:allies].any? { |a| a[:name]=='Greefer' }
     allies = mine[:allies]
     case name
+    when "Raene's Cleansing" then return [] unless mine[:completed_quest_turn]==@turn
     when 'Divino-matic Rod' then return [] unless mine(1-@actor)[:resources].size > mine[:resources].size
     when 'The Defias Brotherhood' then return [] if allies.size < 4
     when 'Dragonkin Menace'

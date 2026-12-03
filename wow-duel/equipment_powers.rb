@@ -90,6 +90,9 @@ module EquipmentPowers
     discount = Duel::CARDS[weapon[:name]]['slot']=='Ranged' ? 0 : player.fetch(:strike_discount,0)
     discount += weapon.fetch(:twig_discount,0) if weapon[:discount_turn]==@turn
     discount += player[:armor].count { |a| a[:name]=='Edgemaster’s Handguards' }
+    opponent = mine(1-@players.index(player))
+    discount += player[:allies].count { |a| a[:name]=='Margaret Fowl' } - opponent[:allies].count { |a| a[:name]=='Margaret Fowl' }
+    discount += 3 if weapon[:name]=='Hellreaver' && @combat && @combat.last==player[:hero][:id]
     [0,Duel::CARDS[weapon[:name]]['strike']-discount].max
   end
 

@@ -103,9 +103,14 @@ class Duel
   end
 
   def play_cost(card)
-    return card['cost'] unless card['elemental']
+    tax = 0
+    if %w[ability instant].include?(card['type']) || card['totem']
+      tax = mine(1-@actor)[:allies].count { |a| a[:name]=='Morfiel' }
+      tax += @attachments.count { |a| a[:host]==mine[:hero][:id] && a[:name]=='Curse of Tongues' }
+    end
+    return card['cost']+tax unless card['elemental']
     reduction = @attachments.count { |a| a[:owner]==@actor && a[:name]=='Elemental Focus' }
-    [1,card['cost']-reduction].max
+    [1,card['cost']-reduction].max+tax
   end
 
   def basic? = @actor == @active && @phase == :action && @chain.empty?
@@ -171,6 +176,7 @@ class Duel
         moves << "place quest|#{name}" if basic? && !@placed
         next
       end
+      next if card['requires_stealth'] && !mine[:hero][:keys].include?('Stealth')
       next if mine[:fang_turn] == @turn
       if basic? && name == 'Heroic Throw'
         weapons_in_hand.each do |w|
@@ -300,6 +306,7 @@ class Duel
         armor[:ready] = false
         packet = @packets.find { |c, _| c.equal?(mine[:hero]) }
         defense = CARDS[armor[:name]]['defense'] + armor.fetch(:bones,0)
+        defense += mine[:hero][:damage] if armor[:name]=='Aegis of the Blood God'
         defense += @attachments.count { |a| a[:owner]==seat && a[:name]=='Natural Defenses' } unless forms(seat).empty?
         packet[1] = [0,packet[1]-defense].max
         @shield_decisions.unshift(seat) if packet[1].positive? && mine[:armor].any? { |a| a[:ready] }
@@ -366,6 +373,7 @@ class Duel
       when 'invoke'
         x,y = pay_additional_power(x,y)
       when 'complete'
+        mine[:completed_quest_turn] = @turn
         pay_quest_extra(x,y)
         mine[:quests].delete_at(mine[:quests].index(x))
         mine[:spent] += CARDS[x]['cost']

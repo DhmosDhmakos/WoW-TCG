@@ -71,6 +71,38 @@ class DarkPortalTest < Minitest::Test
     assert_equal 3,@game.find('H2')[:damage]
   end
 
+  def test_pet_aura_and_resource_taxes
+    cast('Hootie')
+    pet = @game.mine[:allies].last
+    assert_equal(-1,@game.find('H2')[:atk])
+    cast('Protect the Master')
+    assert_includes pet[:keys],'Protector'
+    cast('Commanding Shout')
+    assert_equal 3,pet[:hp]
+    cast('Curse of Tongues','H1')
+    spent = @game.mine[:spent]
+    cast('Scorch','H2')
+    assert_equal spent+1,@game.mine[:spent]
+  end
+
+  def test_wing_clip_and_deep_freeze_restrict_attacks
+    cast('Bretander of the Claw')
+    ally = @game.mine[:allies].last
+    cast('Deep Freeze',ally[:id])
+    assert_equal 2,ally[:damage]
+    refute @game.attack_allowed?(ally,@game.find('H2'))
+    cast('Wing Clip','H2')
+    refute @game.attack_allowed?(@game.find('H2'),@game.find('H1'))
+    assert_equal 1,@game.find('H2')[:damage]
+  end
+
+  def test_racial_deck_restrictions
+    assert_nil Duel.card_restriction('Grennan Stormspeaker','War Stomp')
+    assert Duel.card_restriction('Gorebelly','War Stomp')
+    assert_nil Duel.card_restriction('Ta’zo',"Warcaller Zin'bawa")
+    assert Duel.card_restriction('Grennan Stormspeaker',"Warcaller Zin'bawa")
+  end
+
   def test_checklist_covers_each_collector_number_once
     assert_equal (1..319).to_a,DarkPortal.rows.map { |r| r[:number].to_i }
     DarkPortal.rows.select { |r| r[:playable] }.each do |r|

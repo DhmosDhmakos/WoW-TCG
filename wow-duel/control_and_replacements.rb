@@ -152,6 +152,10 @@ module ControlAndReplacements
     end
     amount=stance_damage(attacker,target,amount,bypass)
     return amount if bypass
+    if @combat_damage
+      return 0 if attacker&.dig(:no_combat_out)==@turn || target[:no_combat_in]==@turn
+      return 0 if target[:id]==@protecting_id && target.equal?(mine(victim)[:hero]) && @attachments.any? { |a| a[:owner]==victim && a[:name]=='Undaunted Defense' }
+    end
     return 0 if @attachments.any? { |a| a[:name]=='Blessing of Protection' && [source&.dig(:id),target[:id]].include?(a[:host]) }
     source_id=source&.dig(:id) || context[:source]
     if source_id && target.equal?(mine(victim)[:hero])

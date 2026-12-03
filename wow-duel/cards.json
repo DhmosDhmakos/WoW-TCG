@@ -6890,5 +6890,419 @@
       "effect": "ping"
     },
     "damage_school": "arcane"
+  },
+  "Nature of the Beast": {
+    "type": "ability",
+    "cost": 1,
+    "rarity": "Uncommon",
+    "printing": "Dark Portal-24U",
+    "classes": [
+      "Druid"
+    ],
+    "effect": "ongoing",
+    "target": "none",
+    "feral": true,
+    "ability_tag": "Feral"
+  },
+  "Protect the Master": {
+    "type": "instant",
+    "cost": 1,
+    "rarity": "Uncommon",
+    "printing": "Dark Portal-38U",
+    "classes": [
+      "Hunter"
+    ],
+    "effect": "ongoing",
+    "target": "none",
+    "ability_tag": "Beast Mastery"
+  },
+  "Undaunted Defense": {
+    "type": "instant",
+    "cost": 6,
+    "rarity": "Uncommon",
+    "printing": "Dark Portal-66U",
+    "classes": [
+      "Paladin"
+    ],
+    "effect": "ongoing",
+    "target": "none",
+    "ability_tag": "Protection"
+  },
+  "Commanding Shout": {
+    "type": "instant",
+    "cost": 3,
+    "rarity": "Common",
+    "printing": "Dark Portal-118C",
+    "classes": [
+      "Warrior"
+    ],
+    "effect": "ongoing",
+    "target": "none",
+    "ability_tag": "Fury Shout"
+  },
+  "Wing Clip": {
+    "type": "instant",
+    "cost": 1,
+    "rarity": "Common",
+    "printing": "Dark Portal-42C",
+    "classes": [
+      "Hunter"
+    ],
+    "effect": "wing clip",
+    "target": "character",
+    "ability_tag": "Survival",
+    "damage_school": "melee"
+  },
+  "Deep Freeze": {
+    "type": "ability",
+    "cost": 2,
+    "rarity": "Common",
+    "printing": "Dark Portal-49C",
+    "classes": [
+      "Mage"
+    ],
+    "effect": "attach",
+    "target": "ally",
+    "ability_tag": "Frost",
+    "hit": 2,
+    "damage_school": "frost"
+  },
+  "Convalescence": {
+    "type": "instant",
+    "cost": 2,
+    "rarity": "Common",
+    "printing": "Dark Portal-69C",
+    "classes": [
+      "Priest"
+    ],
+    "effect": "convalescence",
+    "target": "ally",
+    "ability_tag": "Holy",
+    "hero_heal": true
+  },
+  "Shadow Word: Death": {
+    "type": "instant",
+    "cost": 2,
+    "rarity": "Common",
+    "printing": "Dark Portal-78C",
+    "classes": [
+      "Priest"
+    ],
+    "effect": "death backlash",
+    "target": "character",
+    "ability_tag": "Shadow",
+    "damage_school": "shadow"
+  },
+  "Slaughter from the Shadows": {
+    "type": "ability",
+    "cost": 4,
+    "rarity": "Rare",
+    "printing": "Dark Portal-88R",
+    "classes": [
+      "Rogue"
+    ],
+    "effect": "destroy exhausted allies",
+    "target": "none",
+    "ability_tag": "Assassination",
+    "requires_stealth": true
+  },
+  "Curse of Tongues": {
+    "type": "ability",
+    "cost": 2,
+    "rarity": "Uncommon",
+    "printing": "Dark Portal-103U",
+    "classes": [
+      "Warlock"
+    ],
+    "effect": "attach",
+    "target": "hero",
+    "ability_tag": "Affliction Curse"
+  },
+  "Shred Soul": {
+    "type": "ability",
+    "cost": 3,
+    "rarity": "Common",
+    "printing": "Dark Portal-114C",
+    "classes": [
+      "Warlock"
+    ],
+    "effect": "remove ally",
+    "target": "ally",
+    "ability_tag": "Affliction"
+  },
+  "War Stomp": {
+    "type": "instant",
+    "cost": 3,
+    "rarity": "Uncommon",
+    "printing": "Dark Portal-137U",
+    "effect": "exhaust opposition",
+    "target": "none",
+    "faction": "Horde",
+    "talent_heroes": [
+      "Grennan Stormspeaker",
+      "Thangal"
+    ]
+  },
+  "Turn Aside": {
+    "type": "instant",
+    "cost": 3,
+    "rarity": "Common",
+    "printing": "Dark Portal-150C",
+    "effect": "prevent outgoing combat",
+    "target": "ally"
+  },
+  "Unraveled Plans": {
+    "type": "instant",
+    "cost": 3,
+    "rarity": "Common",
+    "printing": "Dark Portal-151C",
+    "effect": "destroy controlled ability",
+    "target": "player"
+  },
+  "Unwelcome Visitor": {
+    "type": "instant",
+    "cost": 4,
+    "rarity": "Common",
+    "printing": "Dark Portal-152C",
+    "effect": "destroy controlled ally",
+    "target": "player"
+  },
+  "Hootie": {
+    "type": "ally",
+    "cost": 2,
+    "rarity": "Common",
+    "printing": "Dark Portal-34C",
+    "attack": 2,
+    "health": 2,
+    "school": "Melee",
+    "traits": "Owl",
+    "keywords": [],
+    "classes": [
+      "Hunter"
+    ],
+    "pet": true
+  },
+  "Morfiel": {
+    "type": "ally",
+    "cost": 4,
+    "rarity": "Uncommon",
+    "printing": "Dark Portal-109U",
+    "attack": 4,
+    "health": 4,
+    "school": "Melee",
+    "traits": "Felhunter Demon",
+    "keywords": [],
+    "classes": [
+      "Warlock"
+    ],
+    "pet": true
+  },
+  "Piztog": {
+    "type": "ally",
+    "cost": 1,
+    "rarity": "Common",
+    "printing": "Dark Portal-111C",
+    "attack": 0,
+    "health": 2,
+    "school": "Fire",
+    "traits": "Imp Demon",
+    "keywords": [
+      "Elusive"
+    ],
+    "classes": [
+      "Warlock"
+    ],
+    "pet": true
+  },
+  "Grace of Air Totem": {
+    "type": "ally",
+    "cost": 2,
+    "rarity": "Rare",
+    "printing": "Dark Portal-96R",
+    "ability_tag": "Enhancement",
+    "attack": 0,
+    "health": 1,
+    "school": "Nature",
+    "traits": "Air Totem",
+    "keywords": [],
+    "classes": [
+      "Shaman"
+    ],
+    "totem": "Air",
+    "cannot_attack": true
+  },
+  "Bretander of the Claw": {
+    "type": "ally",
+    "cost": 6,
+    "rarity": "Common",
+    "printing": "Dark Portal-156C",
+    "attack": 5,
+    "health": 5,
+    "school": "Melee",
+    "traits": "Night Elf Druid",
+    "keywords": [
+      "Protector",
+      "Stealth"
+    ],
+    "faction": "Alliance"
+  },
+  "Margaret Fowl": {
+    "type": "ally",
+    "cost": 4,
+    "rarity": "Common",
+    "printing": "Dark Portal-179C",
+    "attack": 5,
+    "health": 3,
+    "school": "Melee",
+    "traits": "Human Rogue",
+    "keywords": [],
+    "faction": "Alliance"
+  },
+  "Primalist Naseth": {
+    "type": "ally",
+    "cost": 6,
+    "rarity": "Uncommon",
+    "printing": "Dark Portal-186U",
+    "attack": 3,
+    "health": 3,
+    "school": "Nature",
+    "traits": "Draenei Shaman",
+    "keywords": [],
+    "faction": "Alliance",
+    "power": {
+      "method": "activate",
+      "cost": 0,
+      "target": "two characters",
+      "effect": "damage and heal",
+      "amount": 4
+    },
+    "damage_school": "nature"
+  },
+  "Reverend Tobias": {
+    "type": "ally",
+    "cost": 4,
+    "rarity": "Common",
+    "printing": "Dark Portal-188C",
+    "attack": 1,
+    "health": 5,
+    "school": "Holy",
+    "traits": "Human Priest",
+    "keywords": [],
+    "faction": "Alliance",
+    "power": {
+      "method": "activate",
+      "cost": 1,
+      "target": "ready ally",
+      "effect": "exhaust and heal all"
+    }
+  },
+  "Elithys Firestorm": {
+    "type": "ally",
+    "cost": 2,
+    "rarity": "Common",
+    "printing": "Dark Portal-208C",
+    "attack": 2,
+    "health": 2,
+    "school": "Fire",
+    "traits": "Blood Elf Warlock",
+    "keywords": [],
+    "faction": "Horde",
+    "trigger": "attacks",
+    "trigger_effect": "damage others",
+    "damage_school": "fire"
+  },
+  "Katsin Bloodoath": {
+    "type": "ally",
+    "cost": 4,
+    "rarity": "Common",
+    "printing": "Dark Portal-218C",
+    "attack": 5,
+    "health": 3,
+    "school": "Holy",
+    "traits": "Blood Elf Paladin",
+    "keywords": [
+      "Protector"
+    ],
+    "faction": "Horde",
+    "power": {
+      "method": "pay",
+      "cost": 3,
+      "target": "friendly ally",
+      "effect": "prevent ally combat"
+    }
+  },
+  "Warcaller Zin'bawa": {
+    "type": "ally",
+    "cost": 3,
+    "rarity": "Rare",
+    "printing": "Dark Portal-240R",
+    "attack": 0,
+    "health": 5,
+    "school": "Melee",
+    "traits": "Troll Warrior",
+    "keywords": [
+      "Protector"
+    ],
+    "faction": "Horde",
+    "talent_heroes": [
+      "Ta’zo",
+      "Sen’zir Beastwalker"
+    ]
+  },
+  "Aegis of the Blood God": {
+    "type": "armor",
+    "cost": 5,
+    "rarity": "Epic",
+    "printing": "Dark Portal-247E",
+    "classes": [
+      "Paladin",
+      "Shaman",
+      "Warrior"
+    ],
+    "slot": "Off-Hand",
+    "defense": 0,
+    "search_tags": [
+      "Shield"
+    ]
+  },
+  "Blackcrow": {
+    "type": "weapon",
+    "cost": 2,
+    "rarity": "Uncommon",
+    "printing": "Dark Portal-271U",
+    "classes": [
+      "Hunter"
+    ],
+    "slot": "Ranged",
+    "attack": 1,
+    "strike": 1,
+    "search_tags": [
+      "Crossbow"
+    ]
+  },
+  "Hellreaver": {
+    "type": "weapon",
+    "cost": 3,
+    "rarity": "Uncommon",
+    "printing": "Dark Portal-276U",
+    "classes": [
+      "Hunter",
+      "Paladin",
+      "Warrior"
+    ],
+    "two_handed": true,
+    "attack": 3,
+    "strike": 3,
+    "search_tags": [
+      "Polearm"
+    ]
+  },
+  "Raene's Cleansing": {
+    "type": "quest",
+    "cost": 2,
+    "draw": 1,
+    "printing": "Dark Portal-294C",
+    "rarity": "Common",
+    "faction": "Alliance"
   }
 }
