@@ -9,6 +9,7 @@ module DamageEvents
 
   def damage_event(target,amount)
     return if amount.zero?
+    @last_damage_turn=@turn
     if @combat_damage
       other = @combat.map { |key| find(key) }.find { |c| !c.equal?(target) }
       seat = field(0).include?(other) ? 0 : 1
@@ -25,6 +26,17 @@ module DamageEvents
       @chain << ['destroy damaged ally',seat,target[:id],nil]
     end
     if @combat_damage && !hero
+      (target[:venom] ||= {})[other[:id]]=@turn if other[:name]=='Venomstrike'
+      other[:dealt_turn]=@turn
+      if target[:id]==@combat.last
+        if target.equal?(mine(1-seat)[:hero])
+          p[:allies].count { |a| a[:name]=='Master Mathias Shaw' }.times { battle_trigger(seat,'Master Mathias Shaw') }
+        elsif other[:name]=='Kallipssa'
+          battle_trigger(seat,'Kallipssa')
+        end
+      end
+      (other[:hit_hero] ||= {})[target[:id]]=@turn if target.equal?(mine(1-seat)[:hero])
+      battle_trigger(seat,'Aleyah Dawnborn',amount) if p[:aleyah_turn]==@turn
       if other[:name]=='Brigg' && target[:previous_damage].positive? && !mine(1-seat)[:hero].equal?(target)
         @chain << ['destroy damaged ally',seat,target[:id],nil]
       end

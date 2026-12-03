@@ -1,10 +1,41 @@
 module SetPowers
-  HERO_COST = {'Thangal'=>3,'Elendril'=>1,'Kayleitha'=>2,'Sen’zir Beastwalker'=>3,'Radak Doombringer'=>0,'Graccus'=>3,'Dizdemona'=>3,'Grennan Stormspeaker'=>5,'Gorebelly'=>1,'Litori Frostburn'=>2,'Moonshadow'=>3,'Timmo Shadestep'=>5,'Omedus the Punisher'=>3,'Boris Brightbeard'=>0}.freeze
+  HERO_COST = {
+    "Anchorite Kalinna"=>0,
+    "Grumpherys"=>3,
+    "Nathressa Darkstrider"=>1,
+    "Phadalus the Enlightened"=>3,
+    "Ruby Gemsparkle"=>5,
+    "Savin Lightguard"=>6,
+    "Telrander"=>3,
+    "Victoria Jaton"=>2,
+    "Zenith Shadowforce"=>2,
+    "Aleyah Dawnborn"=>4,
+    "Azarak Wolfsblood"=>0,
+    "Bulkas Wildhorn"=>3,
+    "Daspien Bladedancer"=>5,
+    "Haruka Skycaller"=>2,
+    "Mojo Mender Ja'nah"=>2,
+    "Morganis Blackvein"=>4,
+    "Morova of the Sands"=>10,
+    "Pagatha Soulbinder"=>5,
+'Thangal'=>3,'Elendril'=>1,'Kayleitha'=>2,'Sen’zir Beastwalker'=>3,'Radak Doombringer'=>0,'Graccus'=>3,'Dizdemona'=>3,'Grennan Stormspeaker'=>5,'Gorebelly'=>1,'Litori Frostburn'=>2,'Moonshadow'=>3,'Timmo Shadestep'=>5,'Omedus the Punisher'=>3,'Boris Brightbeard'=>0}.freeze
 
   def hero_moves
     name = mine[:hero][:name]
     return [] unless mine[:power].zero? && funds(@actor) >= HERO_COST.fetch(name)
     targets = case name
+              when 'Anchorite Kalinna'
+                spell_targets({'target'=>'ability permanent'},@actor).select { |id| ability_cost_by_id(id)<=funds(@actor) }
+              when 'Grumpherys','Nathressa Darkstrider','Ruby Gemsparkle','Savin Lightguard','Victoria Jaton','Aleyah Dawnborn','Morganis Blackvein' then [nil]
+              when 'Phadalus the Enlightened' then @active==@actor ? [nil] : []
+              when 'Telrander' then forms(@actor).any? { |a| Duel::CARDS[a[:name]]['form']=='Cat' } ? [nil] : []
+              when 'Zenith Shadowforce' then [mine(1-@actor)[:hero][:id]]
+              when 'Azarak Wolfsblood' then characters.flat_map { |c| (0..funds(@actor)).map { |n| "#{c[:id]}:#{n}" } }
+              when 'Bulkas Wildhorn' then @active==@actor ? spell_targets({'target'=>'damaged ally'},@actor) : []
+              when 'Daspien Bladedancer','Morova of the Sands' then characters.map { |c| c[:id] }
+              when 'Haruka Skycaller' then @players.flat_map { |p| p[:weapons] }.reject { |w| Duel::CARDS[w[:name]]['slot']=='Ranged' }.map { |w| w[:id] }
+              when "Mojo Mender Ja'nah" then spell_targets({'target'=>'ally'},@actor)
+              when 'Pagatha Soulbinder' then @chain.filter_map { |op,_,n,_,id| id if op=='play' && Duel::CARDS[n]['type']=='ally' }
               when 'Thangal' then forms(@actor).empty? ? [] : [nil]
               when 'Moonshadow','Gorebelly','Elendril','Kayleitha' then [nil]
               when 'Litori Frostburn' then characters.map { |c| c[:id] }
@@ -32,10 +63,46 @@ module SetPowers
     targets.map { |id| ['hero power', name, id].compact.join('|') }
   end
 
+  def ability_cost_by_id(id)
+    source = @attachments.find { |a| a[:id]==id } || find(id)
+    Duel::CARDS.fetch(source[:name]).fetch('cost') if source
+  end
+
   def resolve_hero(seat,name,id)
     p = mine(seat)
     target = find(id)
     case name
+    when 'Anchorite Kalinna' then destroy_ability(id) if ability_cost_by_id(id)
+    when 'Grumpherys'
+      p[:allies].select { |a| Duel::CARDS.dig(a[:name],'pet') }.each do |a|
+        a[:temporary_keys] = Array(a[:temporary_keys]) | %w[Elusive Untargetable]
+      end
+    when 'Nathressa Darkstrider' then p[:hero][:temporary_keys] = Array(p[:hero][:temporary_keys]) | ['Stealth']
+    when 'Phadalus the Enlightened'
+      options = p[:grave].select { |n| Duel::CARDS[n]['totem'] }
+      card_decision(seat,name,options.uniq) { |choice| p[:hand] << p[:grave].delete_at(p[:grave].index(choice)) }
+    when 'Ruby Gemsparkle' then 2.times { draw_one(seat) }
+    when 'Savin Lightguard'
+      @players.flat_map { |pl| pl[:allies] }.select { |a| a.dig(:hit_hero,p[:hero][:id])==@turn }.each { |a| destroy_ally(a) }
+    when 'Telrander' then p[:hero][:ready]=true
+    when 'Victoria Jaton' then p[:instant_weapons_turn]=@turn
+    when 'Zenith Shadowforce' then mine(1-seat)[:power]=1
+    when 'Aleyah Dawnborn' then p[:aleyah_turn]=@turn
+    when 'Azarak Wolfsblood'
+      key,amount=id.split(':')
+      ally=find(key)
+      (ally[:azarak] ||= {})[p[:hero][:id]]=[@turn,amount.to_i] if ally
+    when 'Bulkas Wildhorn' then destroy_ally(target) if target && target[:damage].positive? && @players.any? { |pl| pl[:allies].include?(target) }
+    when 'Daspien Bladedancer'
+      amount=p[:weapons].reject { |w| Duel::CARDS[w[:name]]['slot']=='Ranged' }.sum { |w| weapon_attack(p,w) }
+      hero_damage(seat,[[target,amount]]) if target
+    when 'Haruka Skycaller'
+      weapon=@players.flat_map { |pl| pl[:weapons] }.find { |w| w[:id]==id }
+      weapon[:ready]=true if weapon
+    when "Mojo Mender Ja'nah" then heal(target,target[:damage]) if target
+    when 'Morganis Blackvein' then mine(1-seat)[:no_draw_turn]=@turn
+    when 'Morova of the Sands' then hero_damage(seat,[[target,7]]) if target
+    when 'Pagatha Soulbinder' then interrupt_link(id)
     when 'Sen’zir Beastwalker'
       unless spell_targets({'target'=>'buried pet'},seat).empty?
         @pet_resume,@phase,@actor = @phase,:recover_pet,seat
@@ -82,9 +149,9 @@ module SetPowers
     mine[:allies].flat_map do |ally|
       power = Duel::CARDS.dig(ally[:name],'power')
       next [] unless power && funds(@actor) >= power['cost']
-      next [] if power['method']=='sacrifice' && ally[:indestructible]==@turn
+      next [] if ['activate sacrifice','sacrifice'].include?(power['method']) && ally[:indestructible]==@turn
       next [] if power['method']=='own turn wound' && @active!=@actor
-      if ['activate','wound','activate return'].include?(power['method'])
+      if ['activate','wound','activate return','activate sacrifice'].include?(power['method'])
         next [] unless ally[:ready] && ally[:can_activate]
       end
       next [] if power['method'] == 'once' && ally[:used] == @turn
@@ -102,10 +169,24 @@ module SetPowers
       mine[:allies].delete(ally)
       mine(ally.fetch(:owner,@actor))[:hand] << printed_name(ally)
     end
-    if power['method'] == 'sacrifice'
+    if ['activate sacrifice','sacrifice'].include?(power['method'])
       destroy_ally(ally)
     end
   end
+
+  def order_hand_bottom(seat,cards,draw_count)
+    if cards.uniq.size<=1
+      mine(seat)[:deck].unshift(*cards)
+      draw_count.times { draw_one(seat) }
+    else
+      card_decision(seat,'Choose next card for the bottom',cards.uniq) do |choice|
+        mine(seat)[:deck].unshift(cards.delete_at(cards.index(choice)))
+        order_hand_bottom(seat,cards,draw_count)
+      end
+    end
+  end
+
+  def equipment_id?(id) = @players.any? { |pl| equipment(pl).any? { |e| e[:id]==id } }
 
   def resolve_ally_power(seat,name,id)
     power = Duel::CARDS.fetch(name).fetch('power')
@@ -126,6 +207,26 @@ module SetPowers
       heal(target,target[:damage])
     when 'prevent ally combat'
       target[:no_combat_in] = target[:no_combat_out] = @turn
+    when 'withdraw' then end_combat if @combat&.include?(@resolving_card[:source])
+    when 'self attack'
+      if (ally=find(@resolving_card[:source]))
+        ally[:atk]+=1
+        ally[:turn_bonus]=ally.fetch(:turn_bonus,0)+1
+      end
+    when 'inspect top'
+      player=mine(seat)
+      card=player[:deck].last
+      card_decision(seat,"Top card: #{card}",['Put into graveyard'],optional:true) { player[:grave] << player[:deck].pop } if card
+    when 'cycle hand'
+      player=mine(seat)
+      cards=player[:hand].shift(player[:hand].size)
+      order_hand_bottom(seat,cards,cards.size)
+    when 'deploy ally'
+      player=mine(seat)
+      options=player[:hand].uniq.select { |n| Duel::CARDS[n]['type']=='ally' && Duel::CARDS[n]['cost']<=player[:resources].size }
+      card_decision(seat,name,options,optional:true) { |choice| resolve(['play',seat,player[:hand].delete_at(player[:hand].index(choice)),nil]) }
+    when 'destroy permanent' then equipment_id?(id) ? destroy_equipment(id) : destroy_ability(id)
+    when 'destroy abilities' then (@attachments.map { |a| a[:id] } + @players.flat_map { |pl| pl[:allies].select { |a| Duel::CARDS.dig(a[:name],'totem') }.map { |a| a[:id] } }).each { |key| destroy_ability(key) }
     when 'double marked damage'
       @players.each { |player| player[:allies].each { |ally| ally[:damage] *= 2 } }
     when 'interrupt' then interrupt_link(id)
@@ -199,9 +300,19 @@ module SetPowers
         if c.equal?(p[:hero])
           value += 20*@attachments.count { |a| a[:owner]==seat && a[:name]=='Last Stand' } if stat==:hp
           value += 5*p[:items].count { |item| item[:name]=='Myrmidon’s Signet' } if stat==:hp
+          cats=forms(seat).count { |a| Duel::CARDS[a[:name]]['form']=='Cat' }
+          bear=forms(seat).any? { |a| Duel::CARDS[a[:name]]['form']=='Bear' }
+          hearts=@attachments.count { |a| a[:owner]==seat && a[:name]=='Heart of the Wild' }
+          value+=10*hearts if stat==:hp && bear
+          value+=@attachments.count { |a| a[:owner]==seat && a[:name]=='Cruelty' } if stat==:atk && p[:weapons].any?
           if stat==:atk && @combat && @combat.first==c[:id]
+            value+=1+2*hearts if cats.positive?
             value += p[:items].count { |item| item[:name]=='Masons Fraternity Ring' }
           end
+        end
+        value += army.count { |a| a[:name]=="Kal'ai the Uplifting" && !a.equal?(c) } if army.include?(c)
+        if stat==:atk && @combat&.include?(c[:id]) && @combat.include?(mine(1-seat)[:hero][:id])
+          value-=@attachments.count { |a| a[:owner]!=seat && a[:name]=='Lightning Reflexes' }
         end
         value -= mine(1-seat)[:allies].count { |a| a[:name]=='Hootie' } if stat==:atk
         if stat==:hp && army.include?(c)
@@ -217,6 +328,10 @@ module SetPowers
         if stat == :hp && army.include?(c)
           value += army.count { |a| !a.equal?(c) && a[:name]=='Nerra Lifeboon' }
           value -= army.count { |a| !a.equal?(c) && a[:name]=='Pugg' }
+        end
+        if stat==:atk && @combat && @combat.include?(c[:id])
+          turn,penalty=c.fetch(:azarak,{})[(@combat-[c[:id]]).first]
+          value-=penalty if turn==@turn
         end
         if stat == :atk && @combat && @combat.first == c[:id]
           if c.equal?(p[:hero]) && !forms(seat).empty?
@@ -241,7 +356,8 @@ module SetPowers
     end
     %w[Elusive Protector].zip(['Sentry Gwynn','Treesong']).each do |keyword,name|
       present = keyword == 'Protector' && @attachments.any? { |a| a[:owner]==@players.index(p) && ['Undaunted Defense','Stalwart Protector','Sacred Duty','Rockbiter Weapon','Defensive Stance'].include?(a[:name]) }
-      present ||= keyword=='Protector' && !forms(seat).empty?
+      present ||= keyword=='Elusive' && @attachments.any? { |a| a[:owner]==seat && a[:name]=='Shadowmeld' }
+      present ||= keyword=='Protector' && forms(seat).any? { |a| Duel::CARDS[a[:name]]['form']=='Bear' }
       present ||= keyword=='Protector' && p[:armor].any? { |a| a[:name]=='Draconian Deflector' }
       present ||= keyword=='Protector' && ['Boris Brightbeard','Warrax'].include?(p[:hero][:name]) && army.any? { |a| a[:name]=='King Magni Bronzebeard' }
       present ||= army.any? { |c| c[:name] == name }
@@ -250,7 +366,7 @@ module SetPowers
       present ? (hero[:keys] |= [keyword]) : hero[:keys].delete(keyword)
     end
     hero = p[:hero]
-    stealth = @attachments.any? { |a| a[:owner]==seat && ['Stealth','Veil of Night'].include?(a[:name]) }
+    stealth = @attachments.any? { |a| a[:owner]==seat && ['Stealth','Veil of Night','Master of Deception'].include?(a[:name]) }
     stealth ||= Array(hero[:temporary_keys]).include?('Stealth')
     stealth ? (hero[:keys] |= ['Stealth']) : hero[:keys].delete('Stealth')
     orc = ['Gorebelly','Radak Doombringer'].include?(hero[:name])
@@ -286,6 +402,7 @@ module SetPowers
                     when 'Debros Cousin-to-Moon' then [p[:resources].size,0]
                     when "Warcaller Zin'bawa" then [army.sum { |a| a[:damage] },0]
                     when 'Steelsmith Joseph Carroll' then [equipment(p).size]*2
+                    when 'Rexxar' then [army.any? { |a| a[:summoner_id]==c[:id] } ? 3 : 0]*2
                     when 'Bluffwatchers' then [army.count { |a| a[:name]=='Bluffwatchers' }-1]*2
                     when 'Kailis Truearc' then army.size >= 4 ? [2,2] : [0,0]
                     when 'Halnar Stands-Alone' then army.size == 1 ? [3,3] : [0,0]
@@ -355,11 +472,20 @@ module SetPowers
     when 'exhausted ally' then allies.reject { |c| c[:ready] }.map { |c| c[:id] }
     when 'character' then characters.map { |c| c[:id] }
     when 'ally' then allies.map { |c| c[:id] }
+    when 'ability or equipment' then spell_targets({'target'=>'ability permanent'},seat) + @players.flat_map { |pl| equipment(pl).select { |e| equipment_targetable?(e,seat) }.map { |e| e[:id] } }
+    when 'expensive ally' then allies.select { |a| Duel::CARDS[printed_name(a)]['cost']>=7 }.map { |a| a[:id] }
     when 'ready ally' then allies.select { |a| a[:ready] }.map { |a| a[:id] }
     when 'small ally' then allies.select { |a| Duel::CARDS.fetch(printed_name(a)).fetch('cost') <= 4 }.map { |a| a[:id] }
     when 'opponent' then [seat.zero? ? 'P2' : 'P1']
     when 'large ally' then allies.select { |a| Duel::CARDS.fetch(printed_name(a)).fetch('cost') >= 4 }.map { |a| a[:id] }
     when 'damaged character' then characters.select { |c| c[:damage].positive? }.map { |c| c[:id] }
+    when 'attacker of hero' then @combat && @combat.last==mine(seat)[:hero][:id] ? [@combat.first] : []
+    when 'capped damage' then characters.flat_map { |c| (0..[funds(seat)+mine(seat).fetch(:card_discount,0),5].min).map { |x| "#{c[:id]}:#{x}" } }
+    when 'one or two allies'
+      ids=allies.map { |a| a[:id] }
+      ids+ids.combination(2).map { |pair| pair.join(':') }
+    when 'wounded hero' then @players.map { |pl| pl[:hero] }.select { |h| h.dig(:hero_combat_hit,seat)==@turn }.map { |h| h[:id] }
+    when 'dwarf ally' then allies.select { |a| Duel::CARDS.dig(a[:name],'traits').to_s.split.include?('Dwarf') }.map { |a| a[:id] }
     when 'attacking ally' then allies.select { |a| @combat && a[:id]==@combat.first }.map { |a| a[:id] }
     when 'protecting ally' then allies.select { |a| @combat && a[:id]==@protecting_id && a[:id]==@combat.last }.map { |a| a[:id] }
     when 'damaged ally' then allies.select { |c| c[:damage].positive? }.map { |c| c[:id] }
@@ -376,7 +502,7 @@ module SetPowers
 
   def attack_allowed?(attacker, defender)
     if attacker && defender
-      return false if @attachments.any? { |a| a[:host]==attacker[:id] && a[:name]=='Deep Freeze' }
+      return false if @attachments.any? { |a| a[:host]==attacker[:id] && ['Deep Freeze','Cyclone'].include?(a[:name]) }
       return false if attacker.fetch(:wing_clip,{}).fetch(defender[:id],nil)==@turn
       return false if attacker[:printed_name] || defender[:unattackable]==@turn
       if attacker[:mocked_turn]==@turn && defender[:id]!=attacker[:mocked_by]
@@ -426,10 +552,10 @@ module SetPowers
               find(id)
             elsif card['effect']=='sever'
               @players.any? { |pl| pl[:allies].include?(find(id)) }
-            elsif card['target']=='variable damage'
+            elsif ['variable damage','capped damage'].include?(card['target'])
               find(id.split(':').first)
             else
-              multiple || card['effect']=='shock and soothe' || spell_targets(card,seat).include?(id)
+              multiple || card['target']=='one or two allies' || card['effect']=='shock and soothe' || spell_targets(card,seat).include?(id)
             end
     unless valid
       p[:grave] << name
@@ -511,6 +637,50 @@ module SetPowers
       victims = @players.flat_map { |pl| pl[:allies] }
       victims.select! { |ally| ally[:damage].positive? } if card['effect']=='destroy damaged allies'
       victims.each { |ally| destroy_ally(ally) }
+    when 'arcane missiles'
+      key,amount=id.split(':')
+      hero_damage(seat,[[find(key),amount.to_i]]) if find(key)
+    when 'arc of flame'
+      keys=id.split(':')
+      packets=keys.filter_map { |key| [find(key),keys.size==1 ? 4 : 2] if find(key) }
+      hero_damage(seat,packets) unless packets.empty?
+    when 'lay hands'
+      heal(target,target[:damage])
+      p[:spent]=p[:resources].size
+      p[:skip_turns]=p.fetch(:skip_turns,0)+1
+    when 'dagger ambush'
+      weapons=p[:weapons].select { |w| Duel::CARDS[w[:name]]['search_tags'].to_a.include?('Dagger') }
+      amounts=weapons.map { |w| weapon_attack(p,w) }.uniq
+      if amounts.size>1
+        card_decision(seat,name,amounts.map(&:to_s)) { |n| hero_damage(seat,[[target,5+n.to_i]]) }
+      else
+        hero_damage(seat,[[target,5+amounts.first.to_i]])
+      end
+    when 'kick'
+      hero_damage(seat,[[target,2]]) do
+        owner=@players.index { |pl| pl[:hero].equal?(target) }
+        if owner
+          links=@chain.filter_map { |op,s,n,_,key| key if op=='play' && s==owner && ability_card?(n) }
+          card_decision(seat,name,links,optional:true) { |choice| interrupt_link(choice) }
+        end
+      end
+    when 'inspect remove'
+      hand=mine(1-seat)[:hand]
+      card_decision(seat,name,hand.uniq) { |choice| hand.delete_at(hand.index(choice)) }
+    when 'thunder clap'
+      hero_damage(seat,field(1-seat).map { |c| [c,1] }) do |packets|
+        packets.each do |c,n|
+          next unless n.positive?
+          c[:atk]-=1
+          c[:turn_bonus]=c.fetch(:turn_bonus,0)-1
+        end
+      end
+    when 'arcane torrent'
+      @chain.filter_map { |op,_,n,_,key| key if op=='play' && ability_card?(n) }.each { |key| interrupt_link(key) }
+      mine(1-seat)[:no_abilities]=@turn
+    when 'compel equipment'
+      owner=id=='P1' ? 0 : 1
+      card_decision(owner,name,equipment(mine(owner)).map { |e| e[:id] }) { |key| destroy_equipment(key) }
     when 'brainwash' then control_ally(target,seat,:permanent)
     when 'purloin'
       victim = mine(1-seat)
@@ -599,6 +769,7 @@ module SetPowers
       target[:prevent_damage] = true
     when 'ongoing'
       target[:ready] = false if name=='Bash'
+      2.times { draw_one(seat) } if name=='Bloodrage'
       if name=='Maul'
         p[:hero][:atk] += 1
         p[:hero][:turn_bonus] = p[:hero].fetch(:turn_bonus,0)+1
@@ -606,6 +777,7 @@ module SetPowers
       @serial += 1
       @attachments << {id:"P#{@serial}",name:name,owner:seat,host:nil}
       p[:hero][:untargetable]=@turn if name=='Veil of Night'
+      hero_damage(seat,[[target,3]]) if name=='Claw'
       if name=='Forbidden Knowledge'
         (@forbidden_pools ||= {})[@attachments.last[:id]]=p[:deck].dup
         p[:deck].clear
@@ -626,6 +798,7 @@ module SetPowers
     when 'attach'
       @serial += 1
       @attachments << {id: "P#{@serial}",name: name,owner: seat,host: id}
+      @attachments.last[:wind]=3 if name=='Cyclone'
       control_ally(target,seat,:attachment,@attachments.last[:id]) if name=='Mind Control'
       controller = field(seat).include?(target) ? seat : 1-seat
       draw_one(controller) if name=='Arcane Intellect'
@@ -672,12 +845,17 @@ module SetPowers
   end
 
   def draw_one(seat)
-    return if @no_draw_turn == @turn || @result
+    return if @no_draw_turn == @turn || mine(seat)[:no_draw_turn]==@turn || @result
     if @attachments.any? { |a| a[:owner]==seat && a[:name]=='Forbidden Knowledge' }
       (@pending_draws ||= []) << seat
       return
     end
     card = mine(seat)[:deck].pop
+    if card
+      @players.each_with_index do |pl,owner|
+        pl[:weapons].count { |w| w[:name]=="Jin'do's Judgement" }.times { battle_trigger(owner,"Jin'do's Judgement",seat) }
+      end
+    end
     card ? mine(seat)[:hand] << card : @result = "Player #{2-seat} wins by decking."
   end
 
@@ -692,7 +870,7 @@ module SetPowers
   end
 
   def targeted_entry?(name)
-    ['ping','ping hero','entry heal','bounce','recover ally','discard one'].include?(Duel::CARDS[name]['trigger_effect']) || Duel::CARDS[name]['trigger_effect'].start_with?('break ')
+    ['ping','ping hero','entry heal','inspect hand','bounce','recover ally','discard one'].include?(Duel::CARDS[name]['trigger_effect']) || Duel::CARDS[name]['trigger_effect'].start_with?('break ')
   end
 
   def entry_targets(name,seat=@actor)
@@ -704,13 +882,20 @@ module SetPowers
     when 'bounce' then @players.flat_map { |p| p[:allies].map { |c| c[:id] } }
     when 'break ability' then spell_targets({'target'=>'ability permanent'},seat)
     when 'break wounded exhausted' then @players.flat_map { |pl| pl[:allies] }.select { |c| c[:damage].positive? && !c[:ready] }.map { |c| c[:id] }
+    when 'inspect hand' then %w[P1 P2]
+    when 'break allegiance' then @players.flat_map { |pl| pl[:allies] }.select { |a| Duel::CARDS[printed_name(a)]['cost']<=3 }.map { |a| a[:id] }
+    when 'break readiness' then spell_targets({'target'=>'ally'},seat)
     when 'break armor' then @players.flat_map { |p| p[:armor].map { |c| c[:id] } }
     when 'break equipment' then @players.flat_map { |p| equipment(p).select { |e| equipment_targetable?(e,seat) }.map { |c| c[:id] } }
     end
   end
 
   def apply_entry(name,id)
-    if Duel::CARDS[name]['trigger_effect']=='break ability'
+    if Duel::CARDS[name]['trigger_effect']=='break allegiance'
+      control_ally(find(id),@actor,:permanent)
+    elsif Duel::CARDS[name]['trigger_effect']=='break readiness'
+      find(id)[:ready]=false
+    elsif Duel::CARDS[name]['trigger_effect']=='break ability'
       destroy_ability(id)
     elsif Duel::CARDS[name]['trigger_effect']=='break wounded exhausted'
       destroy_ally(find(id))
@@ -744,7 +929,43 @@ module SetPowers
     when 'damage others' then ally_damage(seat,characters.reject { |c| c[:id]==id }.map { |c| [c,1] })
     when 'each player draws' then [@active,1-@active].each { |player| draw_one(player) unless @result }
     when 'heal all allies' then @players.flat_map { |pl| pl[:allies] }.each { |ally| heal(ally,ally[:damage]) }
-    when 'summon token' then resolve(['play',seat,Duel::CARDS.fetch(name).fetch('summons'),nil])
+    when 'summon token'
+      resolve(['play',seat,Duel::CARDS.fetch(name).fetch('summons'),nil])
+      mine(seat)[:allies].last[:summoner_id]=id
+    when 'destroy idle' then destroy_ally(target) if target && target[:dealt_turn]!=@turn
+    when 'venom'
+      packets=characters.select { |c| c.dig(:venom,id)==@turn }.map { |c| [c,4] }
+      ally_damage(seat,packets) unless packets.empty?
+    when 'destroy attackers','meatwall'
+      attacker=@combat && find(@combat.first)
+      if target && attacker && @players.any? { |pl| pl[:allies].include?(attacker) } && @combat.last==id
+        if effect=='meatwall'
+          damage=target[:damage]
+          target[:damage]=0
+          ally_damage(seat,[[attacker,damage]]) if damage.positive?
+        elsif target[:indestructible]!=@turn
+          destroy_ally(target)
+          destroy_ally(attacker)
+        end
+      end
+    when 'quiet turn' then ally_damage(seat,[[mine(@active)[:hero],3]]) unless @last_damage_turn==@turn
+    when 'fire nova'
+      if target && target[:indestructible]!=@turn
+        destroy_ally(target)
+        ally_damage(seat,field(1-seat).map { |c| [c,3] })
+      end
+    when 'mana tide' then field(seat).size.times { draw_one(seat) }
+    when 'inspect hand' then card_decision(seat,"Hand: "+mine(id=='P1' ? 0 : 1)[:hand].join(', '),['Done']) {}
+    when 'find staff'
+      deck=mine(seat)[:deck]
+      options=deck.uniq.select { |n| Array(Duel::CARDS[n]['search_tags']).include?('Staff') }
+      card_decision(seat,name,options+['Search without finding'],optional:true) do |choice|
+        deck.shuffle!(random:@rng)
+        if options.include?(choice)
+          deck << deck.delete_at(deck.index(choice))
+          @log << "#{name} reveals #{choice}."
+        end
+      end
     when 'reveal reward' then begin_reward(seat,name)
     when 'entry heal' then heal(target,2) if target
     when 'make dwarf' then resolve(['play',seat,'Dwarf Warrior',nil])

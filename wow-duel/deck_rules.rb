@@ -1,6 +1,6 @@
 module DeckRules
   # Anduin has no printed specialization. Rule 100.2c permits one talent tree.
-  WARRIOR_TALENTS = {'Mortal Strike'=>'Arms', 'Last Stand'=>'Protection'}.freeze
+  WARRIOR_TALENTS = {'Anger Management'=>'Arms', 'Cruelty'=>'Fury', 'Mortal Strike'=>'Arms', 'Last Stand'=>'Protection'}.freeze
 
   def card_restriction(hero,name)
     card = Duel::CARDS[name]

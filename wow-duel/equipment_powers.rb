@@ -78,7 +78,7 @@ module EquipmentPowers
       melee_weapon(p)[:ready] = true if melee_weapon(p)
     when 'draw' then draw_one(seat)
     when 'discard one' then choose_discards(id=='P1' ? 0 : 1,1)
-    when 'heal 2' then heal(find(id),2)
+    when 'heal 2','heal 3' then heal(find(id),power['effect'][-1].to_i)
     when 'damage 1','damage 3' then hero_damage(seat,[[find(id),power['effect'][-1].to_i]])
     when 'grow'
       w = p[:weapons].find { |item| item[:id]==key }

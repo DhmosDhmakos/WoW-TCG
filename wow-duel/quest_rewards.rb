@@ -13,9 +13,21 @@ module QuestRewards
 
   def quest_choices(name,card)
     return [] if mine(1-@actor)[:allies].any? { |a| a[:name]=='Greefer' }
+    return [] if card['your_turn'] && @active!=@actor
     allies = mine[:allies]
+    if card['both_modes_heroes']
+      ids = case name
+            when 'Hidden Enemies','The Perfect Stout' then spell_targets({'target'=>'ally'},@actor)
+            else [nil]
+            end
+      choices=['draw'] + ids.map { |id| ['reward',id].compact.join('~') }
+      choices += ids.map { |id| ['both',id].compact.join('~') } if card['both_modes_heroes'].include?(mine[:hero][:name])
+      return choices
+    end
     case name
     when "Raene's Cleansing" then return [] unless mine[:completed_quest_turn]==@turn
+    when 'Zalazane','As the Crow Flies' then return %w[P1 P2]
+    when 'Felendren the Banished' then return allies.reject { |a| Duel::CARDS[printed_name(a)]['token'] }.map { |a| a[:id] }
     when 'Samophlange' then return equipment(mine).select { |e| e[:ready] }.map { |e| e[:id] }
     when 'Finkle Einhorn, At Your Service!' then return [] unless @actor==@active
     when 'Divino-matic Rod' then return [] unless mine(1-@actor)[:resources].size > mine[:resources].size
@@ -41,6 +53,7 @@ module QuestRewards
 
   def pay_quest_extra(name,choice)
     case name
+    when 'Felendren the Banished' then mine[:allies].delete(find(choice))
     when 'Samophlange' then equipment(mine).find { |e| e[:id]==choice }[:ready]=false
     when 'The Love Potion' then choice.split('~').each { |id| find(id)[:ready] = false }
     when 'Battle of Darrowshire' then choice.split('~').each { |key| mine[:grave].take(key) }
@@ -61,9 +74,37 @@ module QuestRewards
     player[:spent] += 1
   end
 
-  def begin_reward(seat,name)
+  def begin_reward(seat,name,selection=nil)
     p = mine(seat)
     case name
+    when 'Crown of the Earth','Inoculation','The Perfect Stout',"A Refugee's Quandary",'Hidden Enemies',"Solanian's Belongings"
+      return modal_quest_reward(seat,name,selection)
+    when 'Zalazane' then return choose_discards(selection=='P1' ? 0 : 1,1)
+    when 'As the Crow Flies'
+      hand=mine(selection=='P1' ? 0 : 1)[:hand]
+      return card_decision(seat,"Hand: "+hand.join(', '),['Done']) {}
+    when 'The Relics of Wakening'
+      p[:allies].each { |a| a[:ready]=true unless a[:attacked_turn]==@turn }
+      return
+    when "Tundra MacGrann's Stolen Stash"
+      2.times { draw_one(seat) } if mine(1-seat)[:hero].dig(:hero_combat_hit,seat)==@turn
+      return
+    when 'The Haunted Mills'
+      options=p[:grave].uniq.select { |n| Duel::CARDS[n]['type']=='ally' }
+      return card_decision(seat,name,options) do |n|
+        p[:grave].delete_at(p[:grave].index(n))
+        p[:mills]=p.fetch(:mills,0)+1
+        p[:mills].times { draw_one(seat) }
+      end
+    when 'The Dying Balance'
+      cards=p[:deck].pop(2).reverse
+      @log << "#{name} reveals #{cards.join(', ')}."
+      types=cards.map { |n| ability_card?(n) ? 'ability' : Duel::CARDS[n]['type'] }
+      choices=types.uniq.size==2 ? cards.uniq : []
+      @reward={name:name,seat:seat,resume:@phase,cards:cards,choices:choices}
+      @phase,@actor=:quest_choice,seat
+      order_reward_bottom if choices.empty?
+      return
     when 'Divino-matic Rod' then return resource_from_deck(seat)
     when 'Finkle Einhorn, At Your Service!'
       options = p[:grave].select { |n| Duel::CARDS[n]['type']=='ally' && Duel::CARDS[n]['cost']<=2 }
@@ -102,6 +143,47 @@ module QuestRewards
     @actor = name=='The Princess Trapped' ? 1-seat : seat
     @phase = :quest_choice
     order_reward_bottom if choices.empty?
+  end
+
+  def modal_quest_reward(seat,name,selection)
+    mode,id=selection.split('~')
+    return draw_one(seat) if mode=='draw'
+    p=mine(seat)
+    extra=mode=='both' ? 1 : 0
+    case name
+    when 'Crown of the Earth'
+      cards=p[:hand].shift(p[:hand].size)
+      order_hand_bottom(seat,cards,cards.size+extra)
+    when 'Hidden Enemies','The Perfect Stout'
+      return unless spell_targets({'target'=>'ally'},seat).include?(id)
+      a=find(id)
+      if name=='Hidden Enemies'
+        a[:temporary_keys]=Array(a[:temporary_keys]) | ['Ferocity']
+        a[:keys] |= ['Ferocity']
+      else
+        a[:frozen]=true
+      end
+      draw_one(seat) if extra==1
+    else
+      options=case name
+              when 'Inoculation' then p[:allies].map { |a| a[:id] }
+              when "A Refugee's Quandary" then equipment(p).map { |e| e[:id] }
+              else p[:grave].uniq.select { |n| ability_card?(n) }
+              end
+      return draw_one(seat) if options.empty? && extra==1
+      card_decision(seat,name,options) do |key|
+        if name=='Inoculation'
+          ally=find(key)
+          p[:allies].delete(ally)
+          mine(ally.fetch(:owner,seat))[:hand] << printed_name(ally)
+        elsif name=="A Refugee's Quandary"
+          equipment(p).find { |e| e[:id]==key }[:ready]=true
+        else
+          p[:deck] << p[:grave].delete_at(p[:grave].index(key))
+        end
+        draw_one(seat) if extra==1
+      end
+    end
   end
 
   def choose_reward(choice)

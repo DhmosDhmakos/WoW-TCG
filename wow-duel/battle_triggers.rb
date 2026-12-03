@@ -34,7 +34,9 @@ module BattleTriggers
         return
       end
     end
-    @chain << ['battle trigger',seat,name,targets ? targets.first : event[:detail]]
+    detail=targets ? targets.first : event[:detail]
+    detail=[detail,event[:detail]].join(':') if name=='Vambraces of the Sadist'
+    @chain << ['battle trigger',seat,name,detail]
   end
 
   def destroy_ally(ally)
@@ -45,6 +47,9 @@ module BattleTriggers
     p[:allies].delete(ally)
     grave=mine(ally.fetch(:owner,seat))[:grave]
     grave << printed_name(ally)
+    @players.each_with_index do |pl,owner|
+      pl[:armor].count { |e| e[:name]=='Vambraces of the Sadist' }.times { battle_trigger(owner,'Vambraces of the Sadist',Duel::CARDS[printed_name(ally)]['cost'],targets:[p[:hero][:id]]) }
+    end
     case ally[:name]
     when 'Masten Everspirit' then battle_trigger(seat,ally[:name],grave.key(grave.last))
     when 'Boneshanks' then battle_trigger(seat,ally[:name],targets:@players.flat_map { |pl| pl[:allies].map { |a| a[:id] } })
@@ -159,7 +164,24 @@ module BattleTriggers
       return unless p[:grave].any? { |e| p[:grave].key(e)==detail }
       card_decision(seat,name,['Return to hand'],optional:true) { p[:hand] << p[:grave].take(detail) }
     when 'Shadow Bolt','Corruption' then choose_discards(detail,1)
-    when "Penelope's Rose" then draw_one(seat)
+    when 'Flametongue Weapon' then hero_damage(seat,[[find(detail),1]]) if find(detail)
+    when 'Chops','Crimson Felt Hat','Halberd of Smiting'
+      target=find(detail) || @players.flat_map { |pl| equipment(pl) }.find { |e| e[:id]==detail }
+      if target && (name!='Halberd of Smiting' || target[:damage].positive?)
+        card_decision(seat,name,['Use power'],optional:true) { name=='Halberd of Smiting' ? destroy_ally(target) : target[:ready]=false }
+      end
+    when 'High Overlord Saurfang' then destroy_ally(find(detail)) if find(detail)
+    when 'Will of Arlokk' then heal(find(detail),3) if find(detail)
+    when "Jin'do's Judgement" then mine(detail)[:hero][:damage]+=1
+    when "Mugger's Belt" then draw_one(seat); choose_discards(1-seat,1)
+    when "Lok'delar, Stave of the Ancient Keepers"
+      p[:weapons].select { |w| Duel::CARDS[w[:name]]['slot']=='Ranged' }.each { |w| w[:growth]=w.fetch(:growth,0)+1 }
+    when 'Anger Management' then resource_from_deck(seat)
+    when 'Vambraces of the Sadist'
+      key,amount=detail.split(':')
+      hero_damage(seat,[[find(key),amount.to_i]]) if find(key)
+    when 'Aleyah Dawnborn' then heal(p[:hero],detail)
+    when "Penelope's Rose",'Kallipssa','Master Mathias Shaw' then draw_one(seat)
     when 'Arnold Flem' then ally_damage(seat,field(1-seat).map { |c| [c,1] })
     when 'Boneshanks' then destroy_ally(find(detail)) if find(detail)
     when 'Vexra Darkfall'

@@ -53,7 +53,25 @@ class Duel
     'Warrax'=>['Alliance','Warrior',30], 'Ta’zo'=>['Horde','Mage',25],
     'Litori Frostburn'=>['Alliance','Mage',25], 'Moonshadow'=>['Alliance','Druid',27],
     'Timmo Shadestep'=>['Alliance','Rogue',27], 'Omedus the Punisher'=>['Horde','Priest',26],
-    'Boris Brightbeard'=>['Alliance','Priest',26], 'Gorebelly'=>['Horde','Warrior',30]
+    'Boris Brightbeard'=>['Alliance','Priest',26], 'Gorebelly'=>['Horde','Warrior',30],
+    "Anchorite Kalinna"=>["Alliance", "Priest", 26],
+    "Grumpherys"=>["Alliance", "Hunter", 28],
+    "Nathressa Darkstrider"=>["Alliance", "Rogue", 27],
+    "Phadalus the Enlightened"=>["Alliance", "Shaman", 28],
+    "Ruby Gemsparkle"=>["Alliance", "Mage", 25],
+    "Savin Lightguard"=>["Alliance", "Paladin", 29],
+    "Telrander"=>["Alliance", "Druid", 27],
+    "Victoria Jaton"=>["Alliance", "Warrior", 30],
+    "Zenith Shadowforce"=>["Alliance", "Warlock", 28],
+    "Aleyah Dawnborn"=>["Horde", "Paladin", 29],
+    "Azarak Wolfsblood"=>["Horde", "Hunter", 28],
+    "Bulkas Wildhorn"=>["Horde", "Warrior", 31],
+    "Daspien Bladedancer"=>["Horde", "Rogue", 27],
+    "Haruka Skycaller"=>["Horde", "Shaman", 28],
+    "Mojo Mender Ja'nah"=>["Horde", "Priest", 26],
+    "Morganis Blackvein"=>["Horde", "Mage", 25],
+    "Morova of the Sands"=>["Horde", "Druid", 28],
+    "Pagatha Soulbinder"=>["Horde", "Warlock", 28]
   }.freeze
   HEROES = HERO_DATA.keys.freeze
   def self.load_deck(path)
@@ -99,7 +117,7 @@ class Duel
   def find(id) = characters.find { |c| c[:id] == id }
   def funds(i) = mine(i)[:resources].size - mine(i)[:spent]
   def hand_limit(seat)
-    7 + @attachments.select { |a| a[:host]==mine(seat)[:hero][:id] }.sum { |a| CARDS[a[:name]].fetch('hand_bonus',0) }
+    [0,7-4*@players.sum { |pl| pl[:items].count { |e| e[:name]=="Jin'do's Bag of Whammies" } } + @attachments.select { |a| a[:host]==mine(seat)[:hero][:id] }.sum { |a| CARDS[a[:name]].fetch('hand_bonus',0) }].max
   end
 
   def play_cost(card)
@@ -181,6 +199,8 @@ class Duel
         moves << "place quest|#{name}" if basic? && !@placed
         next
       end
+      next if @attachments.any? { |a| a[:owner]==@actor && a[:name]=='Ice Block' }
+      next if mine[:no_abilities]==@turn && ability_card?(name)
       next if card['requires_stealth'] && !mine[:hero][:keys].include?('Stealth')
       next if mine[:fang_turn] == @turn
       if basic? && name == 'Heroic Throw'
@@ -190,7 +210,7 @@ class Duel
       end
       affordable = funds(@actor)+mine.fetch(:card_discount,0) >= play_cost(card)
       affordable ||= name=='Shield Bash' && ready_shields(@actor).any?
-      next unless affordable && (basic? || card['instant'] || card['type'] == 'instant' || mine[:weapons].any? { |w| w[:name]=='Hand of Edward the Odd' })
+      next unless affordable && (basic? || (card['type']=='weapon' && mine[:instant_weapons_turn]==@turn) || card['instant'] || card['type'] == 'instant' || mine[:weapons].any? { |w| w[:name]=='Hand of Edward the Odd' })
       next if name == 'On Your Feet' && @actor == @active
       if card['target']
         spell_targets(card,@actor).each { |id| moves << ['play',name,id].compact.join('|') }
@@ -224,7 +244,7 @@ class Duel
   def protectors
     a = find(@combat.first)
     return [] unless a && !a[:keys].include?('Stealth') && !mine(@active)[:allies].any? { |c| c[:name] == 'Hannah the Unstoppable' }
-    field(1-@active).select { |c| !c[:printed_name] && c[:ready] && !c[:no_protection] && c[:id] != @combat.last && (c[:keys].include?('Protector') || (c[:name]=='Old Bones' && @combat.last==mine(1-@active)[:hero][:id]) || @attachments.any? { |a| a[:host] == c[:id] && a[:name] == 'Guard Duty' }) }
+    field(1-@active).select { |c| !c[:printed_name] && c[:ready] && !c[:no_protection] && !@attachments.any? { |a| a[:host]==c[:id] && a[:name]=='Cyclone' } && c[:id] != @combat.last && (c[:keys].include?('Protector') || (c[:name]=='Old Bones' && @combat.last==mine(1-@active)[:hero][:id]) || @attachments.any? { |a| a[:host] == c[:id] && a[:name] == 'Guard Duty' }) }
   end
 
   def act(seat, move)
@@ -429,7 +449,11 @@ class Duel
           y = "#{target}:#{cost}"
         end
         mine[:hero][:damage] += y.split(':').last.to_i if x == 'Dizdemona'
-        mine[:spent] += x == 'Boris Brightbeard' ? y.split(':').last.to_i : HERO_COST.fetch(x)
+        mine[:spent] += case x
+                        when 'Anchorite Kalinna' then ability_cost_by_id(y)
+                        when 'Boris Brightbeard','Azarak Wolfsblood' then y.split(':').last.to_i
+                        else HERO_COST.fetch(x)
+                        end
       when 'Warrax flip', 'Ta’zo flip'
         mine[:power] = 1
         mine[:spent] += op == 'Warrax flip' ? 1 : 3
@@ -455,9 +479,9 @@ class Duel
         mine.delete(:cuffs_discount) if ability_card?(x)
         cost += CARDS[printed_name(find(y))]['cost'] if x=='Mind Control'
         y,cost = pay_talent_cost(seat,x,y,cost)
-        cost += y.split(':').last.to_i if x=='Aimed Shot'
+        cost += y.split(':').last.to_i if ['Aimed Shot','Arcane Missiles'].include?(x)
         mine[:spent] += [0,cost-(mine.delete(:card_discount)||0)].max
-        mine[:hero][:damage] += 2 if x == 'Life Tap'
+        mine[:hero][:damage] += 2 if ['Life Tap','Bloodrage'].include?(x)
       end
       unless op=='keep equipment'
         link=[op, seat, x, y, "L#{@revision}"]
@@ -480,6 +504,10 @@ class Duel
 
   def record_play(seat,name)
     if ability_card?(name)
+      mine(seat)[:armor].count { |e| e[:name]=='Crimson Felt Hat' }.times { battle_trigger(seat,'Crimson Felt Hat',targets:spell_targets({'target'=>'armor'},seat)) }
+      if Array(CARDS[name]['classes']).include?('Hunter')
+        mine(seat)[:weapons].count { |e| e[:name]=="Lok'delar, Stave of the Ancient Keepers" }.times { battle_trigger(seat,"Lok'delar, Stave of the Ancient Keepers") }
+      end
       mine(seat)[:weapons].count { |w| w[:name]=='Headmaster’s Charge' }.times { battle_trigger(seat,'Headmaster’s Charge') }
     end
     if CARDS[name]['ability_tag']=='Holy'
@@ -525,6 +553,16 @@ class Duel
   end
 
   def strike_window(step)
+    if step==:defend && @combat
+      @combat.each do |id|
+        ally=find(id)
+        foe=find((@combat-[id]).first)
+        if ally && foe && ally[:name]=='High Overlord Saurfang' && @players.any? { |pl| pl[:allies].include?(foe) }
+          owner=@players.index { |pl| pl[:allies].include?(ally) }
+          battle_trigger(owner,ally[:name],foe[:id])
+        end
+      end
+    end
     seat = step == :attack ? @active : 1-@active
     id = step == :attack ? @combat.first : @combat.last
     p = mine(seat)
@@ -561,7 +599,11 @@ class Duel
     @players.each { |p| p.delete(:strike_discount); p.delete(:weapon_boost) }
     @rallies.fill(0)
     @cry_seat = nil
-    @active = @extra_turns&.pop || 1-@active
+    loop do
+      @active = @extra_turns&.pop || 1-@active
+      break unless mine(@active).fetch(:skip_turns,0).positive?
+      mine(@active)[:skip_turns]-=1
+    end
     start_turn
   end
 
@@ -761,7 +803,7 @@ class Duel
     when 'start heal' then heal(find(y),CARDS.fetch(x).fetch('start_heal')) if find(y)
     when 'periodic damage'
       target = find(y)
-      hero_damage(seat,[[target,CARDS[x]['tick']]]) if target
+      hero_damage(seat,[[target,CARDS[x]['tick']]]) if target && (x!='Rake' || forms(seat).any? { |a| CARDS[a[:name]]['form']=='Cat' })
     when 'Warrax flip'
       p[:hero][:warrax_bonus] = true
       p[:hero][:keys] |= ['Protector']
@@ -780,7 +822,7 @@ class Duel
     when 'draw trigger'
       draw_one(seat)
     when 'complete'
-      begin_reward(seat,x)
+      begin_reward(seat,x,y)
       if CARDS[x]['quest_target']
         recovered = p[:grave].take(y)
         p[:hand] << recovered if recovered
@@ -817,6 +859,7 @@ class Duel
         @chain << ['ongoing trigger',seat,'Windseer Tarus',x]
       end
       case attacker[:name]
+      when 'Chops' then battle_trigger(seat,'Chops',targets:characters.map { |c| c[:id] })
       when 'Voss Treebender' then battle_trigger(seat,attacker[:name],targets:characters.map { |c| c[:id] })
       when 'Gartok Skullsplitter' then battle_trigger(seat,attacker[:name],targets:@players.flat_map { |pl| pl[:armor].map { |e| e[:id] } })
       end
@@ -836,6 +879,8 @@ class Duel
         if ['Belt of the Archmage','Herod’s Shoulder','Whitemane’s Chapeau'].include?(x)
           @chain << ['ongoing trigger',seat,x,nil]
         end
+        battle_trigger(seat,x,targets:spell_targets({'target'=>'damaged ally'},seat)) if x=='Halberd of Smiting'
+        battle_trigger(seat,x,targets:characters.map { |c| c[:id] }) if x=='Will of Arlokk'
         conflicts = equipment_conflict(p)
         if conflicts.size > 1
           @conflict,@conflict_resume = conflicts,@phase

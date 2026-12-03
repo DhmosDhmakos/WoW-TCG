@@ -183,4 +183,30 @@ class DarkPortalTest < Minitest::Test
     step('pass')
     refute_includes @game.legal,"complete|#{name}"
   end
+  def test_ruby_draw_resolves_on_chain_and_morganis_can_respond
+    ruby = @game.mine
+    morganis = @game.mine(1)
+    ruby[:hero][:name] = 'Ruby Gemsparkle'
+    morganis[:hero][:name] = 'Morganis Blackvein'
+    morganis[:resources].concat(['Wrath']*4)
+    before = ruby[:hand].size
+    step('hero power|Ruby Gemsparkle')
+    assert_equal before,ruby[:hand].size
+    step('pass')
+    step('hero power|Morganis Blackvein')
+    passes
+    passes
+    assert_equal before,ruby[:hand].size
+    assert_equal 1,ruby[:power]
+    assert_equal 1,morganis[:power]
+  end
+
+  def test_ruby_draws_two_when_unopposed
+    @game.mine[:hero][:name] = 'Ruby Gemsparkle'
+    before = @game.mine[:hand].size
+    step('hero power|Ruby Gemsparkle')
+    passes
+    assert_equal before+2,@game.mine[:hand].size
+    refute_includes @game.legal,'hero power|Ruby Gemsparkle'
+  end
 end

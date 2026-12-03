@@ -74,15 +74,15 @@ module ControlAndReplacements
          else source
          end
     data=Duel::CARDS[name] || {}
-    school=data['damage_school'] || ({'Ta’zo'=>'fire','Infernal fire'=>'fire','Dizdemona'=>'shadow','Radak Doombringer'=>'shadow','Omedus the Punisher'=>'shadow','Shadow Bolt'=>'shadow','Rain of Fire'=>'fire','Corruption'=>'shadow','Eye of Flame'=>'fire'})[name]
+    school=data['damage_school'] || ({'Morova of the Sands'=>'nature','Daspien Bladedancer'=>'melee','Ta’zo'=>'fire','Infernal fire'=>'fire','Dizdemona'=>'shadow','Radak Doombringer'=>'shadow','Omedus the Punisher'=>'shadow','Shadow Bolt'=>'shadow','Rain of Fire'=>'fire','Corruption'=>'shadow','Eye of Flame'=>'fire'})[name]
     @resolving_card={name:name,seat:seat,school:school,ability:data['type'] && ability_card?(name),source:link[5],op:op}
     # Targets chosen before a response can become illegal before resolution.
     target_arg=(op=='Ta’zo flip' ? source : detail)
     if protected_target?(seat,target_arg) && targeted_operation?(op)
       if op=='play' && %w[chain\ targets cleave\ targets two\ characters two\ ally\ clauses].include?(data['target'])
-        forbidden=mine(1-seat)[:hero][:id]
+
         link=link.dup
-        link[3]=detail.split(':').map { |id| id==forbidden ? 'illegal' : id }.join(':')
+        link[3]=detail.split(':').map { |id| protected_target?(seat,id) ? 'illegal' : id }.join(':')
       else
         mine(seat)[:grave] << source if op=='play'
         return
@@ -112,21 +112,24 @@ module ControlAndReplacements
 
   def protected_target?(seat,value)
     hero=mine(1-seat)[:hero]
-    hero[:untargetable]==@turn && value.is_a?(String) && value.split(/[|:~]/).include?(hero[:id])
+    return false unless value.is_a?(String)
+    return true if @attachments.any? { |a| (a[:name]=='Blessing of Freedom' && value.split(/[|:~]/).include?(a[:host])) || (a[:name]=='Shadowmeld' && value.split(/[|:~]/).include?(mine(a[:owner])[:hero][:id])) }
+    parts=value.split(/[|:~]/)
+    (hero[:untargetable]==@turn && parts.include?(hero[:id])) || parts.any? { |key| key.start_with?('A','H') && find(key)&.dig(:keys)&.include?('Untargetable') }
   end
 
   def legal
     moves=super
-    return moves unless mine(1-@actor)[:hero][:untargetable]==@turn
+
     moves.reject do |move|
       op,x,y=move.split('|')
-      targeted_operation?(op) && protected_target?(@actor,[x,y].compact.join('|'))
+      targeted_operation?(op) && protected_target?(@actor,['target entry','Ta’zo flip'].include?(op) ? x : y)
     end
   end
 
   def spell_targets(card,seat)
     targets=super
-    return targets unless targets && mine(1-seat)[:hero][:untargetable]==@turn
+    return targets unless targets
     targets.reject { |id| protected_target?(seat,id) }
   end
 
@@ -153,6 +156,8 @@ module ControlAndReplacements
     end
     amount=stance_damage(attacker,target,amount,bypass)
     return amount if bypass
+    return 0 if target.equal?(mine(victim)[:hero]) && @attachments.any? { |a| a[:owner]==victim && a[:name]=='Ice Block' }
+    return 0 if @combat_damage && target[:name]=='Brother Rhone' && attacker && @combat.first==attacker[:id] && !hero_seat
     if !@combat_damage && context[:ability]
       amount = [0,amount-@attachments.count { |a| a[:host]==target[:id] && a[:name]=='Dampen Magic' }].max
     end

@@ -52,12 +52,18 @@ module OngoingTriggers
         @chain << ['ongoing trigger',a[:owner],a[:name],weapon[:id]]
       end
     end
+    p[:armor].count { |a| a[:name]=='Wristguards of the True Flight' }.times { @chain << ['ranged strike',seat,nil,nil] }
+    @attachments.count { |a| a[:host]==weapon[:id] && a[:name]=='Flametongue Weapon' }.times { battle_trigger(seat,'Flametongue Weapon',targets:characters.map { |c| c[:id] }) }
     weapon[:strike_turn]=@turn
   end
 
   def ongoing_combat_damage(seat,source,target,hero)
     p = mine(seat)
     if hero
+      if target.equal?(mine(1-seat)[:hero])
+        p[:armor].count { |e| e[:name]=="Mugger's Belt" }.times { battle_trigger(seat,"Mugger's Belt") }
+        @attachments.count { |a| a[:owner]==seat && a[:name]=='Anger Management' }.times { battle_trigger(seat,'Anger Management') } if @striking[seat]
+      end
       (target[:hero_combat_hit] ||= {})[seat]=@turn
       if @striking[seat]
         @attachments.select { |a| a[:owner]==seat && Duel::CARDS[a[:name]]['seal'] }.each do |a|
@@ -79,6 +85,19 @@ module OngoingTriggers
 
   def ongoing_events(step,seat)
     events=talent_events(step,seat)+control_events(step,seat)
+    @attachments.select { |a| a[:owner]==seat }.each do |a|
+      due = case a[:name]
+            when 'Spirit Bond' then step==:ready && seat==@active && mine(seat)[:allies].any? { |ally| Duel::CARDS[ally[:name]]['pet'] }
+            when 'Bloodrage','Shadowmeld','Ice Block','Cyclone' then step==:ready && seat==@active
+            when 'Blessing of Freedom' then step==:end
+            when 'Mind-numbing Poison' then step==:ready && mine(@active)[:hero][:id]==a[:host]
+            end
+      events << {id:a[:id],link:['ongoing trigger',seat,a[:name],a[:id]]} if due
+    end
+    equipment(mine(seat)).each do |e|
+      due=(step==:end && e[:name]=='Crown of Destruction') || (step==:ready && e[:name]=="Jin'do's Bag of Whammies")
+      events << {id:e[:id],link:['ongoing trigger',seat,e[:name],@active]} if due
+    end
     if step==:end && seat==@active
       sources = @attachments.select { |a| a[:owner]==seat && a[:name]=='Aspect of the Viper' }
       sources += mine(seat)[:items].select { |e| e[:name]=='Trance Stone' } unless @placed
@@ -117,6 +136,20 @@ module OngoingTriggers
     when 'Belt of the Archmage' then begin_reward(seat,name)
     when 'Aspect of the Viper' then card_decision(seat,name,['Ready all resources'],optional:true) { p[:spent]=0 }
     when 'Trance Stone' then draw_one(seat)
+    when 'Spirit Bond'
+      pets=p[:allies].select { |a| Duel::CARDS[a[:name]]['pet'] }
+      ([p[:hero]]+pets).each { |c| heal(c,2) } unless pets.empty?
+    when 'Bloodrage' then p[:hero][:damage]+=1; draw_one(seat)
+    when 'Mind-numbing Poison' then mine(@active)[:spent]+=1 if funds(@active)>0
+    when 'Ice Block','Blessing of Freedom','Shadowmeld','Cyclone'
+      if (a=@attachments.find { |card| card[:id]==detail })
+        a[:wind]=a.fetch(:wind,3)-1 if name=='Cyclone'
+        remove_attachment(a) unless name=='Cyclone' && a[:wind]>0
+      end
+    when "Jin'do's Bag of Whammies" then [hand_limit(detail)-mine(detail)[:hand].size,0].max.times { draw_one(detail) }
+    when 'Crown of Destruction'
+      choices=(mine(detail)[:allies]+equipment(mine(detail))+@attachments.select { |a| a[:owner]==detail }).map { |a| a[:id] }
+      card_decision(detail,name,choices) { |key| equipment_id?(key) ? destroy_equipment(key) : find(key) ? destroy_ally(find(key)) : destroy_ability(key) }
     when 'Infernal upkeep' then infernal_upkeep(seat,detail)
     when 'Infernal fire' then ally_damage(seat,field(1-seat).map { |a| [a,1] })
     when 'Healing Stream Totem' then field(seat).each { |c| heal(c,1) }

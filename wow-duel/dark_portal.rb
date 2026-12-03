@@ -14,7 +14,7 @@ module DarkPortal
         number = format('%03d',n)
         local = "/scans/dark-portal/#{number}.jpg"
         image = File.file?(File.join(__dir__,local)) ? local : "https://wowcards.info/scans/dark-portal/en/#{n}.jpg"
-        {set:'dark-portal',number:number,name:playable.fetch(n,card.fetch('name')),playable:playable.key?(n),image:image}
+        {set:'dark-portal',number:number,name:playable.fetch(n,card.fetch('name')),playable:playable.key?(n) || Duel::HEROES.include?(card.fetch('name')),image:image}
       end
     end
   end
