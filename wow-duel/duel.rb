@@ -108,9 +108,14 @@ class Duel
       tax = mine(1-@actor)[:allies].count { |a| a[:name]=='Morfiel' }
       tax += @attachments.count { |a| a[:host]==mine[:hero][:id] && a[:name]=='Curse of Tongues' }
     end
-    return card['cost']+tax unless card['elemental']
+    if card['type']=='ally'
+      diplomacy = @attachments.count { |a| a[:owner]==@actor && a[:name]=='Diplomacy' }
+      tax -= [diplomacy,[card['cost']-1,0].max].min
+    end
+    tax -= mine.fetch(:cuffs_discount,0) if mine[:cuffs_turn]==@turn && (%w[ability instant].include?(card['type']) || card['totem'])
+    return [0,card['cost']+tax].max unless card['elemental']
     reduction = @attachments.count { |a| a[:owner]==@actor && a[:name]=='Elemental Focus' }
-    [1,card['cost']-reduction].max+tax
+    [0,[1,card['cost']-reduction].max+tax].max
   end
 
   def basic? = @actor == @active && @phase == :action && @chain.empty?
@@ -373,6 +378,7 @@ class Duel
       when 'invoke'
         x,y = pay_additional_power(x,y)
       when 'complete'
+        mine[:items].count { |item| item[:name]=="Penelope's Rose" }.times { battle_trigger(seat,"Penelope's Rose") }
         mine[:completed_quest_turn] = @turn
         pay_quest_extra(x,y)
         mine[:quests].delete_at(mine[:quests].index(x))
@@ -446,6 +452,7 @@ class Duel
           y = target
         end
         cost = play_cost(CARDS.fetch(x))
+        mine.delete(:cuffs_discount) if ability_card?(x)
         cost += CARDS[printed_name(find(y))]['cost'] if x=='Mind Control'
         y,cost = pay_talent_cost(seat,x,y,cost)
         cost += y.split(':').last.to_i if x=='Aimed Shot'
@@ -825,8 +832,8 @@ class Duel
       if %w[weapon armor item].include?(card['type'])
         zone = {'weapon'=>:weapons,'armor'=>:armor,'item'=>:items}.fetch(card['type'])
         @serial += 1
-        p[zone] << {id: "E#{@serial}", name: x, ready: true}
-        if ['Herod’s Shoulder','Whitemane’s Chapeau'].include?(x)
+        p[zone] << {id: "E#{@serial}", name: x, ready: !card['enters_exhausted']}
+        if ['Belt of the Archmage','Herod’s Shoulder','Whitemane’s Chapeau'].include?(x)
           @chain << ['ongoing trigger',seat,x,nil]
         end
         conflicts = equipment_conflict(p)

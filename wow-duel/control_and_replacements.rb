@@ -144,6 +144,7 @@ module ControlAndReplacements
       @damage_school=school
       p=mine(hero_seat)
       amount+=p[:armor].count { |a| a[:name]=='Chromatic Cloak' } if !@combat_damage && context[:ability]
+      amount += 2*@attachments.count { |a| a[:owner]==hero_seat && a[:name]=='Fel Armor' } if !@combat_damage && context[:ability] && amount.positive?
       if school=='fire'
         amount*=2**@attachments.count { |a| a[:owner]==hero_seat && a[:name]=='World in Flames' }
       elsif school=='shadow'
@@ -152,6 +153,9 @@ module ControlAndReplacements
     end
     amount=stance_damage(attacker,target,amount,bypass)
     return amount if bypass
+    if !@combat_damage && context[:ability]
+      amount = [0,amount-@attachments.count { |a| a[:host]==target[:id] && a[:name]=='Dampen Magic' }].max
+    end
     if @combat_damage
       return 0 if attacker&.dig(:no_combat_out)==@turn || target[:no_combat_in]==@turn
       return 0 if target[:id]==@protecting_id && target.equal?(mine(victim)[:hero]) && @attachments.any? { |a| a[:owner]==victim && a[:name]=='Undaunted Defense' }
@@ -175,6 +179,9 @@ module ControlAndReplacements
     if context && !['use ally','ally trigger'].include?(context[:op]) && context[:name] &&
        (Duel::CARDS.dig(context[:name],'hero_heal') || ['Boris Brightbeard','Grennan Stormspeaker','Seal of Light','Spiritual Healing','Sacred Duty'].include?(context[:name]))
       amount+=mine(context[:seat])[:armor].count { |a| a[:name]=='Hide of the Wild' } if amount>0
+    end
+    if amount.positive? && (owner=@players.index { |pl| pl[:hero].equal?(target) })
+      amount += 2*@attachments.count { |a| a[:owner]==owner && a[:name]=='Fel Armor' }
     end
     super(target,amount)
   end

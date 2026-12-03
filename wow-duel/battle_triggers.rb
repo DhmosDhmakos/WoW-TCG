@@ -159,6 +159,7 @@ module BattleTriggers
       return unless p[:grave].any? { |e| p[:grave].key(e)==detail }
       card_decision(seat,name,['Return to hand'],optional:true) { p[:hand] << p[:grave].take(detail) }
     when 'Shadow Bolt','Corruption' then choose_discards(detail,1)
+    when "Penelope's Rose" then draw_one(seat)
     when 'Arnold Flem' then ally_damage(seat,field(1-seat).map { |c| [c,1] })
     when 'Boneshanks' then destroy_ally(find(detail)) if find(detail)
     when 'Vexra Darkfall'

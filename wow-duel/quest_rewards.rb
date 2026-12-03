@@ -16,6 +16,8 @@ module QuestRewards
     allies = mine[:allies]
     case name
     when "Raene's Cleansing" then return [] unless mine[:completed_quest_turn]==@turn
+    when 'Samophlange' then return equipment(mine).select { |e| e[:ready] }.map { |e| e[:id] }
+    when 'Finkle Einhorn, At Your Service!' then return [] unless @actor==@active
     when 'Divino-matic Rod' then return [] unless mine(1-@actor)[:resources].size > mine[:resources].size
     when 'The Defias Brotherhood' then return [] if allies.size < 4
     when 'Dragonkin Menace'
@@ -39,6 +41,7 @@ module QuestRewards
 
   def pay_quest_extra(name,choice)
     case name
+    when 'Samophlange' then equipment(mine).find { |e| e[:id]==choice }[:ready]=false
     when 'The Love Potion' then choice.split('~').each { |id| find(id)[:ready] = false }
     when 'Battle of Darrowshire' then choice.split('~').each { |key| mine[:grave].take(key) }
     when 'Into the Maw of Madness'
@@ -62,6 +65,18 @@ module QuestRewards
     p = mine(seat)
     case name
     when 'Divino-matic Rod' then return resource_from_deck(seat)
+    when 'Finkle Einhorn, At Your Service!'
+      options = p[:grave].select { |n| Duel::CARDS[n]['type']=='ally' && Duel::CARDS[n]['cost']<=2 }
+      card_decision(seat,name,options.uniq) { |choice| resolve(['play',seat,p[:grave].delete_at(p[:grave].index(choice)),nil]) }
+      return
+    when 'The Green Hills of Stranglethorn','Belt of the Archmage'
+      revealed = p[:deck].pop(3).reverse
+      @log << "#{name} reveals #{revealed.join(', ')}."
+      take,rest = revealed.partition { |n| name=='Belt of the Archmage' ? ability_card?(n) : n==name }
+      p[:hand].concat(take)
+      @reward = {name:name,seat:seat,resume:@phase,cards:rest,choices:[]}
+      order_reward_bottom
+      return
     when 'Are We There, Yeti?'
       3.times { resolve(['play',seat,'Mechanical Yeti',nil]) }
       return

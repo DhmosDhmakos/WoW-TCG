@@ -103,6 +103,38 @@ class DarkPortalTest < Minitest::Test
     assert Duel.card_restriction('Grennan Stormspeaker',"Warcaller Zin'bawa")
   end
 
+  def test_equipment_can_destroy_its_counterpart_during_resolution
+    cast('The Immovable Object')
+    shield=@game.mine[:armor].last
+    @game.resolve(['play',1,'The Unstoppable Force',nil])
+    step("use equipment|#{shield[:id]}")
+    assert_empty @game.mine[:armor]
+    assert_equal 1,@game.mine(1)[:weapons].size
+    passes
+    assert_empty @game.mine(1)[:weapons]
+  end
+
+  def test_shock_and_soothe_and_dampen_magic
+    cast('Dampen Magic','H1')
+    cast('Wrath','H1')
+    assert_equal 2,@game.find('H1')[:damage]
+    cast('Shock and Soothe','H2:H1')
+    assert_equal 3,@game.find('H2')[:damage]
+    assert_equal 0,@game.find('H1')[:damage]
+  end
+
+  def test_magiskull_cuffs_apply_only_to_the_next_ability
+    cast('Magiskull Cuffs')
+    step("use equipment|#{@game.mine[:armor].last[:id]}")
+    passes
+    cast('Viking Warhammer')
+    spent=@game.mine[:spent]
+    cast('Wrath','H2')
+    assert_equal spent+1,@game.mine[:spent]
+    cast('Wrath','H2')
+    assert_equal spent+3,@game.mine[:spent]
+  end
+
   def test_checklist_covers_each_collector_number_once
     assert_equal (1..319).to_a,DarkPortal.rows.map { |r| r[:number].to_i }
     DarkPortal.rows.select { |r| r[:playable] }.each do |r|

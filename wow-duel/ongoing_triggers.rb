@@ -79,6 +79,11 @@ module OngoingTriggers
 
   def ongoing_events(step,seat)
     events=talent_events(step,seat)+control_events(step,seat)
+    if step==:end && seat==@active
+      sources = @attachments.select { |a| a[:owner]==seat && a[:name]=='Aspect of the Viper' }
+      sources += mine(seat)[:items].select { |e| e[:name]=='Trance Stone' } unless @placed
+      sources.each { |e| events << {id:e[:id],link:['ongoing trigger',seat,e[:name],nil]} }
+    end
     if step==:ready && seat==@active
       mine(seat)[:armor].select { |a| a[:name]=='Horns of Eranikus' }.each do |a|
         events << {id:a[:id],link:['ongoing trigger',seat,a[:name],nil]}
@@ -109,6 +114,9 @@ module OngoingTriggers
     p = mine(seat)
     case name
     when 'The Cruel Hand of Timmy' then card_decision(1-seat,name,resource_ids(1-seat)) { |key| destroy_resource(key) }
+    when 'Belt of the Archmage' then begin_reward(seat,name)
+    when 'Aspect of the Viper' then card_decision(seat,name,['Ready all resources'],optional:true) { p[:spent]=0 }
+    when 'Trance Stone' then draw_one(seat)
     when 'Infernal upkeep' then infernal_upkeep(seat,detail)
     when 'Infernal fire' then ally_damage(seat,field(1-seat).map { |a| [a,1] })
     when 'Healing Stream Totem' then field(seat).each { |c| heal(c,1) }

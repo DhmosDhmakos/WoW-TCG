@@ -3575,7 +3575,8 @@
     "search_tags": [
       "Beast",
       "Ranged"
-    ]
+    ],
+    "ongoing_slot": "Aspect"
   },
   "Bestial Wrath": {
     "type": "instant",
@@ -7304,5 +7305,470 @@
     "printing": "Dark Portal-294C",
     "rarity": "Common",
     "faction": "Alliance"
+  },
+  "Belt of the Archmage": {
+    "type": "armor",
+    "cost": 5,
+    "rarity": "Rare",
+    "printing": "Dark Portal-249R",
+    "classes": [
+      "Mage",
+      "Priest",
+      "Warlock"
+    ],
+    "slot": "Waist",
+    "defense": 1,
+    "search_tags": [
+      "Cloth"
+    ]
+  },
+  "Bracers of the Eclipse": {
+    "type": "armor",
+    "cost": 2,
+    "rarity": "Rare",
+    "printing": "Dark Portal-250R",
+    "classes": [
+      "Druid",
+      "Rogue"
+    ],
+    "slot": "Wrist",
+    "defense": 1,
+    "equipment_power": {
+      "method": "remove",
+      "cost": 1,
+      "target": "none",
+      "effect": "replace deck"
+    },
+    "search_tags": [
+      "Leather"
+    ]
+  },
+  "The Immovable Object": {
+    "type": "armor",
+    "cost": 4,
+    "rarity": "Uncommon",
+    "printing": "Dark Portal-254U",
+    "classes": [
+      "Paladin",
+      "Shaman",
+      "Warrior"
+    ],
+    "slot": "Off-Hand",
+    "defense": 5,
+    "equipment_power": {
+      "method": "sacrifice",
+      "cost": 0,
+      "target": "none",
+      "effect": "destroy force"
+    },
+    "search_tags": [
+      "Shield"
+    ]
+  },
+  "Magiskull Cuffs": {
+    "type": "armor",
+    "cost": 3,
+    "rarity": "Uncommon",
+    "printing": "Dark Portal-255U",
+    "classes": [
+      "Mage",
+      "Priest",
+      "Warlock"
+    ],
+    "slot": "Wrist",
+    "defense": 0,
+    "equipment_power": {
+      "method": "exhaust",
+      "cost": 0,
+      "target": "none",
+      "effect": "ability discount"
+    },
+    "search_tags": [
+      "Cloth"
+    ]
+  },
+  "Observer's Shield": {
+    "type": "armor",
+    "cost": 2,
+    "rarity": "Uncommon",
+    "printing": "Dark Portal-257U",
+    "classes": [
+      "Paladin",
+      "Shaman",
+      "Warrior"
+    ],
+    "slot": "Off-Hand",
+    "defense": 2,
+    "enters_exhausted": true,
+    "search_tags": [
+      "Shield"
+    ]
+  },
+  "Pads of the Dread Wolf": {
+    "type": "armor",
+    "cost": 1,
+    "rarity": "Uncommon",
+    "printing": "Dark Portal-260U",
+    "classes": [
+      "Druid",
+      "Rogue"
+    ],
+    "slot": "Feet",
+    "defense": 1,
+    "search_tags": [
+      "Leather"
+    ]
+  },
+  "Major Healing Potion": {
+    "type": "item",
+    "cost": 1,
+    "rarity": "Uncommon",
+    "printing": "Dark Portal-265U",
+    "slot": "Potion",
+    "equipment_power": {
+      "method": "sacrifice",
+      "cost": 1,
+      "target": "none",
+      "effect": "heal hero"
+    },
+    "hero_heal": true
+  },
+  "Penelope's Rose": {
+    "type": "item",
+    "cost": 4,
+    "rarity": "Uncommon",
+    "printing": "Dark Portal-266U",
+    "classes": [
+      "Druid",
+      "Mage",
+      "Priest",
+      "Warlock"
+    ],
+    "slot": "Off-Hand"
+  },
+  "Ramstein's Lightning Bolts": {
+    "type": "item",
+    "cost": 3,
+    "rarity": "Uncommon",
+    "printing": "Dark Portal-267U",
+    "slot": "Trinket",
+    "equipment_power": {
+      "method": "sacrifice",
+      "cost": 2,
+      "target": "none",
+      "effect": "nature burst"
+    },
+    "damage_school": "nature",
+    "limit": 2
+  },
+  "Trance Stone": {
+    "type": "item",
+    "cost": 3,
+    "rarity": "Uncommon",
+    "printing": "Dark Portal-269U",
+    "classes": [
+      "Druid",
+      "Mage",
+      "Priest",
+      "Warlock"
+    ],
+    "slot": "Off-Hand"
+  },
+  "Felstriker": {
+    "type": "weapon",
+    "cost": 2,
+    "rarity": "Epic",
+    "printing": "Dark Portal-273E",
+    "classes": [
+      "Rogue",
+      "Warrior"
+    ],
+    "attack": 2,
+    "strike": 1,
+    "search_tags": [
+      "Dagger",
+      "Melee"
+    ],
+    "two_handed": false,
+    "equipment_power": {
+      "method": "sacrifice",
+      "cost": 5,
+      "target": "ally",
+      "effect": "destroy ally"
+    }
+  },
+  "Silent Fang": {
+    "type": "weapon",
+    "cost": 2,
+    "rarity": "Uncommon",
+    "printing": "Dark Portal-281U",
+    "classes": [
+      "Hunter",
+      "Paladin",
+      "Rogue",
+      "Warrior"
+    ],
+    "attack": 1,
+    "strike": 1,
+    "search_tags": [
+      "Sword",
+      "Melee"
+    ],
+    "two_handed": false,
+    "equipment_power": {
+      "method": "sacrifice",
+      "cost": 2,
+      "target": "ability link",
+      "effect": "interrupt"
+    }
+  },
+  "The Unstoppable Force": {
+    "type": "weapon",
+    "cost": 5,
+    "rarity": "Uncommon",
+    "printing": "Dark Portal-285U",
+    "classes": [
+      "Paladin",
+      "Warrior"
+    ],
+    "attack": 5,
+    "strike": 2,
+    "search_tags": [
+      "Mace",
+      "Melee"
+    ],
+    "two_handed": true,
+    "equipment_power": {
+      "method": "sacrifice",
+      "cost": 0,
+      "target": "none",
+      "effect": "destroy object"
+    }
+  },
+  "Viking Warhammer": {
+    "type": "weapon",
+    "cost": 1,
+    "rarity": "Uncommon",
+    "printing": "Dark Portal-286U",
+    "classes": [
+      "Paladin",
+      "Rogue",
+      "Shaman",
+      "Warrior"
+    ],
+    "attack": 1,
+    "strike": 1,
+    "search_tags": [
+      "Mace",
+      "Melee"
+    ],
+    "two_handed": false
+  },
+  "Finkle Einhorn, At Your Service!": {
+    "type": "quest",
+    "cost": 3,
+    "draw": 0,
+    "rarity": "Common",
+    "printing": "Dark Portal-316C"
+  },
+  "The Green Hills of Stranglethorn": {
+    "type": "quest",
+    "cost": 3,
+    "draw": 0,
+    "rarity": "Common",
+    "printing": "Dark Portal-317C",
+    "unlimited": true
+  },
+  "Samophlange": {
+    "type": "quest",
+    "cost": 2,
+    "draw": 1,
+    "rarity": "Uncommon",
+    "printing": "Dark Portal-318U"
+  },
+  "Aspect of the Viper": {
+    "type": "ability",
+    "cost": 8,
+    "rarity": "Rare",
+    "printing": "Dark Portal-31R",
+    "classes": [
+      "Hunter"
+    ],
+    "effect": "ongoing",
+    "target": "none",
+    "ability_tag": "Beast Mastery",
+    "ongoing_slot": "Aspect"
+  },
+  "Dampen Magic": {
+    "type": "instant",
+    "cost": 2,
+    "rarity": "Uncommon",
+    "printing": "Dark Portal-48U",
+    "classes": [
+      "Mage"
+    ],
+    "effect": "attach",
+    "target": "friendly character",
+    "ability_tag": "Arcane"
+  },
+  "Brainwash": {
+    "type": "instant",
+    "cost": 5,
+    "rarity": "Rare",
+    "printing": "Dark Portal-67R",
+    "classes": [
+      "Priest"
+    ],
+    "effect": "brainwash",
+    "target": "attacking ally",
+    "ability_tag": "Shadow"
+  },
+  "Purloin": {
+    "type": "ability",
+    "cost": 1,
+    "rarity": "Common",
+    "printing": "Dark Portal-86C",
+    "classes": [
+      "Rogue"
+    ],
+    "effect": "purloin",
+    "target": "opponent",
+    "ability_tag": "Subtlety"
+  },
+  "Ancestral Spirit": {
+    "type": "ability",
+    "cost": 3,
+    "rarity": "Common",
+    "printing": "Dark Portal-91C",
+    "classes": [
+      "Shaman"
+    ],
+    "effect": "ancestral spirit",
+    "target": "buried ally",
+    "ability_tag": "Restoration"
+  },
+  "Shock and Soothe": {
+    "type": "instant",
+    "cost": 4,
+    "rarity": "Common",
+    "printing": "Dark Portal-100C",
+    "classes": [
+      "Shaman"
+    ],
+    "effect": "shock and soothe",
+    "target": "two characters",
+    "ability_tag": "Elemental",
+    "damage_school": "nature",
+    "hero_heal": true
+  },
+  "Fel Armor": {
+    "type": "ability",
+    "cost": 8,
+    "rarity": "Rare",
+    "printing": "Dark Portal-106R",
+    "classes": [
+      "Warlock"
+    ],
+    "effect": "ongoing",
+    "target": "none",
+    "ability_tag": "Demonology"
+  },
+  "Diplomacy": {
+    "type": "ability",
+    "cost": 3,
+    "rarity": "Uncommon",
+    "printing": "Dark Portal-128U",
+    "effect": "ongoing",
+    "target": "none",
+    "faction": "Alliance",
+    "talent_heroes": [
+      "Graccus",
+      "Blaine Roberts",
+      "Anduin Lothar",
+      "Litori Frostburn"
+    ]
+  },
+  "Darnassus Sentinels": {
+    "type": "ally",
+    "cost": 2,
+    "rarity": "Common",
+    "printing": "Dark Portal-161C",
+    "attack": 1,
+    "health": 2,
+    "school": "Melee",
+    "traits": "Night Elf Warrior",
+    "keywords": [],
+    "faction": "Alliance",
+    "unlimited": true,
+    "trigger": "enter",
+    "trigger_effect": "recover sentinel"
+  },
+  "Meekway Humzinger": {
+    "type": "ally",
+    "cost": 2,
+    "rarity": "Uncommon",
+    "printing": "Dark Portal-182U",
+    "attack": 1,
+    "health": 2,
+    "school": "Arcane",
+    "traits": "Gnome Mage",
+    "keywords": [
+      "Elusive"
+    ],
+    "faction": "Alliance",
+    "power": {
+      "method": "activate return",
+      "cost": 1,
+      "target": "none",
+      "effect": "draw"
+    }
+  },
+  "Sister Rot": {
+    "type": "ally",
+    "cost": 5,
+    "rarity": "Common",
+    "printing": "Dark Portal-233C",
+    "attack": 5,
+    "health": 2,
+    "school": "Shadow",
+    "traits": "Undead Priest",
+    "keywords": [],
+    "faction": "Horde",
+    "trigger": "enter",
+    "trigger_effect": "break ability"
+  },
+  "Tyrus Sheynathren": {
+    "type": "ally",
+    "cost": 4,
+    "rarity": "Uncommon",
+    "printing": "Dark Portal-238U",
+    "attack": 3,
+    "health": 5,
+    "school": "Arcane",
+    "traits": "Blood Elf Priest",
+    "keywords": [],
+    "faction": "Horde",
+    "power": {
+      "method": "sacrifice",
+      "cost": 3,
+      "target": "ability link",
+      "effect": "interrupt"
+    }
+  },
+  "Ghank": {
+    "type": "ally",
+    "cost": 4,
+    "rarity": "Common",
+    "printing": "Dark Portal-210C",
+    "attack": 3,
+    "health": 3,
+    "school": "Melee",
+    "traits": "Orc Rogue",
+    "keywords": [
+      "Stealth"
+    ],
+    "faction": "Horde",
+    "trigger": "enter",
+    "trigger_effect": "break wounded exhausted"
   }
 }

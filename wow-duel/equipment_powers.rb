@@ -10,11 +10,11 @@ module EquipmentPowers
   end
 
   def equipment_conflict(p)
-    limited=equipment(p).reject { |e| ['Hearthstone','Noggenfogger Elixir'].include?(e[:name]) }
+    limited=equipment(p).reject { |e| ['Hearthstone','Noggenfogger Elixir','Major Healing Potion'].include?(e[:name]) }
     limited.group_by { |item| Duel::CARDS[item[:name]].fetch('slot','Melee') }.each_value do |group|
       return group if group.size>Duel::CARDS[group.first[:name]].fetch('limit',1)
     end
-    shield = p[:armor].find { |a| Duel::CARDS[a[:name]]['slot']=='Off-Hand' }
+    shield = equipment(p).find { |a| Duel::CARDS[a[:name]]['slot']=='Off-Hand' }
     two = p[:weapons].find { |w| Duel::CARDS[w[:name]]['two_handed'] }
     shield && two ? [shield,two] : []
   end
@@ -36,6 +36,7 @@ module EquipmentPowers
   def pay_equipment(item)
     power = Duel::CARDS[item[:name]].fetch('equipment_power')
     mine[:spent] += power['cost']
+    mine[:armor].delete(item) if power['method']=='remove'
     item[:ready] = false if ['exhaust','both','exhaust sacrifice'].include?(power['method'])
     destroy_equipment(item[:id]) if power['method'].include?('sacrifice')
     mine[:hero][:ready] = false if %w[hero both].include?(power['method'])
@@ -47,6 +48,19 @@ module EquipmentPowers
     power = Duel::CARDS[name].fetch('equipment_power')
     return unless spell_targets(power,seat).include?(id)
     case power['effect']
+    when 'replace deck'
+      p[:deck] = p[:grave].map { |entry| String.new(entry) }.shuffle(random:@rng)
+      p[:grave].clear
+    when 'ability discount'
+      p[:cuffs_discount] = (p[:cuffs_turn]==@turn ? p.fetch(:cuffs_discount,0) : 0)+1
+      p[:cuffs_turn] = @turn
+    when 'heal hero' then heal(p[:hero],5)
+    when 'nature burst' then hero_damage(seat,characters.map { |c| [c,1] })
+    when 'destroy ally' then destroy_ally(find(id))
+    when 'interrupt' then interrupt_link(id)
+    when 'destroy force','destroy object'
+      other = power['effect']=='destroy force' ? 'The Unstoppable Force' : 'The Immovable Object'
+      @players.flat_map { |pl| equipment(pl) }.select { |e| e[:name]==other }.each { |e| destroy_equipment(e[:id]) }
     when 'reattach' then move_attachment(seat,id)
     when 'eye flame' then hero_damage(seat,[[find(id),1]]) if p[:fire_turn]==@turn
     when 'elixir' then roll_elixir(seat)
