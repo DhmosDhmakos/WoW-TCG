@@ -135,6 +135,16 @@ class DarkPortalTest < Minitest::Test
     assert_equal spent+3,@game.mine[:spent]
   end
 
+  def test_every_playable_printing_has_a_bundled_scan
+    DarkPortal.rows.select { |row| row[:playable] }.each do |row|
+      front = "/scans/dark-portal/#{row[:number]}.jpg"
+      assert_equal front, row[:image], row[:name]
+      if Duel::HEROES.include?(row[:name])
+        assert File.file?(File.join(__dir__, front.sub('.jpg','-back.jpg'))), row[:name]
+      end
+    end
+  end
+
   def test_checklist_covers_each_collector_number_once
     assert_equal (1..319).to_a,DarkPortal.rows.map { |r| r[:number].to_i }
     DarkPortal.rows.select { |r| r[:playable] }.each do |r|

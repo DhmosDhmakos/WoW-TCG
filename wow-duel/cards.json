@@ -1,5 +1,6 @@
 {
   "Alador Stonebrew": {
+    "image": "/scans/other/aladorstonebrew.jpg",
     "type": "ally",
     "cost": 4,
     "attack": 3,
@@ -28,6 +29,7 @@
     "rarity": "Common"
   },
   "Axar": {
+    "image": "/scans/other/axar.jpg",
     "type": "ally",
     "cost": 4,
     "attack": 3,
@@ -42,6 +44,7 @@
     "rarity": "Common"
   },
   "Bayner Cogbertson": {
+    "image": "/scans/other/baynercogbertson.jpg",
     "type": "ally",
     "cost": 7,
     "attack": 7,
@@ -68,6 +71,7 @@
     "rarity": "Uncommon"
   },
   "Burdok Brewshot": {
+    "image": "/scans/other/burdokbrewshot.jpg",
     "type": "ally",
     "cost": 2,
     "attack": 4,
@@ -92,6 +96,7 @@
     "rarity": "Common"
   },
   "Corin Stallnorth": {
+    "image": "/scans/other/corinstallnorth.jpg",
     "type": "ally",
     "cost": 1,
     "attack": 1,
@@ -118,6 +123,7 @@
     "rarity": "Common"
   },
   "Dar the Beastmaster": {
+    "image": "/scans/other/darthebeastmaster.jpg",
     "type": "ally",
     "cost": 4,
     "attack": 2,
@@ -130,6 +136,7 @@
     "rarity": "Common"
   },
   "Darkshire Deathsworn": {
+    "image": "/scans/other/darkshiredeathsworn.jpg",
     "type": "ally",
     "cost": 4,
     "attack": 4,
@@ -144,6 +151,7 @@
     "rarity": "Common"
   },
   "Darktwister Kern": {
+    "image": "/scans/other/darktwisterkern.jpg",
     "type": "ally",
     "cost": 4,
     "attack": 6,
@@ -156,6 +164,7 @@
     "rarity": "Common"
   },
   "Disciple of the Light": {
+    "image": "/scans/other/discipleofthelight.jpg",
     "type": "ally",
     "cost": 6,
     "attack": 5,
@@ -170,6 +179,7 @@
     "rarity": "Common"
   },
   "Dradam Chillblade": {
+    "image": "/scans/other/dradamchillblade.jpg",
     "type": "ally",
     "cost": 2,
     "attack": 2,
@@ -184,6 +194,7 @@
     "rarity": "Common"
   },
   "Erama": {
+    "image": "/scans/other/erama.jpg",
     "type": "ally",
     "cost": 6,
     "attack": 6,
@@ -196,6 +207,7 @@
     "rarity": "Common"
   },
   "Flamesinger Zara": {
+    "image": "/scans/other/flamesingerzara.jpg",
     "type": "ally",
     "cost": 3,
     "attack": 2,
@@ -210,6 +222,7 @@
     "rarity": "Common"
   },
   "Gabble": {
+    "image": "/scans/other/gabble.jpg",
     "type": "ally",
     "cost": 7,
     "attack": 7,
@@ -224,6 +237,7 @@
     "rarity": "Common"
   },
   "Gareth Ironshot": {
+    "image": "/scans/other/garethironshot.jpg",
     "type": "ally",
     "cost": 5,
     "attack": 2,
@@ -238,6 +252,7 @@
     "rarity": "Common"
   },
   "Hira": {
+    "image": "/scans/other/hira.jpg",
     "type": "ally",
     "cost": 1,
     "attack": 2,
@@ -250,6 +265,7 @@
     "rarity": "Common"
   },
   "Human Footman": {
+    "image": "/scans/other/humanfootman.jpg",
     "type": "ally",
     "cost": 2,
     "attack": 1,
@@ -262,6 +278,7 @@
     "rarity": "Common"
   },
   "Hunrik Blackiron": {
+    "image": "/scans/other/hunrikblackiron.jpg",
     "type": "ally",
     "cost": 4,
     "attack": 5,
@@ -274,6 +291,7 @@
     "rarity": "Common"
   },
   "Jewelcrafter Zanaz": {
+    "image": "/scans/other/jewelcrafterzanaz.jpg",
     "type": "ally",
     "cost": 3,
     "attack": 2,
@@ -286,6 +304,7 @@
     "rarity": "Common"
   },
   "Jinie Swizzleshade": {
+    "image": "/scans/other/jinieswizzleshade.jpg",
     "type": "ally",
     "cost": 6,
     "attack": 5,
@@ -300,6 +319,7 @@
     "rarity": "Common"
   },
   "Kalaan": {
+    "image": "/scans/other/kalaan.jpg",
     "type": "ally",
     "cost": 2,
     "attack": 1,
@@ -312,6 +332,7 @@
     "rarity": "Common"
   },
   "Kalam Blacksteel": {
+    "image": "/scans/other/kalamblacksteel.jpg",
     "type": "ally",
     "cost": 3,
     "attack": 3,
@@ -326,6 +347,7 @@
     "rarity": "Common"
   },
   "Kara Vesstal": {
+    "image": "/scans/other/karavesstal.jpg",
     "type": "ally",
     "cost": 2,
     "attack": 3,
@@ -338,6 +360,7 @@
     "rarity": "Common"
   },
   "Kelsa Wildfire": {
+    "image": "/scans/other/kelsawildfire.jpg",
     "type": "ally",
     "cost": 1,
     "attack": 1,
@@ -352,6 +375,7 @@
     "rarity": "Common"
   },
   "Knight Karia": {
+    "image": "/scans/other/knightkaria.jpg",
     "type": "ally",
     "cost": 2,
     "attack": 4,
@@ -378,6 +402,7 @@
     "rarity": "Common"
   },
   "Larrisa Valorshield": {
+    "image": "/scans/other/larrisavalorshield.jpg",
     "type": "ally",
     "cost": 4,
     "attack": 4,
@@ -406,6 +431,7 @@
     "rarity": "Common"
   },
   "Lucy Elizabeth": {
+    "image": "/scans/other/lucyelizabeth.jpg",
     "type": "ally",
     "cost": 2,
     "attack": 3,
@@ -420,6 +446,7 @@
     "rarity": "Common"
   },
   "Nami Dabpox": {
+    "image": "/scans/other/namidabpox.jpg",
     "type": "ally",
     "cost": 1,
     "attack": 1,
@@ -434,6 +461,7 @@
     "rarity": "Common"
   },
   "Night Elf Moon Priestess": {
+    "image": "/scans/other/nightelfmoonpriestess.jpg",
     "type": "ally",
     "cost": 4,
     "attack": 5,
@@ -446,6 +474,7 @@
     "rarity": "Common"
   },
   "Northshire Crusader": {
+    "image": "/scans/other/northshirecrusader.jpg",
     "type": "ally",
     "cost": 2,
     "attack": 2,
@@ -460,6 +489,7 @@
     "rarity": "Common"
   },
   "Olaf Steelbreaker": {
+    "image": "/scans/other/olafsteelbreaker.jpg",
     "type": "ally",
     "cost": 5,
     "attack": 4,
@@ -474,6 +504,7 @@
     "rarity": "Common"
   },
   "Orono the Great": {
+    "image": "/scans/other/oronothegreat.jpg",
     "type": "ally",
     "cost": 4,
     "attack": 4,
@@ -486,6 +517,7 @@
     "rarity": "Uncommon"
   },
   "Patricia Potter": {
+    "image": "/scans/other/patriciapotter.jpg",
     "type": "ally",
     "cost": 3,
     "attack": 4,
@@ -498,6 +530,7 @@
     "rarity": "Common"
   },
   "Petreus Roffe": {
+    "image": "/scans/other/petreusroffe.jpg",
     "type": "ally",
     "cost": 3,
     "attack": 3,
@@ -512,6 +545,7 @@
     "rarity": "Common"
   },
   "Rodrigo": {
+    "image": "/scans/other/rodrigo.jpg",
     "type": "ally",
     "cost": 5,
     "attack": 4,
@@ -524,6 +558,7 @@
     "rarity": "Common"
   },
   "Roger Ulric": {
+    "image": "/scans/other/rogerulric.jpg",
     "type": "ally",
     "cost": 5,
     "attack": 6,
@@ -550,6 +585,7 @@
     "rarity": "Common"
   },
   "Shanis Bladefall": {
+    "image": "/scans/other/shanisbladefall.jpg",
     "type": "ally",
     "cost": 1,
     "attack": 0,
@@ -564,6 +600,7 @@
     "rarity": "Common"
   },
   "Shaylith Swiftblade": {
+    "image": "/scans/other/shaylithswiftblade.jpg",
     "type": "ally",
     "cost": 1,
     "attack": 1,
@@ -578,6 +615,7 @@
     "rarity": "Common"
   },
   "Targus Roughblade": {
+    "image": "/scans/other/targusroughblade.jpg",
     "type": "ally",
     "cost": 4,
     "attack": 6,
@@ -592,6 +630,7 @@
     "rarity": "Common"
   },
   "Teldrassil Tracker": {
+    "image": "/scans/other/teldrassiltracker.jpg",
     "type": "ally",
     "cost": 1,
     "attack": 1,
@@ -606,6 +645,7 @@
     "rarity": "Common"
   },
   "Teldrassil Wildguard": {
+    "image": "/scans/other/teldrassilwildguard.jpg",
     "type": "ally",
     "cost": 3,
     "attack": 2,
@@ -618,6 +658,7 @@
     "rarity": "Common"
   },
   "Tommi Spazzratchet": {
+    "image": "/scans/other/tommispazzratchet.jpg",
     "type": "ally",
     "cost": 1,
     "attack": 2,
@@ -632,6 +673,7 @@
     "rarity": "Common"
   },
   "Trixie Boltclunker": {
+    "image": "/scans/other/trixieboltclunker.jpg",
     "type": "ally",
     "cost": 2,
     "attack": 1,
@@ -658,6 +700,7 @@
     "rarity": "Common"
   },
   "Vincent Brayden": {
+    "image": "/scans/other/vincentbrayden.jpg",
     "type": "ally",
     "cost": 5,
     "attack": 6,
@@ -686,6 +729,7 @@
     "rarity": "Common"
   },
   "Heroic Throw": {
+    "image": "/scans/other/heroicthrow.jpg",
     "type": "ability",
     "cost": 4,
     "damage": 4,
@@ -709,6 +753,7 @@
     ]
   },
   "Requite": {
+    "image": "/scans/other/requite.jpg",
     "type": "ability",
     "cost": 2,
     "damage": 4,
@@ -786,6 +831,7 @@
     ]
   },
   "Archival Purposes": {
+    "image": "/scans/other/archivalpurposes.jpg",
     "type": "quest",
     "cost": 4,
     "draw": 1,
@@ -793,6 +839,7 @@
     "rarity": "Common"
   },
   "Gahz’ridian": {
+    "image": "/scans/other/gahzridian.jpg",
     "type": "quest",
     "cost": 5,
     "draw": 2,
@@ -816,6 +863,7 @@
     ]
   },
   "Demolish": {
+    "image": "/scans/other/demolish.jpg",
     "type": "ability",
     "cost": 1,
     "effect": "destroy equipment",
@@ -830,6 +878,7 @@
     ]
   },
   "Defensive Breach": {
+    "image": "/scans/other/defensivebreach.jpg",
     "type": "instant",
     "cost": 5,
     "effect": "destroy equipment",
@@ -837,6 +886,7 @@
     "rarity": "Common"
   },
   "Abbie Whizzleblade": {
+    "image": "/scans/other/abbiewhizzleblade.jpg",
     "type": "ally",
     "cost": 6,
     "attack": 6,
@@ -850,6 +900,7 @@
     "rarity": "Common"
   },
   "Kirjen Fizzgar": {
+    "image": "/scans/other/kirjenfizzgar.jpg",
     "type": "ally",
     "cost": 3,
     "attack": 2,
@@ -863,6 +914,7 @@
     "rarity": "Common"
   },
   "Mias the Fair": {
+    "image": "/scans/other/miasthefair.jpg",
     "type": "ally",
     "cost": 2,
     "attack": 1,

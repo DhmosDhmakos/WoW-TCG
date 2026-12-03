@@ -233,7 +233,7 @@ function buildEditor(root){
   };
   const reason=n=>editorData.restrictions[draft.hero]?.[n];
   function imageFor(n){
-    return rows.get(n)?.image || ({"Anduin Lothar":"/scans/timewalkers/1.jpg","Blaine Roberts":"/scans/illidan/2.jpg"})[n];
+    return scans.get(n) || ({"Anduin Lothar":"/scans/timewalkers/1.jpg","Blaine Roberts":"/scans/illidan/2.jpg"})[n];
   }
   function artwork(n){
     const src=imageFor(n);

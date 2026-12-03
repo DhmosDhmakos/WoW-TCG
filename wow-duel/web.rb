@@ -167,7 +167,7 @@ if $PROGRAM_NAME == __FILE__
     elsif req.request_method == 'GET' && req.path == '/set.json'
       res['Content-Type'] = 'application/json'
       res.body = JSON.generate(Azeroth.rows.map { |row| row.merge(set: 'azeroth') } + DarkPortal.rows)
-    elsif req.request_method == 'GET' && %r{\A/scans/(azeroth/\d{3}(?:-back)?|dark-portal/\d{3}|illidan/2(?:-back)?|timewalkers/1(?:-back)?)\.jpg\z} =~ req.path && File.file?(path = File.join(__dir__, "scans", "#{$1}.jpg"))
+    elsif req.request_method == 'GET' && %r{\A/scans/(azeroth/\d{3}(?:-back)?|dark-portal/\d{3}(?:-back)?|other/[a-z0-9]+|illidan/2(?:-back)?|timewalkers/1(?:-back)?)\.jpg\z} =~ req.path && File.file?(path = File.join(__dir__, "scans", "#{$1}.jpg"))
       res['Content-Type'] = 'image/jpeg'
       res['Cache-Control'] = 'private, max-age=300'
       res.body = File.binread(path)

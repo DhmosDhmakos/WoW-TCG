@@ -578,7 +578,9 @@ async function poll(){
   finally {polling=false;}
 }
 async function init(){
-  try{ [catalog,setCards]=await Promise.all(["/cards.json","/set.json"].map(async url=>(await fetch(url)).json())); scans=new Map(setCards.map(c=>[c.name,c.image]));await poll();setInterval(poll,1100); }
+  try{ [catalog,setCards]=await Promise.all(["/cards.json","/set.json"].map(async url=>(await fetch(url)).json())); scans=new Map(setCards.map(c=>[c.name,c.image]));
+    for(const [name,card] of Object.entries(catalog))if(card.image)scans.set(name,card.image);
+    await poll();setInterval(poll,1100); }
   catch(e){ errorLine.textContent=e.message; }
 }
 function questPlacement(moves){
