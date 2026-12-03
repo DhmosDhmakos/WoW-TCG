@@ -609,15 +609,21 @@ function zoom(name,src=scans.get(name)){
 function checklist(){
   const d=modal("Set checklist"), search=el("input"), results=el("div");
   search.placeholder="Find by name or collector number";search.setAttribute("aria-label",search.placeholder);
-  d.append(el("p",setCards.length+" printings · "+setCards.filter(c=>c.playable).length+" playable · "+setCards.filter(c=>c.image).length+" scans"),search,results);
+  const set=el("select"), summary=el("p");
+  set.setAttribute("aria-label","Choose set");
+  for(const [id,title] of [["azeroth","Heroes of Azeroth"],["dark-portal","Through the Dark Portal"]])set.add(new Option(title,id));
+  d.append(set,summary,search,results);
   function filter(){
+    const cards=setCards.filter(c=>c.set===set.value);
+    const playable=cards.filter(c=>c.playable).length;
+    summary.textContent=playable+" of "+cards.length+" playable · "+(cards.length-playable)+" pending";
     results.replaceChildren();
-    for(const c of setCards.filter(c=>(c.number+" "+c.name).toLowerCase().includes(search.value.toLowerCase()))){
+    for(const c of cards.filter(c=>(c.number+" "+c.name).toLowerCase().includes(search.value.toLowerCase()))){
       const row=el("div",undefined,"checkrow");row.append(el("span",(c.set==="dark-portal"?"Through the Dark Portal":"Heroes of Azeroth")+" · "+c.number+" · "+c.name),el("span",c.playable?"Playable":"Pending","meta"));
-      if(c.image)row.append(button("View",()=>zoom(c.name)));results.append(row);
+      if(c.image)row.append(button("View",()=>zoom(c.name,c.image)));results.append(row);
     }
   }
-  search.oninput=filter;filter();
+  set.onchange=filter;search.oninput=filter;filter();
 }
 document.querySelector("#checklist").onclick=checklist;
 init();

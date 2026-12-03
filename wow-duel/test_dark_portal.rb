@@ -1,0 +1,70 @@
+require 'minitest/autorun'
+require_relative 'dark_portal'
+
+class DarkPortalTest < Minitest::Test
+  def setup
+    @game = Duel.new([['Wrath']*60,['Wrath']*60])
+    step(@game.actor.zero? ? 'first' : 'second')
+    2.times { step('keep') }
+    passes
+    @game.mine[:resources].concat(['Wrath']*60)
+  end
+
+  def step(move) = @game.act(@game.actor,move)
+  def passes = 2.times { step('pass') }
+
+  def cast(name,target=nil)
+    @game.mine[:hand] << name
+    step(['play',name,target].compact.join('|'))
+    passes
+  end
+
+  def test_checklist_covers_each_collector_number_once
+    assert_equal (1..319).to_a,DarkPortal.rows.map { |r| r[:number].to_i }
+    DarkPortal.rows.select { |r| r[:playable] }.each do |r|
+      assert Duel::CARDS.key?(r[:name]) || Duel::HEROES.include?(r[:name])
+    end
+  end
+
+  def test_same_name_bonus_and_continuous_keyword
+    2.times { cast('Bluffwatchers') }
+    a,b=@game.mine[:allies]
+    assert_equal [3,3],[a[:atk],b[:hp]]
+    cast('Field Commander Olinnae')
+    assert_includes b[:keys],'Protector'
+    cast('Lessons in Lurking',b[:id])
+    assert_includes b[:keys],'Stealth'
+    cast('Legend of Mount Hyjal')
+    assert_empty @game.mine[:allies]
+  end
+
+  def test_damage_prevention_and_damaged_target_restriction
+    @game.mine[:hand] << 'Hammer of Wrath'
+    refute_includes @game.legal,'play|Hammer of Wrath|H2'
+    cast('Wrath','H2')
+    cast('Desperate Block','H2')
+    cast('Scorch','H2')
+    assert_equal 3,@game.find('H2')[:damage]
+    cast('Hammer of Wrath','H2')
+    assert_equal 6,@game.find('H2')[:damage]
+  end
+
+  def test_silk_discards_two_and_greefer_blocks_opposing_quests
+    name='A Donation of Silk'
+    @game.mine[:hand] << name
+    step("place quest|#{name}")
+    hand=@game.mine[:hand].size
+    step("complete|#{name}")
+    passes
+    2.times do
+      assert_equal :effect_discard,@game.phase
+      step(@game.legal.first)
+    end
+    assert_equal hand,@game.mine[:hand].size
+    cast('Greefer')
+    @game.mine(1)[:quests] << name
+    @game.mine(1)[:resources].concat(['Wrath']*3)
+    step('pass')
+    refute_includes @game.legal,"complete|#{name}"
+  end
+end

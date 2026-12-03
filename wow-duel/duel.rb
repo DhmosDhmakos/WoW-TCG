@@ -349,6 +349,7 @@ class Duel
     when 'decline', 'protect'
       if op == 'protect'
         find(x)[:ready] = false
+        @protecting_id = x
         @combat[1] = x
         if mine[:hero][:id]==x
           @attachments.select { |a| a[:owner]==seat && a[:name]=='Sacred Duty' }.each do
@@ -666,6 +667,7 @@ class Duel
     @strike_bonus.each { |seat, n| mine(seat)[:hero][:atk] -= n }
     @players.each { |p| p[:hero].delete(:bow_range) }
     @players.each { |p| p[:hero].delete(:combat_shield) }
+    @protecting_id = nil
     @combat = nil
     window(:action)
   end
@@ -771,7 +773,12 @@ class Duel
         p[:deck] = (p[:deck]+p[:grave]).shuffle(random:@rng)
         p[:grave].clear
       end
+      if CARDS[x]['discard_hand']
+        p[:hand].each { |name| p[:grave] << name }
+        p[:hand].clear
+      end
       CARDS[x]['draw'].times { draw_one(seat) unless @result }
+      choose_discards(seat,CARDS[x]['discard_after_draw']) if CARDS[x]['discard_after_draw'] && !@result
       if CARDS[x]['quest_effect']=='discard' && !p[:hand].empty? && !@result
         @quest_resume = @phase
         @phase = :quest_discard

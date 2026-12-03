@@ -246,6 +246,8 @@ module SetPowers
       intrinsic = c[:name] == 'Thunderhead Hippogryph' ? [Duel::HERO_DATA[p[:hero][:name]].first == 'Alliance' ? 'Elusive' : 'Ferocity'] : []
       intrinsic << 'Protector' if Duel::CARDS.dig(c[:name],'traits').to_s.split.include?('Dwarf') && army.any? { |a| a[:name]=='King Magni Bronzebeard' }
       intrinsic << 'Ferocity' if Duel::CARDS.dig(c[:name],'traits').to_s.split.include?('Orc') && army.any? { |a| a[:name]=='Warlord Goretooth' }
+      intrinsic.concat(@attachments.filter_map { |a| Duel::CARDS.dig(a[:name],'grants_keyword') if a[:host]==c[:id] })
+      intrinsic << 'Protector' if army.any? { |a| a[:name]=='Field Commander Olinnae' && !a.equal?(c) }
       # Preserve fixture-specific powers on cards whose identity was supplied by a caller.
       if c[:printed_name]
         c[:keys]=[]
@@ -253,6 +255,8 @@ module SetPowers
         c[:keys] = (base + keywords + intrinsic + Array(c[:temporary_keys])).uniq
       end
       atk, health = case c[:name]
+                    when 'Steelsmith Joseph Carroll' then [equipment(p).size]*2
+                    when 'Bluffwatchers' then [army.count { |a| a[:name]=='Bluffwatchers' }-1]*2
                     when 'Kailis Truearc' then army.size >= 4 ? [2,2] : [0,0]
                     when 'Halnar Stands-Alone' then army.size == 1 ? [3,3] : [0,0]
                     when 'Tracker Gallen' then [army.size,0]
@@ -321,6 +325,10 @@ module SetPowers
     when 'exhausted ally' then allies.reject { |c| c[:ready] }.map { |c| c[:id] }
     when 'character' then characters.map { |c| c[:id] }
     when 'ally' then allies.map { |c| c[:id] }
+    when 'large ally' then allies.select { |a| Duel::CARDS.fetch(printed_name(a)).fetch('cost') >= 4 }.map { |a| a[:id] }
+    when 'damaged character' then characters.select { |c| c[:damage].positive? }.map { |c| c[:id] }
+    when 'attacking ally' then allies.select { |a| @combat && a[:id]==@combat.first }.map { |a| a[:id] }
+    when 'protecting ally' then allies.select { |a| @combat && a[:id]==@protecting_id && a[:id]==@combat.last }.map { |a| a[:id] }
     when 'damaged ally' then allies.select { |c| c[:damage].positive? }.map { |c| c[:id] }
     when 'friendly character' then field(seat).map { |c| c[:id] }
     when 'friendly ally' then mine(seat)[:allies].map { |c| c[:id] }
@@ -428,7 +436,8 @@ module SetPowers
     when 'look four' then begin_reward(seat,name)
     when 'natural selection'
       mode,key = id.split(':')
-      mode == 'heal' ? heal(find(key),3) : hero_damage(seat,[[find(key),3]])
+      amount = card.fetch('amount',3)
+      mode == 'heal' ? heal(find(key),amount) : hero_damage(seat,[[find(key),amount]])
     when 'backstab'
       dagger = p[:weapons].find { |w| ['Scarlet Kris','Hypnotic Blade','Barman Shanker','Heartseeker','Fang of the Crystal Spider','Gift of the Elven Magi'].include?(w[:name]) }
       hero_damage(seat,[[target,3 + (dagger ? weapon_attack(p,dagger) : 0)]])
@@ -442,6 +451,20 @@ module SetPowers
         [find(key),{'cleave'=>cleave,'multi-shot'=>ranged_damage(seat,2)}.fetch(card['effect'],3-i)] if find(key)
       end
       hero_damage(seat,packets) unless packets.empty?
+    when 'shield points' then target[:shield] = target.fetch(:shield,0) + card.fetch('amount')
+    when 'area hit'
+      victims = card['opposing_only'] ? field(1-seat) : characters
+      hero_damage(seat,victims.map { |c| [c,card.fetch('amount')] },bypass:card.fetch('unpreventable',false))
+    when 'exhaust and hit'
+      target[:ready] = false
+      hero_damage(seat,[[target,card.fetch('amount')]])
+    when 'destroy all allies','destroy damaged allies'
+      victims = @players.flat_map { |pl| pl[:allies] }
+      victims.select! { |ally| ally[:damage].positive? } if card['effect']=='destroy damaged allies'
+      victims.each { |ally| destroy_ally(ally) }
+    when 'temporary attack'
+      target[:atk] += card.fetch('amount')
+      target[:turn_bonus] = target.fetch(:turn_bonus,0) + card.fetch('amount')
     when 'ambush'
       id.split(':').each_with_index do |key,i|
         next unless (ally = find(key))

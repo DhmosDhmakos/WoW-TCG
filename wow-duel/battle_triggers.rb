@@ -47,6 +47,7 @@ module BattleTriggers
     grave << printed_name(ally)
     case ally[:name]
     when 'Masten Everspirit' then battle_trigger(seat,ally[:name],grave.key(grave.last))
+    when 'Boneshanks' then battle_trigger(seat,ally[:name],targets:@players.flat_map { |pl| pl[:allies].map { |a| a[:id] } })
     when 'Arnold Flem' then battle_trigger(seat,ally[:name])
     when 'Vexra Darkfall' then battle_trigger(seat,ally[:name],targets:@players.map { |pl| pl[:hero][:id] })
     end
@@ -159,6 +160,7 @@ module BattleTriggers
       card_decision(seat,name,['Return to hand'],optional:true) { p[:hand] << p[:grave].take(detail) }
     when 'Shadow Bolt','Corruption' then choose_discards(detail,1)
     when 'Arnold Flem' then ally_damage(seat,field(1-seat).map { |c| [c,1] })
+    when 'Boneshanks' then destroy_ally(find(detail)) if find(detail)
     when 'Vexra Darkfall'
       hero=find(detail)
       owner=@players.index { |pl| pl[:hero].equal?(hero) }

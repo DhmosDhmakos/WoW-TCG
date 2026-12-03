@@ -6100,5 +6100,364 @@
     "health_bonus": 1,
     "rarity": "Common",
     "printing": "Dark Portal-144C"
+  },
+  "Bluffwatchers": {
+    "type": "ally",
+    "cost": 3,
+    "printing": "Dark Portal-200C",
+    "rarity": "Common",
+    "attack": 2,
+    "health": 2,
+    "traits": "Tauren Warrior",
+    "school": "Melee",
+    "faction": "Horde",
+    "keywords": [],
+    "unlimited": true
+  },
+  "Boneshanks": {
+    "type": "ally",
+    "cost": 3,
+    "printing": "Dark Portal-201C",
+    "rarity": "Common",
+    "attack": 3,
+    "health": 2,
+    "traits": "Undead Warrior",
+    "school": "Melee",
+    "faction": "Horde",
+    "keywords": []
+  },
+  "Greefer": {
+    "type": "ally",
+    "cost": 3,
+    "printing": "Dark Portal-211C",
+    "rarity": "Common",
+    "attack": 3,
+    "health": 2,
+    "traits": "Troll Rogue",
+    "school": "Melee",
+    "faction": "Horde",
+    "keywords": []
+  },
+  "Field Commander Olinnae": {
+    "type": "ally",
+    "cost": 7,
+    "printing": "Dark Portal-163U",
+    "rarity": "Uncommon",
+    "attack": 6,
+    "health": 5,
+    "traits": "Draenei Warrior",
+    "school": "Melee",
+    "faction": "Alliance",
+    "keywords": [
+      "Protector"
+    ]
+  },
+  "Steelsmith Joseph Carroll": {
+    "type": "ally",
+    "cost": 1,
+    "printing": "Dark Portal-191U",
+    "rarity": "Uncommon",
+    "attack": 1,
+    "health": 1,
+    "traits": "Human Warrior",
+    "school": "Melee",
+    "faction": "Alliance",
+    "keywords": []
+  },
+  "Righteous Vengeance": {
+    "type": "instant",
+    "cost": 3,
+    "printing": "Dark Portal-62C",
+    "rarity": "Common",
+    "classes": [
+      "Paladin"
+    ],
+    "ability_tag": "Retribution",
+    "target": "attacking ally",
+    "effect": "execute"
+  },
+  "First to Fall": {
+    "type": "instant",
+    "cost": 2,
+    "printing": "Dark Portal-141C",
+    "rarity": "Common",
+    "target": "protecting ally",
+    "effect": "execute"
+  },
+  "Legend of Mount Hyjal": {
+    "type": "ability",
+    "cost": 10,
+    "printing": "Dark Portal-145R",
+    "rarity": "Rare",
+    "target": "none",
+    "effect": "destroy all allies"
+  },
+  "Lessons in Lurking": {
+    "type": "ability",
+    "cost": 2,
+    "printing": "Dark Portal-146C",
+    "rarity": "Common",
+    "target": "ally",
+    "effect": "attach",
+    "grants_keyword": "Stealth"
+  },
+  "Swift Assault": {
+    "type": "instant",
+    "cost": 2,
+    "printing": "Dark Portal-149C",
+    "rarity": "Common",
+    "target": "ally",
+    "effect": "temporary attack",
+    "amount": 2
+  },
+  "A Donation of Silk": {
+    "type": "quest",
+    "cost": 2,
+    "printing": "Dark Portal-314C",
+    "rarity": "Common",
+    "draw": 2,
+    "discard_after_draw": 2
+  },
+  "The Scourge Cauldrons": {
+    "type": "quest",
+    "cost": 2,
+    "printing": "Dark Portal-319C",
+    "rarity": "Common",
+    "draw": 0
+  },
+  "Nature's Majesty": {
+    "type": "instant",
+    "cost": 5,
+    "rarity": "Common",
+    "printing": "Dark Portal-25C",
+    "classes": [
+      "Druid"
+    ],
+    "effect": "natural selection",
+    "target": "modal character",
+    "ability_tag": "Balance",
+    "amount": 5,
+    "damage_school": "nature",
+    "hero_heal": true
+  },
+  "Wrath": {
+    "type": "ability",
+    "cost": 2,
+    "rarity": "Common",
+    "printing": "Dark Portal-30C",
+    "classes": [
+      "Druid"
+    ],
+    "effect": "hit",
+    "target": "character",
+    "ability_tag": "Balance",
+    "damage_school": "nature",
+    "amount": 3
+  },
+  "Blistering Fire": {
+    "type": "ability",
+    "cost": 1,
+    "rarity": "Common",
+    "printing": "Dark Portal-46C",
+    "classes": [
+      "Mage"
+    ],
+    "effect": "hit",
+    "target": "hero",
+    "ability_tag": "Fire",
+    "damage_school": "fire",
+    "amount": 3
+  },
+  "Scorch": {
+    "type": "ability",
+    "cost": 0,
+    "rarity": "Uncommon",
+    "printing": "Dark Portal-53U",
+    "classes": [
+      "Mage"
+    ],
+    "effect": "hit",
+    "target": "character",
+    "ability_tag": "Fire",
+    "damage_school": "fire",
+    "amount": 1
+  },
+  "Trophy Kill": {
+    "type": "instant",
+    "cost": 3,
+    "rarity": "Common",
+    "printing": "Dark Portal-40C",
+    "classes": [
+      "Hunter"
+    ],
+    "effect": "execute",
+    "target": "large ally",
+    "ability_tag": "Marksmanship"
+  },
+  "Consecration": {
+    "type": "instant",
+    "cost": 6,
+    "rarity": "Rare",
+    "printing": "Dark Portal-57R",
+    "classes": [
+      "Paladin"
+    ],
+    "effect": "area hit",
+    "target": "none",
+    "ability_tag": "Holy",
+    "opposing_only": true,
+    "unpreventable": true,
+    "amount": 2,
+    "damage_school": "holy"
+  },
+  "Hammer of Wrath": {
+    "type": "instant",
+    "cost": 1,
+    "rarity": "Common",
+    "printing": "Dark Portal-58C",
+    "classes": [
+      "Paladin"
+    ],
+    "effect": "unpreventable",
+    "target": "damaged character",
+    "ability_tag": "Holy",
+    "amount": 3,
+    "damage_school": "holy"
+  },
+  "Surge of Life": {
+    "type": "instant",
+    "cost": 2,
+    "rarity": "Common",
+    "printing": "Dark Portal-102C",
+    "classes": [
+      "Shaman"
+    ],
+    "effect": "heal",
+    "target": "character",
+    "ability_tag": "Restoration",
+    "amount": 5,
+    "hero_heal": true
+  },
+  "Hellfire": {
+    "type": "ability",
+    "cost": 6,
+    "rarity": "Rare",
+    "printing": "Dark Portal-108R",
+    "classes": [
+      "Warlock"
+    ],
+    "effect": "area hit",
+    "target": "none",
+    "ability_tag": "Destruction",
+    "amount": 5,
+    "damage_school": "fire"
+  },
+  "Intercept": {
+    "type": "instant",
+    "cost": 1,
+    "rarity": "Common",
+    "printing": "Dark Portal-121C",
+    "classes": [
+      "Warrior"
+    ],
+    "effect": "exhaust and hit",
+    "target": "character",
+    "ability_tag": "Fury",
+    "amount": 1,
+    "damage_school": "melee"
+  },
+  "Killing Spree": {
+    "type": "ability",
+    "cost": 3,
+    "rarity": "Rare",
+    "printing": "Dark Portal-122R",
+    "classes": [
+      "Warrior"
+    ],
+    "effect": "destroy damaged allies",
+    "target": "none",
+    "ability_tag": "Fury"
+  },
+  "Slam": {
+    "type": "ability",
+    "cost": 3,
+    "rarity": "Uncommon",
+    "printing": "Dark Portal-124U",
+    "classes": [
+      "Warrior"
+    ],
+    "effect": "weapon damage",
+    "target": "character",
+    "ability_tag": "Fury",
+    "damage_school": "melee"
+  },
+  "Desperate Block": {
+    "type": "instant",
+    "cost": 2,
+    "rarity": "Common",
+    "printing": "Dark Portal-139C",
+    "effect": "shield points",
+    "target": "character",
+    "amount": 2
+  },
+  "Elven Chain Boots": {
+    "type": "armor",
+    "cost": 3,
+    "rarity": "Uncommon",
+    "printing": "Dark Portal-253U",
+    "classes": [
+      "Hunter",
+      "Shaman"
+    ],
+    "instant": true,
+    "slot": "Feet",
+    "defense": 2,
+    "search_tags": [
+      "Mail"
+    ]
+  },
+  "Ornate Adamantium Breastplate": {
+    "type": "armor",
+    "cost": 5,
+    "rarity": "Uncommon",
+    "printing": "Dark Portal-259U",
+    "classes": [
+      "Paladin",
+      "Warrior"
+    ],
+    "slot": "Chest",
+    "defense": 6,
+    "search_tags": [
+      "Plate"
+    ]
+  },
+  "Scimitar of the Nexus Stalkers": {
+    "type": "weapon",
+    "cost": 2,
+    "rarity": "Uncommon",
+    "printing": "Dark Portal-280U",
+    "classes": [
+      "Hunter",
+      "Paladin",
+      "Rogue",
+      "Warrior"
+    ],
+    "instant": true,
+    "attack": 3,
+    "strike": 2,
+    "search_tags": [
+      "1H Weapon",
+      "Sword",
+      "Melee"
+    ]
+  },
+  "Test of Faith": {
+    "type": "quest",
+    "cost": 1,
+    "rarity": "Common",
+    "printing": "Dark Portal-308C",
+    "faction": "Horde",
+    "draw": 1,
+    "discard_hand": true
   }
 }

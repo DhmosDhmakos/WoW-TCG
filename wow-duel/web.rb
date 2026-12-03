@@ -4,6 +4,7 @@ require_relative 'play'
 require_relative 'practice'
 require_relative 'multiplayer_tunnel'
 require_relative 'azeroth'
+require_relative 'dark_portal'
 require_relative 'deck_collection'
 
 class BrowserRoom
@@ -165,12 +166,7 @@ if $PROGRAM_NAME == __FILE__
       end
     elsif req.request_method == 'GET' && req.path == '/set.json'
       res['Content-Type'] = 'application/json'
-      res.body = JSON.generate(Azeroth.rows.map { |row| row.merge(set: 'azeroth') } + Duel::CARDS.filter_map do |name, card|
-        printing = card['printing'].to_s.match(/Dark Portal-(\d+)/)
-        next unless printing
-        number = format('%03d', printing[1].to_i)
-        {set: 'dark-portal', number: number, name: name, playable: true, image: "/scans/dark-portal/#{number}.jpg"}
-      end)
+      res.body = JSON.generate(Azeroth.rows.map { |row| row.merge(set: 'azeroth') } + DarkPortal.rows)
     elsif req.request_method == 'GET' && %r{\A/scans/(azeroth/\d{3}(?:-back)?|dark-portal/\d{3}|illidan/2(?:-back)?|timewalkers/1(?:-back)?)\.jpg\z} =~ req.path && File.file?(path = File.join(__dir__, "scans", "#{$1}.jpg"))
       res['Content-Type'] = 'image/jpeg'
       res['Cache-Control'] = 'private, max-age=300'

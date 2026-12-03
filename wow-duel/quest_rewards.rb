@@ -1,6 +1,7 @@
 module QuestRewards
   # A pending reward holds cards outside the deck until every choice is made.
   REVEAL_REWARDS = {
+    'The Scourge Cauldrons' => [4,%w[quest]],
     'Eagle Eye' => [4,nil],
     'Big Game Hunter' => [4,%w[weapon armor item]],
     'Kibler’s Exotic Pets' => [3,%w[ally]],
@@ -10,6 +11,7 @@ module QuestRewards
   }.freeze
 
   def quest_choices(name,card)
+    return [] if mine(1-@actor)[:allies].any? { |a| a[:name]=='Greefer' }
     allies = mine[:allies]
     case name
     when 'The Defias Brotherhood' then return [] if allies.size < 4
