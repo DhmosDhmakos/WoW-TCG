@@ -743,6 +743,7 @@ class Duel
     when 'ally trigger' then resolve_trigger(seat,x,y)
     when 'sacred duty heal' then heal(p[:hero],1)
     when 'periodic heal' then heal(find(y),1) if find(y)
+    when 'start heal' then heal(find(y),CARDS.fetch(x).fetch('start_heal')) if find(y)
     when 'periodic damage'
       target = find(y)
       hero_damage(seat,[[target,CARDS[x]['tick']]]) if target

@@ -19,6 +19,27 @@ class DarkPortalTest < Minitest::Test
     passes
   end
 
+  def test_resource_and_token_entry_triggers
+    before = @game.mine[:resources].size
+    cast('Branu Wildbloom')
+    spent = @game.mine[:spent]
+    passes
+    assert_equal before+1,@game.mine[:resources].size
+    assert_equal spent+1,@game.mine[:spent]
+    cast('Mya, Dragonling Wrangler')
+    passes
+    assert_equal 'Mechanical Dragonling',@game.mine[:allies].last[:name]
+    assert Duel.card_restriction('Graccus','Mechanical Dragonling')
+  end
+
+  def test_fire_attachment_deals_damage_on_entry
+    cast('Flame Shock','H2')
+    assert_equal 2,@game.find('H2')[:damage]
+    step(@game.legal.include?('pass') ? 'pass' : @game.legal.first) until @game.turn == 3
+    passes until @game.find('H2')[:damage] == 3 || @game.phase == :action
+    assert_equal 3,@game.find('H2')[:damage]
+  end
+
   def test_checklist_covers_each_collector_number_once
     assert_equal (1..319).to_a,DarkPortal.rows.map { |r| r[:number].to_i }
     DarkPortal.rows.select { |r| r[:playable] }.each do |r|

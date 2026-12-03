@@ -2,6 +2,7 @@ module QuestRewards
   # A pending reward holds cards outside the deck until every choice is made.
   REVEAL_REWARDS = {
     'The Scourge Cauldrons' => [4,%w[quest]],
+    'Overseer Oilfist' => [4,%w[weapon armor item]],
     'Eagle Eye' => [4,nil],
     'Big Game Hunter' => [4,%w[weapon armor item]],
     'Kibler’s Exotic Pets' => [3,%w[ally]],
@@ -14,6 +15,7 @@ module QuestRewards
     return [] if mine(1-@actor)[:allies].any? { |a| a[:name]=='Greefer' }
     allies = mine[:allies]
     case name
+    when 'Divino-matic Rod' then return [] unless mine(1-@actor)[:resources].size > mine[:resources].size
     when 'The Defias Brotherhood' then return [] if allies.size < 4
     when 'Dragonkin Menace'
       return @actor == @active ? [] : [nil]
@@ -47,9 +49,18 @@ module QuestRewards
     end
   end
 
+  def resource_from_deck(seat)
+    player = mine(seat)
+    card = player[:deck].pop
+    return unless card
+    player[:resources].unshift(String.new(card))
+    player[:spent] += 1
+  end
+
   def begin_reward(seat,name)
     p = mine(seat)
     case name
+    when 'Divino-matic Rod' then return resource_from_deck(seat)
     when 'Are We There, Yeti?'
       3.times { resolve(['play',seat,'Mechanical Yeti',nil]) }
       return

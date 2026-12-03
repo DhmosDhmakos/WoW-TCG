@@ -120,7 +120,7 @@ module SetPowers
     when 'make spider' then resolve(['play',seat,'Charlotte',nil])
     when 'pack' then mine(seat)[:pack_attack] = mine(seat).fetch(:pack_attack,0)+2
     when 'frost ping' then damage([[target,1]],source_seat:seat,freeze_targets:true)
-    when 'ping' then ally_damage(seat,[[target,1]])
+    when 'ping','ping hero' then ally_damage(seat,[[target,1]])
     when 'ready arms'
       mine(seat)[:hero][:ready] = true
       mine(seat)[:weapons].each { |weapon| weapon[:ready] = true }
@@ -255,6 +255,8 @@ module SetPowers
         c[:keys] = (base + keywords + intrinsic + Array(c[:temporary_keys])).uniq
       end
       atk, health = case c[:name]
+                    when 'Dayna Cousin-to-Sun' then [0,p[:resources].size]
+                    when 'Debros Cousin-to-Moon' then [p[:resources].size,0]
                     when 'Steelsmith Joseph Carroll' then [equipment(p).size]*2
                     when 'Bluffwatchers' then [army.count { |a| a[:name]=='Bluffwatchers' }-1]*2
                     when 'Kailis Truearc' then army.size >= 4 ? [2,2] : [0,0]
@@ -325,6 +327,7 @@ module SetPowers
     when 'exhausted ally' then allies.reject { |c| c[:ready] }.map { |c| c[:id] }
     when 'character' then characters.map { |c| c[:id] }
     when 'ally' then allies.map { |c| c[:id] }
+    when 'small ally' then allies.select { |a| Duel::CARDS.fetch(printed_name(a)).fetch('cost') <= 4 }.map { |a| a[:id] }
     when 'large ally' then allies.select { |a| Duel::CARDS.fetch(printed_name(a)).fetch('cost') >= 4 }.map { |a| a[:id] }
     when 'damaged character' then characters.select { |c| c[:damage].positive? }.map { |c| c[:id] }
     when 'attacking ally' then allies.select { |a| @combat && a[:id]==@combat.first }.map { |a| a[:id] }
@@ -455,6 +458,13 @@ module SetPowers
     when 'area hit'
       victims = card['opposing_only'] ? field(1-seat) : characters
       hero_damage(seat,victims.map { |c| [c,card.fetch('amount')] },bypass:card.fetch('unpreventable',false))
+    when 'burn resources'
+      player = id=='P1' ? 0 : 1
+      exhausted = funds(player)
+      mine(player)[:spent] += exhausted
+      hero_damage(seat,[[mine(player)[:hero],exhausted]]) if exhausted.positive?
+    when 'distract'
+      mine(id=='P1' ? 0 : 1)[:allies].each { |ally| ally[:ready]=false; ally[:skip_ready]=true }
     when 'exhaust and hit'
       target[:ready] = false
       hero_damage(seat,[[target,card.fetch('amount')]])
@@ -604,14 +614,15 @@ module SetPowers
   end
 
   def targeted_entry?(name)
-    ['ping','bounce','recover ally','discard one'].include?(Duel::CARDS[name]['trigger_effect']) || Duel::CARDS[name]['trigger_effect'].start_with?('break ')
+    ['ping','ping hero','entry heal','bounce','recover ally','discard one'].include?(Duel::CARDS[name]['trigger_effect']) || Duel::CARDS[name]['trigger_effect'].start_with?('break ')
   end
 
   def entry_targets(name,seat=@actor)
     case Duel::CARDS[name]['trigger_effect']
     when 'recover ally' then spell_targets({'target'=>'buried ally'},seat)
     when 'discard one' then %w[P1 P2]
-    when 'ping' then characters.map { |c| c[:id] }
+    when 'ping hero' then @players.map { |p| p[:hero][:id] }
+    when 'ping','entry heal' then characters.map { |c| c[:id] }
     when 'bounce' then @players.flat_map { |p| p[:allies].map { |c| c[:id] } }
     when 'break armor' then @players.flat_map { |p| p[:armor].map { |c| c[:id] } }
     when 'break equipment' then @players.flat_map { |p| equipment(p).select { |e| equipment_targetable?(e,seat) }.map { |c| c[:id] } }
@@ -635,6 +646,17 @@ module SetPowers
     effect = Duel::CARDS[name]['trigger_effect']
     target = find(id)
     case effect
+    when 'return self'
+      if target
+        @players.each { |player| player[:allies].delete(target) }
+        mine(target.fetch(:owner,seat))[:hand] << printed_name(target)
+      end
+    when 'resource from deck' then resource_from_deck(seat)
+    when 'each player draws' then [@active,1-@active].each { |player| draw_one(player) unless @result }
+    when 'heal all allies' then @players.flat_map { |pl| pl[:allies] }.each { |ally| heal(ally,ally[:damage]) }
+    when 'summon token' then resolve(['play',seat,Duel::CARDS.fetch(name).fetch('summons'),nil])
+    when 'reveal reward' then begin_reward(seat,name)
+    when 'entry heal' then heal(target,2) if target
     when 'make dwarf' then resolve(['play',seat,'Dwarf Warrior',nil])
     when 'discard one' then choose_discards(id=='P1' ? 0 : 1,1)
     when 'ready self' then target[:ready] = true if target
@@ -643,7 +665,7 @@ module SetPowers
       mine(seat)[:weapons].each { |w| w[:ready] = true }
     when 'heal self 1','heal self 2' then heal(target,effect[-1].to_i) if target
     when 'heal party 1','heal party 3' then field(seat).each { |c| heal(c,effect[-1].to_i) }
-    when 'ping' then ally_damage(seat,[[target,1]]) if target
+    when 'ping','ping hero' then ally_damage(seat,[[target,1]]) if target
     else
       return unless entry_targets(name,seat).include?(id)
       @entry_resume,@entry_name,@entry_target = @phase,name,id
@@ -662,7 +684,11 @@ module SetPowers
       end
       if step == :ready && seat == @active
         @attachments.each do |a|
-          next unless a[:owner] == seat && Duel::CARDS[a[:name]]['tick']
+          next unless a[:owner] == seat
+          if Duel::CARDS[a[:name]]['start_heal']
+            events << {id:a[:id],link:['start heal',seat,a[:name],a[:host]]}
+          end
+          next unless Duel::CARDS[a[:name]]['tick']
           events << {id:a[:id], link:['periodic damage',seat,a[:name],a[:host]]}
         end
       end
@@ -682,7 +708,7 @@ module SetPowers
         fires = case step
                 when :ready then timing == 'each start' || (timing == 'own start' && seat == @active)
                 when :end then timing=='each end' || (timing == 'own end' && seat == @active)
-                when :attack then timing == 'enemy attack' && seat != @active
+                when :attack then (timing == 'enemy attack' && seat != @active) || (timing == 'attacks' && @combat.first == a[:id])
                 when :defend then timing == 'defend' && @combat.last == a[:id]
                 end
         events << {id:a[:id],link:['ally trigger',seat,a[:name],a[:id]]} if fires

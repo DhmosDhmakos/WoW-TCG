@@ -6459,5 +6459,301 @@
     "faction": "Horde",
     "draw": 1,
     "discard_hand": true
+  },
+  "Branu Wildbloom": {
+    "type": "ally",
+    "cost": 5,
+    "rarity": "Common",
+    "printing": "Dark Portal-202C",
+    "attack": 2,
+    "health": 3,
+    "school": "Nature",
+    "traits": "Tauren Druid",
+    "keywords": [],
+    "faction": "Horde",
+    "trigger": "enter",
+    "trigger_effect": "resource from deck"
+  },
+  "Ja'zaron": {
+    "type": "ally",
+    "cost": 3,
+    "rarity": "Common",
+    "printing": "Dark Portal-215C",
+    "attack": 2,
+    "health": 3,
+    "school": "Melee",
+    "traits": "Troll Shaman",
+    "keywords": [
+      "Protector"
+    ],
+    "faction": "Horde",
+    "trigger": "own start",
+    "trigger_effect": "heal self 1"
+  },
+  "Morik": {
+    "type": "ally",
+    "cost": 3,
+    "rarity": "Common",
+    "printing": "Dark Portal-224C",
+    "attack": 2,
+    "health": 2,
+    "school": "Frost",
+    "traits": "Orc Shaman",
+    "keywords": [
+      "Ferocity"
+    ],
+    "faction": "Horde",
+    "trigger": "attacks",
+    "trigger_effect": "each player draws"
+  },
+  "Lady Kath": {
+    "type": "ally",
+    "cost": 5,
+    "rarity": "Uncommon",
+    "printing": "Dark Portal-175U",
+    "attack": 4,
+    "health": 5,
+    "school": "Holy",
+    "traits": "Human Paladin",
+    "keywords": [],
+    "faction": "Alliance",
+    "trigger": "each end",
+    "trigger_effect": "heal all allies"
+  },
+  "Mya, Dragonling Wrangler": {
+    "type": "ally",
+    "cost": 3,
+    "rarity": "Common",
+    "printing": "Dark Portal-184C",
+    "attack": 2,
+    "health": 2,
+    "school": "Frost",
+    "traits": "Gnome Mage",
+    "keywords": [],
+    "faction": "Alliance",
+    "trigger": "enter",
+    "trigger_effect": "summon token",
+    "summons": "Mechanical Dragonling"
+  },
+  "Mechanical Dragonling": {
+    "type": "ally",
+    "cost": 0,
+    "attack": 1,
+    "health": 1,
+    "school": "Melee",
+    "traits": "Mechanical Dragonling",
+    "keywords": [],
+    "token": true
+  },
+  "Overseer Oilfist": {
+    "type": "ally",
+    "cost": 2,
+    "rarity": "Common",
+    "printing": "Dark Portal-245C",
+    "attack": 1,
+    "health": 2,
+    "school": "Melee",
+    "traits": "Dwarf Warrior",
+    "keywords": [],
+    "unique": true,
+    "trigger": "enter",
+    "trigger_effect": "reveal reward"
+  },
+  "Ra'chee": {
+    "type": "ally",
+    "cost": 1,
+    "rarity": "Common",
+    "printing": "Dark Portal-230C",
+    "attack": 1,
+    "health": 2,
+    "school": "Holy",
+    "traits": "Troll Priest",
+    "keywords": [],
+    "faction": "Horde",
+    "trigger": "enter",
+    "trigger_effect": "entry heal"
+  },
+  "Waz'luk": {
+    "type": "ally",
+    "cost": 1,
+    "rarity": "Common",
+    "printing": "Dark Portal-242C",
+    "attack": 2,
+    "health": 1,
+    "school": "Fire",
+    "traits": "Troll Mage",
+    "keywords": [],
+    "faction": "Horde",
+    "trigger": "enter",
+    "trigger_effect": "ping hero",
+    "damage_school": "fire"
+  },
+  "Flame Shock": {
+    "type": "instant",
+    "cost": 3,
+    "rarity": "Common",
+    "printing": "Dark Portal-94C",
+    "classes": [
+      "Shaman"
+    ],
+    "effect": "attach",
+    "target": "character",
+    "ability_tag": "Elemental",
+    "hit": 2,
+    "tick": 1,
+    "damage_school": "fire"
+  },
+  "Renew": {
+    "type": "instant",
+    "cost": 1,
+    "rarity": "Uncommon",
+    "printing": "Dark Portal-77U",
+    "classes": [
+      "Priest"
+    ],
+    "effect": "attach",
+    "target": "character",
+    "ability_tag": "Holy",
+    "start_heal": 1,
+    "hero_heal": true
+  },
+  "Divino-matic Rod": {
+    "type": "quest",
+    "cost": 3,
+    "draw": 0,
+    "printing": "Dark Portal-313C",
+    "rarity": "Common"
+  },
+  "Araelun": {
+    "type": "ally",
+    "cost": 2,
+    "rarity": "Common",
+    "printing": "Dark Portal-198C",
+    "attack": 1,
+    "health": 3,
+    "school": "Melee",
+    "traits": "Blood Elf Paladin",
+    "keywords": [],
+    "faction": "Horde"
+  },
+  "Dayna Cousin-to-Sun": {
+    "type": "ally",
+    "cost": 2,
+    "rarity": "Common",
+    "printing": "Dark Portal-205C",
+    "attack": 1,
+    "health": 0,
+    "school": "Melee",
+    "traits": "Tauren Druid",
+    "keywords": [],
+    "faction": "Horde"
+  },
+  "Debros Cousin-to-Moon": {
+    "type": "ally",
+    "cost": 2,
+    "rarity": "Common",
+    "printing": "Dark Portal-206C",
+    "attack": 0,
+    "health": 1,
+    "school": "Melee",
+    "traits": "Tauren Druid",
+    "keywords": [],
+    "faction": "Horde"
+  },
+  "Guardian Steppestrider": {
+    "type": "ally",
+    "cost": 4,
+    "rarity": "Common",
+    "printing": "Dark Portal-213C",
+    "attack": 5,
+    "health": 5,
+    "school": "Melee",
+    "traits": "Tauren Warrior",
+    "keywords": [
+      "Protector"
+    ],
+    "faction": "Horde",
+    "cannot_attack": true
+  },
+  "Tanwa the Marksman": {
+    "type": "ally",
+    "cost": 6,
+    "rarity": "Uncommon",
+    "printing": "Dark Portal-235U",
+    "attack": 4,
+    "health": 3,
+    "school": "Ranged",
+    "traits": "Tauren Hunter",
+    "keywords": [
+      "Long-Range"
+    ],
+    "faction": "Horde"
+  },
+  "Tiril Dawnrider": {
+    "type": "ally",
+    "cost": 1,
+    "rarity": "Common",
+    "printing": "Dark Portal-237C",
+    "attack": 1,
+    "health": 1,
+    "school": "Melee",
+    "traits": "Blood Elf Rogue",
+    "keywords": [
+      "Ferocity"
+    ],
+    "faction": "Horde",
+    "trigger": "own end",
+    "trigger_effect": "return self"
+  },
+  "Greater Heal": {
+    "type": "ability",
+    "cost": 4,
+    "rarity": "Uncommon",
+    "printing": "Dark Portal-70U",
+    "classes": [
+      "Priest"
+    ],
+    "effect": "heal",
+    "target": "character",
+    "ability_tag": "Holy",
+    "amount": 14,
+    "hero_heal": true
+  },
+  "Mana Burn": {
+    "type": "ability",
+    "cost": 3,
+    "rarity": "Rare",
+    "printing": "Dark Portal-74R",
+    "classes": [
+      "Priest"
+    ],
+    "effect": "burn resources",
+    "target": "player",
+    "ability_tag": "Discipline",
+    "damage_school": "shadow"
+  },
+  "Distract": {
+    "type": "ability",
+    "cost": 3,
+    "rarity": "Common",
+    "printing": "Dark Portal-81C",
+    "classes": [
+      "Rogue"
+    ],
+    "effect": "distract",
+    "target": "player",
+    "ability_tag": "Subtlety"
+  },
+  "Prey on the Weak": {
+    "type": "instant",
+    "cost": 2,
+    "rarity": "Common",
+    "printing": "Dark Portal-85C",
+    "classes": [
+      "Rogue"
+    ],
+    "effect": "execute",
+    "target": "small ally",
+    "ability_tag": "Assassination"
   }
 }
