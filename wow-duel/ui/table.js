@@ -607,13 +607,13 @@ function zoom(name,src=scans.get(name)){
   const d=modal(name),img=el("img");img.src=src;img.alt=name;img.className="largeScan";d.append(img);return d;
 }
 function checklist(){
-  const d=modal("Heroes of Azeroth"), search=el("input"), results=el("div");
+  const d=modal("Set checklist"), search=el("input"), results=el("div");
   search.placeholder="Find by name or collector number";search.setAttribute("aria-label",search.placeholder);
   d.append(el("p",setCards.length+" printings · "+setCards.filter(c=>c.playable).length+" playable · "+setCards.filter(c=>c.image).length+" scans"),search,results);
   function filter(){
     results.replaceChildren();
     for(const c of setCards.filter(c=>(c.number+" "+c.name).toLowerCase().includes(search.value.toLowerCase()))){
-      const row=el("div",undefined,"checkrow");row.append(el("span",c.number+" · "+c.name),el("span",c.playable?"Playable":"Pending","meta"));
+      const row=el("div",undefined,"checkrow");row.append(el("span",(c.set==="dark-portal"?"Through the Dark Portal":"Heroes of Azeroth")+" · "+c.number+" · "+c.name),el("span",c.playable?"Playable":"Pending","meta"));
       if(c.image)row.append(button("View",()=>zoom(c.name)));results.append(row);
     }
   }

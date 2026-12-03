@@ -726,7 +726,8 @@
     "cost": 4,
     "damage": 3,
     "printing": "Dark Portal-142C",
-    "rarity": "Common"
+    "rarity": "Common",
+    "damage_school": "melee"
   },
   "Krol Blade": {
     "type": "weapon",
@@ -6019,5 +6020,85 @@
     "school": "Melee",
     "keywords": [],
     "cannot_attack": true
+  },
+  "Magran Proudstep": {
+    "type": "ally",
+    "cost": 3,
+    "attack": 1,
+    "health": 2,
+    "school": "Ranged",
+    "traits": "Tauren Hunter",
+    "keywords": [
+      "Ferocity",
+      "Long-Range"
+    ],
+    "faction": "Horde",
+    "rarity": "Common",
+    "printing": "Dark Portal-223C"
+  },
+  "Scout Omerrta": {
+    "type": "ally",
+    "cost": 1,
+    "attack": 2,
+    "health": 1,
+    "school": "Melee",
+    "traits": "Orc Warrior",
+    "keywords": [
+      "Protector"
+    ],
+    "faction": "Horde",
+    "rarity": "Common",
+    "printing": "Dark Portal-232C"
+  },
+  "Vanda Skydaughter": {
+    "type": "ally",
+    "cost": 6,
+    "attack": 6,
+    "health": 5,
+    "school": "Nature",
+    "traits": "Tauren Druid",
+    "keywords": [],
+    "faction": "Horde",
+    "rarity": "Common",
+    "printing": "Dark Portal-239C"
+  },
+  "Pithran Mithrilshot": {
+    "type": "ally",
+    "cost": 5,
+    "attack": 3,
+    "health": 1,
+    "school": "Ranged",
+    "traits": "Dwarf Hunter",
+    "keywords": [
+      "Elusive",
+      "Long-Range"
+    ],
+    "faction": "Alliance",
+    "rarity": "Uncommon",
+    "printing": "Dark Portal-185U"
+  },
+  "Infusion of Light": {
+    "type": "ability",
+    "cost": 2,
+    "classes": [
+      "Paladin"
+    ],
+    "target": "character",
+    "effect": "heal and draw",
+    "amount": 3,
+    "hero_heal": true,
+    "ability_tag": "Holy",
+    "rarity": "Common",
+    "printing": "Dark Portal-60C"
+  },
+  "Furious Resolve": {
+    "type": "instant",
+    "cost": 2,
+    "target": "ally",
+    "effect": "attach",
+    "attack_bonus": 1,
+    "health_bonus": 1,
+    "rarity": "Common",
+    "printing": "Dark Portal-144C"
   }
 }

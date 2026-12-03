@@ -147,7 +147,7 @@ function buildEditor(root){
   const [cw,cost]=picker("Cost",Object.fromEntries([["","Any cost"],...[0,1,2,3,4,5,6,"7+"].map(n=>[n,String(n)])]),costFilter);
   const checkLabel=el("label",undefined,"compat-check"),check=el("input");check.type="checkbox";check.checked=compatibleOnly;checkLabel.append(check," Hero-compatible");
   const [fw,faction]=picker("Faction",{"":"Any faction",Alliance:"Alliance",Horde:"Horde",neutral:"Neutral"},factionFilter);
-  const [sw,set]=picker("Set",{"":"All supported",azeroth:"Heroes of Azeroth",other:"Other printings"},setFilter);
+  const [sw,set]=picker("Set",{"":"All supported",azeroth:"Heroes of Azeroth","dark-portal":"Through the Dark Portal",other:"Other printings"},setFilter);
   filters.append(tw,cw,fw,sw,checkLabel);
   const libraryCount=el("span",undefined,"library-count"),grid=el("div",undefined,"catalog-grid");
   browse.append(heading,searchBox,filters,libraryCount,grid);
@@ -271,7 +271,7 @@ function buildEditor(root){
     const terms=words(query);
     const names=available.filter(n=>{
       const c=catalog[n];
-      return (!setFilter || (setFilter==="azeroth" ? rows.has(n) : !rows.has(n))) &&
+      return (!setFilter || (setFilter==="other" ? !rows.has(n) : rows.get(n)?.set===setFilter)) &&
         (!factionFilter || (c.faction || "neutral")===factionFilter) && (!compatibleOnly || !reason(n)) && (!typeFilter || c.type===typeFilter || typeFilter==="ability" && (c.type==="instant" || c.totem) || typeFilter==="instant" && c.instant) &&
         (!costFilter || (costFilter==="7+" ? c.cost>=7 : c.cost===Number(costFilter))) &&
         terms.every(term=>searchIndex.get(n).some(word=>word.startsWith(term)));
