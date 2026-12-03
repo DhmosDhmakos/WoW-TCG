@@ -19,6 +19,37 @@ class DarkPortalTest < Minitest::Test
     passes
   end
 
+  def test_dark_portal_ally_activations
+    names = ['Barnathrum, Lord of Pain','Bubula del Kissel','Korthas Greybeard','Miner Moggun','Tim']
+    allies = names.map do |name|
+      cast(name)
+      @game.mine[:allies].last
+    end
+    refute @game.legal.any? { |move| move.start_with?("use ally|#{allies.first[:id]}") }
+    allies.each { |ally| ally[:can_activate] = true }
+    allies.first[:damage] = 1
+    deck_size = @game.mine[:deck].size
+    [nil,'H1','H1',nil,'H1'].each_with_index do |target,index|
+      step(['use ally',allies[index][:id],target].compact.join('|'))
+      passes
+      refute allies[index][:ready]
+    end
+    assert_equal 2,allies.first[:damage]
+    assert_includes @game.find('H1')[:keys],'Stealth'
+    assert_equal 0,@game.find('H1')[:damage]
+    assert_equal deck_size-2,@game.mine[:deck].size
+    cast('Durdin Hammerhand')
+    step("use ally|#{@game.mine[:allies].last[:id]}|H2")
+    passes
+    refute @game.find('H2')[:ready]
+    cast('Scaramanga')
+    hand = @game.mine[:hand].size
+    step("use ally|#{@game.mine[:allies].last[:id]}")
+    passes
+    assert_equal hand+1,@game.mine[:hand].size
+    assert_includes @game.mine[:grave],'Scaramanga'
+  end
+
   def test_resource_and_token_entry_triggers
     before = @game.mine[:resources].size
     cast('Branu Wildbloom')

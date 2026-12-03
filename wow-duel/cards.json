@@ -6755,5 +6755,140 @@
     "effect": "execute",
     "target": "small ally",
     "ability_tag": "Assassination"
+  },
+  "Barnathrum, Lord of Pain": {
+    "type": "ally",
+    "cost": 4,
+    "rarity": "Common",
+    "printing": "Dark Portal-155C",
+    "attack": 3,
+    "health": 4,
+    "school": "Shadow",
+    "traits": "Human Warlock",
+    "keywords": [],
+    "faction": "Alliance",
+    "power": {
+      "cost": 1,
+      "method": "activate",
+      "target": "none",
+      "effect": "double marked damage"
+    }
+  },
+  "Bubula del Kissel": {
+    "type": "ally",
+    "cost": 2,
+    "rarity": "Common",
+    "printing": "Dark Portal-158C",
+    "attack": 2,
+    "health": 2,
+    "school": "Melee",
+    "traits": "Gnome Rogue",
+    "keywords": [
+      "Stealth"
+    ],
+    "faction": "Alliance",
+    "power": {
+      "cost": 0,
+      "method": "activate",
+      "target": "character",
+      "effect": "grant stealth"
+    }
+  },
+  "Durdin Hammerhand": {
+    "type": "ally",
+    "cost": 3,
+    "rarity": "Common",
+    "printing": "Dark Portal-162C",
+    "attack": 3,
+    "health": 3,
+    "school": "Melee",
+    "traits": "Dwarf Paladin",
+    "keywords": [],
+    "faction": "Alliance",
+    "power": {
+      "cost": 0,
+      "method": "sacrifice",
+      "target": "character",
+      "effect": "exhaust"
+    }
+  },
+  "Korthas Greybeard": {
+    "type": "ally",
+    "cost": 1,
+    "rarity": "Common",
+    "printing": "Dark Portal-174C",
+    "attack": 1,
+    "health": 2,
+    "school": "Melee",
+    "traits": "Dwarf Paladin",
+    "keywords": [
+      "Protector"
+    ],
+    "faction": "Alliance",
+    "power": {
+      "cost": 0,
+      "method": "activate",
+      "target": "character",
+      "effect": "shield one"
+    }
+  },
+  "Miner Moggun": {
+    "type": "ally",
+    "cost": 1,
+    "rarity": "Common",
+    "printing": "Dark Portal-183C",
+    "attack": 1,
+    "health": 1,
+    "school": "Ranged",
+    "traits": "Dwarf Hunter",
+    "keywords": [
+      "Elusive"
+    ],
+    "faction": "Alliance",
+    "power": {
+      "cost": 0,
+      "method": "activate",
+      "target": "none",
+      "effect": "mill two"
+    }
+  },
+  "Scaramanga": {
+    "type": "ally",
+    "cost": 1,
+    "rarity": "Common",
+    "printing": "Dark Portal-189C",
+    "attack": 2,
+    "health": 1,
+    "school": "Shadow",
+    "traits": "Human Warlock",
+    "keywords": [],
+    "faction": "Alliance",
+    "power": {
+      "cost": 2,
+      "method": "sacrifice",
+      "target": "none",
+      "effect": "draw"
+    }
+  },
+  "Tim": {
+    "type": "ally",
+    "cost": 3,
+    "rarity": "Common",
+    "printing": "Dark Portal-192C",
+    "attack": 1,
+    "health": 1,
+    "school": "Arcane",
+    "traits": "Human Mage",
+    "keywords": [
+      "Elusive"
+    ],
+    "faction": "Alliance",
+    "power": {
+      "cost": 0,
+      "method": "activate",
+      "target": "character",
+      "effect": "ping"
+    },
+    "damage_school": "arcane"
   }
 }

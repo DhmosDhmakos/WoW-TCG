@@ -117,6 +117,15 @@ module SetPowers
     return unless spell_targets(power,seat).include?(id)
     target = find(id)
     case power['effect']
+    when 'double marked damage'
+      @players.each { |player| player[:allies].each { |ally| ally[:damage] *= 2 } }
+    when 'grant stealth'
+      target[:temporary_keys] = Array(target[:temporary_keys]) | ['Stealth']
+      target[:keys] |= ['Stealth']
+    when 'shield one' then target[:shield] = target.fetch(:shield,0) + 1
+    when 'mill two'
+      player = mine(seat)
+      player[:deck].pop(2).reverse_each { |card| player[:grave] << card }
     when 'make spider' then resolve(['play',seat,'Charlotte',nil])
     when 'pack' then mine(seat)[:pack_attack] = mine(seat).fetch(:pack_attack,0)+2
     when 'frost ping' then damage([[target,1]],source_seat:seat,freeze_targets:true)
@@ -226,6 +235,7 @@ module SetPowers
     end
     hero = p[:hero]
     stealth = @attachments.any? { |a| a[:owner]==seat && ['Stealth','Veil of Night'].include?(a[:name]) }
+    stealth ||= Array(hero[:temporary_keys]).include?('Stealth')
     stealth ? (hero[:keys] |= ['Stealth']) : hero[:keys].delete('Stealth')
     orc = ['Gorebelly','Radak Doombringer'].include?(hero[:name])
     if orc && army.any? { |a| a[:name]=='Warlord Goretooth' }
