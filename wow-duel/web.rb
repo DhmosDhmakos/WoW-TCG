@@ -140,6 +140,9 @@ if $PROGRAM_NAME == __FILE__
   tunnel=MultiplayerTunnel.new(server.config[:Port],keys[1])
   room=BrowserRoom.new(tunnel:tunnel,multiplayer:launch)
   assets = {'/' => ['ui/index.html','text/html'], '/table.css' => ['ui/table.css','text/css'],
+            '/fonts/young-serif.woff'=>['ui/fonts/young-serif.woff','font/woff'],
+            '/fonts/barlow-condensed.woff'=>['ui/fonts/barlow-condensed.woff','font/woff'],
+            '/fonts/barlow-condensed-bold.woff'=>['ui/fonts/barlow-condensed-bold.woff','font/woff'],
             '/menu.css'=>['ui/menu.css','text/css'], '/vellum.webp'=>['ui/vellum.webp','image/webp'], '/slate.webp'=>['ui/slate.webp','image/webp'], '/highlands.webp'=>['ui/highlands.webp','image/webp'],
             '/editor.css'=>['ui/editor.css','text/css'], '/editor.js'=>['ui/editor.js','text/javascript'],
             '/table.js' => ['ui/table.js','text/javascript'], '/cards.json' => ['cards.json','application/json']}

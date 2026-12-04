@@ -21,7 +21,7 @@ body:has(.deck-editor) main{max-width:none;padding:8px clamp(10px,2vw,34px)}
 .art-button img,.hero-portrait img{display:block;width:100%;height:100%;object-fit:contain}
 .no-scan{display:grid;place-items:center;height:100%;padding:6px;text-align:center;color:#e6d5af;background:#283329}
 .deck-card-name{white-space:nowrap;text-overflow:ellipsis;overflow:hidden;font-size:12px;padding:4px 5px 0}
-.copy-controls{display:flex;align-items:center;justify-content:space-between;gap:4px;padding:4px;font:13px monospace}
+.copy-controls{display:flex;align-items:center;justify-content:space-between;gap:4px;padding:4px;font:700 14px var(--rules-font);font-variant-numeric:tabular-nums}
 .copy-controls button{font-size:15px;line-height:1;padding:3px 6px;min-width:24px}
 .deck-editor button:disabled{opacity:.42;cursor:default}
 .deck-tools{border-bottom:1px solid #37483c}.deck-tools label{flex:1}.deck-tools>button{align-self:end;white-space:nowrap}
@@ -29,7 +29,7 @@ body:has(.deck-editor) main{max-width:none;padding:8px clamp(10px,2vw,34px)}
 .hero-portrait{width:57px;aspect-ratio:312/440;flex:none}.identity-fields{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
 .deck-list-head{border-block:1px solid #37483c}.view-switch{gap:0}.view-switch button{border-radius:0;font-size:12px;padding:5px 8px}
 .view-switch button[aria-pressed=true]{background:#354d3d;color:#ffe3aa;border-color:#c2a369}
-.deck-entries h3{font:600 13px system-ui;color:#dac59d;letter-spacing:.02em;margin:10px 0 6px}.deck-entries h3:first-child{margin-top:0}
+.deck-entries h3{font:600 14px var(--rules-font);color:#dac59d;letter-spacing:.02em;margin:10px 0 6px}.deck-entries h3:first-child{margin-top:0}
 .deck-pictures{grid-template-columns:repeat(auto-fill,minmax(80px,1fr))}
 .deck-text-row{display:flex;align-items:center;justify-content:space-between;padding:3px 5px;border-bottom:1px solid #2a3b2f}.deck-text-row .copy-controls{min-width:90px}
 .deck-footer{border-top:1px solid #3a4c40}.deck-validation{font-size:12px;color:#f0ce9c;max-height:80px;overflow:auto}.deck-validation.is-legal{color:#a6dfa9}
