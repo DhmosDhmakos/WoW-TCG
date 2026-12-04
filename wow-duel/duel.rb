@@ -1124,7 +1124,14 @@ class Duel
   def public_link(link)
     op, seat, x, y = link
     return 'place face-down resource' if op == 'resource'
-    [op, x, y].compact.join(' ')
+    x=x.split('~').first if ['invoke','use equipment'].include?(op)
+    [op,x,y].compact.join(' ').gsub(/\b(?:[AHEP]\d+|L\d+|R[12]-\d+)\b/) do |key|
+      if key=='P1' || key=='P2'
+        mine(key[1].to_i-1)[:hero][:name]
+      else
+        portal_permanent(key)&.dig(:name) || (key.start_with?('R') ? 'resource' : 'card')
+      end
+    end
   end
 
   def chain_view(link)
@@ -1148,7 +1155,13 @@ class Duel
       candidates=(field(seat)+equipment(mine(seat))+@attachments.select { |a| a[:owner]==seat }).select { |a| a[:name]==name }
       source=candidates.first[:id] if candidates.length==1
     end
-    targets=y.to_s.split(/[:~]/).grep(/\A[AHEPL]\d+\z/).reject { |target| target==source && op.end_with?('trigger') }
+    target_values=op=='Abbie trigger' ? [x,y] : [y]
+    targets=target_values.flatten.flat_map { |value| value.to_s.split(/[:~=]/) }.grep(/\A[AHEPL]\d+\z/)
+    targets.reject! { |target| target==source && op.end_with?('trigger') && op!='Abbie trigger' }
+    if op=='Abbie trigger'
+      name='Abbie Whizzleblade'
+      source=mine(seat)[:allies].reverse.find { |ally| ally[:name]==name }&.dig(:id)
+    end
     {id:id,label:public_link(link),owner:seat,source:source,name:name,targets:targets}
   end
 

@@ -134,7 +134,7 @@ function label(token) {
   if (token.includes("~")) return token.split("~").map(label).join(" + ");
   if (token.includes(":")) return token.split(":").map(label).join(" → ");
   const obj = objects().find(c=>c.id===token);
-  return obj ? obj.name+" · "+token : verbs[token] || token;
+  return obj?.name || verbs[token] || (/^[AHEPL]\d+$/.test(token)?"Card":token);
 }
 function matches(parts) {return prefix.every((v,i)=>parts[i]===v);}
 function moveSteps(move){
@@ -243,7 +243,17 @@ function showPreview(b,name,src=faceImage(name,b.dataset.token)) {
   if (src) {
     const img=el("img"); img.width=312;img.height=440;img.src=src; img.alt=name; preview.append(img);
   } else preview.append(el("strong",name),el("p",info(name)));
-  document.body.append(preview);
+  const dialog=b.closest("dialog[open]");
+  if(dialog){
+    preview.classList.add("dialog-card-preview");
+    dialog.append(preview);
+    if(typeof preview.showPopover==="function"){
+      preview.setAttribute("popover","manual");
+      preview.showPopover();
+    }
+  }else{
+    document.body.append(preview);
+  }
   const r=b.getBoundingClientRect(), w=preview.offsetWidth;
   preview.style.left=Math.max(4,r.right+w+12<innerWidth?r.right+8:r.left-w-8)+"px";
   preview.style.top=Math.max(4,Math.min(r.top,innerHeight-preview.offsetHeight-4))+"px";
@@ -451,21 +461,30 @@ function bindCards(){
   }
 }
 
-function defaultLink(){
-  if(prefix[0]==="play" && prefix[1]==="Chain Lightning")return {name:prefix[1],targets:prefix.slice(2)};
-  return state.links?.at(-1);
-}
-function markLink(link){
-  for(const node of app.querySelectorAll(".chain-origin,.chain-target")){
-    node.classList.remove("chain-origin","chain-target");node.querySelector(".chain-mark")?.remove();
+function markStack(focused=null){
+  const links=[...(state.links || [])];
+  if(state.combat){
+    const [source,target]=state.combat;
+    links.push({source,targets:[target]});
   }
-  if(!link)return;
+  if(prefix[0]==="play" && prefix[1]==="Chain Lightning"){
+    links.push({name:prefix[1],targets:prefix.slice(2)});
+  }
   for(const node of app.querySelectorAll(".mat .card[data-token]")){
-    const id=node.dataset.token,i=link.targets.indexOf(id);
-    if(id===link.source)node.classList.add("chain-origin");
-    if(i>=0){
-      node.classList.add("chain-target");
-      node.append(el("span",link.name==="Chain Lightning"?String(3-i):"Target","chain-mark"));
+    const id=node.dataset.token;
+    const source=links.some(link=>link.source===id);
+    const target=links.some(link=>link.targets.includes(id));
+    node.classList.toggle("chain-origin",source);
+    node.classList.toggle("chain-target",target);
+    node.classList.toggle("chain-focus",!!focused && (focused.source===id || focused.targets.includes(id)));
+    node.querySelector(".chain-mark")?.remove();
+    const marked=focused?.targets.includes(id)?focused:links.findLast(link=>link.targets.includes(id));
+    if(marked){
+      const step=marked.targets.indexOf(id);
+      const badge=marked.name==="Chain Lightning"?String(3-step):"Target";
+      node.append(el("span",badge,"chain-mark"));
+    }else if(source){
+      node.append(el("span","Source","chain-mark"));
     }
   }
 }
@@ -481,14 +500,15 @@ function actions() {
     for(const l of state.links){
       const counter=state.moves.find(m=>m==="play|Counterspell|"+l.id);
       const row=el("div",undefined,"chain-link");row.tabIndex=0;
+      if(l.id && state.links.some(link=>link.targets.includes(l.id)))row.classList.add("targeted-chain-link");
       const sourceName=l.name && (scans.has(l.name) || catalog[l.name]) ? l.name : null;
       row.append(el("strong",sourceName || l.label));
       if(sourceName)bindCardPreview(row,sourceName);
       if(l.name && l.label!==l.name)row.title=l.label;
       if(l.targets.length)row.append(el("span",l.targets.map((id,i)=>label(id)+(l.name==="Chain Lightning"?" ("+(3-i)+" damage)":"")).join(" → ")));
       if(counter)row.append(button("Counter "+l.label,()=>submit(counter)));
-      row.onpointerenter=row.onfocus=()=>markLink(l);
-      row.onpointerleave=row.onblur=()=>markLink(defaultLink());
+      row.onpointerenter=row.onfocus=()=>markStack(l);
+      row.onpointerleave=row.onblur=()=>markStack();
       box.append(row);
     }
   }
@@ -576,7 +596,7 @@ function render(){
   const layout=el("div",undefined,"layout"), board=el("div",undefined,"board");
   board.append(zone(1-state.seat),zone(state.seat));
   const log=el("section",undefined,"panel history");log.append(el("h3","Table log"));const list=el("ol");state.log.forEach(t=>list.append(el("li",t)));log.append(list,button("Report issue",reportIssue));
-  layout.append(board,log);app.append(layout);board.children[0].after(actions());bindCards();markLink(defaultLink());
+  layout.append(board,log);app.append(layout);board.children[0].after(actions());bindCards();markStack();
 }
 let polling=false;
 async function poll(){
@@ -614,7 +634,9 @@ function modal(titleText){
   let startedOutside=false;
   d.onpointerdown=e=>{startedOutside=e.button===0 && onBackdrop(e);};
   d.onclick=e=>{if(startedOutside && onBackdrop(e))d.close();startedOutside=false;};
-  d.append(head);document.body.append(d);d.onclose=()=>d.remove();d.showModal();return d;
+  d.append(head);document.body.append(d);
+  d.onclose=()=>{if(preview && d.contains(preview))hidePreview();d.remove();};
+  d.showModal();return d;
 }
 function cardTile(name,action){
   const tile=button("",action,"card-gallery-tile");

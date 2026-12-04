@@ -32,6 +32,11 @@ class TestPractice < Minitest::Test
     g=PracticeDuel.new('Chain Lightning',nil)
     ids=['H2',g.mine(1)[:allies].first[:id],'H1']
     g.act(0,"play|Chain Lightning|#{ids.join(':')}")
-    2.times { |seat| assert_equal ids,g.view(seat)[:links].last[:targets] }
+    2.times do |seat|
+      view=g.view(seat)
+      assert_equal ids,view[:links].last[:targets]
+      assert_includes view[:log].last,'Chain Lightning'
+      refute_match(/\b[AH]\d+\b/,view[:log].last)
+    end
   end
 end
