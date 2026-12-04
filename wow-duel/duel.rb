@@ -11,6 +11,7 @@ require_relative 'battle_triggers'
 require_relative 'talents_and_totems'
 require_relative 'control_and_replacements'
 require_relative 'portal_powers'
+require_relative 'dark_portal_effects'
 
 class Duel
   extend DeckRules
@@ -23,6 +24,7 @@ class Duel
   include BattleTriggers
   include TalentsAndTotems
   include PortalPowers
+  include DarkPortalEffects
   prepend ControlAndReplacements
 
   # A card's graveyard identity lasts for exactly one visit to that zone.
@@ -128,6 +130,9 @@ class Duel
       tax = mine(1-@actor)[:allies].count { |a| a[:name]=='Morfiel' }
       tax += @attachments.count { |a| a[:host]==mine[:hero][:id] && a[:name]=='Curse of Tongues' }
     end
+    if ['Dark Portal-169E','Dark Portal-222E'].include?(card['printing'])
+      tax-=mine[:allies].count { |a| c=CARDS[printed_name(a)]; !c['token'] && c['faction']==card['faction'] }
+    end
     if card['type']=='ally'
       diplomacy = @attachments.count { |a| a[:owner]==@actor && a[:name]=='Diplomacy' }
       tax -= [diplomacy,[card['cost']-1,0].max].min
@@ -194,13 +199,15 @@ class Duel
       targets.each { |id| moves << ['complete',name,id].compact.join('|') }
     end
     weapons_in_hand = mine[:hand].uniq.select { |name| CARDS.fetch(name)['type'] == 'weapon' }
-    mine[:hand].uniq.each do |name|
+    grave_allies=mine[:allies].any? { |a| a[:name]=='Dramla Lifebender' } ? mine[:grave].select { |n| CARDS[n]['type']=='ally' } : []
+    (mine[:hand]+grave_allies).uniq.each do |name|
       card = CARDS.fetch(name)
-      moves << "resource|#{name}" if basic? && !@placed
+      moves << "resource|#{name}" if basic? && !@placed && mine[:hand].include?(name)
       if card['type'] == 'quest'
         moves << "place quest|#{name}" if basic? && !@placed
         next
       end
+      next if Array(@forbidden_names).include?(name)
       next if @attachments.any? { |a| a[:owner]==@actor && a[:name]=='Ice Block' }
       next if mine[:no_abilities]==@turn && ability_card?(name)
       next if card['requires_stealth'] && !mine[:hero][:keys].include?('Stealth')
@@ -211,6 +218,10 @@ class Duel
         end
       end
       affordable = funds(@actor)+mine.fetch(:card_discount,0) >= play_cost(card)
+      affordable ||= card['target'].to_s.start_with?('trap ') && defending_ready?(@actor)
+      if card['grave_payment'] && basic? && mine[:grave].count { |n| CARDS[n]['type']=='ally' }>=card['grave_payment']
+        moves << "play|#{name}|remove allies"
+      end
       affordable ||= name=='Shield Bash' && ready_shields(@actor).any?
       next unless affordable && (basic? || (card['type']=='weapon' && mine[:instant_weapons_turn]==@turn) || card['instant'] || card['type'] == 'instant' || mine[:weapons].any? { |w| w[:name]=='Hand of Edward the Odd' })
       next if name == 'On Your Feet' && @actor == @active
@@ -228,14 +239,17 @@ class Duel
         characters.each { |c| moves << "play|#{name}|#{c[:id]}" if eligible?(name, c) }
       end
     end
+    grave_allies.uniq.each { |n| moves << "play|#{n}|from graveyard" if mine[:hand].include?(n) && moves.include?("play|#{n}") }
     if basic?
       field(@actor).each do |a|
         next if funds(@actor) < attack_tax(a,@actor)
         next if CARDS.dig(a[:name], 'cannot_attack')
         next unless a[:ready] && (a[:born] < @turn || a[:keys].include?('Ferocity'))
-        field(1-@actor).each { |d| moves << "attack|#{a[:id]}|#{d[:id]}" if attack_allowed?(a,d)  }
+        defenders=field(1-@actor)+mine[:allies].select { |c| c[:name]=='Gamon' && !c.equal?(a) }
+        defenders.each { |d| moves << "attack|#{a[:id]}|#{d[:id]}" if attack_allowed?(a,d)  }
       end
     end
+    moves.concat(borrowed_moves) unless @borrowing
     moves.reject! { |m| m.start_with?('smash|') && find(m.split('|')[1])[:printed_name] }
     if basic? && moves.any? { |m| m.start_with?('attack|') && (c=find(m.split('|')[1])) && (c[:mocked_turn]==@turn || c[:must_attack]==@turn || mine[:shout_turn]==@turn) }
       moves.delete('pass')
@@ -245,12 +259,18 @@ class Duel
 
   def protectors
     a = find(@combat.first)
+    defender_seat=field(@active).include?(find(@combat.last)) ? @active : 1-@active
     return [] unless a && !a[:keys].include?('Stealth') && !mine(@active)[:allies].any? { |c| c[:name] == 'Hannah the Unstoppable' }
-    field(1-@active).select { |c| !c[:printed_name] && c[:ready] && !c[:no_protection] && !@attachments.any? { |a| a[:host]==c[:id] && a[:name]=='Cyclone' } && c[:id] != @combat.last && (c[:keys].include?('Protector') || (c[:name]=='Old Bones' && @combat.last==mine(1-@active)[:hero][:id]) || @attachments.any? { |a| a[:host] == c[:id] && a[:name] == 'Guard Duty' }) }
+    field(defender_seat).select { |c| !c[:printed_name] && c[:ready] && !c[:no_protection] && !@attachments.any? { |a| a[:host]==c[:id] && a[:name]=='Cyclone' } && c[:id] != @combat.last && (c[:keys].include?('Protector') || (c[:name]=='Old Bones' && @combat.last==mine(1-@active)[:hero][:id]) || @attachments.any? { |a| a[:host] == c[:id] && a[:name] == 'Guard Duty' }) }
   end
 
   def act(seat, move)
     raise ArgumentError, 'Illegal move' unless seat == @actor && legal.include?(move)
+    if move.start_with?('borrow ')
+      op,key,detail=move.split('|',3)
+      name,argument=detail.split('~',2)
+      return borrow_power(find(key),name) { act(seat,[op.delete_prefix('borrow '),key,argument].compact.join('|')) }
+    end
     ready_graysons = @players.each_with_index.flat_map { |p,i| p[:allies].filter_map { |c| [i,c] if c[:name]=='Lord Grayson Shadowbreaker' && c[:ready] } }
     op, x, y = move.split('|')
     hands_before=@players.map { |p| p[:hand].tally } if @attachments.any? { |a| a[:name]=='Evocation' }
@@ -288,7 +308,7 @@ class Duel
     when 'quest choice' then choose_reward(x)
     when 'queue'
       enqueue_tick(@waiting_ticks.find { |a| a[:id] == x })
-      continue_triggers
+      continue_triggers unless @phase==:card_choice
     when 'target entry'
       @chain << ['ally trigger',seat,@entry_name,x]
       window(:action)
@@ -340,7 +360,7 @@ class Duel
         defense = CARDS[armor[:name]]['defense'] + armor.fetch(:bones,0)
         defense += mine[:hero][:damage] if armor[:name]=='Aegis of the Blood God'
         defense += @attachments.count { |a| a[:owner]==seat && a[:name]=='Natural Defenses' } unless forms(seat).empty?
-        defense += @attachments.count { |a| a[:owner]==seat && a[:name]=='Stoneform' }
+        defense += @attachments.count { |a| a[:owner]==seat && ['Stoneform','Moonkin Form'].include?(a[:name]) }
         packet[1] = [0,packet[1]-defense].max
         @shield_decisions.unshift(seat) if packet[1].positive? && mine[:armor].any? { |a| a[:ready] }
       end
@@ -353,11 +373,13 @@ class Duel
       else
         destroy_equipment(x)
       end
-      @conflict = equipment_conflict(mine)
+      @conflict = portal_conflict(mine)
       window(@conflict_resume) if @conflict.empty?
     when 'skip', 'strike'
       if op == 'strike'
         w = strike_options(seat).find { |item| !x || item[:id]==x }
+        (@strike_weapons ||= {})[seat] ||= []
+        @strike_weapons[seat]<<w
         @striking[seat] = w
         strike_triggers(seat,w)
         w[:ready] = false
@@ -367,8 +389,13 @@ class Duel
         @chain << ['ranged strike',seat,nil,nil] if CARDS[w[:name]]['slot']=='Ranged'
         @chain << ['truesilver shield',seat,nil,nil] if w[:name]=='Truesilver Champion'
         queue_form_loss(seat)
-        @strike_bonus[seat] = weapon_attack(mine,w)
-        mine[:hero][:atk] += @strike_bonus[seat]
+        added=weapon_attack(mine,w)
+        @strike_bonus[seat]=@strike_bonus.fetch(seat,0)+added
+        mine[:hero][:atk]+=added
+        if dual_wield?(mine) && CARDS[w[:name]]['slot']!='Ranged' && @strike_weapons[seat].size==1 && strike_options(seat).any? { |other| CARDS[other[:name]]['slot']!='Ranged' }
+          check_damage
+          return
+        end
       end
       step = @phase == :strike_attack ? :attack : :defend
       window(step)
@@ -477,7 +504,12 @@ class Duel
         remove_from_hand('Heroic Throw')
         op, x = 'play', 'Heroic Throw'
       when 'play'
-        remove_from_hand(x)
+        if mine[:hand].include?(x) && y!='from graveyard'
+          remove_from_hand(x)
+        else
+          mine[:grave].delete_at(mine[:grave].index(x))
+          y=nil if y=='from graveyard'
+        end
         if x=='Sever the Cord'
           sacrifice,target = y.split(':')
           sacrifice_ally(seat,find(sacrifice))
@@ -486,19 +518,51 @@ class Duel
         cost = play_cost(CARDS.fetch(x))
         mine.delete(:cuffs_discount) if ability_card?(x)
         cost += CARDS[printed_name(find(y))]['cost'] if x=='Mind Control'
+        if y=='remove allies' && CARDS[x]['grave_payment']
+          select_grave_cost(seat,CARDS[x]['grave_payment'],'ally')
+          y=nil
+          cost=0
+        elsif ['Immolation Trap','Frost Trap'].include?(x)
+          target,method=x=='Frost Trap' ? [nil,y] : y.split('~')
+          if method=='exhaust hero'
+            mine[:hero][:ready]=false
+            cost=0
+          end
+          y=target
+        elsif x=='Shadowburn'
+          y,resource=y.split('~')
+          burn_resource=resource
+        elsif ['Blood Fury','Lightning Storm'].include?(x)
+          cost+=y.to_i
+        end
         y,cost = pay_talent_cost(seat,x,y,cost)
         cost += y.split(':').last.to_i if ['Aimed Shot','Arcane Missiles'].include?(x)
         mine[:spent] += [0,cost-(mine.delete(:card_discount)||0)].max
+        destroy_resource(burn_resource) if burn_resource
         mine[:hero][:damage] += 2 if ['Life Tap','Bloodrage'].include?(x)
       end
       unless op=='keep equipment'
         link=[op, seat, x, y, "L#{@revision}"]
         link[5]=source_key if op=='use ally'
         @chain << link
+        if op=='play' && ['Lightning Storm','Slice and Dice'].include?(x)
+          n=y.to_i
+          targets=spell_targets({'target'=>x=='Lightning Storm' ? 'ally' : 'character'},seat)
+          if x=='Slice and Dice'
+            g=mine[:grave]
+            ids=g.select { |c| CARDS[c]['combo'] }.map { |c| g.key(c) }
+            select_exact(seat,x,ids,n) { |keys| keys.each { |k| g.take(k) }; allocate_damage(link,seat,n,targets) }
+          else
+            allocate_damage(link,seat,n,targets)
+          end
+        end
         record_play(seat,x) if op=='play'
         @log << "P#{seat+1}: #{public_link(link)}"
       end
-      queue_form_loss(seat) if op=='play' && ability_card?(x) && !CARDS[x]['feral']
+      if op=='play' && ability_card?(x)
+        queue_form_loss(seat) unless CARDS[x]['feral']
+        portal_attachments(seat,'Moonkin Form').each { |a| battle_trigger(seat,'expire attachment',a[:id]) } unless CARDS[x]['ability_tag'].to_s.start_with?('Balance')
+      end
     end
     ready_graysons.each do |owner,c|
       battle_trigger(owner,c[:name],targets:characters.map { |obj| obj[:id] }) unless c[:ready]
@@ -518,6 +582,9 @@ class Duel
 
   def record_play(seat,name)
     p=mine(seat)
+    if ability_card?(name)
+      portal_attachments(seat,'Arcane Power').each { battle_trigger(seat,'Arcane Power',@chain.last[4]) }
+    end
     @attachments.select { |a| a[:owner]==seat && a[:name]=='Mind Vision' }.each { |a| battle_trigger(seat,'Mind Vision',a[:id]) }
     if ability_card?(name)
       if p[:ability_turn]!=@turn && @active==seat
@@ -553,17 +620,22 @@ class Duel
   end
 
   def start_turn
+    @forbidden_names=[]
+    @players.each { |pl| pl.delete(:arcane_links) }
     @players.each do |pl|
+      pl.delete(:mana_shield)
+      pl[:allies].each { |a| a.delete(:copied_powers) }
       pl.delete(:recombobulation)
       pl.delete(:quest_reduction)
       pl.delete(:inner_focus)
       pl[:weapons].each { |w| w.delete(:girdle) }
     end
-    @attachments.each { |a| a[:ready]=true if a[:owner]==@active }
+    locked=mine(1-@active)[:allies].any? { |a| a[:name]=='Ivus the Forest Lord' }
+    @attachments.each { |a| a[:ready]=true if a[:owner]==@active && !locked }
     @turn += 1
     @placed = false
     mine(@active)[:spent] = 0
-    equipment(mine(@active)).each { |w| w[:ready] = true }
+    equipment(mine(@active)).each { |w| w[:ready] = true } unless locked
     field(@active).each do |c|
       c[:can_activate] = true
       skip = c.delete(:skip_ready)
@@ -572,7 +644,7 @@ class Duel
       if c[:name]=='Helwen' && !c[:ready] && !skip && !rooted && !earthbound
         (@helwen_ready ||= []) << c[:id]
       else
-        c[:ready] = true unless skip || rooted || earthbound
+        c[:ready] = true unless skip || rooted || earthbound || (locked && c!=mine(@active)[:hero])
       end
     end
     window(:ready)
@@ -653,20 +725,22 @@ class Duel
         strike_window(:defend)
       else
         @phase = :protect
-        @actor = 1-@active
+        @actor = field(@active).include?(find(@combat.last)) ? @active : 1-@active
       end
     when :defend
       a, d = @combat.map { |id| find(id) }
       if a && d
         @log << "#{a[:name]} fought #{d[:name]}."
         retaliation = (a[:keys].include?('Long-Range') || a[:bow_range]) ? 0 : d[:atk]
-        return damage([[d, combat_amount(@active,a,a[:atk])], [a, combat_amount(1-@active,d,retaliation)]], combat: true)
+        defender_seat=field(@active).include?(d) ? @active : 1-@active
+        return damage([[d, combat_amount(@active,a,a[:atk])], [a, combat_amount(defender_seat,d,retaliation)]], combat: true)
       end
       end_combat
     end
   end
 
-  def damage(packets, combat: false, freeze_targets: false, source_seat: nil, hero_source: false, bypass: false, &after_damage)
+  def damage(packets, combat_spell: false, combat: false, freeze_targets: false, source_seat: nil, hero_source: false, bypass: false, &after_damage)
+    @spell_combat=combat_spell
     @damage_source = [source_seat,hero_source]
     @bypass_shield = []
     @after_damage = after_damage
@@ -709,7 +783,7 @@ class Duel
     else
       @packets.each do |packet|
         c, amount = packet
-        if !@bypass_shield.include?(c[:id]) && (c[:prevent_damage] || (@combat_damage && c[:stealth_guard] && c[:keys].include?('Stealth')))
+        if !@bypass_shield.include?(c[:id]) && (c[:prevent_damage] || ((@combat_damage || @spell_combat) && c[:stealth_guard] && c[:keys].include?('Stealth')))
           packet[1] = amount = 0
         end
         if c[:combat_shield] && !@bypass_shield.include?(c[:id])
@@ -731,6 +805,7 @@ class Duel
       @combat_damage ? end_combat : window(@resume_phase)
       packets, @packets = @packets, nil
       callback, @after_damage = @after_damage, nil
+      @spell_combat=false
       callback.call(packets) if callback
     end
   end
@@ -741,17 +816,24 @@ class Duel
         item = p[zone].find { |e| e[:id] == id }
         next unless item
         if zone == :weapons && @combat && @striking[seat].equal?(item)
-          p[:hero][:atk] -= @strike_bonus.delete(seat)
-          @striking.delete(seat)
+          @strike_weapons&.dig(seat)&.delete(item)
+          p[:hero][:atk] -= @strike_bonus.delete(seat).to_i
+          @striking[seat]=@strike_weapons&.dig(seat)&.last
+          if @striking[seat]
+            @strike_bonus[seat]=weapon_attack(p,@striking[seat])
+            p[:hero][:atk]+=@strike_bonus[seat]
+          end
         end
         p[zone].delete(item)
-        p[:grave] << item[:name]
+        mine(item.fetch(:previous_controller,seat))[:grave] << item[:name]
         return
       end
     end
   end
 
   def end_combat
+    @strike_weapons={}
+    @players.each { |pl| pl[:hero][:atk]-=pl[:hero].delete(:berserk_combat).to_i }
     @strike_bonus.each { |seat, n| mine(seat)[:hero][:atk] -= n }
     @players.each { |p| p[:hero].delete(:bow_range) }
     @players.each { |p| p[:hero].delete(:combat_shield) }
@@ -764,6 +846,7 @@ class Duel
     op, seat, x, y = link
     p = mine(seat)
     case op
+
     when 'ongoing trigger' then resolve_ongoing_trigger(seat,x,y)
     when 'invoke' then resolve_additional_power(seat,x,y)
     when 'fang restriction' then mine(x)[:fang_turn]=@turn
@@ -790,7 +873,7 @@ class Duel
         2.times { draw_one(seat) unless @result } if op=='return Tooga'
       end
     when 'ranged strike' then p[:hero][:bow_range] = true if @combat
-    when 'lose form' then forms(seat).reject { |a| a[:name]=='Travel Form' }.each { |a| remove_attachment(a) }
+    when 'lose form' then forms(seat).reject { |a| ['Travel Form','Moonkin Form'].include?(a[:name]) }.each { |a| remove_attachment(a) }
     when 'armor trigger'
       case x
       when 'Argent Crusader' then [seat,1-seat].each { |i| draw_one(i) }
@@ -882,6 +965,7 @@ class Duel
         c[:turn_bonus] = c.fetch(:turn_bonus, 0) + bonus
       end
     when 'attack'
+      portal_attachments(seat,'Berserking').each { |a| battle_trigger(seat,'Berserking',a[:id]) } if x==p[:hero][:id]
       return unless attack_allowed?(find(x),find(y))
       @combat = [x, y]
       find(x)[:ready] = false
@@ -899,7 +983,7 @@ class Duel
       end
       attacker[:attacked_turn]=@turn
       attacker[:attacked_hero_turn]=@turn if y==mine(1-seat)[:hero][:id]
-      @strike_bonus,@striking = {},{}
+      @strike_bonus,@striking,@strike_weapons = {},{},{}
       strike_window(:attack)
     when 'play'
       card = CARDS.fetch(x)
@@ -913,6 +997,10 @@ class Duel
         end
         battle_trigger(seat,x,targets:spell_targets({'target'=>'damaged ally'},seat)) if x=='Halberd of Smiting'
         battle_trigger(seat,x,targets:characters.map { |c| c[:id] }) if x=='Will of Arlokk'
+        if x=='Touch of Chaos'
+          source=p[zone].last
+          source[:removed]=p[:grave].select { |n| ability_card?(n) }.map { |n| p[:grave].take(p[:grave].key(n)) }
+        end
         battle_trigger(seat,x) if x=='The Lobotomizer'
         conflicts = equipment_conflict(p)
         if conflicts.size > 1
@@ -925,6 +1013,11 @@ class Duel
         p[:allies] << {owner:seat,turn_bonus: bonus, id: "A#{@serial}", name: x, atk: card['attack'] + bonus, hp: card['health'],
                        damage: 0, born: @turn, ready: true, keys: card['keywords'].dup}
         entering = p[:allies].last
+        if x=='Doomguard'
+          battle_trigger(seat,x,entering[:id])
+        elsif x=="Nyn'jah"
+          battle_trigger(seat,x,entering[:id],targets:equipment(mine(1-seat)).select { |e| equipment_targetable?(e,seat) }.map { |e| e[:id] })
+        end
         mine(1-seat)[:allies].count { |a| a[:name]=='Stone Guard Rashun' }.times { battle_trigger(1-seat,'Stone Guard Rashun',entering[:id]) }
         battle_trigger(seat,x,entering[:id]) if x=='Barak the Shamed'
         mine(1-seat)[:allies].count { |a| a[:name]=='Watcher Mal’wi' }.times { @chain << ['watcher damage',1-seat,entering[:id],nil] }
@@ -934,6 +1027,7 @@ class Duel
             other = CARDS[a[:name]]
             card['pet'] ? other['pet'] : (card['totem'] ? other['totem']==card['totem'] : a[:name]==x)
           end
+          pets=portal_conflict(p) if card['pet']
           if pets.size>1
             @conflict,@conflict_resume = pets,@phase
             @phase,@actor = :uniqueness,seat
@@ -991,6 +1085,8 @@ class Duel
 
   def check_damage
     synchronize_controls
+    restore_borrowed_equipment
+    check_hogger_departures
     @players.each_with_index do |p, i|
       loop do
         refresh_army(p)
@@ -1000,7 +1096,16 @@ class Duel
       end
       p[:hand].reject! { |name| CARDS.dig(name,'token') }
       p[:grave].reject! { |name| CARDS.dig(name,'token') }
-      @result = "Player #{2-i} wins by hero damage."  if p[:hero][:damage] >= p[:hero][:hp] && p[:allies].none? { |c| c[:name]=='Valthak Spiritdrinker' }
+      @result = "Player #{2-i} wins by hero damage."  if p[:hero][:damage] >= p[:hero][:hp] && !portal_immortal?(i,p[:hero]) && p[:allies].none? { |c| c[:name]=='Valthak Spiritdrinker' }
+    end
+    if [:ready,:draw,:action,:attack,:defend,:end].include?(@phase)
+      @players.each_with_index do |pl,i|
+        conflicts=portal_conflict(pl)
+        next unless conflicts.size>1
+        @conflict,@conflict_resume=conflicts,@phase
+        @phase,@actor=:uniqueness,i
+        break
+      end
     end
     @attachments.select { |a| a[:host] && !find(a[:host]) && !@players.any? { |player| equipment(player).any? { |e| e[:id]==a[:host] } } }.each { |a| remove_attachment(a) }
   end
@@ -1043,7 +1148,7 @@ class Duel
      plays: @plays.last(48), attachments: @attachments, resource_labels: public_resource_labels(seat), links: @chain.map { |l| chain_view(l) },
      choice_prompt: (@card_choice[:prompt] if @phase==:card_choice && seat==@actor),
      combat: @combat, pending_damage: @phase == :prevent ? @packets.map { |c,n| [c[:id],n] } : nil, log: @log.last(6), moves: seat == @actor ? legal : [],
-     players: @players.each_with_index.map { |p,i| {field: field(i).map { |c| c[:printed_name] ? c.merge(name:c[:printed_name],sheep:true) : c }, revealed_hand: (@attachments.any? { |a| a[:owner]!=i && a[:name]=='Mind Vision' } ? p[:hand].dup : nil), hand: p[:hand].size, deck: p[:deck].size,
+     players: @players.each_with_index.map { |p,i| {field: field(i).map { |c| c[:printed_name] ? c.merge(name:c[:printed_name],sheep:true) : c }, revealed_hand: (@attachments.any? { |a| a[:owner]!=i && a[:name]=='Mind Vision' } ? p[:hand].dup : nil), hand: p[:hand].size, top_card: (p[:deck].last if p[:face_up_deck]), deck: p[:deck].size,
        quests: p[:quests], items:p[:items], armor: p[:armor], weapons: p[:weapons], power: p[:power],
        resources: p[:resources].size, available: funds(i), grave: p[:grave]} }}
   end

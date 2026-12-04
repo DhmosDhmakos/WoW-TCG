@@ -1,5 +1,5 @@
 module ControlAndReplacements
-  def printed_name(ally) = ally[:printed_name] || ally[:name]
+  def printed_name(ally) = ally[:borrow_original] || ally[:printed_name] || ally[:name]
 
   def resource_ids(seat)
     p=mine(seat)
@@ -75,11 +75,11 @@ module ControlAndReplacements
          end
     data=Duel::CARDS[name] || {}
     school=data['damage_school'] || ({'Morova of the Sands'=>'nature','Daspien Bladedancer'=>'melee','Ta’zo'=>'fire','Infernal fire'=>'fire','Dizdemona'=>'shadow','Radak Doombringer'=>'shadow','Omedus the Punisher'=>'shadow','Shadow Bolt'=>'shadow','Rain of Fire'=>'fire','Corruption'=>'shadow','Eye of Flame'=>'fire'})[name]
-    @resolving_card={name:name,seat:seat,school:school,ability:data['type'] && ability_card?(name),source:(op=='invoke' ? source.split('~').last : link[5]),op:op}
+    @resolving_card={link:link[4],name:name,seat:seat,school:school,ability:data['type'] && ability_card?(name),source:(op=='invoke' ? source.split('~').last : link[5]),op:op}
     # Targets chosen before a response can become illegal before resolution.
     target_arg=(op=='Ta’zo flip' ? source : detail)
     target_arg=portal_target_argument(op,name,target_arg)
-    if protected_target?(seat,target_arg) && targeted_operation?(op)
+    if protected_target?(seat,target_arg) && targeted_operation?(op) && data['effect']!='divide'
       if op=='play' && %w[chain\ targets cleave\ targets two\ characters two\ ally\ clauses].include?(data['target'])
 
         link=link.dup
@@ -151,6 +151,8 @@ module ControlAndReplacements
       p=mine(hero_seat)
       amount+=p[:armor].count { |a| a[:name]=='Chromatic Cloak' } if !@combat_damage && context[:ability]
       amount += 2*@attachments.count { |a| a[:owner]==hero_seat && a[:name]=='Fel Armor' } if !@combat_damage && context[:ability] && amount.positive?
+      amount+=p.fetch(:arcane_links,{}).fetch(context[:link],0) if context[:ability] && amount.positive?
+      amount+=portal_attachments(hero_seat,'Moonkin Form').size if Duel::CARDS.dig(context[:name],'ability_tag').to_s.start_with?('Balance') && amount.positive?
       if school=='nature' && p[:stormstrike]==@turn && amount>0
         amount+=2
         p.delete(:stormstrike)
@@ -163,6 +165,11 @@ module ControlAndReplacements
     end
     amount=stance_damage(attacker,target,amount,bypass)
     return amount if bypass
+    if @combat_damage && attacker && target==mine(victim)[:hero] && !hero_seat
+      saved=[amount,mine(victim).fetch(:mana_shield,0)].min
+      mine(victim)[:mana_shield]=mine(victim).fetch(:mana_shield,0)-saved
+      amount-=saved
+    end
     if amount.positive?
       ward=@attachments.find { |a| (a[:name]=='Power Word: Shield' && a[:host]==target[:id]) || (a[:name]=='Inner Fire' && a[:owner]==victim && target==mine(victim)[:hero]) }
       if ward
@@ -172,10 +179,10 @@ module ControlAndReplacements
     end
     return 0 if target.equal?(mine(victim)[:hero]) && @attachments.any? { |a| a[:owner]==victim && a[:name]=='Ice Block' }
     return 0 if @combat_damage && target[:name]=='Brother Rhone' && attacker && @combat.first==attacker[:id] && !hero_seat
-    if !@combat_damage && context[:ability]
+    if !(@combat_damage || @spell_combat) && context[:ability]
       amount = [0,amount-@attachments.count { |a| a[:host]==target[:id] && a[:name]=='Dampen Magic' }].max
     end
-    if @combat_damage
+    if @combat_damage || @spell_combat
       return 0 if attacker&.dig(:no_combat_out)==@turn || target[:no_combat_in]==@turn
       return 0 if target[:id]==@protecting_id && target.equal?(mine(victim)[:hero]) && @attachments.any? { |a| a[:owner]==victim && a[:name]=='Undaunted Defense' }
     end
@@ -202,7 +209,21 @@ module ControlAndReplacements
     if amount.positive? && (owner=@players.index { |pl| pl[:hero].equal?(target) })
       amount += 2*@attachments.count { |a| a[:owner]==owner && a[:name]=='Fel Armor' }
     end
+    before=target[:damage]
     super(target,amount)
+    if target[:damage]<before && context
+      seat=context[:seat]
+      if context[:ability] && context[:op]!='use ally'
+        mine(seat)[:weapons].count { |w| w[:name]=='Benediction' }.times { battle_trigger(seat,'Naolin draw') }
+      end
+      if context[:ability] && field(seat).include?(target) && context[:op]!='use ally'
+        portal_attachments(seat,'Illumination').each { battle_trigger(seat,'Inner Focus',Duel::CARDS[context[:name]]['cost']) }
+      end
+      victim=@players.index { |pl| pl[:hero]==target }
+      if victim && (context[:op]=='use ally' || context[:op]=='ally trigger' || seat!=victim)
+        portal_attachments(victim,'Spiritual Attunement').each { battle_trigger(victim,'Spiritual Attunement') }
+      end
+    end
   end
 
   def control_ally(ally,seat,kind,source=nil)

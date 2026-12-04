@@ -289,7 +289,7 @@ module SetPowers
     army = p[:allies]
     seat = @players.index(p)
     if @combat && @strike_bonus.key?(seat) && (weapon=@striking[seat])
-      atk = weapon_attack(p,weapon)
+      atk = (@strike_weapons&.dig(seat) || [weapon]).select { |w| p[:weapons].include?(w) }.sum { |w| weapon_attack(p,w) }
       p[:hero][:atk] += atk-@strike_bonus[seat]
       @strike_bonus[seat] = atk
     end
@@ -297,7 +297,12 @@ module SetPowers
       attached = @attachments.select { |a| a[:host] == c[:id] }
       {atk: 'attack_bonus', hp: 'health_bonus'}.each do |stat,key|
         value = attached.sum { |a| Duel::CARDS[a[:name]].fetch(key,0) }
+        value+=p[:grave].count { |n| Duel::CARDS[n]['type']=='ally' } if c[:name]=='Stitches'
         if c.equal?(p[:hero])
+          if stat==:atk
+            value-=portal_attachments(seat,'Seal of the Crusader').size
+            value+=portal_attachments(seat,'Blood Fury').sum { |a| a[:counters].to_i } if @combat && @combat.first==c[:id]
+          end
           value += 20*@attachments.count { |a| a[:owner]==seat && a[:name]=='Last Stand' } if stat==:hp
           value += 5*p[:items].count { |item| item[:name]=='Myrmidon’s Signet' } if stat==:hp
           cats=forms(seat).count { |a| Duel::CARDS[a[:name]]['form']=='Cat' }
@@ -509,6 +514,7 @@ module SetPowers
   def attack_allowed?(attacker, defender)
     if attacker && defender
       seat=field(0).include?(attacker) ? 0 : 1
+      return false if mine(seat)[:trapped]==@turn || attacker[:trapped]==@turn
       return false if mine(seat)[:shout_turn]==@turn && defender!=mine(1-seat)[:hero] && attack_allowed?(attacker,mine(1-seat)[:hero])
 
       return false if @attachments.any? { |a| a[:host]==attacker[:id] && ['Deep Freeze','Cyclone'].include?(a[:name]) }
@@ -531,7 +537,7 @@ module SetPowers
   def forms(seat) = @attachments.select { |a| a[:owner]==seat && Duel::CARDS[a[:name]]['form'] }
 
   def queue_form_loss(seat)
-    @chain << ['lose form',seat,nil,nil] if forms(seat).any? { |a| a[:name]!='Travel Form' }
+    @chain << ['lose form',seat,nil,nil] if forms(seat).any? { |a| !['Travel Form','Moonkin Form'].include?(a[:name]) }
   end
 
   def remove_attachment(a)
@@ -1077,6 +1083,7 @@ module SetPowers
   def continue_triggers
     loop do
       enqueue_tick(@waiting_ticks.first) if @waiting_ticks.size == 1
+      return if @phase==:card_choice
       return @phase = :order_triggers unless @waiting_ticks.empty?
       if @trigger_groups.empty?
         window(@trigger_resume)
@@ -1090,6 +1097,19 @@ module SetPowers
     @waiting_ticks.delete(event)
     link=event[:link].dup
     link[6]=event[:id] if event[:id].to_s.match?(/\A[AHEP]\d+\z/)
-    @chain << link
+    if link[0]=='announce doom'
+      ids=spell_targets({'target'=>'opposing ally'},link[1])
+      return if ids.empty?
+      if ids.size==1
+        @chain<<['battle trigger',link[1],'doom destroy',ids.first]
+      else
+        card_decision(link[1],'Doomguard · Choose an opposing ally',ids) do |id|
+          @chain<<['battle trigger',link[1],'doom destroy',id]
+          continue_triggers
+        end
+      end
+    else
+      @chain << link
+    end
   end
 end

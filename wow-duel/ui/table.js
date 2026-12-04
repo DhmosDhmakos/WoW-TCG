@@ -343,6 +343,7 @@ function zone(i) {
   }
   const piles=el("div",undefined,"piles"), deck=area("Deck","deck"),grave=area("Graveyard","grave");
   deck.append(el("strong",String(p.deck)));
+  if(p.top_card)deck.append(card(p.top_card,p.top_card,"TOP CARD","Face up"));
   const d=el("details");d.append(el("summary",p.grave.length+" cards"),el("p",p.grave.join(" · ")||"Empty"));grave.append(d);
   piles.append(deck,grave);
   const h=own?hand():area("Opponent’s hand","hand");

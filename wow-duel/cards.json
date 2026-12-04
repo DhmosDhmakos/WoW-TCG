@@ -9753,5 +9753,686 @@
     "printing": "Dark Portal-311C",
     "draw": 0,
     "your_turn": true
+  },
+  "Moonkin Form": {
+    "type": "instant",
+    "cost": 2,
+    "rarity": "Rare",
+    "printing": "Dark Portal-23R",
+    "classes": [
+      "Druid"
+    ],
+    "effect": "ongoing",
+    "target": "none",
+    "ability_tag": "Balance Talent",
+    "form": "Moonkin",
+    "talent_heroes": [
+      "Morova of the Sands"
+    ]
+  },
+  "Frost Trap": {
+    "type": "instant",
+    "cost": 4,
+    "rarity": "Rare",
+    "printing": "Dark Portal-33R",
+    "classes": [
+      "Hunter"
+    ],
+    "effect": "frost trap",
+    "target": "trap payment",
+    "ability_tag": "Survival"
+  },
+  "Immolation Trap": {
+    "type": "instant",
+    "cost": 3,
+    "rarity": "Uncommon",
+    "printing": "Dark Portal-35U",
+    "classes": [
+      "Hunter"
+    ],
+    "effect": "attach",
+    "target": "trap attacker",
+    "ability_tag": "Survival",
+    "tick": 2,
+    "damage_school": "fire"
+  },
+  "Arcane Power": {
+    "type": "ability",
+    "cost": 1,
+    "rarity": "Rare",
+    "printing": "Dark Portal-44R",
+    "classes": [
+      "Mage"
+    ],
+    "effect": "ongoing",
+    "target": "none",
+    "ability_tag": "Arcane Talent",
+    "talent_heroes": [
+      "Ruby Gemsparkle"
+    ]
+  },
+  "Mana Shield": {
+    "type": "instant",
+    "cost": 2,
+    "rarity": "Rare",
+    "printing": "Dark Portal-52R",
+    "classes": [
+      "Mage"
+    ],
+    "effect": "ongoing",
+    "target": "none",
+    "ability_tag": "Arcane"
+  },
+  "Spellsteal": {
+    "type": "ability",
+    "cost": 3,
+    "rarity": "Rare",
+    "printing": "Dark Portal-54R",
+    "classes": [
+      "Mage"
+    ],
+    "effect": "steal",
+    "target": "ability permanent",
+    "ability_tag": "Arcane"
+  },
+  "Illumination": {
+    "type": "ability",
+    "cost": 4,
+    "rarity": "Rare",
+    "printing": "Dark Portal-59R",
+    "classes": [
+      "Paladin"
+    ],
+    "effect": "ongoing",
+    "target": "none",
+    "ability_tag": "Holy Talent",
+    "talent_heroes": [
+      "Aleyah Dawnborn"
+    ]
+  },
+  "Seal of Command": {
+    "type": "ability",
+    "cost": 3,
+    "rarity": "Rare",
+    "printing": "Dark Portal-63R",
+    "classes": [
+      "Paladin"
+    ],
+    "effect": "ongoing",
+    "target": "none",
+    "ability_tag": "Retribution Talent",
+    "seal": true,
+    "talent_heroes": [
+      "Savin Lightguard"
+    ],
+    "damage_school": "holy"
+  },
+  "Seal of the Crusader": {
+    "type": "ability",
+    "cost": 3,
+    "rarity": "Uncommon",
+    "printing": "Dark Portal-64U",
+    "classes": [
+      "Paladin"
+    ],
+    "effect": "ongoing",
+    "target": "none",
+    "ability_tag": "Retribution",
+    "seal": true
+  },
+  "Spiritual Attunement": {
+    "type": "ability",
+    "cost": 3,
+    "rarity": "Uncommon",
+    "printing": "Dark Portal-65U",
+    "classes": [
+      "Paladin"
+    ],
+    "effect": "ongoing",
+    "target": "none",
+    "ability_tag": "Protection"
+  },
+  "Blade Flurry": {
+    "type": "ability",
+    "cost": 4,
+    "rarity": "Rare",
+    "printing": "Dark Portal-80R",
+    "classes": [
+      "Rogue"
+    ],
+    "effect": "ongoing",
+    "target": "none",
+    "ability_tag": "Combat Talent",
+    "talent_heroes": [
+      "Daspien Bladedancer"
+    ],
+    "damage_school": "melee"
+  },
+  "Shiv": {
+    "type": "ability",
+    "cost": 1,
+    "rarity": "Common",
+    "printing": "Dark Portal-87C",
+    "classes": [
+      "Rogue"
+    ],
+    "effect": "shiv",
+    "target": "character",
+    "ability_tag": "Combat Combo",
+    "combo": true,
+    "damage_school": "melee"
+  },
+  "Slice and Dice": {
+    "type": "instant",
+    "cost": 2,
+    "rarity": "Uncommon",
+    "printing": "Dark Portal-89U",
+    "classes": [
+      "Rogue"
+    ],
+    "effect": "divide",
+    "target": "combo division",
+    "ability_tag": "Assassination Finishing Move",
+    "damage_school": "melee"
+  },
+  "Lightning Storm": {
+    "type": "ability",
+    "cost": 2,
+    "rarity": "Uncommon",
+    "printing": "Dark Portal-98U",
+    "classes": [
+      "Shaman"
+    ],
+    "effect": "divide",
+    "target": "paid division",
+    "ability_tag": "Elemental",
+    "elemental": true,
+    "damage_school": "nature"
+  },
+  "Fel Domination": {
+    "type": "ability",
+    "cost": 2,
+    "rarity": "Rare",
+    "printing": "Dark Portal-107R",
+    "classes": [
+      "Warlock"
+    ],
+    "effect": "ongoing",
+    "target": "none",
+    "ability_tag": "Demonology Talent",
+    "talent_heroes": [
+      "Radak Doombringer",
+      "Zenith Shadowforce"
+    ]
+  },
+  "Shadowburn": {
+    "type": "instant",
+    "cost": 2,
+    "rarity": "Rare",
+    "printing": "Dark Portal-113R",
+    "classes": [
+      "Warlock"
+    ],
+    "effect": "shadowburn",
+    "target": "burn cost",
+    "ability_tag": "Destruction Talent",
+    "talent_heroes": [
+      "Pagatha Soulbinder"
+    ],
+    "damage_school": "shadow"
+  },
+  "Dual Wield": {
+    "type": "instant",
+    "cost": 1,
+    "rarity": "Uncommon",
+    "printing": "Dark Portal-127U",
+    "classes": [
+      "Hunter",
+      "Rogue",
+      "Warrior"
+    ],
+    "effect": "ongoing",
+    "target": "none"
+  },
+  "Escape Artist": {
+    "type": "instant",
+    "cost": 1,
+    "rarity": "Uncommon",
+    "printing": "Dark Portal-129U",
+    "effect": "escape artist",
+    "target": "hero threat",
+    "faction": "Alliance",
+    "talent_heroes": [
+      "Timmo Shadestep",
+      "Dizdemona",
+      "Ruby Gemsparkle"
+    ]
+  },
+  "Berserking": {
+    "type": "ability",
+    "cost": 3,
+    "rarity": "Uncommon",
+    "printing": "Dark Portal-134U",
+    "effect": "ongoing",
+    "target": "none",
+    "faction": "Horde",
+    "talent_heroes": [
+      "Ta’zo",
+      "Sen’zir Beastwalker",
+      "Mojo Mender Ja'nah"
+    ]
+  },
+  "Blood Fury": {
+    "type": "ability",
+    "cost": 4,
+    "rarity": "Uncommon",
+    "printing": "Dark Portal-135U",
+    "effect": "ongoing",
+    "target": "fury counters",
+    "faction": "Horde",
+    "talent_heroes": [
+      "Gorebelly",
+      "Radak Doombringer",
+      "Haruka Skycaller",
+      "Azarak Wolfsblood"
+    ]
+  },
+  "Boat to Booty Bay": {
+    "type": "ability",
+    "cost": 4,
+    "rarity": "Epic",
+    "printing": "Dark Portal-138E",
+    "effect": "ongoing",
+    "target": "none",
+    "ongoing_slot": "Boat to Booty Bay"
+  },
+  "Echoes of the Shifting Sands": {
+    "type": "ability",
+    "cost": 15,
+    "rarity": "Epic",
+    "printing": "Dark Portal-140E",
+    "effect": "echoes",
+    "target": "none"
+  },
+  "Fortune Telling": {
+    "type": "ability",
+    "cost": 8,
+    "rarity": "Rare",
+    "printing": "Dark Portal-143R",
+    "effect": "overturn",
+    "target": "none"
+  },
+  "Doomguard": {
+    "type": "ally",
+    "cost": 7,
+    "rarity": "Rare",
+    "printing": "Dark Portal-104R",
+    "attack": 8,
+    "health": 8,
+    "school": "Melee",
+    "traits": "Doomguard Demon",
+    "keywords": [],
+    "classes": [
+      "Warlock"
+    ],
+    "pet": true
+  },
+  "Goldenmoon": {
+    "type": "ally",
+    "cost": 3,
+    "rarity": "Uncommon",
+    "printing": "Dark Portal-165U",
+    "attack": 2,
+    "health": 2,
+    "school": "Melee",
+    "traits": "Night Elf Rogue",
+    "keywords": [
+      "Elusive"
+    ],
+    "faction": "Alliance"
+  },
+  "High Priestess Tyrande Whisperwind": {
+    "type": "ally",
+    "cost": 5,
+    "rarity": "Epic",
+    "printing": "Dark Portal-167E",
+    "attack": 3,
+    "health": 4,
+    "school": "Holy",
+    "traits": "Night Elf Priest",
+    "keywords": [],
+    "faction": "Alliance",
+    "unique": true
+  },
+  "Ivus the Forest Lord": {
+    "type": "ally",
+    "cost": 14,
+    "rarity": "Epic",
+    "printing": "Dark Portal-169E",
+    "attack": 10,
+    "health": 10,
+    "school": "Nature",
+    "traits": "Ancient",
+    "keywords": [],
+    "faction": "Alliance",
+    "unique": true
+  },
+  "Clara Graves": {
+    "type": "ally",
+    "cost": 5,
+    "rarity": "Uncommon",
+    "printing": "Dark Portal-203U",
+    "attack": 4,
+    "health": 3,
+    "school": "Arcane",
+    "traits": "Undead Mage",
+    "keywords": [],
+    "faction": "Horde",
+    "grave_payment": 4
+  },
+  "Dramla Lifebender": {
+    "type": "ally",
+    "cost": 6,
+    "rarity": "Rare",
+    "printing": "Dark Portal-207R",
+    "attack": 4,
+    "health": 5,
+    "school": "Fire",
+    "traits": "Undead Warlock",
+    "keywords": [],
+    "faction": "Horde",
+    "talent_heroes": [
+      "Omedus the Punisher",
+      "Kayleitha",
+      "Morganis Blackvein",
+      "Pagatha Soulbinder"
+    ]
+  },
+  "Gamon": {
+    "type": "ally",
+    "cost": 1,
+    "rarity": "Uncommon",
+    "printing": "Dark Portal-209U",
+    "attack": 1,
+    "health": 1,
+    "school": "Melee",
+    "traits": "Tauren Warrior",
+    "keywords": [],
+    "faction": "Horde",
+    "unique": true
+  },
+  "Julia Graves": {
+    "type": "ally",
+    "cost": 1,
+    "rarity": "Common",
+    "printing": "Dark Portal-216C",
+    "attack": 2,
+    "health": 1,
+    "school": "Shadow",
+    "traits": "Undead Warlock",
+    "keywords": [],
+    "faction": "Horde",
+    "grave_payment": 2
+  },
+  "Koringar the Heavy": {
+    "type": "ally",
+    "cost": 7,
+    "rarity": "Uncommon",
+    "printing": "Dark Portal-219U",
+    "attack": 5,
+    "health": 5,
+    "school": "Melee",
+    "traits": "Tauren Warrior",
+    "keywords": [],
+    "faction": "Horde"
+  },
+  "Lokholar the Ice Lord": {
+    "type": "ally",
+    "cost": 14,
+    "rarity": "Epic",
+    "printing": "Dark Portal-222E",
+    "attack": 10,
+    "health": 10,
+    "school": "Frost",
+    "traits": "Elemental",
+    "keywords": [],
+    "faction": "Horde",
+    "unique": true,
+    "damage_school": "frost"
+  },
+  "Nyn'jah": {
+    "type": "ally",
+    "cost": 4,
+    "rarity": "Common",
+    "printing": "Dark Portal-226C",
+    "attack": 3,
+    "health": 3,
+    "school": "Melee",
+    "traits": "Troll Rogue",
+    "keywords": [],
+    "faction": "Horde"
+  },
+  "Queen Sylvanas Windrunner": {
+    "type": "ally",
+    "cost": 9,
+    "rarity": "Epic",
+    "printing": "Dark Portal-229E",
+    "attack": 5,
+    "health": 7,
+    "school": "Melee",
+    "traits": "Undead Banshee Ranger",
+    "keywords": [],
+    "faction": "Horde",
+    "unique": true
+  },
+  "Stitches": {
+    "type": "ally",
+    "cost": 4,
+    "rarity": "Epic",
+    "printing": "Dark Portal-246E",
+    "attack": 0,
+    "health": 0,
+    "school": "Melee",
+    "traits": "Undead Abomination",
+    "keywords": [],
+    "unique": true
+  },
+  "Jin'do's Evil Eye": {
+    "type": "item",
+    "cost": 4,
+    "rarity": "Rare",
+    "printing": "Dark Portal-264R",
+    "classes": [
+      "Druid",
+      "Paladin",
+      "Priest",
+      "Shaman"
+    ],
+    "slot": "Neck"
+  },
+  "Ring of the Unliving": {
+    "type": "item",
+    "cost": 4,
+    "rarity": "Epic",
+    "printing": "Dark Portal-268E",
+    "classes": [
+      "Druid",
+      "Hunter",
+      "Paladin",
+      "Rogue",
+      "Shaman",
+      "Warrior"
+    ],
+    "slot": "Ring",
+    "limit": 2
+  },
+  "Anathema": {
+    "type": "weapon",
+    "cost": 5,
+    "rarity": "Rare",
+    "printing": "Dark Portal-270R",
+    "classes": [
+      "Priest"
+    ],
+    "attack": 1,
+    "strike": 4,
+    "search_tags": [
+      "Staff"
+    ],
+    "two_handed": true
+  },
+  "Thunderfury, Blessed Blade of the Windseeker": {
+    "type": "weapon",
+    "cost": 9,
+    "rarity": "Epic",
+    "printing": "Dark Portal-283E",
+    "classes": [
+      "Hunter",
+      "Paladin",
+      "Rogue",
+      "Warrior"
+    ],
+    "attack": 6,
+    "strike": 5,
+    "search_tags": [
+      "Sword"
+    ],
+    "damage_school": "nature"
+  },
+  "Touch of Chaos": {
+    "type": "weapon",
+    "cost": 6,
+    "rarity": "Rare",
+    "printing": "Dark Portal-284R",
+    "classes": [
+      "Mage",
+      "Priest",
+      "Warlock"
+    ],
+    "attack": 1,
+    "strike": 1,
+    "search_tags": [
+      "Wand"
+    ],
+    "slot": "Ranged",
+    "school": "Shadow"
+  },
+  "Zin'rokh, Destroyer of Worlds": {
+    "type": "weapon",
+    "cost": 7,
+    "rarity": "Epic",
+    "printing": "Dark Portal-288E",
+    "classes": [
+      "Hunter",
+      "Paladin",
+      "Warrior"
+    ],
+    "attack": 5,
+    "strike": 8,
+    "search_tags": [
+      "Sword"
+    ],
+    "two_handed": true
+  },
+  "Rescue the Survivors!": {
+    "type": "quest",
+    "cost": 3,
+    "rarity": "Rare",
+    "printing": "Dark Portal-297R",
+    "draw": 0,
+    "your_turn": true,
+    "faction": "Alliance",
+    "talent_heroes": [
+      "Phadalus the Enlightened",
+      "Anchorite Kalinna"
+    ]
+  },
+  "Wanted: \"Hogger\"": {
+    "type": "quest",
+    "cost": 1,
+    "rarity": "Rare",
+    "printing": "Dark Portal-299R",
+    "draw": 0,
+    "your_turn": true,
+    "faction": "Alliance",
+    "talent_heroes": [
+      "Graccus",
+      "Blaine Roberts",
+      "Anduin Lothar",
+      "Litori Frostburn",
+      "Victoria Jaton",
+      "Zenith Shadowforce"
+    ]
+  },
+  "Rite of Vision": {
+    "type": "quest",
+    "cost": 3,
+    "rarity": "Rare",
+    "printing": "Dark Portal-306R",
+    "draw": 0,
+    "your_turn": true,
+    "faction": "Horde",
+    "talent_heroes": [
+      "Grennan Stormspeaker",
+      "Thangal",
+      "Bulkas Wildhorn",
+      "Morova of the Sands"
+    ]
+  },
+  "Wisp Token": {
+    "type": "ally",
+    "cost": 0,
+    "attack": 0,
+    "health": 1,
+    "traits": "Wisp",
+    "keywords": [],
+    "school": "Melee",
+    "token": true
+  },
+  "Hogger": {
+    "type": "ally",
+    "cost": 0,
+    "attack": 2,
+    "health": 2,
+    "traits": "Gnoll",
+    "keywords": [],
+    "school": "Melee",
+    "token": true
+  },
+  "Draenei Survivor": {
+    "type": "ally",
+    "cost": 0,
+    "attack": 0,
+    "health": 1,
+    "traits": "Draenei Survivor",
+    "keywords": [],
+    "school": "Melee",
+    "token": true
+  },
+  "Spirit Guide": {
+    "type": "ally",
+    "cost": 0,
+    "attack": 1,
+    "health": 1,
+    "traits": "Spirit Guide",
+    "keywords": [],
+    "school": "Melee",
+    "token": true
+  },
+  "Benediction": {
+    "type": "weapon",
+    "cost": 5,
+    "attack": 1,
+    "strike": 4,
+    "two_handed": true,
+    "classes": [
+      "Priest"
+    ],
+    "search_tags": [
+      "Staff"
+    ],
+    "rarity": "Rare",
+    "printing": "Molten Core-16R",
+    "image": "/scans/other/benediction.jpg"
   }
 }

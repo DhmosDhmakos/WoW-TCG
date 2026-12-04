@@ -90,6 +90,12 @@ module QuestRewards
   def begin_reward(seat,name,selection=nil)
     p = mine(seat)
     case name
+    when 'Rescue the Survivors!' then 2.times { resolve(['play',seat,'Draenei Survivor',nil]) }; return
+    when 'Wanted: "Hogger"'
+      resolve(['play',1-seat,'Hogger',nil])
+      (@hogger_rewards ||= {})[mine(1-seat)[:allies].last[:id]]=seat
+      return
+    when 'Rite of Vision' then resolve(['play',seat,'Spirit Guide',nil]); return
     when 'Alas, Andorhal'
       selection.to_s.split('~').each do |key|
         row=portal_graves.find { |r| r.first==key }

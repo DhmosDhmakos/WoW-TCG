@@ -41,7 +41,7 @@ module AzerothCombatPowers
       if a[:name]=='Blessing of Wisdom'
         host=field(@actor).find { |c| c[:id]==a[:host] }
         moves << "invoke|#{a[:id]}" if host && !host[:printed_name] && host[:ready] && (host.equal?(p[:hero]) || host[:can_activate])
-      elsif Duel::CARDS[a[:name]]['seal'] && a[:owner]==@actor && available>=1
+      elsif ['Seal of Light','Seal of Wisdom'].include?(a[:name]) && a[:owner]==@actor && available>=1
         moves << "invoke|#{a[:id]}"
       end
     end

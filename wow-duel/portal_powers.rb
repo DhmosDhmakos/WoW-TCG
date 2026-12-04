@@ -1,6 +1,7 @@
 module PortalPowers
   def portal_target_argument(op,name,argument)
     if op=='invoke'
+      return nil if ['Draenei Survivor','High Priestess Tyrande Whisperwind','Boat to Booty Bay'].include?(name)
       return nil if ['Lightwell','Onslaught Girdle','Rest and Relaxation'].include?(name)
       return argument.split(':').last if argument && ['Gertha, The Old Crone','Ritual Sacrifice'].include?(name)
     end

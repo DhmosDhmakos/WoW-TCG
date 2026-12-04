@@ -31,23 +31,32 @@ module BattleTriggers
       targets=targets & available
       return if targets.empty?
       if targets.size>1
-        card_decision(seat,"#{name} · Choose a target",targets) { |id| @chain << ['battle trigger',seat,name,id] }
+        card_decision(seat,"#{name} · Choose a target",targets) do |id|
+          detail=['Vambraces of the Sadist','Blade Flurry',"Nyn'jah"].include?(name) ? [id,event[:detail]].join(':') : id
+          @chain << ['battle trigger',seat,name,detail]
+        end
         return
       end
     end
     detail=targets ? targets.first : event[:detail]
-    detail=[detail,event[:detail]].join(':') if name=='Vambraces of the Sadist'
+    detail=[detail,event[:detail]].join(':') if ['Vambraces of the Sadist','Blade Flurry',"Nyn'jah"].include?(name)
     @chain << ['battle trigger',seat,name,detail]
   end
 
   def destroy_ally(ally)
     seat=@players.index { |p| p[:allies].include?(ally) }
     return unless seat
-    return if ally[:indestructible]==@turn
+    return if ally[:indestructible]==@turn || portal_immortal?(seat,ally)
     p=mine(seat)
+    if Duel::CARDS[printed_name(ally)]['traits'].to_s.include?('Night Elf')
+      p[:allies].count { |a| a[:name]=='High Priestess Tyrande Whisperwind' }.times { battle_trigger(seat,'make wisp') }
+    end
+    dramla=p[:allies].any? { |a| a[:name]=='Dramla Lifebender' } && ally.fetch(:owner,seat)==seat
     p[:allies].delete(ally)
+    Array(ally[:shadowburn]).each { |i,t| battle_trigger(i,'shadowburn resource') if t==@turn }
+    
     grave=mine(ally.fetch(:owner,seat))[:grave]
-    grave << printed_name(ally)
+    grave << printed_name(ally) unless dramla
     unless Duel::CARDS[printed_name(ally)]['token']
       mine(1-seat).fetch(:recombobulation,0).times { battle_trigger(1-seat,'Operation Recombobulation') }
     end
@@ -55,7 +64,7 @@ module BattleTriggers
       pl[:armor].count { |e| e[:name]=='Vambraces of the Sadist' }.times { battle_trigger(owner,'Vambraces of the Sadist',Duel::CARDS[printed_name(ally)]['cost'],targets:[p[:hero][:id]]) }
     end
     case ally[:name]
-    when 'Masten Everspirit' then battle_trigger(seat,ally[:name],grave.key(grave.last))
+    when 'Masten Everspirit' then battle_trigger(seat,ally[:name],grave.key(grave.last)) unless dramla
     when 'Boneshanks' then battle_trigger(seat,ally[:name],targets:@players.flat_map { |pl| pl[:allies].map { |a| a[:id] } })
     when 'Arnold Flem' then battle_trigger(seat,ally[:name])
     when 'Vexra Darkfall' then battle_trigger(seat,ally[:name],targets:@players.map { |pl| pl[:hero][:id] })

@@ -114,6 +114,8 @@ class ControlAndReplacementsTest < Minitest::Test
     passes
     pick('Give control')
     assert_includes p0[:allies],infernal
+    assert_equal :uniqueness,@g.phase
+    step("destroy|#{helwen[:id]}")
     @g.finish_turn
     passes
     pick('Quick Strike')

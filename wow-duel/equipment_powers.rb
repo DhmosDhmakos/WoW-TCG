@@ -6,12 +6,18 @@ module EquipmentPowers
   def strike_options(seat)
     p = mine(seat)
     return [] if p[:fang_turn] == @turn
-    p[:weapons].select { |w| w[:ready] && funds(seat)>=strike_cost(p,w) }
+    used=@combat ? Array(@strike_weapons&.dig(seat)) : []
+    p[:weapons].select { |w| (used.empty? || (dual_wield?(p) && used.size==1 && Duel::CARDS[w[:name]]['slot']!='Ranged' && !used.include?(w))) && w[:ready] && funds(seat)>=strike_cost(p,w) }
   end
 
   def equipment_conflict(p)
     limited=equipment(p).reject { |e| ['Hearthstone','Noggenfogger Elixir','Major Healing Potion'].include?(e[:name]) }
     limited.group_by { |item| Duel::CARDS[item[:name]].fetch('slot','Melee') }.each_value do |group|
+      if dual_wield?(p) && group.all? { |e| p[:weapons].include?(e) && Duel::CARDS[e[:name]]['slot']!='Ranged' && !Duel::CARDS[e[:name]]['two_handed'] }
+        off=equipment(p).find { |e| Duel::CARDS[e[:name]]['slot']=='Off-Hand' }
+        return group+[off] if group.size>=2 && off
+        next if group.size<=2
+      end
       return group if group.size>Duel::CARDS[group.first[:name]].fetch('limit',1)
     end
     shield = equipment(p).find { |a| Duel::CARDS[a[:name]]['slot']=='Off-Hand' }

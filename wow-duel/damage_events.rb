@@ -21,13 +21,14 @@ module DamageEvents
     if damage_source
       victim=field(0).include?(target) ? 0 : 1
       @attachments.each do |a|
-        if a[:name]=='Thorns' && @combat_damage && a[:host]==target[:id]
+        if a[:name]=='Thorns' && (@combat_damage || @spell_combat) && a[:host]==target[:id]
           battle_trigger(victim,'Thorns',[target[:id],damage_source[:id]])
         elsif a[:name]=='Lightning Shield' && a[:owner]==victim && target==mine(victim)[:hero]
           battle_trigger(victim,'Lightning Shield',[a[:id],damage_source[:id]])
         end
       end
     end
+    late_portal_damage(target,amount,seat,hero,other)
     battle_damage_triggers(target,amount,other)
     return unless seat
     p = mine(seat)

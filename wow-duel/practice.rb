@@ -30,8 +30,9 @@ class PracticeDuel < Duel
       mine(0)[:hero][:temporary_keys]=['Stealth']
       refresh_army(mine(0))
     end
+    @strike_bonus,@striking,@strike_weapons={},{},{}
     case CARDS[card]['target']
-    when 'attacking ally','attacker of hero'
+    when 'attacking ally','attacker of hero','trap attacker','hero threat'
       @active=1
       @combat=[foe[:id],'H1']
       @phase=:attack

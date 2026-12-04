@@ -44,6 +44,7 @@ module OngoingTriggers
 
   def strike_triggers(seat,weapon)
     p = mine(seat)
+    battle_trigger(seat,weapon[:name]) if weapon[:name]=='Thunderfury, Blessed Blade of the Windseeker'
     if p[:rapid_turn]==@turn && Duel::CARDS[weapon[:name]]['slot']=='Ranged'
       p[:rapid_fires].times { @chain << ['ongoing trigger',seat,'Rapid Fire',weapon[:id]] }
     end
@@ -66,8 +67,8 @@ module OngoingTriggers
       end
       (target[:hero_combat_hit] ||= {})[seat]=@turn
       if @striking[seat]
-        @attachments.select { |a| a[:owner]==seat && Duel::CARDS[a[:name]]['seal'] }.each do |a|
-          @chain << ['ongoing trigger',seat,a[:name],nil]
+        @attachments.select { |a| a[:owner]==seat && Duel::CARDS[a[:name]]['seal'] && a[:name]!='Seal of the Crusader' }.each do |a|
+          @chain << ['ongoing trigger',seat,a[:name],target[:id]]
         end
       end
     end
@@ -84,7 +85,7 @@ module OngoingTriggers
   end
 
   def ongoing_events(step,seat)
-    events=talent_events(step,seat)+control_events(step,seat)
+    events=talent_events(step,seat)+control_events(step,seat)+late_portal_events(step,seat)
     p=mine(seat)
     if seat==@active && step==:ready
       p[:grave].select { |n| n=='Wisp' }.each do |n|
@@ -178,6 +179,9 @@ module OngoingTriggers
       end
     when 'Horns of Eranikus','Feral Rage'
       offer_payment(seat,name,1) { draw_one(seat) }
+    when 'Seal of Command' then hero_damage(seat,[[find(detail),2]]) if find(detail)
+    when 'Seal of the Crusader'
+      ready_crusader(seat)
     when 'Seal of Wisdom' then draw_one(seat)
     when 'Seal of Light' then heal(p[:hero],2)
     when 'Windfury Weapon','Rapid Fire'

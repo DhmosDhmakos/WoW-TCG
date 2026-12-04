@@ -227,8 +227,94 @@ class DarkPortalTest < Minitest::Test
     assert_equal spent+3,@game.mine[:spent]
   end
 
+  def test_lightning_storm_allocates_damage_before_priority
+    cast('Goldenmoon')
+    cast('Julia Graves')
+    a,b=@game.mine[:allies]
+    @game.mine[:hand]<<'Lightning Storm'
+    spent=@game.mine[:spent]
+    step('play|Lightning Storm|3')
+    assert_equal spent+5,@game.mine[:spent]
+    step("choose effect|#{a[:id]}")
+    step('choose effect|2')
+    step("choose effect|#{b[:id]}")
+    step('choose effect|1')
+    assert_equal 0,a[:damage]
+    passes
+    assert_empty @game.mine[:allies]
+  end
+
+  def test_clara_can_remove_selected_graveyard_allies_instead_of_paying
+    p=@game.mine
+    5.times { p[:grave]<<'Goldenmoon' }
+    p[:hand]<<'Clara Graves'
+    p[:spent]=p[:resources].size
+    step('play|Clara Graves|remove allies')
+    while @game.phase==:card_choice
+      step(@game.legal.first)
+    end
+    assert_equal 1,p[:grave].count('Goldenmoon')
+    passes
+    assert_equal 'Clara Graves',p[:allies].last[:name]
+    assert_equal p[:resources].size,p[:spent]
+  end
+
+  def test_dual_wield_allows_two_distinct_melee_strikes
+    cast('Dual Wield')
+    2.times { cast('Heartseeker') }
+    first,second=@game.mine[:weapons]
+    step('attack|H1|H2')
+    passes
+    assert_equal :strike_attack,@game.phase
+    step("strike|#{first[:id]}")
+    assert_equal :strike_attack,@game.phase
+    step('strike')
+    assert_equal :attack,@game.phase
+    refute first[:ready]
+    refute second[:ready]
+    assert_equal 2*Duel::CARDS['Heartseeker']['attack'],@game.find('H1')[:atk]
+  end
+
+  def test_fortune_telling_reveals_top_card_and_reverses_deck
+    p=@game.mine
+    p[:deck].replace(%w[Wrath Wisp Goldenmoon])
+    cast('Fortune Telling')
+    assert_equal 'Wrath',@game.view(1)[:players][0][:top_card]
+    assert_equal %w[Goldenmoon Wisp Wrath],p[:deck]
+    cast('Fortune Telling')
+    assert_nil @game.view(1)[:players][0][:top_card]
+    assert_equal %w[Wrath Wisp Goldenmoon],p[:deck]
+  end
+
+  def test_dramla_exiles_destroyed_allies_and_allows_plays_from_grave
+    cast('Dramla Lifebender')
+    p=@game.mine
+    p[:grave]<<'Goldenmoon'
+    step('play|Goldenmoon')
+    assert_empty p[:grave]
+    passes
+    ally=p[:allies].last
+    cast('Wrath',ally[:id])
+    refute_includes p[:grave],'Goldenmoon'
+    refute_includes p[:allies],ally
+  end
+
+  def test_blood_fury_pays_x_and_counts_only_while_attacking
+    p=@game.mine
+    p[:hand]<<'Blood Fury'
+    spent=p[:spent]
+    step('play|Blood Fury|3')
+    assert_equal spent+7,p[:spent]
+    passes
+    assert_equal 0,p[:hero][:atk]
+    step('attack|H1|H2')
+    passes
+    assert_equal 3,p[:hero][:atk]
+  end
+
   def test_every_playable_printing_has_a_bundled_scan
-    DarkPortal.rows.select { |row| row[:playable] }.each do |row|
+    assert_equal 319,DarkPortal.rows.count { |row| row[:playable] }
+    DarkPortal.rows.each do |row|
       front = "/scans/dark-portal/#{row[:number]}.jpg"
       assert_equal front, row[:image], row[:name]
       if Duel::HEROES.include?(row[:name])
