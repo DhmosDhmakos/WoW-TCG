@@ -76,6 +76,9 @@ module SetChecklist
     curated.each do |row|
       rows[[row[:set],row[:number]]]=row.merge(title:TITLES.fetch(row[:set]))
     end
-    rows.values.sort_by { |row| [row[:title].downcase,row[:number].to_i,row[:number],row[:name]] }
+    regular_names=rows.values.reject { |row| row[:set].end_with?('-loot') }
+                      .to_h { |row| [normalized(row[:name]),true] }
+    rows.values.reject { |row| row[:set].end_with?('-loot') && regular_names.key?(normalized(row[:name])) }
+        .sort_by { |row| [row[:title].downcase,row[:number].to_i,row[:number],row[:name]] }
   end
 end
