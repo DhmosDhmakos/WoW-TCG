@@ -213,14 +213,16 @@ body:not(.in-duel) .lobby-shell{
 }
 .lobby-shell :is(.editor-heading,.deck-tools,.deck-list-head) {
   background:var(--paper-strip);
+  background-color:#e6c58b;
   color:#34210f;
   text-shadow:0 1px #ffe4ad;
   border:0;
   box-shadow:inset 0 1px #ffedc2,inset 0 -2px 2px #77532ba8,0 2px 3px #26190f59;
 }
-.lobby-shell .editor-heading :is(h2,small), .lobby-shell .deck-tools label {
-  color:#39250f;
-  text-shadow:0 1px #ffe4ad;
+.lobby-shell .editor-heading h2, .lobby-shell .editor-heading small, .lobby-shell .deck-tools label {
+  color:#241506;
+  text-shadow:none;
+  font-variant:normal;
 }
 .lobby-shell .deck-editor :is(input:not([type=checkbox]),select),
 .lobby-shell .setup input:is([type=text],[type=url]) {

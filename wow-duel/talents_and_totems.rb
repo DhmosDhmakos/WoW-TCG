@@ -76,10 +76,10 @@ module TalentsAndTotems
       grave.key(c) if type=='combo' ? card['combo'] : card['type']=='ally'
     end
     if keys.size==count
-      keys.each { |k| grave.take(k) }
+      keys.each { |k| grave.exile(k) }
     else
       card_decision(seat,"Remove a #{type} from your graveyard (#{count} left)",keys) do |key|
-        grave.take(key)
+        grave.exile(key)
         select_grave_cost(seat,count-1,type)
       end
     end

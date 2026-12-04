@@ -56,7 +56,7 @@ module BattleTriggers
     Array(ally[:shadowburn]).each { |i,t| battle_trigger(i,'shadowburn resource') if t==@turn }
     
     grave=mine(ally.fetch(:owner,seat))[:grave]
-    grave << printed_name(ally) unless dramla
+    (dramla ? grave.exiled : grave) << printed_name(ally) unless Duel::CARDS[printed_name(ally)]['token']
     unless Duel::CARDS[printed_name(ally)]['token']
       mine(1-seat).fetch(:recombobulation,0).times { battle_trigger(1-seat,'Operation Recombobulation') }
     end

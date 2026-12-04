@@ -96,3 +96,27 @@ dialog.quest-placement{box-sizing:border-box;width:min(17rem,92vw);padding:12px}
 .chain-mark{position:absolute;top:2px;right:2px;z-index:2;padding:1px 5px;background:#064769;color:white;font-weight:bold;border-radius:4px;pointer-events:none}
 .pause-option{display:flex;align-items:center;gap:8px;margin:8px 0}
 dialog .pause-option input{width:auto;margin:0}
+
+.card-gallery {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(104px,1fr));
+  gap:10px;
+  margin-top:12px;
+}
+.card-gallery-tile {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:6px;
+  justify-content:start;
+  padding:6px;
+  text-align:center;
+}
+.card-gallery-tile img {
+  width:100%;
+  max-width:142px;
+  aspect-ratio:312/440;
+  object-fit:contain;
+}
+.quest-card-window,.card-zone-window {width:min(720px,94vw);max-height:88dvh;overflow:auto}
+.card-zone-window button[aria-pressed=true] {outline:2px solid var(--gold);outline-offset:-2px}

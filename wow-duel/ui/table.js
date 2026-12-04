@@ -38,11 +38,13 @@ function update(data) {
     if(!state.lobby)connectionStatus();
     return;
   }
+  document.querySelectorAll("dialog.card-zone-window").forEach(d=>d.close());
   const old=state, rects=new Map([...app.querySelectorAll("[data-token]")].map(b=>[b.dataset.token,b.getBoundingClientRect()]));
   document.querySelectorAll("dialog.move-choice").forEach(d=>d.close());
   app.querySelectorAll(".own .hand [data-token]").forEach(b=>rects.set(b.dataset.token,b.getBoundingClientRect()));
   hidePreview(); finishDrag();
   stamp = sig; state = data; prefix = data.choice_prompt ? ["choose effect"] : data.phase === "trigger_targets" && data.actor === data.seat ? ["Abbie trigger"] : []; focus = ""; render(); if(data.players) animateChanges(old,data,rects); schedulePass();
+  if(questCardMoves().length)openQuestCards();
 }
 async function send(body) {
   if (busy) return;
@@ -126,6 +128,8 @@ function info(name) {
 }
 function objects() { return [...state.players.flatMap(p=>[...p.field,...p.weapons,...p.armor,...(p.items||[])]), ...state.attachments, ...state.links.filter(l=>l.id).map(l=>({id:l.id,name:l.label}))]; }
 function label(token) {
+  if(token==="P1" || token==="P2")return Number(token[1])-1===state.seat?"Self":"Opponent";
+  if(catalog?.[token])return token;
   if(state.resource_labels?.[token])return state.resource_labels[token];
   if (token.includes("~")) return token.split("~").map(label).join(" + ");
   if (token.includes(":")) return token.split(":").map(label).join(" → ");
@@ -344,7 +348,7 @@ function zone(i) {
   const piles=el("div",undefined,"piles"), deck=area("Deck","deck"),grave=area("Graveyard","grave");
   deck.append(el("strong",String(p.deck)));
   if(p.top_card)deck.append(card(p.top_card,p.top_card,"TOP CARD","Face up"));
-  const d=el("details");d.append(el("summary",p.grave.length+" cards"),el("p",p.grave.join(" · ")||"Empty"));grave.append(d);
+  grave.append(button(p.grave.length+" cards · View",()=>openCardZones(i),"pile-button"));
   piles.append(deck,grave);
   const h=own?hand():area("Opponent’s hand","hand");
   if(!own && p.revealed_hand)for(const n of p.revealed_hand)h.append(card(n,n,"HAND","Revealed"));
@@ -486,7 +490,9 @@ function actions() {
   }
   const buttons=el("div",undefined,"buttons");
   const moves=state.moves.map(moveSteps);
-  if(state.choice_prompt){
+  if(questCardMoves().length){
+    buttons.append(button("Show quest cards",openQuestCards,"primary"));
+  }else if(state.choice_prompt){
     box.append(el("p",state.choice_prompt,"notice"));
     const shown=new Set([...app.querySelectorAll(".mat .card")].filter(boardChoice).map(b=>b.dataset.token));
     for(const move of state.moves){
@@ -605,6 +611,57 @@ function modal(titleText){
   d.onpointerdown=e=>{startedOutside=e.button===0 && onBackdrop(e);};
   d.onclick=e=>{if(startedOutside && onBackdrop(e))d.close();startedOutside=false;};
   d.append(head);document.body.append(d);d.onclose=()=>d.remove();d.showModal();return d;
+}
+function cardTile(name,action){
+  const tile=button("",action,"card-gallery-tile");
+  const src=scans.get(name);
+  if(src){
+    const img=el("img");img.src=src;img.alt="";img.loading="lazy";
+    img.onerror=()=>img.remove();
+    tile.append(img);
+    bindCardPreview(tile,name,src);
+  }
+  tile.append(el("span",name));
+  return tile;
+}
+function questCardMoves(){
+  if(!state?.quest_reward || !["quest_choice","quest_bottom"].includes(state.phase))return [];
+  const moves=state.moves.filter(move=>move.startsWith("quest choice|"));
+  return moves.length && moves.every(move=>catalog[move.split("|")[1]]) ? moves : [];
+}
+function openQuestCards(){
+  if(document.querySelector(".quest-card-window"))return;
+  const d=modal(state.quest_reward);
+  d.classList.add("move-choice","quest-card-window");
+  const prompt=state.phase==="quest_bottom"?"Choose which card to put on the bottom next.":
+    state.quest_reward==="It’s a Secret to Everybody"?"Choose a card to put on top of your deck.":"Choose a card.";
+  const grid=el("div",undefined,"card-gallery");
+  for(const move of questCardMoves()){
+    const name=move.split("|")[1];
+    grid.append(cardTile(name,()=>{d.close();submit(move);}));
+  }
+  d.append(el("p",prompt),grid);
+}
+function openCardZones(seat){
+  const player=state.players[seat];
+  const d=modal(seat===state.seat?"Your card zones":"Opponent’s card zones");
+  d.classList.add("card-zone-window");
+  const controls=el("div",undefined,"buttons"),grid=el("div",undefined,"card-gallery");
+  const zones=[["Graveyard",player.grave],["Exiled",player.exiled||[]]];
+  const tabs=zones.map(([title,cards],i)=>button(title+" ("+cards.length+")",()=>show(i)));
+  function show(index){
+    tabs.forEach((tab,i)=>tab.setAttribute("aria-pressed",String(index===i)));
+    grid.replaceChildren();
+    const cards=zones[index][1];
+    for(const name of cards){
+      grid.append(cardTile(name,()=>{
+        if(scans.get(name))zoom(name);
+        else modal(name).append(el("p",info(name)));
+      }));
+    }
+    if(!cards.length)grid.append(el("p","No cards here."));
+  }
+  controls.append(...tabs);d.append(controls,grid);show(0);
 }
 function zoom(name,src=scans.get(name)){
   hidePreview();

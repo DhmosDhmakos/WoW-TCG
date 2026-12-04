@@ -602,7 +602,7 @@ module SetPowers
     when 'cannibalize'
       entries=portal_graves.select { |_,_,n| Duel::CARDS[n]['type']=='ally' }
       portal_choices(name,seat,entries.map(&:first)) do |keys|
-        keys.each { |key| _,g,n=entries.find { |row| row.first==key }; g.take(g.key(n)) }
+        keys.each { |key| _,g,n=entries.find { |row| row.first==key }; g.exile(g.key(n)) }
         heal(p[:hero],2*keys.size)
       end
     when 'holy shield'
@@ -708,7 +708,7 @@ module SetPowers
       end
     when 'inspect remove'
       hand=mine(1-seat)[:hand]
-      card_decision(seat,name,hand.uniq) { |choice| hand.delete_at(hand.index(choice)) }
+      card_decision(seat,name,hand.uniq) { |choice| mine(1-seat)[:grave].exiled << hand.delete_at(hand.index(choice)) }
     when 'thunder clap'
       hero_damage(seat,field(1-seat).map { |c| [c,1] }) do |packets|
         packets.each do |c,n|
@@ -755,7 +755,7 @@ module SetPowers
       hero_damage(seat,[[target,3]]) { p[:hero][:damage]+=3 if target[:damage]<target[:hp] }
     when 'destroy exhausted allies'
       @players.flat_map { |pl| pl[:allies] }.reject { |a| a[:ready] }.each { |a| destroy_ally(a) }
-    when 'remove ally' then @players.each { |pl| pl[:allies].delete(target) }
+    when 'remove ally' then exile_ally(target)
     when 'exhaust opposition' then field(1-seat).each { |c| c[:ready]=false }
     when 'prevent outgoing combat' then target[:no_combat_out]=@turn
     when 'destroy controlled ally','destroy controlled ability'

@@ -19,6 +19,37 @@ class DarkPortalTest < Minitest::Test
     passes
   end
 
+  def test_quest_card_choices_are_private_to_the_choosing_seat
+    name = 'It’s a Secret to Everybody'
+    @game.mine[:deck].concat(['Wrath', 'Wisp', 'Goldenmoon'])
+    @game.mine[:hand] << name
+    step("place quest|#{name}")
+    step("complete|#{name}")
+    passes
+
+    assert_equal name, @game.view(0)[:quest_reward]
+    assert_equal 3, @game.view(0)[:moves].size
+    assert_nil @game.view(1)[:quest_reward]
+    assert_empty @game.view(1)[:moves]
+    step('quest choice|Wrath')
+    assert_equal :quest_bottom, @game.phase
+  end
+
+  def test_exile_moves_a_card_out_of_the_graveyard_and_is_public
+    grave = @game.mine[:grave]
+    2.times { grave << 'Wisp' }
+    @game.mine[:hand] << 'Alas, Andorhal'
+    step('place quest|Alas, Andorhal')
+    step("complete|Alas, Andorhal|P1 #{grave.key(grave.first)}")
+    passes
+
+    [0, 1].each do |viewer|
+      player = @game.view(viewer)[:players][0]
+      assert_equal ['Wisp'], player[:grave]
+      assert_equal ['Wisp'], player[:exiled]
+    end
+  end
+
   def test_dark_portal_ally_activations
     names = ['Barnathrum, Lord of Pain','Bubula del Kissel','Korthas Greybeard','Miner Moggun','Tim']
     allies = names.map do |name|

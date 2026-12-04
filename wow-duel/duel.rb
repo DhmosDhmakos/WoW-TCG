@@ -41,6 +41,16 @@ class Duel
       super(entry)
     end
 
+    def exiled
+      @exiled ||= []
+    end
+
+    def exile(key)
+      card=take(key)
+      exiled << card if card
+      card
+    end
+
     def key(entry) = entry.instance_variable_get(:@grave_key)
     def take(key)
       i = index { |entry| self.key(entry) == key }
@@ -463,7 +473,7 @@ class Duel
       when 'purify grave' then mine[:spent]+=1
       when 'smash' then find(x)[:ready]=false
       when 'add bone'
-        mine[:grave].take(y)
+        mine[:grave].exile(y)
       when 'use equipment'
         item = equipment(mine).find { |a| a[:id]==x }
         pay_equipment(item)
@@ -551,7 +561,7 @@ class Duel
           if x=='Slice and Dice'
             g=mine[:grave]
             ids=g.select { |c| CARDS[c]['combo'] }.map { |c| g.key(c) }
-            select_exact(seat,x,ids,n) { |keys| keys.each { |k| g.take(k) }; allocate_damage(link,seat,n,targets) }
+            select_exact(seat,x,ids,n) { |keys| keys.each { |k| g.exile(k) }; allocate_damage(link,seat,n,targets) }
           else
             allocate_damage(link,seat,n,targets)
           end
@@ -899,7 +909,7 @@ class Duel
     when 'gamble' then landro_flip(seat)
     when 'purify grave'
       owner,key=y.split(':',2)
-      card=mine(owner.to_i)[:grave].take(key)
+      card=mine(owner.to_i)[:grave].exile(key)
       heal(find(x),1) if card && find(x)
     when 'smash'
       victim=find(y)
@@ -1000,6 +1010,7 @@ class Duel
         if x=='Touch of Chaos'
           source=p[zone].last
           source[:removed]=p[:grave].select { |n| ability_card?(n) }.map { |n| p[:grave].take(p[:grave].key(n)) }
+          (p[:touch_exile] ||= []) << source[:removed]
         end
         battle_trigger(seat,x) if x=='The Lobotomizer'
         conflicts = equipment_conflict(p)
@@ -1141,15 +1152,36 @@ class Duel
     {id:id,label:public_link(link),owner:seat,source:source,name:name,targets:targets}
   end
 
+  def exile_ally(ally)
+    return unless ally
+    controller=@players.index { |p| p[:allies].include?(ally) }
+    return unless controller
+    mine(controller)[:allies].delete(ally)
+    name=printed_name(ally)
+    return if CARDS[name]['token']
+    owner=ally.fetch(:owner,controller)
+    entry=String.new(name)
+    mine(owner)[:grave].exiled << entry
+    [owner,entry]
+  end
+
+  def exiled_cards(seat)
+    suspended=Array(@suspended_hands).select { |hand| hand[:seat]==seat }.flat_map { |hand| hand[:cards] }
+    linked=Array(mine(seat)[:touch_exile]).flatten
+    mine(seat)[:grave].exiled + suspended + linked
+  end
+
   def view(seat)
     {turn: @turn, active: @active, actor: @actor, phase: @phase, revision: @revision, result: @result,
      hand: mine(seat)[:hand], resources: mine(seat)[:resources], chain: @chain.map { |l| public_link(l) },
      entry_name: ([:entry_target,:optional_entry].include?(@phase) ? @entry_name : nil), entry_target: (@phase == :optional_entry ? @entry_target : nil),
      plays: @plays.last(48), attachments: @attachments, resource_labels: public_resource_labels(seat), links: @chain.map { |l| chain_view(l) },
      choice_prompt: (@card_choice[:prompt] if @phase==:card_choice && seat==@actor),
+     quest_reward: (@reward[:name] if [:quest_choice,:quest_bottom].include?(@phase) && seat==@actor),
      combat: @combat, pending_damage: @phase == :prevent ? @packets.map { |c,n| [c[:id],n] } : nil, log: @log.last(6), moves: seat == @actor ? legal : [],
      players: @players.each_with_index.map { |p,i| {field: field(i).map { |c| c[:printed_name] ? c.merge(name:c[:printed_name],sheep:true) : c }, revealed_hand: (@attachments.any? { |a| a[:owner]!=i && a[:name]=='Mind Vision' } ? p[:hand].dup : nil), hand: p[:hand].size, top_card: (p[:deck].last if p[:face_up_deck]), deck: p[:deck].size,
        quests: p[:quests], items:p[:items], armor: p[:armor], weapons: p[:weapons], power: p[:power],
-       resources: p[:resources].size, available: funds(i), grave: p[:grave]} }}
+       resources: p[:resources].size, available: funds(i), grave: p[:grave],
+       exiled: exiled_cards(i)} }}
   end
 end

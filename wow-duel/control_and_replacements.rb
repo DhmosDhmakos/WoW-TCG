@@ -336,8 +336,9 @@ module ControlAndReplacements
 
   def continue_revivals
     while @revivals&.any? && %i[action attack defend end draw ready].include?(@phase)
-      owner,name=@revivals.shift
-      resolve(['play',owner,name,nil])
+      controller,name,owner=@revivals.shift
+      resolve(['play',controller,name,nil])
+      mine(controller)[:allies].last[:owner]=owner if owner
     end
   end
 

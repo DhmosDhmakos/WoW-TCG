@@ -149,7 +149,7 @@ module DarkPortalEffects
     when 'Boat to Booty Bay'
       a[:ready]=false
       if choice=='Return allies'
-        choice=Array(a[:passengers]).join('~')
+        choice=nil
         remove_attachment(a)
         name='Return boat passengers'
       end
@@ -178,12 +178,15 @@ module DarkPortalEffects
       card_decision(seat,name,pets,optional:true) { |n| resolve(['play',seat,p[:hand].delete_at(p[:hand].index(n)),nil]) }
     when 'Boat to Booty Bay'
       if (ally=p[:allies].find { |a| a[:id]==choice })
-        p[:allies].delete(ally)
-        boat=portal_permanent(key)
-        (boat[:passengers] ||= [])<<printed_name(ally) if boat && !Duel::CARDS[printed_name(ally)]['token']
+        passenger=exile_ally(ally)
+        ((@boat_exiles ||= {})[key] ||= []) << passenger if passenger && portal_permanent(key)
       end
     when 'Return boat passengers'
-      (@revivals ||= []).concat(choice.to_s.split('~').map { |n| [seat,n] })
+      passengers=@boat_exiles&.delete(key) || []
+      passengers.each do |owner,entry|
+        mine(owner)[:grave].exiled.delete_if { |card| card.equal?(entry) }
+        (@revivals ||= []) << [seat,entry,owner]
+      end
       continue_revivals
     when 'Draenei Survivor' then draw_one(seat)
     when 'High Priestess Tyrande Whisperwind' then ally_damage(seat,field(1-seat).map { |c| [c,1] })
@@ -305,7 +308,7 @@ module DarkPortalEffects
       g=p[:grave]
       ids=g.select { |c| Duel::CARDS[c]['type']=='ally' }.map { |c| g.key(c) }
       select_exact(seat,name,ids,[n,ids.size].min) do |keys|
-        keys.each { |k| g.take(k) }
+        keys.each { |k| g.exile(k) }
         a=find(key)
         a[:damage]=[0,a[:damage]-keys.size].max if a
       end

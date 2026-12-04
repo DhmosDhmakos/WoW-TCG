@@ -66,10 +66,10 @@ module QuestRewards
       mine[:resources].insert(mine[:spent],q)
       mine[:spent]+=1
       mine[:quests].delete_if { |v| v.equal?(q) }
-    when 'Felendren the Banished' then mine[:allies].delete(find(choice))
+    when 'Felendren the Banished' then exile_ally(find(choice))
     when 'Samophlange' then equipment(mine).find { |e| e[:id]==choice }[:ready]=false
     when 'The Love Potion' then choice.split('~').each { |id| find(id)[:ready] = false }
-    when 'Battle of Darrowshire' then choice.split('~').each { |key| mine[:grave].take(key) }
+    when 'Battle of Darrowshire' then choice.split('~').each { |key| mine[:grave].exile(key) }
     when 'Into the Maw of Madness'
       quest=mine[:quests].find { |q| q==name }
       i=mine[:resources].index { |card| card.equal?(quest) } || mine[:resources].index(name)
@@ -99,7 +99,7 @@ module QuestRewards
     when 'Alas, Andorhal'
       selection.to_s.split('~').each do |key|
         row=portal_graves.find { |r| r.first==key }
-        row[1].take(row[1].key(row[2])) if row
+        row[1].exile(row[1].key(row[2])) if row
       end
       return
     when 'Operation Recombobulation'
@@ -122,7 +122,7 @@ module QuestRewards
     when 'The Haunted Mills'
       options=p[:grave].uniq.select { |n| Duel::CARDS[n]['type']=='ally' }
       return card_decision(seat,name,options) do |n|
-        p[:grave].delete_at(p[:grave].index(n))
+        p[:grave].exile(p[:grave].key(p[:grave].find { |card| card==n }))
         p[:mills]=p.fetch(:mills,0)+1
         p[:mills].times { draw_one(seat) }
       end

@@ -240,7 +240,7 @@ module PortalPowers
     when 'Stone Guard Rashun' then find(detail)[:ready]=false if find(detail)
     when 'Argent Defender','Leeza, Tomb Robber'
       row=portal_graves.find { |r| r.first==detail }
-      card_decision(seat,name,['Remove card'],optional:true) { row[1].take(row[1].key(row[2])) } if row
+      card_decision(seat,name,['Remove card'],optional:true) { row[1].exile(row[1].key(row[2])) } if row
     when 'Operation Recombobulation'
       g=p[:grave]
       options=g.select { |n| Duel::CARDS[n]['type']=='ally' }.uniq

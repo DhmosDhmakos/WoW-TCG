@@ -42,7 +42,10 @@ module EquipmentPowers
   def pay_equipment(item)
     power = Duel::CARDS[item[:name]].fetch('equipment_power')
     mine[:spent] += power['cost']
-    mine[:armor].delete(item) if power['method']=='remove'
+    if power['method']=='remove'
+      mine[:armor].delete(item)
+      mine[:grave].exiled << item[:name]
+    end
     item[:ready] = false if ['exhaust','both','exhaust sacrifice'].include?(power['method'])
     destroy_equipment(item[:id]) if power['method'].include?('sacrifice')
     mine[:hero][:ready] = false if %w[hero both].include?(power['method'])
@@ -55,6 +58,7 @@ module EquipmentPowers
     return unless spell_targets(power,seat).include?(id)
     case power['effect']
     when 'replace deck'
+      p[:grave].exiled.concat(p[:deck])
       p[:deck] = p[:grave].map { |entry| String.new(entry) }.shuffle(random:@rng)
       p[:grave].clear
     when 'ability discount'
