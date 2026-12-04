@@ -1,0 +1,423 @@
+{
+  "Ultimate Triumph": {
+    "type": "instant",
+    "cost": 6,
+    "effect": "destroy ally",
+    "target": "ally",
+    "printing": "Outland-109C",
+    "rarity": "Common",
+    "image": "https://wowcards.info/scans/outland/en/109.jpg"
+  },
+  "Guruvan": {
+    "type": "ally",
+    "cost": 4,
+    "attack": 3,
+    "health": 2,
+    "school": "Ranged",
+    "traits": "Draenei Hunter",
+    "keywords": [
+      "Long-Range"
+    ],
+    "faction": "Alliance",
+    "printing": "Outland-119U",
+    "rarity": "Uncommon",
+    "image": "https://wowcards.info/scans/outland/en/119.jpg"
+  },
+  "Norrund Grovewalker": {
+    "type": "ally",
+    "cost": 6,
+    "attack": 5,
+    "health": 4,
+    "school": "Nature",
+    "traits": "Night Elf Druid",
+    "keywords": [
+      "Elusive",
+      "Untargetable"
+    ],
+    "faction": "Alliance",
+    "printing": "Outland-135C",
+    "rarity": "Common",
+    "image": "https://wowcards.info/scans/outland/en/135.jpg"
+  },
+  "Drusenna the Vigilant": {
+    "type": "ally",
+    "cost": 6,
+    "attack": 5,
+    "health": 5,
+    "school": "Melee",
+    "traits": "Orc Warrior",
+    "keywords": [
+      "Protector"
+    ],
+    "faction": "Horde",
+    "printing": "Outland-155U",
+    "rarity": "Uncommon",
+    "image": "https://wowcards.info/scans/outland/en/155.jpg"
+  },
+  "Jazmin Bloodlove": {
+    "type": "ally",
+    "cost": 1,
+    "attack": 1,
+    "health": 1,
+    "school": "Melee",
+    "traits": "Blood Elf Paladin",
+    "keywords": [
+      "Ferocity",
+      "Protector"
+    ],
+    "faction": "Horde",
+    "printing": "Outland-164C",
+    "rarity": "Common",
+    "image": "https://wowcards.info/scans/outland/en/164.jpg"
+  },
+  "Karrok Scarrend": {
+    "type": "ally",
+    "cost": 5,
+    "attack": 5,
+    "health": 4,
+    "school": "Melee",
+    "traits": "Orc Warrior",
+    "keywords": [],
+    "faction": "Horde",
+    "printing": "Outland-167C",
+    "rarity": "Common",
+    "image": "https://wowcards.info/scans/outland/en/167.jpg"
+  },
+  "Nala Stalks-the-Night": {
+    "type": "ally",
+    "cost": 4,
+    "attack": 2,
+    "health": 4,
+    "school": "Melee",
+    "traits": "Tauren Druid",
+    "keywords": [
+      "Ferocity",
+      "Stealth"
+    ],
+    "faction": "Horde",
+    "printing": "Outland-179U",
+    "rarity": "Uncommon",
+    "image": "https://wowcards.info/scans/outland/en/179.jpg"
+  },
+  "Totem of Coo": {
+    "type": "quest",
+    "cost": 3,
+    "draw": 0,
+    "faction": "Alliance",
+    "printing": "Outland-228C",
+    "rarity": "Common",
+    "image": "https://wowcards.info/scans/outland/en/228.jpg"
+  },
+  "Standards and Practices": {
+    "type": "quest",
+    "cost": 2,
+    "draw": 1,
+    "faction": "Horde",
+    "printing": "Outland-229C",
+    "rarity": "Common",
+    "image": "https://wowcards.info/scans/outland/en/229.jpg"
+  },
+  "A Donation of Mageweave": {
+    "type": "quest",
+    "cost": 3,
+    "draw": 3,
+    "discard_after_draw": 3,
+    "printing": "Outland-232C",
+    "rarity": "Common",
+    "image": "https://wowcards.info/scans/outland/en/232.jpg"
+  },
+  "The Flawless Flame": {
+    "type": "quest",
+    "cost": 2,
+    "draw": 0,
+    "printing": "Outland-234C",
+    "rarity": "Common",
+    "image": "https://wowcards.info/scans/outland/en/234.jpg"
+  },
+  "In Case of Emergency . . .": {
+    "type": "quest",
+    "cost": 10,
+    "draw": 0,
+    "printing": "Outland-236R",
+    "rarity": "Rare",
+    "image": "https://wowcards.info/scans/outland/en/236.jpg"
+  },
+  "Kodo Roundup": {
+    "type": "quest",
+    "cost": 2,
+    "draw": 1,
+    "printing": "Outland-237C",
+    "rarity": "Common",
+    "image": "https://wowcards.info/scans/outland/en/237.jpg"
+  },
+  "Leader of the Bloodscale": {
+    "type": "quest",
+    "cost": 1,
+    "draw": 1,
+    "printing": "Outland-238C",
+    "rarity": "Common",
+    "image": "https://wowcards.info/scans/outland/en/238.jpg"
+  },
+  "One Draenei's Junk . . .": {
+    "type": "quest",
+    "cost": 2,
+    "draw": 0,
+    "printing": "Outland-240C",
+    "rarity": "Common",
+    "image": "https://wowcards.info/scans/outland/en/240.jpg"
+  },
+  "Timbermaw Ally": {
+    "type": "quest",
+    "cost": 1,
+    "draw": 1,
+    "printing": "Outland-241U",
+    "rarity": "Uncommon",
+    "image": "https://wowcards.info/scans/outland/en/241.jpg"
+  },
+  "To Serve Kum'isha": {
+    "type": "quest",
+    "cost": 2,
+    "draw": 0,
+    "printing": "Outland-242C",
+    "rarity": "Common",
+    "image": "https://wowcards.info/scans/outland/en/242.jpg"
+  },
+  "The Ultimate Bloodsport": {
+    "type": "quest",
+    "cost": 2,
+    "draw": 0,
+    "printing": "Outland-243R",
+    "rarity": "Rare",
+    "image": "https://wowcards.info/scans/outland/en/243.jpg"
+  },
+  "Nightfire": {
+    "cost": 3,
+    "printing": "Outland-32R",
+    "rarity": "Rare",
+    "image": "https://wowcards.info/scans/outland/en/32.jpg",
+    "type": "ally",
+    "health": 4,
+    "attack": 3,
+    "school": "Fire",
+    "keywords": [],
+    "pet": true,
+    "classes": [
+      "Hunter"
+    ],
+    "traits": "Dragonhawk",
+    "power": {
+      "method": "pay",
+      "cost": 2,
+      "target": "none",
+      "effect": "self attack"
+    }
+  },
+  "Angrida": {
+    "cost": 3,
+    "printing": "Outland-82C",
+    "rarity": "Common",
+    "image": "https://wowcards.info/scans/outland/en/82.jpg",
+    "type": "ally",
+    "health": 3,
+    "attack": 3,
+    "school": "Shadow",
+    "keywords": [],
+    "pet": true,
+    "classes": [
+      "Warlock"
+    ],
+    "traits": "Succubus Demon",
+    "power": {
+      "method": "activate",
+      "cost": 0,
+      "target": "ally",
+      "effect": "damage 2"
+    }
+  },
+  "Hailey Goodchilde": {
+    "cost": 2,
+    "printing": "Outland-120C",
+    "rarity": "Common",
+    "image": "https://wowcards.info/scans/outland/en/120.jpg",
+    "type": "ally",
+    "health": 3,
+    "attack": 1,
+    "school": "Holy",
+    "keywords": [],
+    "faction": "Alliance",
+    "traits": "Human Priest",
+    "power": {
+      "method": "activate",
+      "cost": 0,
+      "target": "ally",
+      "effect": "heal all"
+    }
+  },
+  "Josiah King": {
+    "cost": 1,
+    "printing": "Outland-124C",
+    "rarity": "Common",
+    "image": "https://wowcards.info/scans/outland/en/124.jpg",
+    "type": "ally",
+    "health": 1,
+    "attack": 2,
+    "school": "Arcane",
+    "keywords": [],
+    "faction": "Alliance",
+    "traits": "Human Mage",
+    "power": {
+      "method": "sacrifice",
+      "cost": 5,
+      "target": "character",
+      "effect": "damage 3"
+    }
+  },
+  "Neeka": {
+    "cost": 1,
+    "printing": "Outland-133C",
+    "rarity": "Common",
+    "image": "https://wowcards.info/scans/outland/en/133.jpg",
+    "type": "ally",
+    "health": 1,
+    "attack": 1,
+    "school": "Nature",
+    "keywords": [
+      "Elusive"
+    ],
+    "faction": "Alliance",
+    "traits": "Night Elf Druid",
+    "power": {
+      "method": "activate",
+      "cost": 0,
+      "target": "character",
+      "effect": "heal 1"
+    }
+  },
+  "Ranthus Adler": {
+    "cost": 4,
+    "printing": "Outland-139C",
+    "rarity": "Common",
+    "image": "https://wowcards.info/scans/outland/en/139.jpg",
+    "type": "ally",
+    "health": 3,
+    "attack": 4,
+    "school": "Shadow",
+    "keywords": [],
+    "faction": "Alliance",
+    "traits": "Human Warlock",
+    "power": {
+      "method": "sacrifice",
+      "cost": 1,
+      "target": "ally",
+      "effect": "bounce"
+    }
+  },
+  "Unen Rataan": {
+    "cost": 2,
+    "printing": "Outland-149C",
+    "rarity": "Common",
+    "image": "https://wowcards.info/scans/outland/en/149.jpg",
+    "type": "ally",
+    "health": 2,
+    "attack": 3,
+    "school": "Melee",
+    "keywords": [],
+    "faction": "Alliance",
+    "traits": "Draenei Shaman",
+    "power": {
+      "method": "sacrifice",
+      "cost": 2,
+      "target": "none",
+      "effect": "ready arms"
+    }
+  },
+  "Tyler Falconbridge": {
+    "cost": 1,
+    "printing": "Outland-147U",
+    "rarity": "Uncommon",
+    "image": "https://wowcards.info/scans/outland/en/147.jpg",
+    "type": "ally",
+    "health": 1,
+    "attack": 2,
+    "school": "Melee",
+    "keywords": [
+      "Stealth"
+    ],
+    "faction": "Alliance",
+    "traits": "Human Rogue",
+    "combo": true
+  },
+  "Manthos the Recently Sewn": {
+    "cost": 5,
+    "printing": "Outland-174U",
+    "rarity": "Uncommon",
+    "image": "https://wowcards.info/scans/outland/en/174.jpg",
+    "type": "ally",
+    "health": 8,
+    "attack": 4,
+    "school": "Melee",
+    "keywords": [],
+    "faction": "Horde",
+    "traits": "Undead Warrior",
+    "entry_damage": 3
+  },
+  "Arcane Blast": {
+    "cost": 3,
+    "printing": "Outland-38C",
+    "rarity": "Common",
+    "image": "https://wowcards.info/scans/outland/en/38.jpg",
+    "type": "instant",
+    "classes": [
+      "Mage"
+    ],
+    "ability_tag": "Arcane",
+    "target": "character",
+    "effect": "hit",
+    "amount": 3,
+    "damage_school": "arcane",
+    "grave_discount": "Arcane Blast"
+  },
+  "Guarded by the Light": {
+    "cost": 1,
+    "printing": "Outland-49C",
+    "rarity": "Common",
+    "image": "https://wowcards.info/scans/outland/en/49.jpg",
+    "type": "instant",
+    "classes": [
+      "Paladin"
+    ],
+    "ability_tag": "Holy",
+    "target": "ally",
+    "effect": "shield points",
+    "amount": 3
+  },
+  "Chain Heal": {
+    "cost": 2,
+    "printing": "Outland-74C",
+    "rarity": "Common",
+    "image": "https://wowcards.info/scans/outland/en/74.jpg",
+    "type": "ability",
+    "classes": [
+      "Shaman"
+    ],
+    "ability_tag": "Restoration",
+    "target": "chain targets",
+    "effect": "chain heal"
+  },
+  "Immolate": {
+    "cost": 2,
+    "printing": "Outland-85C",
+    "rarity": "Common",
+    "image": "https://wowcards.info/scans/outland/en/85.jpg",
+    "type": "ability",
+    "classes": [
+      "Warlock"
+    ],
+    "ability_tag": "Destruction",
+    "target": "character",
+    "effect": "attach",
+    "hit": 1,
+    "tick": 1,
+    "damage_school": "fire"
+  }
+}

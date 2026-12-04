@@ -265,9 +265,9 @@ module SetPowers
         mine(totem.fetch(:owner,@players.index(owner)))[:hand] << printed_name(totem)
       end
     when 'heal all' then heal(target,target[:damage])
-    when 'heal 2', 'heal 3' then heal(target,power['effect'].split.last.to_i)
+    when 'heal 1', 'heal 2', 'heal 3' then heal(target,power['effect'].split.last.to_i)
     when 'exhaust' then target[:ready] = false
-    when 'damage 5' then ally_damage(seat,[[target,5]])
+    when 'damage 2', 'damage 3', 'damage 5' then ally_damage(seat,[[target,power['effect'].split.last.to_i]])
     when 'no protection' then target[:no_protection] = true
     when 'buff 2'
       target[:atk] += 2
@@ -598,7 +598,7 @@ module SetPowers
     when 'crushing blow'
       valid=spell_targets({'target'=>'armor or weapon'},seat)
       id.split(':').each { |key| destroy_equipment(key) if valid.include?(key) }
-    when 'revenge' then destroy_ally(target)
+    when 'revenge', 'destroy ally' then destroy_ally(target)
     when 'cannibalize'
       entries=portal_graves.select { |_,_,n| Duel::CARDS[n]['type']=='ally' }
       portal_choices(name,seat,entries.map(&:first)) do |keys|
@@ -654,7 +654,11 @@ module SetPowers
     when 'waylay'
       target[:ready] = false
       hero_damage(seat,[[target,target[:hp]]]) if p[:hero][:keys].include?('Stealth')
-    when 'chain lightning','multi-shot','cleave'
+    when 'chain heal'
+      id.to_s.split(':').each_with_index do |key, index|
+        heal(find(key), 3-index) if find(key) && !protected_target?(seat,key)
+      end
+    when 'chain lightning','multi-shot','cleave' 
       melee = melee_weapon(p)
       cleave = 1 + (melee ? weapon_attack(p,melee) : 0)
       packets = id.to_s.split(':').each_with_index.filter_map do |key,i|

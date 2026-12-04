@@ -57,7 +57,9 @@ class Duel
       String.new(delete_at(i)) if i
     end
   end
-  CARDS = JSON.parse(File.read(File.join(__dir__, 'cards.json'))).freeze
+  CARDS = %w[cards.json outland_cards.json].each_with_object({}) do |file, catalog|
+    catalog.merge!(JSON.parse(File.read(File.join(__dir__, file))))
+  end.freeze
   HERO_DATA = {
     'Anduin Lothar'=>['Alliance','Warrior',30], 'Blaine Roberts'=>['Alliance','Warrior',30],
     'Grennan Stormspeaker'=>['Horde','Shaman',29], 'Dizdemona'=>['Alliance','Warlock',28],
@@ -143,6 +145,7 @@ class Duel
     if ['Dark Portal-169E','Dark Portal-222E'].include?(card['printing'])
       tax-=mine[:allies].count { |a| c=CARDS[printed_name(a)]; !c['token'] && c['faction']==card['faction'] }
     end
+    tax -= mine[:grave].count(card['grave_discount']) if card['grave_discount']
     if card['type']=='ally'
       diplomacy = @attachments.count { |a| a[:owner]==@actor && a[:name]=='Diplomacy' }
       tax -= [diplomacy,[card['cost']-1,0].max].min
@@ -1024,6 +1027,7 @@ class Duel
         p[:allies] << {owner:seat,turn_bonus: bonus, id: "A#{@serial}", name: x, atk: card['attack'] + bonus, hp: card['health'],
                        damage: 0, born: @turn, ready: true, keys: card['keywords'].dup}
         entering = p[:allies].last
+        entering[:damage] = card['entry_damage'] if card['entry_damage']
         if x=='Doomguard'
           battle_trigger(seat,x,entering[:id])
         elsif x=="Nyn'jah"

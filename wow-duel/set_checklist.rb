@@ -49,6 +49,15 @@ module SetChecklist
 
   def build(text)
     curated=Azeroth.rows.map { |row| row.merge(set:'azeroth') }+DarkPortal.rows
+    outland = JSON.parse(File.read(File.join(__dir__, 'outland.json')))
+    playable_names = (Duel::CARDS.keys + Duel::HEROES).to_h { |name| [normalized(name), name] }
+    outland.each do |card|
+      number, name = card.values_at('number', 'name')
+      name = playable_names.fetch(normalized(name), name)
+      curated << {set: 'outland', number: format('%03d', number), name: name,
+                  playable: Duel::CARDS.key?(name) || Duel::HEROES.include?(name),
+                  image: "https://wowcards.info/scans/outland/en/#{number}.jpg"}
+    end
     cards=Duel::CARDS.reject { |_,card| card['token'] }
     names=(cards.keys+Duel::HEROES).to_h { |name| [normalized(name),name] }
     catalog_prints=cards.each_with_object({}) do |(name,card),prints|
