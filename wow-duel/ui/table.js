@@ -44,7 +44,7 @@ function update(data) {
   app.querySelectorAll(".own .hand [data-token]").forEach(b=>rects.set(b.dataset.token,b.getBoundingClientRect()));
   hidePreview(); finishDrag();
   stamp = sig; state = data; prefix = data.choice_prompt ? ["choose effect"] : data.phase === "trigger_targets" && data.actor === data.seat ? ["Abbie trigger"] : []; focus = ""; render(); if(data.players) animateChanges(old,data,rects); schedulePass();
-  if(questCardMoves().length)openQuestCards();
+  if(cardChoices().some(option=>option.name))openCardChoices();
 }
 async function send(body) {
   if (busy) return;
@@ -346,8 +346,12 @@ function zone(i) {
     const d=el("details");d.append(el("summary","Resource identities"),el("p",state.resources.join(" · ")));resources.append(d);
   }
   const piles=el("div",undefined,"piles"), deck=area("Deck","deck"),grave=area("Graveyard","grave");
-  deck.append(el("strong",String(p.deck)));
-  if(p.top_card)deck.append(card(p.top_card,p.top_card,"TOP CARD","Face up"));
+  if(p.top_card){
+    deck.append(card(p.top_card,p.top_card,"TOP CARD","Face up"));
+  }else if(p.deck){
+    deck.append(el("span",undefined,"deck-back"));
+  }
+  deck.append(el("strong",p.deck+" cards","deck-count"));
   grave.append(button(p.grave.length+" cards · View",()=>openCardZones(i),"pile-button"));
   piles.append(deck,grave);
   const h=own?hand():area("Opponent’s hand","hand");
@@ -490,8 +494,8 @@ function actions() {
   }
   const buttons=el("div",undefined,"buttons");
   const moves=state.moves.map(moveSteps);
-  if(questCardMoves().length){
-    buttons.append(button("Show quest cards",openQuestCards,"primary"));
+  if(cardChoices().some(option=>option.name)){
+    buttons.append(button("Show card choices",openCardChoices,"primary"));
   }else if(state.choice_prompt){
     box.append(el("p",state.choice_prompt,"notice"));
     const shown=new Set([...app.querySelectorAll(".mat .card")].filter(boardChoice).map(b=>b.dataset.token));
@@ -624,23 +628,38 @@ function cardTile(name,action){
   tile.append(el("span",name));
   return tile;
 }
-function questCardMoves(){
-  if(!state?.quest_reward || !["quest_choice","quest_bottom"].includes(state.phase))return [];
-  const moves=state.moves.filter(move=>move.startsWith("quest choice|"));
-  return moves.length && moves.every(move=>catalog[move.split("|")[1]]) ? moves : [];
+function cardChoices(){
+  if(!state || !["quest_choice","quest_bottom","card_choice"].includes(state.phase))return [];
+  const operation=state.phase==="card_choice"?"choose effect":"quest choice";
+  return state.moves.filter(move=>move.startsWith(operation+"|")).map(move=>{
+    const token=move.slice(operation.length+1);
+    // Some effects include the origin zone or a graveyard identity in the choice.
+    const decoded=token.replace(/^(?:(?:P[12] )|(?:(?:deck|grave|P\d+) · ))/,"").replace(/ #\d+$/,"");
+    const name=Object.hasOwn(catalog,token)?token:Object.hasOwn(catalog,decoded)?decoded:null;
+    return {move,token,name};
+  });
 }
-function openQuestCards(){
-  if(document.querySelector(".quest-card-window"))return;
-  const d=modal(state.quest_reward);
-  d.classList.add("move-choice","quest-card-window");
+function openCardChoices(){
+  if(document.querySelector(".card-choice-window[open]"))return;
+  const choices=cardChoices();
+  if(!choices.some(option=>option.name))return;
+  const d=modal(state.quest_reward || state.choice_prompt || "Choose a card");
+  d.classList.add("move-choice","card-choice-window");
   const prompt=state.phase==="quest_bottom"?"Choose which card to put on the bottom next.":
     state.quest_reward==="It’s a Secret to Everybody"?"Choose a card to put on top of your deck.":"Choose a card.";
-  const grid=el("div",undefined,"card-gallery");
-  for(const move of questCardMoves()){
-    const name=move.split("|")[1];
-    grid.append(cardTile(name,()=>{d.close();submit(move);}));
+  const grid=el("div",undefined,"card-gallery"), controls=el("div",undefined,"buttons");
+  for(const {move,token,name} of choices){
+    const select=()=>{d.close();submit(move);};
+    if(name){
+      const tile=cardTile(name,select);
+      if(token!==name)tile.append(el("small",token));
+      grid.append(tile);
+    }else{
+      controls.append(button(label(token),select));
+    }
   }
   d.append(el("p",prompt),grid);
+  if(controls.childElementCount)d.append(controls);
 }
 function openCardZones(seat){
   const player=state.players[seat];

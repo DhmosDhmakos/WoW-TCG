@@ -219,7 +219,7 @@ body:not(.in-duel) .lobby-shell{
   border:0;
   box-shadow:inset 0 1px #ffedc2,inset 0 -2px 2px #77532ba8,0 2px 3px #26190f59;
 }
-.lobby-shell .editor-heading h2, .lobby-shell .editor-heading small, .lobby-shell .deck-tools label {
+.lobby-shell .editor-heading small, .lobby-shell .deck-tools label {
   color:#241506;
   text-shadow:none;
   font-variant:normal;
@@ -235,3 +235,12 @@ body:not(.in-duel) .lobby-shell{
 }
 .lobby-shell .deck-editor input::placeholder {color:#574329;opacity:1}
 .lobby-shell .deck-editor select option {background:#edce98;color:#30200e}
+
+.lobby-shell .editor-heading h2 {
+  color:#fff1c8;
+  background:#47321f;
+  border-radius:3px;
+  padding:2px 8px;
+  text-shadow:none;
+  font-variant:normal;
+}
