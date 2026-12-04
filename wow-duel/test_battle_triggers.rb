@@ -90,7 +90,8 @@ class BattleTriggersTest < Minitest::Test
     step("attack|#{voss[:id]}|H2")
     passes
     pick('H2')
-    assert_includes @g.view(0)[:chain].last,'H2'
+    assert_equal ['H2'],@g.view(0)[:links].last[:targets]
+    assert_includes @g.view(0)[:chain].last,p1[:hero][:name]
     passes
     pick('Exhaust')
     refute p1[:hero][:ready]
