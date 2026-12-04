@@ -5,6 +5,7 @@ require_relative 'practice'
 require_relative 'multiplayer_tunnel'
 require_relative 'azeroth'
 require_relative 'dark_portal'
+require_relative 'set_checklist'
 require_relative 'deck_collection'
 
 class BrowserRoom
@@ -167,6 +168,9 @@ if $PROGRAM_NAME == __FILE__
           res.body = JSON.generate(error: e.message)
         end
       end
+    elsif req.request_method == 'GET' && req.path == '/checklist.json'
+      res['Content-Type'] = 'application/json'
+      res.body = JSON.generate(SetChecklist.rows)
     elsif req.request_method == 'GET' && req.path == '/set.json'
       res['Content-Type'] = 'application/json'
       res.body = JSON.generate(Azeroth.rows.map { |row| row.merge(set: 'azeroth') } + DarkPortal.rows)

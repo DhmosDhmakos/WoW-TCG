@@ -708,22 +708,52 @@ function zoom(name,src=scans.get(name)){
   hidePreview();
   const d=modal(name),img=el("img");img.src=src;img.alt=name;img.className="largeScan";d.append(img);return d;
 }
-function checklist(){
-  const d=modal("Set checklist"), search=el("input"), results=el("div");
-  search.placeholder="Find by name or collector number";search.setAttribute("aria-label",search.placeholder);
-  const set=el("select"), summary=el("p");
+let checklistRequest;
+async function checklist(){
+  const d=modal("Set checklist");
+  const summary=el("p","Loading sets…");
+  d.append(summary);
+  let rows;
+  try {
+    checklistRequest ||= fetch("/checklist.json").then(response=>{
+      if(!response.ok)throw Error("Could not load the set checklist.");
+      return response.json();
+    });
+    rows=await checklistRequest;
+  }catch(error){
+    checklistRequest=undefined;
+    summary.textContent=error.message;
+    return;
+  }
+  if(!d.open)return;
+
+  const search=el("input"),results=el("div"),set=el("select");
+  search.placeholder="Find by name or collector number";
+  search.setAttribute("aria-label",search.placeholder);
   set.setAttribute("aria-label","Choose set");
-  for(const [id,title] of [["azeroth","Heroes of Azeroth"],["dark-portal","Through the Dark Portal"]])set.add(new Option(title,id));
-  d.append(set,summary,search,results);
+  const sets=new Map();
+  for(const row of rows){
+    if(!sets.has(row.set))sets.set(row.set,[]);
+    sets.get(row.set).push(row);
+  }
+  for(const [id,cards] of sets)set.add(new Option(cards[0].title,id));
+  if(sets.has("azeroth"))set.value="azeroth";
+  d.insertBefore(set,summary);
+  d.append(search,results);
   function filter(){
-    const cards=setCards.filter(c=>c.set===set.value);
-    const playable=cards.filter(c=>c.playable).length;
+    const cards=sets.get(set.value)||[];
+    const playable=cards.filter(card=>card.playable).length;
     summary.textContent=playable+" of "+cards.length+" playable · "+(cards.length-playable)+" pending";
+    const query=search.value.trim().toLowerCase();
+    const matches=cards.filter(card=>(card.number+" "+card.name).toLowerCase().includes(query));
     results.replaceChildren();
-    for(const c of cards.filter(c=>(c.number+" "+c.name).toLowerCase().includes(search.value.toLowerCase()))){
-      const row=el("div",undefined,"checkrow");row.append(el("span",(c.set==="dark-portal"?"Through the Dark Portal":"Heroes of Azeroth")+" · "+c.number+" · "+c.name),el("span",c.playable?"Playable":"Pending","meta"));
-      if(c.image)row.append(button("View",()=>zoom(c.name,c.image)));results.append(row);
+    for(const card of matches){
+      const row=el("div",undefined,"checkrow");
+      row.append(el("span",card.number+" · "+card.name),el("span",card.playable?"Playable":"Pending","meta"));
+      if(card.image)row.append(button("View",()=>zoom(card.name,card.image)));
+      results.append(row);
     }
+    if(!matches.length)results.append(el("p","No matching cards."));
   }
   set.onchange=filter;search.oninput=filter;filter();
 }
