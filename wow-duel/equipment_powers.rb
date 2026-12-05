@@ -60,8 +60,23 @@ module EquipmentPowers
     name,key = source.split('~')
     p = mine(seat)
     power = Duel::CARDS[name].fetch('equipment_power')
-    return unless spell_targets(power,seat).include?(id)
+    return unless power['effect']=='stormhammer' || spell_targets(power,seat).include?(id)
     case power['effect']
+    when 'inspect and exile'
+      owner=id=='P1' ? 0 : 1
+      deck=mine(owner)[:deck]
+      if (top=deck.last)
+        @log << "#{name} reveals #{top}."
+        card_decision(seat,name,['Remove from game'],optional:true) { mine(owner)[:grave].exiled << deck.pop }
+      end
+    when 'stormhammer'
+      units=id.split(':').filter_map { |target| find(target) unless protected_target?(seat,target) }
+      hero_damage(seat,units.map { |unit| [unit,1] }) if units.any?
+    when 'staff discount' then p[:staff_discounts]=p.fetch(:staff_discounts,0)+1
+    when 'ranged ping' then hero_damage(seat,[[find(id),ranged_damage(seat,1)]])
+    when 'sharprifle'
+      weapon=portal_permanent(key)
+      weapon[:sharprifle_turn]=@turn if weapon
     when 'ready ally' then find(id)[:ready]=true
     when 'hero stealth' then grant_turn_keywords(p[:hero],['Stealth'])
     when 'discount two' then p[:card_discount]=p.fetch(:card_discount,0)+2
@@ -131,6 +146,7 @@ module EquipmentPowers
     discount += player[:items].count { |a| a[:name]=='Band of the Ranger-General' } * player[:weapons].size
     discount += player[:armor].count { |a| a[:name]=='Warpwood Binding' } if Duel::CARDS[weapon[:name]]['slot']=='Ranged'
     discount += 2 if weapon[:name]=='Hammer of the Grand Crusader' && player[:hero][:damage].zero?
+    discount += weapon.fetch(:stellaris_discount,0)
     discount += weapon.fetch(:twig_discount,0) if weapon[:discount_turn]==@turn
     discount += player[:armor].count { |a| a[:name]=='Edgemaster’s Handguards' }
     opponent = mine(1-@players.index(player))
@@ -144,6 +160,7 @@ module EquipmentPowers
     atk += 2*@attachments.count { |a| a[:name]=='Rockbiter Weapon' && a[:host]==weapon[:id] }
     atk += 2*portal_attachments(@players.index(player),'Strength of Arms').size
     atk += 2 if weapon[:name]=='Hammer of the Grand Crusader' && player[:hero][:damage].zero?
+    atk += portal_attachments(@players.index(player),'Surprise Attacks').size unless Duel::CARDS[weapon[:name]]['slot']=='Ranged'
     atk += player[:armor].count { |a| a[:name]=='Gauntlets of Vindication' } unless Duel::CARDS[weapon[:name]]['slot']=='Ranged'
     atk += 3*player[:armor].count { |a| a[:name]=='Doomplate Legguards' } if equipment(player).size>=5
     atk += player.fetch(:ranged_bonus,0) if Duel::CARDS[weapon[:name]]['slot']=='Ranged'

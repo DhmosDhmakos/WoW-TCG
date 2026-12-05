@@ -65,7 +65,12 @@ module DamageEvents
     if hero && p[:cold_blood]==@turn && !@players.any? { |pl| pl[:hero].equal?(target) }
       @chain << ['destroy damaged ally',seat,target[:id],nil]
     end
+    if @combat_damage && other&.dig(:name)=='Shadowfiend' && target.equal?(mine(1-seat)[:hero])
+      battle_trigger(seat,'Shadowfiend resource')
+    end
     return unless hero
+    (target[:fire_ability_hits] ||= {})[seat]=@turn if @damage_school=='fire' && @resolving_card&.dig(:ability)
+    portal_attachments(seat,'Prowl').each { |a| battle_trigger(seat,'return prowl',a[:id]) }
     p[:fire_turn]=@turn if @damage_school=='fire'
     @attachments.select { |a| a[:owner]==seat && ['Veil of Night','Vanish'].include?(a[:name]) }.each { |a| battle_trigger(seat,'expire attachment',a[:id]) }
     @attachments.select { |a| a[:name]=='Stealth' && a[:owner]==seat }.each do |a|
@@ -80,6 +85,7 @@ module DamageEvents
     if !ally && p[:weapons].any? { |item| item[:name]=='Fang of the Crystal Spider' }
       @chain << ['fang restriction',seat,1-seat,nil]
     end
+    portal_attachments(seat,'Rampage').each { |a| battle_trigger(seat,'Rampage',a[:id]) } if @striking[seat]
     Array(@strike_weapons&.dig(seat)).each do |weapon|
       name = weapon[:name]
       battle_trigger(seat,name) if name=='Greatsword of Forlorn Visions' || (!ally && ['Sonic Spear','Sword of a Thousand Truths'].include?(name))

@@ -1,7 +1,9 @@
 module PortalPowers
   def portal_target_argument(op,name,argument)
+    return nil if op=='battle trigger' && ['Shadowfiend','One-Thousand-Battles','Shawn of the Dead','Tremor Totem','Ringo'].include?(name)
     return nil if op=='battle trigger' && ['Kulvo Jadefist','Tinkmaster Overspark','Izza Spindleflame'].include?(name)
     if op=='invoke'
+      return nil if ['Aspect of the Monkey','Stellaris','Faesha Firestalker','Snarl Hellwind','Lifebloom'].include?(name)
       return nil if ['Draenei Survivor','High Priestess Tyrande Whisperwind','Boat to Booty Bay'].include?(name)
       return nil if ['Lightwell','Onslaught Girdle','Rest and Relaxation'].include?(name)
       return argument.split(':').last if argument && ['Gertha, The Old Crone','Ritual Sacrifice'].include?(name)
@@ -39,6 +41,12 @@ module PortalPowers
     allies=p[:allies]
     expendable=allies.reject { |c| c[:indestructible]==@turn }.map { |c| c[:id] }
     case a[:name]
+    when 'Lifebloom','Moonfire' then [nil] if funds_left>=1
+    when "Gone Fishin'" then [nil] if seat==@active && ready && funds_left>=2
+    when 'Stellaris' then allies.select { |ally| ally[:ready] }.map { |ally| ally[:id] }
+    when 'Aspect of the Monkey' then p[:hand].uniq if a[:used_turn]!=@turn
+    when 'Faesha Firestalker' then resource_ids(seat)
+    when 'Snarl Hellwind' then expendable-[a[:id]]
     when 'Mana Jade' then [nil] if funds_left>=2
     when 'Travel Form' then [nil] if hero[:ready]
     when 'Evocation' then [nil] if funds_left>=2
@@ -81,6 +89,19 @@ module PortalPowers
     name=a[:name]
     first,second=choice.to_s.split(':')
     cost=case name
+         when 'Lifebloom'
+           choice=a[:host]
+           remove_attachment(a)
+           1
+         when 'Moonfire' then 1
+         when "Gone Fishin'" then a[:ready]=false; 2
+         when 'Aspect of the Monkey'
+           mine[:grave] << remove_from_hand(choice)
+           a[:used_turn]=@turn
+           0
+         when 'Stellaris' then find(choice)[:ready]=false; 0
+         when 'Faesha Firestalker' then destroy_resource(choice); 0
+         when 'Snarl Hellwind' then destroy_ally(find(choice)); 0
          when 'Mana Jade' then remove_attachment(a); 2
          when 'Travel Form','Field Repair Bot 74A'
            mine[:hero][:ready]=false
@@ -118,6 +139,21 @@ module PortalPowers
     name,key=origin.split('~')
     p=mine(seat)
     case name
+    when 'Moonfire' then return_ability_to_hand(key) if portal_permanent(key)
+    when 'Lifebloom' then heal(find(choice),4) if find(choice)
+    when "Gone Fishin'"
+      3.times { draw_one(seat) unless @result }
+      p[:skip_turns]=p.fetch(:skip_turns,0)+1
+    when 'Aspect of the Monkey' then p[:monkey_uses]=p.fetch(:monkey_uses,0)+1
+    when 'Stellaris'
+      weapon=portal_permanent(key)
+      weapon[:stellaris_discount]=weapon.fetch(:stellaris_discount,0)+1 if weapon
+    when 'Faesha Firestalker' then grant_turn_keywords(find(key),['Long-Range']) if find(key)
+    when 'Snarl Hellwind'
+      if (ally=find(key))
+        ally[:atk]+=1
+        ally[:turn_bonus]=ally.fetch(:turn_bonus,0)+1
+      end
     when 'Mana Jade' then 3.times { draw_one(seat) unless @result }
     when 'Travel Form' then p[:quest_reduction]=p.fetch(:quest_reduction,0)+1
     when 'Evocation','Clarity of Thought','Mortal Delights','Rest and Relaxation' then draw_one(seat)

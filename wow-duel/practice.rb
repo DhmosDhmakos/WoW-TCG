@@ -32,6 +32,10 @@ class PracticeDuel < Duel
     end
     @strike_bonus,@striking,@strike_weapons={},{},{}
     case CARDS[card]['target']
+    when 'ally fighting hero'
+      @combat=[foe[:id],'H1']
+      @active=1
+      @phase=:attack
     when 'attacker'
       @combat=[foe[:id],'H1']
       @phase=:attack

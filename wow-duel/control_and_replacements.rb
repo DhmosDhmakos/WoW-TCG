@@ -36,6 +36,7 @@ module ControlAndReplacements
       card=p[:resources].delete_at(i)
       p[:quests].delete_if { |q| q.equal?(card) }
       p[:spent]-=1 if i<p[:spent]
+      p[:allies].count { |a| a[:name]=='Morlug Soulslaver' }.times { battle_trigger(@players.index(p),'Morlug Soulslaver',targets:outland_targets('Morlug Soulslaver',@players.index(p))) }
       p[:grave] << String.new(card)
       return
     end
@@ -74,13 +75,13 @@ module ControlAndReplacements
          else source
          end
     data=Duel::CARDS[name] || {}
-    school=data['damage_school'] || ({"Yanna Dai'shalan"=>'nature','Ozzati'=>'fire','Harrigan Soulsunder'=>'shadow','Morova of the Sands'=>'nature','Daspien Bladedancer'=>'melee','Ta’zo'=>'fire','Infernal fire'=>'fire','Dizdemona'=>'shadow','Radak Doombringer'=>'shadow','Omedus the Punisher'=>'shadow','Shadow Bolt'=>'shadow','Rain of Fire'=>'fire','Corruption'=>'shadow','Eye of Flame'=>'fire'})[name]
+    school=data['damage_school'] || ({'Rotun Daggerhand'=>'melee',"Yanna Dai'shalan"=>'nature','Ozzati'=>'fire','Harrigan Soulsunder'=>'shadow','Morova of the Sands'=>'nature','Daspien Bladedancer'=>'melee','Ta’zo'=>'fire','Infernal fire'=>'fire','Dizdemona'=>'shadow','Radak Doombringer'=>'shadow','Omedus the Punisher'=>'shadow','Shadow Bolt'=>'shadow','Rain of Fire'=>'fire','Corruption'=>'shadow','Eye of Flame'=>'fire'})[name]
     @resolving_card={link:link[4],name:name,seat:seat,school:school,ability:data['type'] && ability_card?(name),source:(op=='invoke' ? source.split('~').last : link[5]),op:op}
     # Targets chosen before a response can become illegal before resolution.
     target_arg=(op=='Ta’zo flip' ? source : detail)
     target_arg=portal_target_argument(op,name,target_arg)
     if protected_target?(seat,target_arg) && targeted_operation?(op) && data['effect']!='divide'
-      if op=='play' && %w[chain\ targets cleave\ targets two\ characters two\ ally\ clauses].include?(data['target'])
+      if op=='play' && %w[two\ optional\ characters life\ arc\ pair chain\ targets cleave\ targets two\ characters two\ ally\ clauses].include?(data['target'])
 
         link=link.dup
         link[3]=detail.split(':').map { |id| protected_target?(seat,id) ? 'illegal' : id }.join(':')
@@ -114,6 +115,7 @@ module ControlAndReplacements
   def protected_target?(seat,value)
     hero=mine(1-seat)[:hero]
     return false unless value.is_a?(String)
+    return true if @attachments.any? { |a| a[:name]=='Flight Form' && value.split(/[|:~]/).include?(mine(a[:owner])[:hero][:id]) }
     return true if @attachments.any? { |a| (a[:name]=='Blessing of Freedom' && value.split(/[|:~]/).include?(a[:host])) || (a[:name]=='Shadowmeld' && value.split(/[|:~]/).include?(mine(a[:owner])[:hero][:id])) }
     return true if value.split(/[|:~]/).any? { |key| key.start_with?('E') && portal_permanent(key)&.dig(:name)=='Sky-Hunter Swift Boots' }
     parts=value.split(/[|:~]/)
@@ -214,7 +216,7 @@ module ControlAndReplacements
   def heal(target,amount)
     context=@resolving_card
     if context && !['use ally','ally trigger'].include?(context[:op]) && context[:name] &&
-       (Duel::CARDS.dig(context[:name],'hero_heal') || ['Boris Brightbeard','Grennan Stormspeaker','Seal of Light','Spiritual Healing','Sacred Duty'].include?(context[:name]))
+       (Duel::CARDS.dig(context[:name],'hero_heal') || ['Thatia Truthbringer','Boris Brightbeard','Grennan Stormspeaker','Seal of Light','Spiritual Healing','Sacred Duty'].include?(context[:name]))
       amount+=mine(context[:seat])[:armor].count { |a| a[:name]=='Hide of the Wild' } if amount>0
     end
     if amount.positive? && (owner=@players.index { |pl| pl[:hero].equal?(target) })

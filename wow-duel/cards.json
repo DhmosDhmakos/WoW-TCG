@@ -7772,7 +7772,8 @@
       "Litori Frostburn",
       "Victoria Jaton",
       "Zenith Shadowforce",
-      "Deacon Markus Hallow"
+      "Deacon Markus Hallow",
+      "Thatia Truthbringer"
     ]
   },
   "Darnassus Sentinels": {
@@ -7921,7 +7922,8 @@
       "Boris Brightbeard",
       "Warrax",
       "Savin Lightguard",
-      "Grumpherys"
+      "Grumpherys",
+      "Rotun Daggerhand"
     ],
     "power": {
       "method": "pay",
@@ -7986,7 +7988,8 @@
       "Phadalus the Enlightened",
       "Anchorite Kalinna",
       "Kana Nassis",
-      "Ozzati"
+      "Ozzati",
+      "Moala Stonebinder"
     ]
   },
   "Kallipssa": {
@@ -8127,7 +8130,8 @@
       "Litori Frostburn",
       "Victoria Jaton",
       "Zenith Shadowforce",
-      "Deacon Markus Hallow"
+      "Deacon Markus Hallow",
+      "Thatia Truthbringer"
     ],
     "power": {
       "method": "activate",
@@ -8715,7 +8719,8 @@
       "Aleyah Dawnborn",
       "Daspien Bladedancer",
       "Harrigan Soulsunder",
-      "Nathadan"
+      "Nathadan",
+      "Raesa Morningstar"
     ],
     "faction": "Horde"
   },
@@ -8941,7 +8946,8 @@
       "Phadalus the Enlightened",
       "Anchorite Kalinna",
       "Kana Nassis",
-      "Ozzati"
+      "Ozzati",
+      "Moala Stonebinder"
     ]
   },
   "The Perfect Stout": {
@@ -8955,7 +8961,8 @@
       "Boris Brightbeard",
       "Warrax",
       "Savin Lightguard",
-      "Grumpherys"
+      "Grumpherys",
+      "Rotun Daggerhand"
     ]
   },
   "A Refugee's Quandary": {
@@ -9000,7 +9007,8 @@
       "Boris Brightbeard",
       "Warrax",
       "Savin Lightguard",
-      "Grumpherys"
+      "Grumpherys",
+      "Rotun Daggerhand"
     ]
   },
   "Felendren the Banished": {
@@ -9015,7 +9023,8 @@
       "Aleyah Dawnborn",
       "Daspien Bladedancer",
       "Harrigan Soulsunder",
-      "Nathadan"
+      "Nathadan",
+      "Raesa Morningstar"
     ]
   },
   "The Haunted Mills": {
@@ -9057,7 +9066,8 @@
       "Aleyah Dawnborn",
       "Daspien Bladedancer",
       "Harrigan Soulsunder",
-      "Nathadan"
+      "Nathadan",
+      "Raesa Morningstar"
     ]
   },
   "Zalazane": {
@@ -9283,7 +9293,8 @@
     "target": "none",
     "ability_tag": "Discipline Talent",
     "talent_heroes": [
-      "Anchorite Kalinna"
+      "Anchorite Kalinna",
+      "Raesa Morningstar"
     ]
   },
   "Lightwell": {
@@ -9363,7 +9374,8 @@
     "target": "none",
     "ability_tag": "Enhancement Talent",
     "talent_heroes": [
-      "Haruka Skycaller"
+      "Haruka Skycaller",
+      "Moala Stonebinder"
     ]
   },
   "Mortal Delights": {
@@ -9451,7 +9463,8 @@
       "Phadalus the Enlightened",
       "Anchorite Kalinna",
       "Kana Nassis",
-      "Ozzati"
+      "Ozzati",
+      "Moala Stonebinder"
     ]
   },
   "Stoneform": {
@@ -9466,7 +9479,8 @@
       "Boris Brightbeard",
       "Warrax",
       "Savin Lightguard",
-      "Grumpherys"
+      "Grumpherys",
+      "Rotun Daggerhand"
     ]
   },
   "Cannibalize": {
@@ -9597,7 +9611,8 @@
       "Aleyah Dawnborn",
       "Daspien Bladedancer",
       "Harrigan Soulsunder",
-      "Nathadan"
+      "Nathadan",
+      "Raesa Morningstar"
     ]
   },
   "Stone Guard Rashun": {
@@ -9714,7 +9729,8 @@
       "Litori Frostburn",
       "Victoria Jaton",
       "Zenith Shadowforce",
-      "Deacon Markus Hallow"
+      "Deacon Markus Hallow",
+      "Thatia Truthbringer"
     ]
   },
   "Operation Recombobulation": {
@@ -9893,7 +9909,8 @@
     "target": "none",
     "ability_tag": "Holy Talent",
     "talent_heroes": [
-      "Aleyah Dawnborn"
+      "Aleyah Dawnborn",
+      "Thatia Truthbringer"
     ]
   },
   "Seal of Command": {
@@ -9950,7 +9967,8 @@
     "target": "none",
     "ability_tag": "Combat Talent",
     "talent_heroes": [
-      "Daspien Bladedancer"
+      "Daspien Bladedancer",
+      "Rotun Daggerhand"
     ],
     "damage_school": "melee"
   },
@@ -10395,7 +10413,8 @@
       "Phadalus the Enlightened",
       "Anchorite Kalinna",
       "Kana Nassis",
-      "Ozzati"
+      "Ozzati",
+      "Moala Stonebinder"
     ]
   },
   "Wanted: \"Hogger\"": {
@@ -10413,7 +10432,8 @@
       "Litori Frostburn",
       "Victoria Jaton",
       "Zenith Shadowforce",
-      "Deacon Markus Hallow"
+      "Deacon Markus Hallow",
+      "Thatia Truthbringer"
     ]
   },
   "Rite of Vision": {

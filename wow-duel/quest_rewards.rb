@@ -49,6 +49,12 @@ module QuestRewards
       choices << 'ready resource' if funds(@actor)>0
       choices << 'exhausted resource' if mine[:spent]>0
       return choices
+    when "Corki's Ransom",'When Smokey Sings, I Get Violent'
+      resource_ids(@actor)
+      return mine[:resources].each_index.filter_map do |index|
+        resource=mine[:resources][index]
+        resource.instance_variable_get(:@resource_key) if resource==name && mine[:quests].any? { |quest| quest.equal?(resource) }
+      end
     when 'Brother Against Brother'
       return [] if @attachments.count { |a| a[:owner]==@actor } + allies.count { |a| Duel::CARDS.dig(a[:name],'totem') } < 3
     when 'Voidwalkers Gone Wild' then return [] unless mine[:hero_hit_ally_turn]==@turn
@@ -76,6 +82,18 @@ module QuestRewards
       mine[:resources].insert(mine[:spent],q)
       mine[:spent]+=1
       mine[:quests].delete_if { |v| v.equal?(q) }
+    when "Corki's Ransom",'When Smokey Sings, I Get Violent'
+      index=resource_ids(@actor).index(choice)
+      resource=mine[:resources].delete_at(index)
+      mine[:quests].delete_if { |q| q.equal?(resource) }
+      cost=[0,Duel::CARDS[name]['cost']-mine.fetch(:quest_reduction,0)].max
+      mine[:spent]-=1 if index<mine[:spent] || (cost>0 && index<mine[:spent]+cost)
+      if name=="Corki's Ransom"
+        mine[:hand] << resource
+      else
+        mine[:grave] << resource
+        mine[:allies].count { |a| a[:name]=='Morlug Soulslaver' }.times { battle_trigger(@actor,'Morlug Soulslaver',targets:outland_targets('Morlug Soulslaver',@actor)) }
+      end
     when 'Felendren the Banished' then exile_ally(find(choice))
     when 'Samophlange' then equipment(mine).find { |e| e[:id]==choice }[:ready]=false
     when 'The Love Potion' then choice.split('~').each { |id| find(id)[:ready] = false }
@@ -102,6 +120,8 @@ module QuestRewards
     p = mine(seat)
     case name
     when "The Fare of Lar'korwi" then p[:instant_ally_turn]=@turn; return
+    when 'Lost!' then resolve(['play',seat,'Ringo',nil]); return
+    when 'When Smokey Sings, I Get Violent' then portal_destroy_resources([1-seat],[]); return
     when 'Swift Discipline'
       draw_one(seat)
       resolve(['play',1-seat,'Boar',nil]) unless @result

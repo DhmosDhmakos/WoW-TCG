@@ -51,6 +51,9 @@ module BattleTriggers
     if Duel::CARDS[printed_name(ally)]['traits'].to_s.include?('Night Elf')
       p[:allies].count { |a| a[:name]=='High Priestess Tyrande Whisperwind' }.times { battle_trigger(seat,'make wisp') }
     end
+    if Duel::CARDS.dig(printed_name(ally),'totem')
+      p[:allies].count { |a| a[:name]=="Rek'gar" }.times { battle_trigger(seat,"Rek'gar",targets:outland_targets("Rek'gar",seat)) }
+    end
     dramla=p[:allies].any? { |a| a[:name]=='Dramla Lifebender' } && ally.fetch(:owner,seat)==seat
     p[:allies].delete(ally)
     Array(ally[:shadowburn]).each { |i,t| battle_trigger(i,'shadowburn resource') if t==@turn }

@@ -218,4 +218,98 @@ class OutlandTest < Minitest::Test
     passes
     assert_equal 'Karrok Scarrend', @game.mine(0)[:allies].last[:name]
   end
+  def test_incinerate_tracks_fire_damage_by_character_and_turn
+    cast('Incinerate','H2')
+    assert_equal 2, @game.find('H2')[:damage]
+    cast('Incinerate','H2')
+    assert_equal 6, @game.find('H2')[:damage]
+    cast('Incinerate','H1')
+    assert_equal 2, @game.find('H1')[:damage]
+  end
+
+  def test_holy_fire_ignores_prevention_for_both_damage_events
+    target=@game.find('H2')
+    target[:shield]=5
+    cast('Holy Fire','H2')
+    assert_equal 2, target[:damage]
+    @game.collect_triggers(:ready)
+    passes
+    assert_equal 3, target[:damage]
+    assert_equal 5, target[:shield]
+  end
+
+  def test_lifebloom_activation_keeps_host_after_sacrifice
+    @game.find('H1')[:damage]=6
+    cast('Lifebloom','H1')
+    step(@game.legal.find { |move| move.start_with?('invoke|') })
+    assert_includes @game.mine(0)[:grave],'Lifebloom'
+    passes
+    assert_equal 2, @game.find('H1')[:damage]
+  end
+
+  def test_life_arc_uses_amount_actually_healed
+    cast('Karrok Scarrend')
+    source=@game.mine[:allies].last
+    source[:damage]=2
+    @game.resolve(['play',1,'Karrok Scarrend',nil])
+    target=@game.mine(1)[:allies].last
+    cast('Life Arc',"#{source[:id]}:#{target[:id]}")
+    assert_equal 0, source[:damage]
+    assert_equal 2, target[:damage]
+    cast('Life Arc',"#{source[:id]}:#{target[:id]}")
+    assert_equal 2, target[:damage]
+  end
+
+  def test_corkis_ransom_returns_as_a_cost
+    name="Corki's Ransom"
+    @game.mine[:resources].replace(['Wrath'])
+    @game.mine[:hand] << name
+    step("place quest|#{name}")
+    before=@game.mine[:hand].size
+    step(@game.legal.find { |move| move.start_with?("complete|#{name}|") })
+    assert_includes @game.mine(0)[:hand],name
+    assert_equal ['Wrath'], @game.mine(0)[:resources]
+    assert_equal 0, @game.funds(0)
+    passes
+    assert_equal before+2, @game.mine(0)[:hand].size
+  end
+
+  def test_lost_creates_ringo_and_draws_at_owners_start
+    @game.mine[:hand] << 'Lost!'
+    step('place quest|Lost!')
+    step('complete|Lost!')
+    passes
+    assert_equal 'Ringo', @game.mine[:allies].last[:name]
+    before=@game.mine[:hand].size
+    @game.collect_triggers(:ready)
+    passes
+    assert_equal before+1,@game.mine[:hand].size
+  end
+
+  def test_gone_fishin_skips_only_its_controllers_next_turn
+    cast("Gone Fishin'")
+    before=@game.mine[:hand].size
+    step(@game.legal.find { |move| move.start_with?('invoke|') })
+    passes
+    assert_equal before+3,@game.mine[:hand].size
+    @game.finish_turn
+    assert_equal 1,@game.actor
+    @game.finish_turn
+    assert_equal 1,@game.actor
+    @game.finish_turn
+    assert_equal 0,@game.actor
+  end
+
+  def test_thatia_chooses_shield_or_healing_before_responding
+    @game=Duel.new([['Wrath']*60,['Wrath']*60],heroes:['Thatia Truthbringer','Warrax'])
+    step(@game.actor.zero? ? 'first' : 'second')
+    2.times { step('keep') }
+    passes
+    @game.mine[:resources].concat(['Wrath']*4)
+    assert_includes @game.legal,'hero power|Thatia Truthbringer|heal:H1'
+    step('hero power|Thatia Truthbringer|prevent:H1')
+    passes
+    assert_equal 4,@game.find('H1')[:shield]
+    assert_nil Duel.card_restriction('Thatia Truthbringer','Divine Illumination')
+  end
 end

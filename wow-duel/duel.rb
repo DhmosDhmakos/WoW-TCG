@@ -99,6 +99,10 @@ class Duel
     "Indalamar" => ["Horde", "Warrior", 30],
     "Mojo Shaper Ojo'mon" => ["Horde", "Shaman", 28],
     "Nathadan" => ["Horde", "Paladin", 29],
+    "Moala Stonebinder" => ["Alliance", "Shaman", 28],
+    "Rotun Daggerhand" => ["Alliance", "Rogue", 27],
+    "Thatia Truthbringer" => ["Alliance", "Paladin", 29],
+    "Raesa Morningstar" => ["Horde", "Priest", 26],
     "Ona Skyshot" => ["Horde", "Hunter", 29],
   }.freeze
   HEROES = HERO_DATA.keys.freeze
@@ -153,6 +157,12 @@ class Duel
     if %w[ability instant].include?(card['type']) || card['totem']
       tax = mine(1-@actor)[:allies].count { |a| a[:name]=='Morfiel' }
       tax += @attachments.count { |a| a[:host]==mine[:hero][:id] && a[:name]=='Curse of Tongues' }
+    end
+    if %w[ability instant].include?(card['type']) || card['totem']
+      tax -= [mine.fetch(:illumination_discount,0),[0,card['cost']-1].max].min
+      if mine.fetch(:staff_discounts,0)>0
+        tax -= mine[:staff_discounts]*mine[:grave].count(CARDS.key(card))
+      end
     end
     if ['Dark Portal-169E','Dark Portal-222E'].include?(card['printing'])
       tax-=mine[:allies].count { |a| c=CARDS[printed_name(a)]; !c['token'] && c['faction']==card['faction'] }
@@ -462,7 +472,7 @@ class Duel
         mine[:items].count { |item| item[:name]=="Penelope's Rose" }.times { battle_trigger(seat,"Penelope's Rose") }
         mine[:completed_quest_turn] = @turn
         pay_quest_extra(x,y)
-        mine[:quests].delete_at(mine[:quests].index(x)) unless x=='Lazy Peons'
+        mine[:quests].delete_at(mine[:quests].index(x)) unless ['Lazy Peons',"Corki's Ransom",'When Smokey Sings, I Get Violent'].include?(x)
         mine[:spent] += [0,CARDS[x]['cost']-(mine.delete(:quest_reduction)||0)].max
       when 'cash agate'
         remove_attachment(@attachments.find { |a| a[:id] == x })
@@ -542,6 +552,7 @@ class Duel
           y = target
         end
         cost = play_cost(CARDS.fetch(x))
+        mine.delete(:staff_discounts) if ability_card?(x)
         mine.delete(:cuffs_discount) if ability_card?(x)
         cost += CARDS[printed_name(find(y))]['cost'] if x=='Mind Control'
         if y=='remove allies' && CARDS[x]['grave_payment']
@@ -610,6 +621,10 @@ class Duel
     p=mine(seat)
     p.delete(:instant_ally_turn) if CARDS[name]['type']=='ally'
     if ability_card?(name)
+      portal_attachments(seat,'Flight Form').each { |a| battle_trigger(seat,'expire attachment',a[:id]) }
+      if CARDS[name]['ability_tag'].to_s.start_with?('Shadow') || Array(CARDS[name]['search_tags']).include?('Shadow')
+        portal_attachments(seat,'Vampiric Touch').each { battle_trigger(seat,'Vampiric Touch') }
+      end
       p[:allies].count { |a| a[:name]=='Celee Cogfreeze' }.times { battle_trigger(seat,'Celee Cogfreeze') }
     end
     if ability_card?(name)
@@ -670,7 +685,7 @@ class Duel
     field(@active).each do |c|
       c[:can_activate] = true
       skip = c.delete(:skip_ready)
-      rooted = @attachments.any? { |a| a[:host] == c[:id] && a[:name] == 'Entangling Roots' }
+      rooted = @attachments.any? { |a| a[:host] == c[:id] && ['Entangling Roots','Hamstring'].include?(a[:name]) }
       earthbound = c!=mine(@active)[:hero] && mine(1-@active)[:allies].any? { |a| a[:name]=='Earthbind Totem' }
       if c[:name]=='Helwen' && !c[:ready] && !skip && !rooted && !earthbound
         (@helwen_ready ||= []) << c[:id]
@@ -684,6 +699,9 @@ class Duel
   end
 
   def strike_window(step)
+    if step==:defend && @combat && @combat.last==mine(1-@active)[:hero][:id] && mine(@active)[:allies].include?(find(@combat.first))
+      portal_attachments(1-@active,'Soulshatter').each { battle_trigger(1-@active,'Soulshatter') }
+    end
     if step==:defend && @combat
       @combat.each do |id|
         ally=find(id)
@@ -723,6 +741,10 @@ class Duel
       c[:keys] -= c.delete(:temporary_keys) || []
     end
     @players.each do |p|
+      p.delete(:monkey_uses)
+      p.delete(:staff_discounts)
+      p.delete(:illumination_discount)
+      p[:weapons].each { |w| w.delete(:stellaris_discount) }
       p.delete(:ally_hit_hero)
       p.delete(:card_discount)
       p.delete(:ranged_bonus)
@@ -792,6 +814,7 @@ class Duel
         source = mine(1-seat)
         unpreventable ||= source[:allies].any? { |a| a[:name]=='Kelvor Valorshine' && @combat.include?(a[:id]) }
         hero_in_combat = @combat.include?(source[:hero][:id])
+        unpreventable ||= hero_in_combat && portal_attachments(1-seat,'Surprise Attacks').any?
         unpreventable ||= hero_in_combat && (source[:armor].any? { |a| a[:name]=='Lionheart Helm' } || @striking&.dig(1-seat,:name)=='Annihilator')
       elsif hero_source
         unpreventable ||= mine(source_seat)[:armor].any? { |a| a[:name]=='Lionheart Helm' }
@@ -850,6 +873,7 @@ class Duel
       %i[weapons armor items].each do |zone|
         item = p[zone].find { |e| e[:id] == id }
         next unless item
+        return if zone==:weapons && p[:protected_weapons_turn]==@turn
         if zone == :weapons && @combat && @striking[seat].equal?(item)
           @strike_weapons&.dig(seat)&.delete(item)
           p[:hero][:atk] -= @strike_bonus.delete(seat).to_i
@@ -908,7 +932,10 @@ class Duel
         2.times { draw_one(seat) unless @result } if op=='return Tooga'
       end
     when 'ranged strike' then p[:hero][:bow_range] = true if @combat
-    when 'lose form' then forms(seat).reject { |a| ['Travel Form','Moonkin Form'].include?(a[:name]) }.each { |a| remove_attachment(a) }
+    when 'gumbo return'
+      card=p[:grave].take(x)
+      p[:deck] << card if card
+    when 'lose form' then forms(seat).reject { |a| ['Travel Form','Moonkin Form','Flight Form'].include?(a[:name]) }.each { |a| remove_attachment(a) }
     when 'armor trigger'
       case x
       when 'Argent Crusader' then [seat,1-seat].each { |i| draw_one(i) }
@@ -952,7 +979,8 @@ class Duel
     when 'start heal' then heal(find(y),CARDS.fetch(x).fetch('start_heal')) if find(y)
     when 'periodic damage'
       target = find(y)
-      hero_damage(seat,[[target,CARDS[x]['tick']]]) if target && (x!='Rake' || forms(seat).any? { |a| CARDS[a[:name]]['form']=='Cat' })
+      return if x=='Moonfire' && !@attachments.any? { |a| a[:id]==link[6] }
+      hero_damage(seat,[[target,CARDS[x]['tick']]],bypass:CARDS[x]['unpreventable']) if target && (x!='Rake' || forms(seat).any? { |a| CARDS[a[:name]]['form']=='Cat' })
     when 'Warrax flip'
       p[:hero][:warrax_bonus] = true
       p[:hero][:keys] |= ['Protector']
@@ -1004,6 +1032,10 @@ class Duel
       return unless attack_allowed?(find(x),find(y))
       @combat = [x, y]
       find(x)[:ready] = false
+      if x==p[:hero][:id]
+        portal_attachments(seat,'Flight Form').each { |a| battle_trigger(seat,'expire attachment',a[:id]) }
+        portal_attachments(seat,'Call of the Wild').each { battle_trigger(seat,'Call of the Wild',targets:[mine(1-seat)[:hero][:id]]) }
+      end
       attacker = find(x)
       if attacker[:name]=='Windseer Tarus' && attacker[:attacked_turn]!=@turn
         @chain << ['ongoing trigger',seat,'Windseer Tarus',x]

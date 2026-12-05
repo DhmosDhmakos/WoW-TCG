@@ -44,6 +44,11 @@ module OngoingTriggers
 
   def strike_triggers(seat,weapon)
     p = mine(seat)
+    weapon.delete(:stellaris_discount)
+    battle_trigger(seat,weapon[:name]) if weapon[:name]=='Sunfury Bow of the Phoenix'
+    if weapon[:name]=='Telescopic Sharprifle' && weapon[:sharprifle_turn]==@turn
+      battle_trigger(seat,'Telescopic Sharprifle')
+    end
     battle_trigger(seat,weapon[:name]) if weapon[:name]=='Thunderfury, Blessed Blade of the Windseeker'
     if p[:rapid_turn]==@turn && Duel::CARDS[weapon[:name]]['slot']=='Ranged'
       p[:rapid_fires].times { @chain << ['ongoing trigger',seat,'Rapid Fire',weapon[:id]] }
