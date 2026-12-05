@@ -155,6 +155,7 @@ module BattleTriggers
       a=@attachments.find { |e| e[:id]==detail }
       remove_attachment(a) if a
     when 'holy reflection' then hero_damage(seat,[[find(detail[0]),detail[1]]]) if find(detail[0])
+    when '"He Who Has No Life"' then destroy_ally(find(detail)) if find(detail)
     when 'Barak the Shamed' then secret_number(seat,detail)
     when 'Spiritual Healing','Lord Grayson Shadowbreaker' then heal(find(detail),2) if find(detail)
     when 'Searing Totem' then ally_damage(seat,[[find(detail),1]]) if find(detail)

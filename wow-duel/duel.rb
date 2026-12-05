@@ -87,7 +87,17 @@ class Duel
     "Mojo Mender Ja'nah"=>["Horde", "Priest", 26],
     "Morganis Blackvein"=>["Horde", "Mage", 25],
     "Morova of the Sands"=>["Horde", "Druid", 28],
-    "Pagatha Soulbinder"=>["Horde", "Warlock", 28]
+    "Pagatha Soulbinder"=>["Horde", "Warlock", 28],
+    "Deacon Markus Hallow" => ["Alliance", "Priest", 26],
+    "Fillet, Kneecapper Extraordinaire" => ["Alliance", "Warrior", 30],
+    "Kana Nassis" => ["Alliance", "Hunter", 28],
+    "Ozzati" => ["Alliance", "Mage", 25],
+    "Yanna Dai'shalan" => ["Alliance", "Druid", 27],
+    "Harrigan Soulsunder" => ["Horde", "Warlock", 28],
+    "Indalamar" => ["Horde", "Warrior", 30],
+    "Mojo Shaper Ojo'mon" => ["Horde", "Shaman", 28],
+    "Nathadan" => ["Horde", "Paladin", 29],
+    "Ona Skyshot" => ["Horde", "Hunter", 29],
   }.freeze
   HEROES = HERO_DATA.keys.freeze
   def self.load_deck(path)
@@ -646,6 +656,7 @@ class Duel
     locked=mine(1-@active)[:allies].any? { |a| a[:name]=='Ivus the Forest Lord' }
     @attachments.each { |a| a[:ready]=true if a[:owner]==@active && !locked }
     @turn += 1
+    synchronize_controls
     @placed = false
     mine(@active)[:spent] = 0
     equipment(mine(@active)).each { |w| w[:ready] = true } unless locked
@@ -657,7 +668,7 @@ class Duel
       if c[:name]=='Helwen' && !c[:ready] && !skip && !rooted && !earthbound
         (@helwen_ready ||= []) << c[:id]
       else
-        c[:ready] = true unless skip || rooted || earthbound || (locked && c!=mine(@active)[:hero])
+        c[:ready] = true unless skip || rooted || earthbound || c[:name]=='Borlis Brode' || (locked && c!=mine(@active)[:hero])
       end
     end
     window(:ready)
@@ -1028,6 +1039,11 @@ class Duel
                        damage: 0, born: @turn, ready: true, keys: card['keywords'].dup}
         entering = p[:allies].last
         entering[:damage] = card['entry_damage'] if card['entry_damage']
+        if card['cost'] <= 5
+          @players.each_with_index do |player, owner|
+            player[:allies].count { |a| a[:name]=='"He Who Has No Life"' }.times { battle_trigger(owner,'"He Who Has No Life"',entering[:id]) }
+          end
+        end
         if x=='Doomguard'
           battle_trigger(seat,x,entering[:id])
         elsif x=="Nyn'jah"

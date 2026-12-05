@@ -74,7 +74,7 @@ module ControlAndReplacements
          else source
          end
     data=Duel::CARDS[name] || {}
-    school=data['damage_school'] || ({'Morova of the Sands'=>'nature','Daspien Bladedancer'=>'melee','Ta’zo'=>'fire','Infernal fire'=>'fire','Dizdemona'=>'shadow','Radak Doombringer'=>'shadow','Omedus the Punisher'=>'shadow','Shadow Bolt'=>'shadow','Rain of Fire'=>'fire','Corruption'=>'shadow','Eye of Flame'=>'fire'})[name]
+    school=data['damage_school'] || ({"Yanna Dai'shalan"=>'nature','Ozzati'=>'fire','Harrigan Soulsunder'=>'shadow','Morova of the Sands'=>'nature','Daspien Bladedancer'=>'melee','Ta’zo'=>'fire','Infernal fire'=>'fire','Dizdemona'=>'shadow','Radak Doombringer'=>'shadow','Omedus the Punisher'=>'shadow','Shadow Bolt'=>'shadow','Rain of Fire'=>'fire','Corruption'=>'shadow','Eye of Flame'=>'fire'})[name]
     @resolving_card={link:link[4],name:name,seat:seat,school:school,ability:data['type'] && ability_card?(name),source:(op=='invoke' ? source.split('~').last : link[5]),op:op}
     # Targets chosen before a response can become illegal before resolution.
     target_arg=(op=='Ta’zo flip' ? source : detail)
@@ -163,8 +163,13 @@ module ControlAndReplacements
         amount+=@attachments.count { |a| a[:owner]==hero_seat && a[:name]=='Shadowform' }
       end
     end
+    if hero_seat && !@combat_damage && context[:ability] && amount.positive?
+      amount += p[:armor].count { |a| a[:name]=='Gauntlets of Vindication' }
+      amount += p[:allies].count { |a| a[:name]=='Tomadae the Magnificent' }
+    end
     amount=stance_damage(attacker,target,amount,bypass)
     return amount if bypass
+    amount = [0,amount-1].max if (@combat_damage || @spell_combat) && target[:name]=='Shelly'
     if @combat_damage && attacker && target==mine(victim)[:hero] && !hero_seat
       saved=[amount,mine(victim).fetch(:mana_shield,0)].min
       mine(victim)[:mana_shield]=mine(victim).fetch(:mana_shield,0)-saved
@@ -209,6 +214,7 @@ module ControlAndReplacements
     if amount.positive? && (owner=@players.index { |pl| pl[:hero].equal?(target) })
       amount += 2*@attachments.count { |a| a[:owner]==owner && a[:name]=='Fel Armor' }
     end
+    amount += 2*@attachments.count { |a| a[:host]==target[:id] && a[:name]=='Amplify Magic' } if amount.positive?
     before=target[:damage]
     super(target,amount)
     if target[:damage]<before && context
@@ -239,6 +245,7 @@ module ControlAndReplacements
       effects=ally[:controls]
       if effects
         effects.reject! do |e|
+          (e[:kind]==:turn && e[:source]!=@turn) ||
           (e[:kind]==:attachment && !@attachments.any? { |a| a[:id]==e[:source] && a[:host]==ally[:id] }) ||
             (e[:kind]==:charm && find(e[:source])&.dig(:ready)!=false)
         end

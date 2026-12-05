@@ -58,4 +58,58 @@ class OutlandTest < Minitest::Test
     passes
     assert_equal hand + 1, @game.mine[:hand].size
   end
+  def test_ozzati_flip_damages_only_the_opposing_party
+    @game = Duel.new([['Wrath']*60, ['Wrath']*60], heroes: ['Ozzati','Warrax'])
+    step(@game.actor.zero? ? 'first' : 'second')
+    2.times { step('keep') }
+    passes
+    @game.mine[:resources].concat(['Wrath']*4)
+    @game.resolve(['play',1,'Karrok Scarrend',nil])
+    step('hero power|Ozzati')
+    passes
+    assert_equal 4, @game.mine[:spent]
+    assert_equal 0, @game.find('H1')[:damage]
+    assert_equal [1,1], @game.field(1).map { |character| character[:damage] }
+    refute_includes @game.legal, 'hero power|Ozzati'
+    assert_nil Duel.card_restriction('Ozzati','Pyroblast')
+    assert_nil Duel.card_restriction('Ozzati','Heroic Presence')
+    assert Duel.card_restriction('Ozzati','Cold Snap')
+  end
+
+  def test_amplify_magic_and_binding_heal
+    @game.find('H1')[:damage] = 9
+    @game.find('H2')[:damage] = 9
+    cast('Amplify Magic','H1')
+    cast('Binding Heal','H2')
+    assert_equal [2,4], @game.characters.map { |c| c[:damage] }
+  end
+
+  def test_control_from_fugu_expires_after_the_turn
+    cast('Fugu')
+    source = @game.mine[:allies].last
+    @game.resolve(['play',1,'Karrok Scarrend',nil])
+    ally = @game.mine(1)[:allies].last
+    source[:can_activate] = true
+    step("use ally|#{source[:id]}|#{ally[:id]}")
+    passes
+    assert_includes @game.mine(0)[:allies], ally
+    @game.finish_turn
+    assert_includes @game.mine(1)[:allies], ally
+  end
+
+  def test_fizzle_checks_the_cost_on_the_chain
+    @game.resolve(['play',0,'Karrok Scarrend',nil])
+    @game.mine(1)[:resources].concat(['Wrath']*5)
+    @game.mine(1)[:hand] << 'Fizzle'
+    @game.mine[:hand] << 'Arcane Blast'
+    step('play|Arcane Blast|H2')
+    step('pass')
+    move = @game.legal.find { |m| m.start_with?('play|Fizzle|') }
+    refute_nil move
+    step(move)
+    passes
+    assert_includes @game.mine(0)[:grave], 'Arcane Blast'
+    assert_equal 0, @game.find('H2')[:damage]
+  end
+
 end

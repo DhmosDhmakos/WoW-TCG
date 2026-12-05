@@ -46,6 +46,8 @@ class PracticeDuel < Duel
     when 'wounded hero' then mine(1)[:hero][:hero_combat_hit]={0=>@turn}
     end
     case card
+    when 'Fizzle'
+      @chain << ['play',1,'Wrath','H1',"L#{@revision}"]
     when 'Counterspell'
       @chain << ['play',1,'Fireball','H1',"L#{@revision}"]
     when 'On Your Feet'

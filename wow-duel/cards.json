@@ -1198,6 +1198,10 @@
     "rarity": "Rare",
     "search_tags": [
       "Fire"
+    ],
+    "talent_heroes": [
+      "Ta’zo",
+      "Ozzati"
     ]
   },
   "Rend": {
@@ -3745,7 +3749,8 @@
       "Ranged"
     ],
     "talent_heroes": [
-      "Elendril"
+      "Elendril",
+      "Ona Skyshot"
     ]
   },
   "Nature’s Swiftness": {
@@ -5534,7 +5539,8 @@
       "Warlock"
     ],
     "talent_heroes": [
-      "Dizdemona"
+      "Dizdemona",
+      "Harrigan Soulsunder"
     ],
     "rarity": "Rare",
     "search_tags": [
@@ -5570,7 +5576,8 @@
     ],
     "talent_heroes": [
       "Warrax",
-      "Blaine Roberts"
+      "Blaine Roberts",
+      "Indalamar"
     ],
     "rarity": "Rare",
     "search_tags": [
@@ -5769,7 +5776,8 @@
       "Paladin"
     ],
     "talent_heroes": [
-      "Graccus"
+      "Graccus",
+      "Nathadan"
     ],
     "rarity": "Rare",
     "search_tags": [
@@ -5801,7 +5809,8 @@
       "Priest"
     ],
     "talent_heroes": [
-      "Omedus the Punisher"
+      "Omedus the Punisher",
+      "Deacon Markus Hallow"
     ],
     "ongoing_slot": "Form",
     "rarity": "Rare",
@@ -7112,7 +7121,8 @@
       "Grennan Stormspeaker",
       "Thangal",
       "Bulkas Wildhorn",
-      "Morova of the Sands"
+      "Morova of the Sands",
+      "Ona Skyshot"
     ]
   },
   "Turn Aside": {
@@ -7319,7 +7329,9 @@
     "talent_heroes": [
       "Ta’zo",
       "Sen’zir Beastwalker",
-      "Mojo Mender Ja'nah"
+      "Mojo Mender Ja'nah",
+      "Indalamar",
+      "Mojo Shaper Ojo'mon"
     ]
   },
   "Aegis of the Blood God": {
@@ -7759,7 +7771,8 @@
       "Anduin Lothar",
       "Litori Frostburn",
       "Victoria Jaton",
-      "Zenith Shadowforce"
+      "Zenith Shadowforce",
+      "Deacon Markus Hallow"
     ]
   },
   "Darnassus Sentinels": {
@@ -7934,7 +7947,8 @@
       "Elendril",
       "Moonshadow",
       "Telrander",
-      "Nathressa Darkstrider"
+      "Nathressa Darkstrider",
+      "Yanna Dai'shalan"
     ],
     "power": {
       "method": "activate",
@@ -7970,7 +7984,9 @@
     "faction": "Alliance",
     "talent_heroes": [
       "Phadalus the Enlightened",
-      "Anchorite Kalinna"
+      "Anchorite Kalinna",
+      "Kana Nassis",
+      "Ozzati"
     ]
   },
   "Kallipssa": {
@@ -8041,7 +8057,8 @@
     "talent_heroes": [
       "Timmo Shadestep",
       "Dizdemona",
-      "Ruby Gemsparkle"
+      "Ruby Gemsparkle",
+      "Fillet, Kneecapper Extraordinaire"
     ]
   },
   "Marshal Reginald Windsor": {
@@ -8109,7 +8126,8 @@
       "Anduin Lothar",
       "Litori Frostburn",
       "Victoria Jaton",
-      "Zenith Shadowforce"
+      "Zenith Shadowforce",
+      "Deacon Markus Hallow"
     ],
     "power": {
       "method": "activate",
@@ -8348,7 +8366,8 @@
     "trigger": "own start",
     "trigger_effect": "mana tide",
     "talent_heroes": [
-      "Phadalus the Enlightened"
+      "Phadalus the Enlightened",
+      "Mojo Shaper Ojo'mon"
     ]
   },
   "Cat Form": {
@@ -8440,7 +8459,8 @@
     "target": "none",
     "ability_tag": "Survival Talent",
     "talent_heroes": [
-      "Azarak Wolfsblood"
+      "Azarak Wolfsblood",
+      "Kana Nassis"
     ]
   },
   "Point Blank": {
@@ -8651,7 +8671,8 @@
     "ability_tag": "Fury Talent",
     "talent_heroes": [
       "Bulkas Wildhorn",
-      "Anduin Lothar"
+      "Anduin Lothar",
+      "Fillet, Kneecapper Extraordinaire"
     ]
   },
   "Thunder Clap": {
@@ -8678,7 +8699,8 @@
       "Elendril",
       "Moonshadow",
       "Telrander",
-      "Nathressa Darkstrider"
+      "Nathressa Darkstrider",
+      "Yanna Dai'shalan"
     ],
     "faction": "Alliance"
   },
@@ -8691,7 +8713,9 @@
     "target": "none",
     "talent_heroes": [
       "Aleyah Dawnborn",
-      "Daspien Bladedancer"
+      "Daspien Bladedancer",
+      "Harrigan Soulsunder",
+      "Nathadan"
     ],
     "faction": "Horde"
   },
@@ -8901,7 +8925,8 @@
       "Elendril",
       "Moonshadow",
       "Telrander",
-      "Nathressa Darkstrider"
+      "Nathressa Darkstrider",
+      "Yanna Dai'shalan"
     ]
   },
   "Inoculation": {
@@ -8914,7 +8939,9 @@
     "faction": "Alliance",
     "both_modes_heroes": [
       "Phadalus the Enlightened",
-      "Anchorite Kalinna"
+      "Anchorite Kalinna",
+      "Kana Nassis",
+      "Ozzati"
     ]
   },
   "The Perfect Stout": {
@@ -8942,7 +8969,8 @@
     "both_modes_heroes": [
       "Timmo Shadestep",
       "Dizdemona",
-      "Ruby Gemsparkle"
+      "Ruby Gemsparkle",
+      "Fillet, Kneecapper Extraordinaire"
     ]
   },
   "The Relics of Wakening": {
@@ -8957,7 +8985,8 @@
       "Elendril",
       "Moonshadow",
       "Telrander",
-      "Nathressa Darkstrider"
+      "Nathressa Darkstrider",
+      "Yanna Dai'shalan"
     ]
   },
   "Tundra MacGrann's Stolen Stash": {
@@ -8984,7 +9013,9 @@
     "faction": "Horde",
     "talent_heroes": [
       "Aleyah Dawnborn",
-      "Daspien Bladedancer"
+      "Daspien Bladedancer",
+      "Harrigan Soulsunder",
+      "Nathadan"
     ]
   },
   "The Haunted Mills": {
@@ -9024,7 +9055,9 @@
     "faction": "Horde",
     "both_modes_heroes": [
       "Aleyah Dawnborn",
-      "Daspien Bladedancer"
+      "Daspien Bladedancer",
+      "Harrigan Soulsunder",
+      "Nathadan"
     ]
   },
   "Zalazane": {
@@ -9038,7 +9071,9 @@
     "talent_heroes": [
       "Ta’zo",
       "Sen’zir Beastwalker",
-      "Mojo Mender Ja'nah"
+      "Mojo Mender Ja'nah",
+      "Indalamar",
+      "Mojo Shaper Ojo'mon"
     ]
   },
   "As the Crow Flies": {
@@ -9414,7 +9449,9 @@
     "faction": "Alliance",
     "talent_heroes": [
       "Phadalus the Enlightened",
-      "Anchorite Kalinna"
+      "Anchorite Kalinna",
+      "Kana Nassis",
+      "Ozzati"
     ]
   },
   "Stoneform": {
@@ -9558,7 +9595,9 @@
     "faction": "Horde",
     "talent_heroes": [
       "Aleyah Dawnborn",
-      "Daspien Bladedancer"
+      "Daspien Bladedancer",
+      "Harrigan Soulsunder",
+      "Nathadan"
     ]
   },
   "Stone Guard Rashun": {
@@ -9576,7 +9615,8 @@
       "Grennan Stormspeaker",
       "Thangal",
       "Bulkas Wildhorn",
-      "Morova of the Sands"
+      "Morova of the Sands",
+      "Ona Skyshot"
     ]
   },
   "Field Repair Bot 74A": {
@@ -9673,7 +9713,8 @@
       "Anduin Lothar",
       "Litori Frostburn",
       "Victoria Jaton",
-      "Zenith Shadowforce"
+      "Zenith Shadowforce",
+      "Deacon Markus Hallow"
     ]
   },
   "Operation Recombobulation": {
@@ -9686,7 +9727,8 @@
     "talent_heroes": [
       "Timmo Shadestep",
       "Dizdemona",
-      "Ruby Gemsparkle"
+      "Ruby Gemsparkle",
+      "Fillet, Kneecapper Extraordinaire"
     ]
   },
   "Lazy Peons": {
@@ -9729,7 +9771,8 @@
       "Grennan Stormspeaker",
       "Thangal",
       "Bulkas Wildhorn",
-      "Morova of the Sands"
+      "Morova of the Sands",
+      "Ona Skyshot"
     ]
   },
   "Thwarting Kolkar Aggression": {
@@ -9743,7 +9786,9 @@
     "both_modes_heroes": [
       "Ta’zo",
       "Sen’zir Beastwalker",
-      "Mojo Mender Ja'nah"
+      "Mojo Mender Ja'nah",
+      "Indalamar",
+      "Mojo Shaper Ojo'mon"
     ]
   },
   "Alas, Andorhal": {
@@ -9767,7 +9812,8 @@
     "ability_tag": "Balance Talent",
     "form": "Moonkin",
     "talent_heroes": [
-      "Morova of the Sands"
+      "Morova of the Sands",
+      "Yanna Dai'shalan"
     ]
   },
   "Frost Trap": {
@@ -10005,7 +10051,8 @@
     "talent_heroes": [
       "Timmo Shadestep",
       "Dizdemona",
-      "Ruby Gemsparkle"
+      "Ruby Gemsparkle",
+      "Fillet, Kneecapper Extraordinaire"
     ]
   },
   "Berserking": {
@@ -10019,7 +10066,9 @@
     "talent_heroes": [
       "Ta’zo",
       "Sen’zir Beastwalker",
-      "Mojo Mender Ja'nah"
+      "Mojo Mender Ja'nah",
+      "Indalamar",
+      "Mojo Shaper Ojo'mon"
     ]
   },
   "Blood Fury": {
@@ -10344,7 +10393,9 @@
     "faction": "Alliance",
     "talent_heroes": [
       "Phadalus the Enlightened",
-      "Anchorite Kalinna"
+      "Anchorite Kalinna",
+      "Kana Nassis",
+      "Ozzati"
     ]
   },
   "Wanted: \"Hogger\"": {
@@ -10361,7 +10412,8 @@
       "Anduin Lothar",
       "Litori Frostburn",
       "Victoria Jaton",
-      "Zenith Shadowforce"
+      "Zenith Shadowforce",
+      "Deacon Markus Hallow"
     ]
   },
   "Rite of Vision": {
@@ -10376,7 +10428,8 @@
       "Grennan Stormspeaker",
       "Thangal",
       "Bulkas Wildhorn",
-      "Morova of the Sands"
+      "Morova of the Sands",
+      "Ona Skyshot"
     ]
   },
   "Wisp Token": {

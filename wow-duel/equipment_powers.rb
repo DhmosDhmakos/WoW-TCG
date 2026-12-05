@@ -57,6 +57,10 @@ module EquipmentPowers
     power = Duel::CARDS[name].fetch('equipment_power')
     return unless spell_targets(power,seat).include?(id)
     case power['effect']
+    when 'reduce attack two'
+      target = find(id)
+      target[:atk] -= 2
+      target[:turn_bonus] = target.fetch(:turn_bonus,0)-2
     when 'replace deck'
       p[:grave].exiled.concat(p[:deck])
       p[:deck] = p[:grave].map { |entry| String.new(entry) }.shuffle(random:@rng)
@@ -112,6 +116,10 @@ module EquipmentPowers
 
   def strike_cost(player,weapon)
     discount = Duel::CARDS[weapon[:name]]['slot']=='Ranged' ? 0 : player.fetch(:strike_discount,0)
+    discount += player[:allies].count { |a| a[:name]=='Andiss Butcherson' }
+    discount += player[:items].count { |a| a[:name]=='Band of the Ranger-General' } * player[:weapons].size
+    discount += player[:armor].count { |a| a[:name]=='Warpwood Binding' } if Duel::CARDS[weapon[:name]]['slot']=='Ranged'
+    discount += 2 if weapon[:name]=='Hammer of the Grand Crusader' && player[:hero][:damage].zero?
     discount += weapon.fetch(:twig_discount,0) if weapon[:discount_turn]==@turn
     discount += player[:armor].count { |a| a[:name]=='Edgemaster’s Handguards' }
     opponent = mine(1-@players.index(player))
@@ -123,6 +131,9 @@ module EquipmentPowers
   def weapon_attack(player,weapon)
     atk = weapon.fetch(:girdle,0) + Duel::CARDS[weapon[:name]]['attack'] + player.fetch(:weapon_boost,0) + weapon.fetch(:growth,0) + weapon.fetch(:strength,0)
     atk += 2*@attachments.count { |a| a[:name]=='Rockbiter Weapon' && a[:host]==weapon[:id] }
+    atk += 2 if weapon[:name]=='Hammer of the Grand Crusader' && player[:hero][:damage].zero?
+    atk += player[:armor].count { |a| a[:name]=='Gauntlets of Vindication' } unless Duel::CARDS[weapon[:name]]['slot']=='Ranged'
+    atk += 3*player[:armor].count { |a| a[:name]=='Doomplate Legguards' } if equipment(player).size>=5
     atk += player.fetch(:ranged_bonus,0) if Duel::CARDS[weapon[:name]]['slot']=='Ranged'
     atk += player[:armor].sum { |a| Duel::CARDS[a[:name]].fetch('weapon_attack',0) }
     if weapon[:name]=='Heartseeker' && @combat && @combat.first==player[:hero][:id] && find(@combat.last)&.dig(:damaged_turn)==@turn
