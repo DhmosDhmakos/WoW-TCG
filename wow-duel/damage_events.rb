@@ -32,6 +32,7 @@ module DamageEvents
     battle_damage_triggers(target,amount,other)
     return unless seat
     p = mine(seat)
+    p[:hero_hit_ally_turn]=@turn if hero && (@combat_damage || @spell_combat) && !@players.any? { |pl| target.equal?(pl[:hero]) }
     ongoing_combat_damage(seat,other,target,hero) if @combat_damage
     battle_trigger(seat,'Vestia Abiectus') if @combat_damage && other&.dig(:name)=='Vestia Abiectus'
     portal_grave_trigger(seat,'Leeza, Tomb Robber') if @combat_damage && other&.dig(:name)=='Leeza, Tomb Robber'
@@ -78,6 +79,10 @@ module DamageEvents
     heal(p[:hero],amount) if p[:weapons].any? { |w| w[:name]=='Wraith Scythe' }
     if !ally && p[:weapons].any? { |item| item[:name]=='Fang of the Crystal Spider' }
       @chain << ['fang restriction',seat,1-seat,nil]
+    end
+    Array(@strike_weapons&.dig(seat)).each do |weapon|
+      name = weapon[:name]
+      battle_trigger(seat,name) if name=='Greatsword of Forlorn Visions' || (!ally && ['Sonic Spear','Sword of a Thousand Truths'].include?(name))
     end
     w = @striking[seat]
     return unless w

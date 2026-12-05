@@ -1072,5 +1072,840 @@
     "attack": 1,
     "strike": 0,
     "two_handed": false
+  },
+  "Force of Nature": {
+    "cost": 4,
+    "printing": "Outland-22R",
+    "rarity": "Rare",
+    "image": "https://wowcards.info/scans/outland/en/22.jpg",
+    "type": "ability",
+    "target": "none",
+    "effect": "summon treants",
+    "classes": [
+      "Druid"
+    ],
+    "ability_tag": "Balance",
+    "talent_heroes": [
+      "Morova of the Sands",
+      "Yanna Dai'shalan"
+    ]
+  },
+  "Mana Jade": {
+    "cost": 3,
+    "printing": "Outland-42C",
+    "rarity": "Common",
+    "image": "https://wowcards.info/scans/outland/en/42.jpg",
+    "type": "ability",
+    "target": "none",
+    "effect": "ongoing",
+    "classes": [
+      "Mage"
+    ],
+    "ability_tag": "Arcane"
+  },
+  "Hammer of the Righteous": {
+    "cost": 2,
+    "printing": "Outland-50C",
+    "rarity": "Common",
+    "image": "https://wowcards.info/scans/outland/en/50.jpg",
+    "type": "instant",
+    "target": "attacker",
+    "effect": "unpreventable",
+    "classes": [
+      "Paladin"
+    ],
+    "ability_tag": "Retribution",
+    "amount": 3,
+    "damage_school": "holy"
+  },
+  "Redemption": {
+    "cost": 5,
+    "printing": "Outland-51U",
+    "rarity": "Uncommon",
+    "image": "https://wowcards.info/scans/outland/en/51.jpg",
+    "type": "ability",
+    "target": "buried ally",
+    "effect": "redemption",
+    "classes": [
+      "Paladin"
+    ],
+    "ability_tag": "Holy"
+  },
+  "Mass Dispel": {
+    "cost": 4,
+    "printing": "Outland-57U",
+    "rarity": "Uncommon",
+    "image": "https://wowcards.info/scans/outland/en/57.jpg",
+    "type": "ability",
+    "target": "none",
+    "effect": "mass dispel",
+    "classes": [
+      "Priest"
+    ],
+    "ability_tag": "Discipline"
+  },
+  "Pain Suppression": {
+    "cost": 4,
+    "printing": "Outland-60R",
+    "rarity": "Rare",
+    "image": "https://wowcards.info/scans/outland/en/60.jpg",
+    "type": "ability",
+    "target": "none",
+    "effect": "ongoing",
+    "classes": [
+      "Priest"
+    ],
+    "ability_tag": "Discipline",
+    "talent_heroes": [
+      "Anchorite Kalinna"
+    ]
+  },
+  "Mutilate": {
+    "cost": 2,
+    "printing": "Outland-70R",
+    "rarity": "Rare",
+    "image": "https://wowcards.info/scans/outland/en/70.jpg",
+    "type": "instant",
+    "target": "character",
+    "effect": "dagger damage",
+    "classes": [
+      "Rogue"
+    ],
+    "ability_tag": "Assassination",
+    "talent_heroes": [
+      "Timmo Shadestep"
+    ],
+    "combo": true,
+    "damage_school": "melee"
+  },
+  "Bloodlust": {
+    "cost": 3,
+    "printing": "Outland-73U",
+    "rarity": "Uncommon",
+    "image": "https://wowcards.info/scans/outland/en/73.jpg",
+    "faction": "Horde",
+    "type": "ability",
+    "target": "none",
+    "effect": "bloodlust",
+    "classes": [
+      "Shaman"
+    ],
+    "ability_tag": "Enhancement"
+  },
+  "Fire Elemental Totem": {
+    "cost": 2,
+    "printing": "Outland-77C",
+    "rarity": "Common",
+    "image": "https://wowcards.info/scans/outland/en/77.jpg",
+    "type": "ally",
+    "health": 1,
+    "attack": 0,
+    "school": "Fire",
+    "keywords": [],
+    "instant": true,
+    "outland_entry": true,
+    "totem": "Fire",
+    "cannot_attack": true,
+    "traits": "Fire Totem",
+    "classes": [
+      "Shaman"
+    ],
+    "ability_tag": "Elemental"
+  },
+  "Heroism": {
+    "cost": 2,
+    "printing": "Outland-78U",
+    "rarity": "Uncommon",
+    "image": "https://wowcards.info/scans/outland/en/78.jpg",
+    "faction": "Alliance",
+    "type": "ability",
+    "target": "none",
+    "effect": "heroism",
+    "classes": [
+      "Shaman"
+    ],
+    "ability_tag": "Enhancement"
+  },
+  "Hukkath": {
+    "cost": 4,
+    "printing": "Outland-84R",
+    "rarity": "Rare",
+    "image": "https://wowcards.info/scans/outland/en/84.jpg",
+    "type": "ally",
+    "health": 5,
+    "attack": 3,
+    "school": "Shadow",
+    "keywords": [
+      "Protector"
+    ],
+    "traits": "Voidwalker Demon",
+    "classes": [
+      "Warlock"
+    ],
+    "pet": true,
+    "power": {
+      "method": "sacrifice",
+      "cost": 1,
+      "target": "none",
+      "effect": "untargetable hero"
+    }
+  },
+  "Strength of Arms": {
+    "cost": 7,
+    "printing": "Outland-98R",
+    "rarity": "Rare",
+    "image": "https://wowcards.info/scans/outland/en/98.jpg",
+    "type": "ability",
+    "target": "none",
+    "effect": "ongoing",
+    "classes": [
+      "Warrior"
+    ],
+    "ability_tag": "Arms"
+  },
+  "A Break in the Action": {
+    "cost": 3,
+    "printing": "Outland-101U",
+    "rarity": "Uncommon",
+    "image": "https://wowcards.info/scans/outland/en/101.jpg",
+    "type": "ability",
+    "target": "none",
+    "effect": "break in action"
+  },
+  "Celee Cogfreeze": {
+    "cost": 2,
+    "printing": "Outland-114R",
+    "rarity": "Rare",
+    "image": "https://wowcards.info/scans/outland/en/114.jpg",
+    "faction": "Alliance",
+    "type": "ally",
+    "health": 2,
+    "attack": 2,
+    "school": "Frost",
+    "keywords": [],
+    "traits": "Gnome Mage"
+  },
+  "Exodar Peacekeepers": {
+    "cost": 2,
+    "printing": "Outland-117C",
+    "rarity": "Common",
+    "image": "https://wowcards.info/scans/outland/en/117.jpg",
+    "faction": "Alliance",
+    "type": "ally",
+    "health": 1,
+    "attack": 2,
+    "school": "Melee",
+    "keywords": [],
+    "traits": "Draenei Warrior",
+    "unlimited": true,
+    "outland_entry": true
+  },
+  "Izza Spindleflame": {
+    "cost": 3,
+    "printing": "Outland-122C",
+    "rarity": "Common",
+    "image": "https://wowcards.info/scans/outland/en/122.jpg",
+    "faction": "Alliance",
+    "type": "ally",
+    "health": 2,
+    "attack": 3,
+    "school": "Fire",
+    "keywords": [
+      "Elusive"
+    ],
+    "traits": "Gnome Warlock",
+    "outland_timing": "each start",
+    "damage_school": "fire"
+  },
+  "Kulvo Jadefist": {
+    "cost": 3,
+    "printing": "Outland-127C",
+    "rarity": "Common",
+    "image": "https://wowcards.info/scans/outland/en/127.jpg",
+    "faction": "Alliance",
+    "type": "ally",
+    "health": 4,
+    "attack": 4,
+    "school": "Melee",
+    "keywords": [
+      "Protector"
+    ],
+    "traits": "Dwarf Warrior",
+    "outland_timing": "attacks"
+  },
+  "Miandra": {
+    "cost": 5,
+    "printing": "Outland-130R",
+    "rarity": "Rare",
+    "image": "https://wowcards.info/scans/outland/en/130.jpg",
+    "faction": "Alliance",
+    "type": "ally",
+    "health": 4,
+    "attack": 4,
+    "school": "Melee",
+    "keywords": [],
+    "traits": "Draenei Paladin"
+  },
+  "Tinkmaster Overspark": {
+    "cost": 8,
+    "printing": "Outland-144E",
+    "rarity": "Epic",
+    "image": "https://wowcards.info/scans/outland/en/144.jpg",
+    "faction": "Alliance",
+    "type": "ally",
+    "health": 6,
+    "attack": 5,
+    "school": "Melee",
+    "keywords": [],
+    "traits": "Gnome",
+    "unique": true,
+    "outland_timing": "own start"
+  },
+  "Trogun Smith": {
+    "cost": 4,
+    "printing": "Outland-146C",
+    "rarity": "Common",
+    "image": "https://wowcards.info/scans/outland/en/146.jpg",
+    "faction": "Alliance",
+    "type": "ally",
+    "health": 4,
+    "attack": 4,
+    "school": "Melee",
+    "keywords": [],
+    "traits": "Human Paladin",
+    "outland_timing": "own start"
+  },
+  "Ubel Sternbrow": {
+    "cost": 4,
+    "printing": "Outland-148U",
+    "rarity": "Uncommon",
+    "image": "https://wowcards.info/scans/outland/en/148.jpg",
+    "faction": "Alliance",
+    "type": "ally",
+    "health": 6,
+    "attack": 1,
+    "school": "Melee",
+    "keywords": [
+      "Protector"
+    ],
+    "traits": "Dwarf Paladin"
+  },
+  "Vindicator Borovon": {
+    "cost": 7,
+    "printing": "Outland-150R",
+    "rarity": "Rare",
+    "image": "https://wowcards.info/scans/outland/en/150.jpg",
+    "faction": "Alliance",
+    "type": "ally",
+    "health": 6,
+    "attack": 6,
+    "school": "Melee",
+    "keywords": [],
+    "traits": "Draenei Warrior",
+    "outland_timing": "own start"
+  },
+  "Broan Charges-the-Fight": {
+    "cost": 3,
+    "printing": "Outland-154U",
+    "rarity": "Uncommon",
+    "image": "https://wowcards.info/scans/outland/en/154.jpg",
+    "faction": "Horde",
+    "type": "ally",
+    "health": 1,
+    "attack": 2,
+    "school": "Melee",
+    "keywords": [
+      "Ferocity"
+    ],
+    "traits": "Tauren Shaman",
+    "outland_entry": true
+  },
+  "Erytheis": {
+    "cost": 1,
+    "printing": "Outland-156C",
+    "rarity": "Common",
+    "image": "https://wowcards.info/scans/outland/en/156.jpg",
+    "faction": "Horde",
+    "type": "ally",
+    "health": 1,
+    "attack": 1,
+    "school": "Arcane",
+    "keywords": [],
+    "traits": "Undead Mage",
+    "damage_school": "arcane"
+  },
+  "E'sad": {
+    "cost": 1,
+    "printing": "Outland-157U",
+    "rarity": "Uncommon",
+    "image": "https://wowcards.info/scans/outland/en/157.jpg",
+    "faction": "Horde",
+    "type": "ally",
+    "health": 2,
+    "attack": 4,
+    "school": "Ranged",
+    "keywords": [],
+    "traits": "Troll Hunter",
+    "outland_entry": true
+  },
+  "Ez'trin": {
+    "cost": 2,
+    "printing": "Outland-158U",
+    "rarity": "Uncommon",
+    "image": "https://wowcards.info/scans/outland/en/158.jpg",
+    "faction": "Horde",
+    "type": "ally",
+    "health": 3,
+    "attack": 2,
+    "school": "Melee",
+    "keywords": [],
+    "traits": "Troll Warrior",
+    "outland_entry": true
+  },
+  "Garell Strout": {
+    "cost": 4,
+    "printing": "Outland-161U",
+    "rarity": "Uncommon",
+    "image": "https://wowcards.info/scans/outland/en/161.jpg",
+    "faction": "Horde",
+    "type": "ally",
+    "health": 4,
+    "attack": 3,
+    "school": "Fire",
+    "keywords": [],
+    "traits": "Undead Warlock",
+    "outland_timing": "attacks",
+    "damage_school": "fire"
+  },
+  "Jon Reaver": {
+    "cost": 4,
+    "printing": "Outland-165C",
+    "rarity": "Common",
+    "image": "https://wowcards.info/scans/outland/en/165.jpg",
+    "faction": "Horde",
+    "type": "ally",
+    "health": 2,
+    "attack": 2,
+    "school": "Melee",
+    "keywords": [],
+    "traits": "Undead Warrior",
+    "outland_entry": true
+  },
+  "Kelvor Valorshine": {
+    "cost": 3,
+    "printing": "Outland-168C",
+    "rarity": "Common",
+    "image": "https://wowcards.info/scans/outland/en/168.jpg",
+    "faction": "Horde",
+    "type": "ally",
+    "health": 3,
+    "attack": 3,
+    "school": "Holy",
+    "keywords": [],
+    "traits": "Blood Elf Paladin"
+  },
+  "Lessa the Awakener": {
+    "cost": 6,
+    "printing": "Outland-170R",
+    "rarity": "Rare",
+    "image": "https://wowcards.info/scans/outland/en/170.jpg",
+    "faction": "Horde",
+    "type": "ally",
+    "health": 4,
+    "attack": 5,
+    "school": "Holy",
+    "keywords": [],
+    "traits": "Undead Priest",
+    "outland_entry": true
+  },
+  "Silvermoon Sentinels": {
+    "cost": 2,
+    "printing": "Outland-184C",
+    "rarity": "Common",
+    "image": "https://wowcards.info/scans/outland/en/184.jpg",
+    "faction": "Horde",
+    "type": "ally",
+    "health": 2,
+    "attack": 1,
+    "school": "Melee",
+    "keywords": [],
+    "traits": "Blood Elf Paladin",
+    "unlimited": true,
+    "outland_entry": true,
+    "damage_school": "holy"
+  },
+  "Tez Tez the Patchmonger": {
+    "cost": 2,
+    "printing": "Outland-189C",
+    "rarity": "Common",
+    "image": "https://wowcards.info/scans/outland/en/189.jpg",
+    "faction": "Horde",
+    "type": "ally",
+    "health": 1,
+    "attack": 2,
+    "school": "Shadow",
+    "keywords": [],
+    "traits": "Troll Priest",
+    "outland_entry": true
+  },
+  "Emerald-Scale Greaves": {
+    "cost": 4,
+    "printing": "Outland-196R",
+    "rarity": "Rare",
+    "image": "https://wowcards.info/scans/outland/en/196.jpg",
+    "type": "armor",
+    "classes": [
+      "Hunter",
+      "Shaman"
+    ],
+    "slot": "Legs",
+    "limit": 1,
+    "search_tags": [
+      "Armor",
+      "Mail"
+    ],
+    "defense": 2,
+    "equipment_power": {
+      "cost": 2,
+      "method": "sacrifice",
+      "target": "friendly ally",
+      "effect": "ready ally"
+    }
+  },
+  "Mana-Etched Pantaloons": {
+    "cost": 5,
+    "printing": "Outland-199R",
+    "rarity": "Rare",
+    "image": "https://wowcards.info/scans/outland/en/199.jpg",
+    "type": "armor",
+    "classes": [
+      "Mage",
+      "Priest",
+      "Warlock"
+    ],
+    "slot": "Legs",
+    "limit": 1,
+    "search_tags": [
+      "Armor",
+      "Cloth"
+    ],
+    "defense": 1,
+    "equipment_power": {
+      "cost": 0,
+      "method": "exhaust",
+      "target": "none",
+      "effect": "draw"
+    }
+  },
+  "Master Cannoneer Boots": {
+    "cost": 3,
+    "printing": "Outland-200U",
+    "rarity": "Uncommon",
+    "image": "https://wowcards.info/scans/outland/en/200.jpg",
+    "type": "armor",
+    "classes": [
+      "Paladin",
+      "Warrior"
+    ],
+    "slot": "Feet",
+    "limit": 1,
+    "search_tags": [
+      "Armor",
+      "Plate"
+    ],
+    "defense": 2,
+    "equipment_power": {
+      "cost": 2,
+      "method": "sacrifice",
+      "target": "character",
+      "effect": "damage 2"
+    },
+    "damage_school": "melee"
+  },
+  "Moonstrider Boots": {
+    "cost": 2,
+    "printing": "Outland-201C",
+    "rarity": "Common",
+    "image": "https://wowcards.info/scans/outland/en/201.jpg",
+    "type": "armor",
+    "classes": [
+      "Druid",
+      "Rogue"
+    ],
+    "slot": "Feet",
+    "limit": 1,
+    "search_tags": [
+      "Armor",
+      "Leather"
+    ],
+    "defense": 1,
+    "equipment_power": {
+      "cost": 1,
+      "method": "exhaust",
+      "target": "none",
+      "effect": "hero stealth"
+    }
+  },
+  "Pauldrons of the Crimson Flight": {
+    "cost": 4,
+    "printing": "Outland-202E",
+    "rarity": "Epic",
+    "image": "https://wowcards.info/scans/outland/en/202.jpg",
+    "type": "armor",
+    "classes": [
+      "Paladin",
+      "Warrior"
+    ],
+    "slot": "Shoulder",
+    "limit": 1,
+    "search_tags": [
+      "Armor",
+      "Plate"
+    ],
+    "defense": 3
+  },
+  "Predatory Gloves": {
+    "cost": 3,
+    "printing": "Outland-203R",
+    "rarity": "Rare",
+    "image": "https://wowcards.info/scans/outland/en/203.jpg",
+    "type": "armor",
+    "classes": [
+      "Druid",
+      "Rogue"
+    ],
+    "slot": "Hands",
+    "limit": 1,
+    "search_tags": [
+      "Armor",
+      "Leather"
+    ],
+    "defense": 1
+  },
+  "Sky-Hunter Swift Boots": {
+    "cost": 3,
+    "printing": "Outland-204U",
+    "rarity": "Uncommon",
+    "image": "https://wowcards.info/scans/outland/en/204.jpg",
+    "type": "armor",
+    "classes": [
+      "Hunter",
+      "Shaman"
+    ],
+    "slot": "Feet",
+    "limit": 1,
+    "search_tags": [
+      "Armor",
+      "Mail"
+    ],
+    "defense": 2
+  },
+  "Sun-Gilded Shouldercaps": {
+    "cost": 2,
+    "printing": "Outland-206U",
+    "rarity": "Uncommon",
+    "image": "https://wowcards.info/scans/outland/en/206.jpg",
+    "type": "armor",
+    "classes": [
+      "Druid",
+      "Rogue"
+    ],
+    "slot": "Shoulder",
+    "limit": 1,
+    "search_tags": [
+      "Armor",
+      "Leather"
+    ],
+    "defense": 1
+  },
+  "Burst of Knowledge": {
+    "cost": 2,
+    "printing": "Outland-210R",
+    "rarity": "Rare",
+    "image": "https://wowcards.info/scans/outland/en/210.jpg",
+    "type": "item",
+    "classes": [
+      "Druid",
+      "Mage",
+      "Paladin",
+      "Priest",
+      "Shaman",
+      "Warlock"
+    ],
+    "slot": "Trinket",
+    "limit": 2,
+    "search_tags": [
+      "Item"
+    ],
+    "equipment_power": {
+      "cost": 1,
+      "method": "return",
+      "target": "none",
+      "effect": "discount two"
+    }
+  },
+  "Greatsword of Forlorn Visions": {
+    "cost": 5,
+    "printing": "Outland-213R",
+    "rarity": "Rare",
+    "image": "https://wowcards.info/scans/outland/en/213.jpg",
+    "type": "weapon",
+    "classes": [
+      "Paladin",
+      "Warrior"
+    ],
+    "slot": "Melee",
+    "limit": 1,
+    "search_tags": [
+      "2H Weapon",
+      "Sword",
+      "Melee"
+    ],
+    "attack": 3,
+    "strike": 1,
+    "two_handed": true
+  },
+  "Latro's Shifting Sword": {
+    "cost": 4,
+    "printing": "Outland-215U",
+    "rarity": "Uncommon",
+    "image": "https://wowcards.info/scans/outland/en/215.jpg",
+    "type": "weapon",
+    "classes": [
+      "Hunter",
+      "Rogue",
+      "Warrior"
+    ],
+    "slot": "Melee",
+    "limit": 1,
+    "search_tags": [
+      "1H Weapon",
+      "Sword",
+      "Melee"
+    ],
+    "attack": 3,
+    "strike": 2,
+    "two_handed": false
+  },
+  "Sonic Spear": {
+    "cost": 5,
+    "printing": "Outland-219U",
+    "rarity": "Uncommon",
+    "image": "https://wowcards.info/scans/outland/en/219.jpg",
+    "type": "weapon",
+    "classes": [
+      "Hunter",
+      "Paladin",
+      "Warrior"
+    ],
+    "slot": "Melee",
+    "limit": 1,
+    "search_tags": [
+      "2H Weapon",
+      "Polearm",
+      "Melee"
+    ],
+    "attack": 4,
+    "strike": 2,
+    "two_handed": true
+  },
+  "Sword of a Thousand Truths": {
+    "cost": 8,
+    "printing": "Outland-223E",
+    "rarity": "Epic",
+    "image": "https://wowcards.info/scans/outland/en/223.jpg",
+    "type": "weapon",
+    "classes": [
+      "Paladin",
+      "Rogue",
+      "Warrior"
+    ],
+    "slot": "Melee",
+    "limit": 1,
+    "search_tags": [
+      "1H Weapon",
+      "Sword",
+      "Melee"
+    ],
+    "attack": 5,
+    "strike": 4,
+    "two_handed": false
+  },
+  "Swift Discipline": {
+    "cost": 1,
+    "printing": "Outland-230C",
+    "rarity": "Common",
+    "image": "https://wowcards.info/scans/outland/en/230.jpg",
+    "faction": "Horde",
+    "type": "quest",
+    "draw": 0,
+    "your_turn": true
+  },
+  "Brother Against Brother": {
+    "cost": 1,
+    "printing": "Outland-231U",
+    "rarity": "Uncommon",
+    "image": "https://wowcards.info/scans/outland/en/231.jpg",
+    "type": "quest",
+    "draw": 1
+  },
+  "The Fare of Lar'korwi": {
+    "cost": 3,
+    "printing": "Outland-233R",
+    "rarity": "Rare",
+    "image": "https://wowcards.info/scans/outland/en/233.jpg",
+    "type": "quest",
+    "draw": 0
+  },
+  "Voidwalkers Gone Wild": {
+    "cost": 1,
+    "printing": "Outland-244U",
+    "rarity": "Uncommon",
+    "image": "https://wowcards.info/scans/outland/en/244.jpg",
+    "type": "quest",
+    "draw": 1
+  },
+  "What's Wrong at Cenarion Thicket?": {
+    "cost": 1,
+    "printing": "Outland-245C",
+    "rarity": "Common",
+    "image": "https://wowcards.info/scans/outland/en/245.jpg",
+    "type": "quest",
+    "draw": 0,
+    "your_turn": true
+  },
+  "Treant": {
+    "type": "ally",
+    "cost": 0,
+    "attack": 1,
+    "health": 1,
+    "token": true,
+    "traits": "Treant",
+    "school": "Melee",
+    "keywords": [
+      "Ferocity"
+    ]
+  },
+  "Fire Elemental": {
+    "type": "ally",
+    "cost": 0,
+    "attack": 2,
+    "health": 1,
+    "token": true,
+    "traits": "Fire Elemental",
+    "school": "Fire",
+    "keywords": [
+      "Ferocity"
+    ]
+  },
+  "Boar": {
+    "type": "ally",
+    "cost": 0,
+    "attack": 1,
+    "health": 1,
+    "token": true,
+    "traits": "Boar",
+    "school": "Melee",
+    "keywords": []
   }
 }

@@ -11,6 +11,7 @@ require_relative 'battle_triggers'
 require_relative 'talents_and_totems'
 require_relative 'control_and_replacements'
 require_relative 'portal_powers'
+require_relative 'outland_powers'
 require_relative 'dark_portal_effects'
 
 class Duel
@@ -25,6 +26,7 @@ class Duel
   include TalentsAndTotems
   include PortalPowers
   include DarkPortalEffects
+  include OutlandPowers
   prepend ControlAndReplacements
 
   # A card's graveyard identity lasts for exactly one visit to that zone.
@@ -246,7 +248,7 @@ class Duel
         moves << "play|#{name}|remove allies"
       end
       affordable ||= name=='Shield Bash' && ready_shields(@actor).any?
-      next unless affordable && (basic? || (card['type']=='weapon' && mine[:instant_weapons_turn]==@turn) || card['instant'] || card['type'] == 'instant' || mine[:weapons].any? { |w| w[:name]=='Hand of Edward the Odd' })
+      next unless affordable && (basic? || (card['type']=='ally' && mine[:instant_ally_turn]==@turn && mine[:hand].include?(name)) || (card['type']=='weapon' && mine[:instant_weapons_turn]==@turn) || card['instant'] || card['type'] == 'instant' || mine[:weapons].any? { |w| w[:name]=='Hand of Edward the Odd' })
       next if name == 'On Your Feet' && @actor == @active
       if card['target']
         spell_targets(card,@actor).each { |id| moves << ['play',name,id].compact.join('|') }
@@ -284,7 +286,7 @@ class Duel
     a = find(@combat.first)
     defender_seat=field(@active).include?(find(@combat.last)) ? @active : 1-@active
     return [] unless a && !a[:keys].include?('Stealth') && !mine(@active)[:allies].any? { |c| c[:name] == 'Hannah the Unstoppable' }
-    field(defender_seat).select { |c| !c[:printed_name] && c[:ready] && !c[:no_protection] && !@attachments.any? { |a| a[:host]==c[:id] && a[:name]=='Cyclone' } && c[:id] != @combat.last && (c[:keys].include?('Protector') || (c[:name]=='Old Bones' && @combat.last==mine(1-@active)[:hero][:id]) || @attachments.any? { |a| a[:host] == c[:id] && a[:name] == 'Guard Duty' }) }
+    field(defender_seat).select { |c| !c[:printed_name] && c[:ready] && !c[:no_protection] && !@attachments.any? { |a| a[:host]==c[:id] && a[:name]=='Cyclone' } && (c[:id] != @combat.last || c[:name]=='Ubel Sternbrow') && (c[:keys].include?('Protector') || (c[:name]=='Old Bones' && @combat.last==mine(1-@active)[:hero][:id]) || @attachments.any? { |a| a[:host] == c[:id] && a[:name] == 'Guard Duty' }) }
   end
 
   def act(seat, move)
@@ -381,6 +383,7 @@ class Duel
         portal_exhaust_armor(seat,armor)
         packet = @packets.find { |c, _| c.equal?(mine[:hero]) }
         defense = CARDS[armor[:name]]['defense'] + armor.fetch(:bones,0)
+        defense += armor.fetch(:def_counters,0) + 2*portal_attachments(seat,'Strength of Arms').size
         defense += mine[:hero][:damage] if armor[:name]=='Aegis of the Blood God'
         defense += @attachments.count { |a| a[:owner]==seat && a[:name]=='Natural Defenses' } unless forms(seat).empty?
         defense += @attachments.count { |a| a[:owner]==seat && ['Stoneform','Moonkin Form'].include?(a[:name]) }
@@ -605,6 +608,10 @@ class Duel
 
   def record_play(seat,name)
     p=mine(seat)
+    p.delete(:instant_ally_turn) if CARDS[name]['type']=='ally'
+    if ability_card?(name)
+      p[:allies].count { |a| a[:name]=='Celee Cogfreeze' }.times { battle_trigger(seat,'Celee Cogfreeze') }
+    end
     if ability_card?(name)
       portal_attachments(seat,'Arcane Power').each { battle_trigger(seat,'Arcane Power',@chain.last[4]) }
     end
@@ -703,6 +710,9 @@ class Duel
     characters.each { |c| c[:atk] -= c.delete(:turn_bonus) || 0 }
     @players.each { |p| p[:hero].delete(:warrax_bonus) }
     characters.each do |c|
+      c[:hp] -= c.delete(:turn_health) || 0
+      c.delete(:attacking_hero_bonus)
+      c.delete(:attacking_ally_bonus)
       c.delete(:attacking_bonus)
       c.delete(:prevent_damage)
       c.delete(:stealth_guard)
@@ -780,6 +790,7 @@ class Duel
       unpreventable = bypass
       if combat
         source = mine(1-seat)
+        unpreventable ||= source[:allies].any? { |a| a[:name]=='Kelvor Valorshine' && @combat.include?(a[:id]) }
         hero_in_combat = @combat.include?(source[:hero][:id])
         unpreventable ||= hero_in_combat && (source[:armor].any? { |a| a[:name]=='Lionheart Helm' } || @striking&.dig(1-seat,:name)=='Annihilator')
       elsif hero_source
@@ -1026,6 +1037,7 @@ class Duel
           source[:removed]=p[:grave].select { |n| ability_card?(n) }.map { |n| p[:grave].take(p[:grave].key(n)) }
           (p[:touch_exile] ||= []) << source[:removed]
         end
+        battle_trigger(seat,x,targets:outland_targets(x,seat)) if ['Predatory Gloves','Sun-Gilded Shouldercaps'].include?(x)
         battle_trigger(seat,x) if x=='The Lobotomizer'
         conflicts = equipment_conflict(p)
         if conflicts.size > 1
@@ -1039,6 +1051,8 @@ class Duel
                        damage: 0, born: @turn, ready: true, keys: card['keywords'].dup}
         entering = p[:allies].last
         entering[:damage] = card['entry_damage'] if card['entry_damage']
+        entering[:divine_shield] = true if x=='Miandra'
+        battle_trigger(seat,x,targets:outland_targets(x,seat)) if card['outland_entry']
         if card['cost'] <= 5
           @players.each_with_index do |player, owner|
             player[:allies].count { |a| a[:name]=='"He Who Has No Life"' }.times { battle_trigger(owner,'"He Who Has No Life"',entering[:id]) }

@@ -12,6 +12,7 @@ module TalentsAndTotems
   end
 
   def equipment_targetable?(item,seat)
+    return false if item[:name]=='Sky-Hunter Swift Boots'
     opponent=mine(1-seat)
     !opponent[:weapons].include?(item) || opponent[:armor].none? { |a| a[:name]=='Stronghold Gauntlets' }
   end

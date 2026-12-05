@@ -64,6 +64,7 @@ module BattleTriggers
       pl[:armor].count { |e| e[:name]=='Vambraces of the Sadist' }.times { battle_trigger(owner,'Vambraces of the Sadist',Duel::CARDS[printed_name(ally)]['cost'],targets:[p[:hero][:id]]) }
     end
     case ally[:name]
+    when 'Erytheis' then battle_trigger(seat,ally[:name],targets:outland_targets(ally[:name],seat))
     when 'Masten Everspirit' then battle_trigger(seat,ally[:name],grave.key(grave.last)) unless dramla
     when 'Boneshanks' then battle_trigger(seat,ally[:name],targets:@players.flat_map { |pl| pl[:allies].map { |a| a[:id] } })
     when 'Arnold Flem' then battle_trigger(seat,ally[:name])

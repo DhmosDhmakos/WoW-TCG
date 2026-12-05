@@ -105,6 +105,7 @@ module OngoingTriggers
       events << {id:a[:id],link:['ongoing trigger',seat,a[:name],a[:id]]} if due
     end
     equipment(mine(seat)).each do |e|
+      events << {id:e[:id],link:['battle trigger',seat,e[:name],nil]} if e[:name]=='Pauldrons of the Crimson Flight' && step==:end && seat==@active
       due=(step==:end && e[:name]=='Crown of Destruction') || (step==:ready && e[:name]=="Jin'do's Bag of Whammies")
       events << {id:e[:id],link:['ongoing trigger',seat,e[:name],@active]} if due
     end

@@ -1,5 +1,6 @@
 module PortalPowers
   def portal_target_argument(op,name,argument)
+    return nil if op=='battle trigger' && ['Kulvo Jadefist','Tinkmaster Overspark','Izza Spindleflame'].include?(name)
     if op=='invoke'
       return nil if ['Draenei Survivor','High Priestess Tyrande Whisperwind','Boat to Booty Bay'].include?(name)
       return nil if ['Lightwell','Onslaught Girdle','Rest and Relaxation'].include?(name)
@@ -38,6 +39,7 @@ module PortalPowers
     allies=p[:allies]
     expendable=allies.reject { |c| c[:indestructible]==@turn }.map { |c| c[:id] }
     case a[:name]
+    when 'Mana Jade' then [nil] if funds_left>=2
     when 'Travel Form' then [nil] if hero[:ready]
     when 'Evocation' then [nil] if funds_left>=2
     when 'Conjured Sparkling Water'
@@ -79,6 +81,7 @@ module PortalPowers
     name=a[:name]
     first,second=choice.to_s.split(':')
     cost=case name
+         when 'Mana Jade' then remove_attachment(a); 2
          when 'Travel Form','Field Repair Bot 74A'
            mine[:hero][:ready]=false
            name=='Travel Form' ? 0 : 1
@@ -115,6 +118,7 @@ module PortalPowers
     name,key=origin.split('~')
     p=mine(seat)
     case name
+    when 'Mana Jade' then 3.times { draw_one(seat) unless @result }
     when 'Travel Form' then p[:quest_reduction]=p.fetch(:quest_reduction,0)+1
     when 'Evocation','Clarity of Thought','Mortal Delights','Rest and Relaxation' then draw_one(seat)
     when 'Inner Focus' then p[:inner_focus]=p.fetch(:inner_focus,0)+1

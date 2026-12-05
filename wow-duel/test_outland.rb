@@ -112,4 +112,110 @@ class OutlandTest < Minitest::Test
     assert_equal 0, @game.find('H2')[:damage]
   end
 
+  def test_force_of_nature_creates_three_distinct_tokens
+    cast('Force of Nature')
+    allies = @game.mine[:allies]
+    assert_equal ['Treant']*3, allies.map { |a| a[:name] }
+    assert_equal 3, allies.map { |a| a[:id] }.uniq.size
+    assert allies.all? { |a| a[:atk]==1 && a[:hp]==1 && a[:keys].include?('Ferocity') }
+    assert Duel.card_restriction("Yanna Dai'shalan",'Treant')
+  end
+
+  def test_mana_jade_pays_before_opponent_can_respond
+    cast('Mana Jade')
+    before = @game.mine(0)[:hand].size
+    spent = @game.mine(0)[:spent]
+    step(@game.legal.find { |move| move.start_with?('invoke|') })
+    assert_includes @game.mine(0)[:grave], 'Mana Jade'
+    assert_equal spent+2, @game.mine(0)[:spent]
+    assert_equal before, @game.mine(0)[:hand].size
+    passes
+    assert_equal before+3, @game.mine(0)[:hand].size
+  end
+
+  def test_miandra_prevents_one_damage_event
+    cast('Miandra')
+    ally = @game.mine[:allies].last
+    cast('Arcane Blast',ally[:id])
+    assert_equal 0, ally[:damage]
+    cast('Arcane Blast',ally[:id])
+    assert_equal 3, ally[:damage]
+  end
+
+  def test_exodar_healing_counts_copies_when_trigger_resolves
+    @game.find('H1')[:damage]=5
+    2.times do
+      cast('Exodar Peacekeepers')
+      step('choose effect|H1')
+      passes
+    end
+    assert_equal 2, @game.find('H1')[:damage]
+  end
+
+  def test_untargetable_armor_can_still_prevent_damage
+    cast('Sky-Hunter Swift Boots')
+    boots=@game.mine[:armor].last
+    @game.mine[:hand] << 'Defensive Breach'
+    refute_includes @game.legal, "play|Defensive Breach|#{boots[:id]}"
+    cast('Arcane Blast','H1')
+    step('use armor')
+    assert_equal 1, @game.find('H1')[:damage]
+    refute boots[:ready]
+  end
+
+  def test_latro_grants_dual_wield_and_discounts_only_other_swords
+    cast("Latro's Shifting Sword")
+    first = @game.mine[:weapons].last
+    cast('Krol Blade')
+    second = @game.mine[:weapons].last
+    assert @game.dual_wield?(@game.mine)
+    assert_equal 2, @game.strike_cost(@game.mine,first)
+    assert_equal 0, @game.strike_cost(@game.mine,second)
+  end
+
+  def test_redemption_draws_even_when_target_cost_exceeds_resources
+    @game.mine[:resources].replace(['Wrath']*5)
+    @game.mine[:grave] << 'Norrund Grovewalker'
+    key = @game.mine[:grave].key(@game.mine[:grave].last)
+    deck_size = @game.mine[:deck].size
+    cast('Redemption',key)
+    assert_empty @game.mine[:allies]
+    assert_includes @game.mine[:grave], 'Norrund Grovewalker'
+    assert_equal deck_size-1, @game.mine[:deck].size
+  end
+  def test_greatsword_places_a_defense_counter_after_combat_damage
+    cast('Greatsword of Forlorn Visions')
+    cast('Sky-Hunter Swift Boots')
+    armor = @game.mine[:armor].last
+    step('attack|H1|H2')
+    passes
+    step('strike')
+    passes
+    passes
+    assert_equal 3, @game.find('H2')[:damage]
+    assert_nil armor[:def_counters]
+    passes
+    assert_equal 1, armor[:def_counters]
+    cast('Arcane Blast','H1')
+    step('use armor')
+    assert_equal 0, @game.find('H1')[:damage]
+  end
+
+  def test_fare_of_larkorwi_allows_only_the_first_response_ally
+    name = "The Fare of Lar'korwi"
+    @game.mine[:hand] << name
+    step("place quest|#{name}")
+    step("complete|#{name}")
+    passes
+    @game.mine(0)[:hand].concat(['Karrok Scarrend']*2)
+    @game.mine(1)[:resources].concat(['Wrath']*3)
+    @game.mine(1)[:hand] << 'Arcane Blast'
+    step('pass')
+    step('play|Arcane Blast|H1')
+    step('pass')
+    step('play|Karrok Scarrend')
+    refute_includes @game.legal,'play|Karrok Scarrend'
+    passes
+    assert_equal 'Karrok Scarrend', @game.mine(0)[:allies].last[:name]
+  end
 end

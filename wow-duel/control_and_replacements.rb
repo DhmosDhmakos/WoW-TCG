@@ -115,6 +115,7 @@ module ControlAndReplacements
     hero=mine(1-seat)[:hero]
     return false unless value.is_a?(String)
     return true if @attachments.any? { |a| (a[:name]=='Blessing of Freedom' && value.split(/[|:~]/).include?(a[:host])) || (a[:name]=='Shadowmeld' && value.split(/[|:~]/).include?(mine(a[:owner])[:hero][:id])) }
+    return true if value.split(/[|:~]/).any? { |key| key.start_with?('E') && portal_permanent(key)&.dig(:name)=='Sky-Hunter Swift Boots' }
     parts=value.split(/[|:~]/)
     (hero[:untargetable]==@turn && parts.include?(hero[:id])) || parts.any? { |key| key.start_with?('A','H') && find(key)&.dig(:keys)&.include?('Untargetable') }
   end
@@ -170,6 +171,11 @@ module ControlAndReplacements
     amount=stance_damage(attacker,target,amount,bypass)
     return amount if bypass
     amount = [0,amount-1].max if (@combat_damage || @spell_combat) && target[:name]=='Shelly'
+    amount = [0,amount-portal_attachments(victim,'Pain Suppression').size].max if target.equal?(mine(victim)[:hero])
+    if amount.positive? && target[:divine_shield] && target[:name]=='Miandra'
+      target.delete(:divine_shield)
+      return 0
+    end
     if @combat_damage && attacker && target==mine(victim)[:hero] && !hero_seat
       saved=[amount,mine(victim).fetch(:mana_shield,0)].min
       mine(victim)[:mana_shield]=mine(victim).fetch(:mana_shield,0)-saved

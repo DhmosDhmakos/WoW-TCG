@@ -49,6 +49,9 @@ module QuestRewards
       choices << 'ready resource' if funds(@actor)>0
       choices << 'exhausted resource' if mine[:spent]>0
       return choices
+    when 'Brother Against Brother'
+      return [] if @attachments.count { |a| a[:owner]==@actor } + allies.count { |a| Duel::CARDS.dig(a[:name],'totem') } < 3
+    when 'Voidwalkers Gone Wild' then return [] unless mine[:hero_hit_ally_turn]==@turn
     when 'Kodo Roundup' then return allies.select { |ally| ally[:ready] }.map { |ally| ally[:id] }
     when 'Timbermaw Ally'
       return mine[:grave].select { |entry| ability_card?(entry) }.map { |entry| mine[:grave].key(entry) }
@@ -98,6 +101,15 @@ module QuestRewards
   def begin_reward(seat,name,selection=nil)
     p = mine(seat)
     case name
+    when "The Fare of Lar'korwi" then p[:instant_ally_turn]=@turn; return
+    when 'Swift Discipline'
+      draw_one(seat)
+      resolve(['play',1-seat,'Boar',nil]) unless @result
+      return
+    when "What's Wrong at Cenarion Thicket?"
+      draw_one(seat)
+      draw_one(1-seat) unless @result
+      return
     when 'Totem of Coo', 'In Case of Emergency . . .', 'The Ultimate Bloodsport'
       draws = case name
               when 'Totem of Coo' then 1 + p[:quests].count(name)

@@ -30,6 +30,7 @@ module EquipmentPowers
       if item[:name]=='Wall of the Dead'
         next spell_targets({'target'=>'buried ally'},@actor).map { |key| "add bone|#{item[:id]}|#{key}" }
       end
+      next [] if item[:name]=='Mana-Etched Pantaloons' && mine[:hand].size<7
       power = Duel::CARDS[item[:name]]['equipment_power']
       next [] unless power && funds(@actor)>=power['cost']
       next [] if ['Hypnotic Blade','Piccolo of the Flaming Fire'].include?(item[:name]) && @actor!=@active
@@ -42,6 +43,10 @@ module EquipmentPowers
   def pay_equipment(item)
     power = Duel::CARDS[item[:name]].fetch('equipment_power')
     mine[:spent] += power['cost']
+    if power['method']=='return'
+      mine[:items].delete(item)
+      mine(item.fetch(:previous_controller,@actor))[:hand] << item[:name]
+    end
     if power['method']=='remove'
       mine[:armor].delete(item)
       mine[:grave].exiled << item[:name]
@@ -57,6 +62,9 @@ module EquipmentPowers
     power = Duel::CARDS[name].fetch('equipment_power')
     return unless spell_targets(power,seat).include?(id)
     case power['effect']
+    when 'ready ally' then find(id)[:ready]=true
+    when 'hero stealth' then grant_turn_keywords(p[:hero],['Stealth'])
+    when 'discount two' then p[:card_discount]=p.fetch(:card_discount,0)+2
     when 'reduce attack two'
       target = find(id)
       target[:atk] -= 2
@@ -93,7 +101,7 @@ module EquipmentPowers
     when 'draw' then draw_one(seat)
     when 'discard one' then choose_discards(id=='P1' ? 0 : 1,1)
     when 'heal 2','heal 3' then heal(find(id),power['effect'][-1].to_i)
-    when 'damage 1','damage 3' then hero_damage(seat,[[find(id),power['effect'][-1].to_i]])
+    when 'damage 1','damage 2','damage 3' then hero_damage(seat,[[find(id),power['effect'][-1].to_i]])
     when 'grow'
       w = p[:weapons].find { |item| item[:id]==key }
       w[:growth] = w.fetch(:growth,0)+1 if w
@@ -116,6 +124,9 @@ module EquipmentPowers
 
   def strike_cost(player,weapon)
     discount = Duel::CARDS[weapon[:name]]['slot']=='Ranged' ? 0 : player.fetch(:strike_discount,0)
+    if Array(Duel::CARDS[weapon[:name]]['search_tags']).include?('Sword')
+      discount += 2*player[:weapons].count { |w| !w.equal?(weapon) && w[:name]=="Latro's Shifting Sword" }
+    end
     discount += player[:allies].count { |a| a[:name]=='Andiss Butcherson' }
     discount += player[:items].count { |a| a[:name]=='Band of the Ranger-General' } * player[:weapons].size
     discount += player[:armor].count { |a| a[:name]=='Warpwood Binding' } if Duel::CARDS[weapon[:name]]['slot']=='Ranged'
@@ -131,6 +142,7 @@ module EquipmentPowers
   def weapon_attack(player,weapon)
     atk = weapon.fetch(:girdle,0) + Duel::CARDS[weapon[:name]]['attack'] + player.fetch(:weapon_boost,0) + weapon.fetch(:growth,0) + weapon.fetch(:strength,0)
     atk += 2*@attachments.count { |a| a[:name]=='Rockbiter Weapon' && a[:host]==weapon[:id] }
+    atk += 2*portal_attachments(@players.index(player),'Strength of Arms').size
     atk += 2 if weapon[:name]=='Hammer of the Grand Crusader' && player[:hero][:damage].zero?
     atk += player[:armor].count { |a| a[:name]=='Gauntlets of Vindication' } unless Duel::CARDS[weapon[:name]]['slot']=='Ranged'
     atk += 3*player[:armor].count { |a| a[:name]=='Doomplate Legguards' } if equipment(player).size>=5

@@ -241,6 +241,7 @@ module SetPowers
     return unless spell_targets(power,seat).include?(id)
     target = find(id)
     case power['effect']
+    when 'untargetable hero' then grant_turn_keywords(mine(seat)[:hero],['Untargetable'])
     when 'grant keywords' then grant_turn_keywords(target,power.fetch('keywords'))
     when 'self long-range'
       source = find(@resolving_card[:source])
@@ -391,6 +392,7 @@ module SetPowers
             value += 2*@attachments.count { |a| a[:owner]==seat && a[:name]=='Predatory Strikes' }
           end
           value += attached.count { |a| a[:name]=='Blessing of Might' }
+          value += c.fetch(@combat.last==mine(1-seat)[:hero][:id] ? :attacking_hero_bonus : :attacking_ally_bonus,0)
           value += c.fetch(:attacking_bonus,0)
           value += army.count { |a| a[:name]=='Zorm Stonefury' } if army.include?(c)
           value += p.fetch(:horde_attack,0) if army.include?(c) && Duel::CARDS.dig(c[:name],'faction')=='Horde'
@@ -571,6 +573,7 @@ module SetPowers
     when 'armor' then @players.flat_map { |p| p[:armor].map { |c| c[:id] } }
     when 'armor or weapon' then @players.flat_map { |p| (p[:armor]+p[:weapons]).select { |e| equipment_targetable?(e,seat) }.map { |e| e[:id] } }
     when 'ability permanent' then (@attachments+allies.select { |a| Duel::CARDS[a[:name]]['totem'] }).map { |c| c[:id] }
+    when 'attacker' then @combat ? [@combat.first] : []
     when 'another character' then (characters-[mine(seat)[:hero]]).map { |c| c[:id] }
     when 'cheap ability link'
       @chain.filter_map { |op,_,n,_,id| id if op=='play' && ability_card?(n) && Duel::CARDS[n]['cost']<=3 }
@@ -648,6 +651,25 @@ module SetPowers
     end
     target = find(id)
     case card['effect']
+    when 'summon treants' then 3.times { resolve(['play',seat,'Treant',nil]) }
+    when 'bloodlust','heroism'
+      key = card['effect']=='bloodlust' ? :attacking_hero_bonus : :attacking_ally_bonus
+      field(seat).each { |unit| unit[key] = unit.fetch(key,0)+2 }
+    when 'dagger damage'
+      daggers = p[:weapons].select { |w| Array(Duel::CARDS[w[:name]]['search_tags']).include?('Dagger') }
+      hero_damage(seat,[[target,1+daggers.sum { |w| weapon_attack(p,w) }]])
+    when 'redemption'
+      entry = p[:grave].find { |n| p[:grave].key(n)==id }
+      resolve(['play',seat,p[:grave].take(id),nil]) if entry && Duel::CARDS[entry]['cost']<=p[:resources].size
+      draw_one(seat) unless @result
+    when 'mass dispel'
+      ids = @attachments.map { |a| a[:id] } + characters.select { |a| Duel::CARDS.dig(a[:name],'totem') }.map { |a| a[:id] }
+      portal_choices(name,seat,ids) { |choices| choices.each { |key| destroy_ability(key) } }
+    when 'break in action'
+      ids = field(seat).select { |unit| unit[:ready] }.map { |unit| unit[:id] }
+      portal_choices(name,seat,ids) do |choices|
+        choices.each { |key| unit=find(key); unit[:ready]=false; heal(unit,2) }
+      end
     when 'swiftshift'
       options=[:deck,:grave].flat_map { |zone| p[zone].uniq.select { |n| Duel::CARDS[n]['form'] }.map { |n| "#{zone} · #{n}" } }
       card_decision(seat,name,options+['Search deck without finding','Skip search']) do |pick|
@@ -1149,6 +1171,10 @@ module SetPowers
           a[:return_triggered] = true
           events << {id:a[:id],link:['return Tooga',seat,a[:id],nil]}
         end
+        timing = Duel::CARDS.dig(a[:name],'outland_timing')
+        due = (step==:ready && (timing=='each start' || (timing=='own start' && seat==@active))) ||
+              (step==:attack && timing=='attacks' && @combat.first==a[:id])
+        events << {id:a[:id],link:['outland timing',seat,a[:name],a[:id]]} if due
         timing = Duel::CARDS.dig(a[:name],'trigger')
         fires = case step
                 when :ready then timing == 'each start' || (timing == 'own start' && seat == @active)
