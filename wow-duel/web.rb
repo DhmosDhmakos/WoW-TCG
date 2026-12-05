@@ -146,12 +146,12 @@ if $PROGRAM_NAME == __FILE__
             '/fonts/barlow-condensed-bold.woff'=>['ui/fonts/barlow-condensed-bold.woff','font/woff'],
             '/menu.css'=>['ui/menu.css','text/css'], '/vellum.webp'=>['ui/vellum.webp','image/webp'], '/slate.webp'=>['ui/slate.webp','image/webp'], '/highlands.webp'=>['ui/highlands.webp','image/webp'],
             '/editor.css'=>['ui/editor.css','text/css'], '/editor.js'=>['ui/editor.js','text/javascript'],
-            '/table.js' => ['ui/table.js','text/javascript'], '/cards.json' => ['cards.json','application/json']}
+            '/table.js' => ['ui/table.js','text/javascript']}
   server.mount_proc('/') do |req,res|
     res['Cache-Control'] = 'no-store'
     res['X-Content-Type-Options'] = 'nosniff'
     res['Referrer-Policy'] = 'no-referrer'
-    res['Content-Security-Policy'] = "default-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'none'"
+    res['Content-Security-Policy'] = "default-src 'self'; img-src 'self' https://wowcards.info/scans/outland/en/; frame-ancestors 'none'; object-src 'none'; base-uri 'none'"
     if req.path == '/api' && req.request_method == 'POST'
       res['Content-Type'] = 'application/json'
       seat = keys.index(req['x-seat-key'])
@@ -168,12 +168,15 @@ if $PROGRAM_NAME == __FILE__
           res.body = JSON.generate(error: e.message)
         end
       end
+    elsif req.request_method == 'GET' && req.path == '/cards.json'
+      res['Content-Type'] = 'application/json'
+      res.body = JSON.generate(Duel::CARDS)
     elsif req.request_method == 'GET' && req.path == '/checklist.json'
       res['Content-Type'] = 'application/json'
       res.body = JSON.generate(SetChecklist.rows)
     elsif req.request_method == 'GET' && req.path == '/set.json'
       res['Content-Type'] = 'application/json'
-      res.body = JSON.generate(Azeroth.rows.map { |row| row.merge(set: 'azeroth') } + DarkPortal.rows)
+      res.body = JSON.generate(Azeroth.rows.map { |row| row.merge(set: 'azeroth') } + DarkPortal.rows + SetChecklist.rows.select { |row| row[:set]=='outland' })
     elsif req.request_method == 'GET' && %r{\A/scans/(azeroth/\d{3}(?:-back)?|dark-portal/\d{3}(?:-back)?|other/[a-z0-9]+|illidan/2(?:-back)?|timewalkers/1(?:-back)?)\.jpg\z} =~ req.path && File.file?(path = File.join(__dir__, "scans", "#{$1}.jpg"))
       res['Content-Type'] = 'image/jpeg'
       res['Cache-Control'] = 'private, max-age=300'

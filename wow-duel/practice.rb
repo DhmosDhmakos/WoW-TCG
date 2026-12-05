@@ -32,6 +32,13 @@ class PracticeDuel < Duel
     end
     @strike_bonus,@striking,@strike_weapons={},{},{}
     case CARDS[card]['target']
+    when 'ally fighting hero'
+      @combat=[foe[:id],'H1']
+      @active=1
+      @phase=:attack
+    when 'attacker'
+      @combat=[foe[:id],'H1']
+      @phase=:attack
     when 'attacking ally','attacker of hero','trap attacker','hero threat'
       @active=1
       @combat=[foe[:id],'H1']
@@ -46,6 +53,8 @@ class PracticeDuel < Duel
     when 'wounded hero' then mine(1)[:hero][:hero_combat_hit]={0=>@turn}
     end
     case card
+    when 'Fizzle'
+      @chain << ['play',1,'Wrath','H1',"L#{@revision}"]
     when 'Counterspell'
       @chain << ['play',1,'Fireball','H1',"L#{@revision}"]
     when 'On Your Feet'

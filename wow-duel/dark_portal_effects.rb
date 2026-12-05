@@ -396,6 +396,7 @@ module DarkPortalEffects
   end
 
   def dual_wield?(p)
+    return true if p[:weapons].any? { |w| ['Timeslicer',"Latro's Shifting Sword"].include?(w[:name]) }
     @attachments.any? { |a| a[:owner]==@players.index(p) && a[:name]=='Dual Wield' }
   end
 

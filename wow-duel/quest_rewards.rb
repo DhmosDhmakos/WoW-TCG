@@ -42,14 +42,30 @@ module QuestRewards
     when 'Dragonkin Menace'
       return @actor == @active ? [] : [nil]
     when 'The Missing Diplomat','Tooga’s Quest' then return [] unless @actor == @active
-    when 'Counterattack!' then return [] unless mine(1-@actor)[:allies].size > allies.size
+    when 'Standards and Practices', 'Counterattack!' then return [] unless mine(1-@actor)[:allies].size > allies.size
     when 'Torek’s Assault' then return [] unless mine[:ally_hit_hero]
     when 'Into the Maw of Madness'
       choices = []
       choices << 'ready resource' if funds(@actor)>0
       choices << 'exhausted resource' if mine[:spent]>0
       return choices
-    when 'The Love Potion'
+    when "Corki's Ransom",'When Smokey Sings, I Get Violent'
+      resource_ids(@actor)
+      return mine[:resources].each_index.filter_map do |index|
+        resource=mine[:resources][index]
+        resource.instance_variable_get(:@resource_key) if resource==name && mine[:quests].any? { |quest| quest.equal?(resource) }
+      end
+    when 'Brother Against Brother'
+      return [] if @attachments.count { |a| a[:owner]==@actor } + allies.count { |a| Duel::CARDS.dig(a[:name],'totem') } < 3
+    when 'Voidwalkers Gone Wild' then return [] unless mine[:hero_hit_ally_turn]==@turn
+    when 'Kodo Roundup' then return allies.select { |ally| ally[:ready] }.map { |ally| ally[:id] }
+    when 'Timbermaw Ally'
+      return mine[:grave].select { |entry| ability_card?(entry) }.map { |entry| mine[:grave].key(entry) }
+                         .combination(3).map { |keys| keys.join('~') }
+    when 'Leader of the Bloodscale'
+      return [] unless allies.any? { |ally| Duel::CARDS.fetch(printed_name(ally)).fetch('cost') >= 5 }
+    when 'The Flawless Flame' then return spell_targets({'target'=>'ally'}, @actor)
+    when 'The Love Potion' 
       return allies.select { |a| a[:ready] }.map { |a| a[:id] }.combination(2).map { |pair| pair.join('~') }
     when 'Battle of Darrowshire'
       ids = spell_targets({'target'=>'buried ally'},@actor)
@@ -66,10 +82,23 @@ module QuestRewards
       mine[:resources].insert(mine[:spent],q)
       mine[:spent]+=1
       mine[:quests].delete_if { |v| v.equal?(q) }
+    when "Corki's Ransom",'When Smokey Sings, I Get Violent'
+      index=resource_ids(@actor).index(choice)
+      resource=mine[:resources].delete_at(index)
+      mine[:quests].delete_if { |q| q.equal?(resource) }
+      cost=[0,Duel::CARDS[name]['cost']-mine.fetch(:quest_reduction,0)].max
+      mine[:spent]-=1 if index<mine[:spent] || (cost>0 && index<mine[:spent]+cost)
+      if name=="Corki's Ransom"
+        mine[:hand] << resource
+      else
+        mine[:grave] << resource
+        mine[:allies].count { |a| a[:name]=='Morlug Soulslaver' }.times { battle_trigger(@actor,'Morlug Soulslaver',targets:outland_targets('Morlug Soulslaver',@actor)) }
+      end
     when 'Felendren the Banished' then exile_ally(find(choice))
     when 'Samophlange' then equipment(mine).find { |e| e[:id]==choice }[:ready]=false
     when 'The Love Potion' then choice.split('~').each { |id| find(id)[:ready] = false }
-    when 'Battle of Darrowshire' then choice.split('~').each { |key| mine[:grave].exile(key) }
+    when 'Kodo Roundup' then find(choice)[:ready] = false
+    when 'Battle of Darrowshire', 'Timbermaw Ally' then choice.split('~').each { |key| mine[:grave].exile(key) }
     when 'Into the Maw of Madness'
       quest=mine[:quests].find { |q| q==name }
       i=mine[:resources].index { |card| card.equal?(quest) } || mine[:resources].index(name)
@@ -90,7 +119,41 @@ module QuestRewards
   def begin_reward(seat,name,selection=nil)
     p = mine(seat)
     case name
-    when 'Rescue the Survivors!' then 2.times { resolve(['play',seat,'Draenei Survivor',nil]) }; return
+    when "The Fare of Lar'korwi" then p[:instant_ally_turn]=@turn; return
+    when 'Lost!' then resolve(['play',seat,'Ringo',nil]); return
+    when 'When Smokey Sings, I Get Violent' then portal_destroy_resources([1-seat],[]); return
+    when 'Swift Discipline'
+      draw_one(seat)
+      resolve(['play',1-seat,'Boar',nil]) unless @result
+      return
+    when "What's Wrong at Cenarion Thicket?"
+      draw_one(seat)
+      draw_one(1-seat) unless @result
+      return
+    when 'Totem of Coo', 'In Case of Emergency . . .', 'The Ultimate Bloodsport'
+      draws = case name
+              when 'Totem of Coo' then 1 + p[:quests].count(name)
+              when 'In Case of Emergency . . .' then p[:quests].size
+              else p[:quests].empty? ? 1 : 0
+              end
+      draws.times { draw_one(seat) unless @result }
+      return
+    when 'The Flawless Flame'
+      find(selection)[:no_protection] = true if spell_targets({'target'=>'ally'}, seat).include?(selection)
+      return
+    when "One Draenei's Junk . . .", "To Serve Kum'isha"
+      cards = p[:deck].pop(3).reverse
+      @log << "#{name} reveals #{cards.join(', ')}."
+      choices = cards.uniq.select do |card|
+        data = Duel::CARDS.fetch(card)
+        cost = data['type'] == 'quest' ? 0 : data.fetch('cost')
+        name == "To Serve Kum'isha" ? cost >= 3 : (1..3).cover?(cost)
+      end
+      @reward = {name: name, seat: seat, resume: @phase, cards: cards, choices: choices}
+      @actor, @phase = seat, :quest_choice
+      order_reward_bottom if choices.empty?
+      return
+    when 'Rescue the Survivors!'  then 2.times { resolve(['play',seat,'Draenei Survivor',nil]) }; return
     when 'Wanted: "Hogger"'
       resolve(['play',1-seat,'Hogger',nil])
       (@hogger_rewards ||= {})[mine(1-seat)[:allies].last[:id]]=seat

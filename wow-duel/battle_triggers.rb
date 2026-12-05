@@ -51,6 +51,9 @@ module BattleTriggers
     if Duel::CARDS[printed_name(ally)]['traits'].to_s.include?('Night Elf')
       p[:allies].count { |a| a[:name]=='High Priestess Tyrande Whisperwind' }.times { battle_trigger(seat,'make wisp') }
     end
+    if Duel::CARDS.dig(printed_name(ally),'totem')
+      p[:allies].count { |a| a[:name]=="Rek'gar" }.times { battle_trigger(seat,"Rek'gar",targets:outland_targets("Rek'gar",seat)) }
+    end
     dramla=p[:allies].any? { |a| a[:name]=='Dramla Lifebender' } && ally.fetch(:owner,seat)==seat
     p[:allies].delete(ally)
     Array(ally[:shadowburn]).each { |i,t| battle_trigger(i,'shadowburn resource') if t==@turn }
@@ -64,6 +67,7 @@ module BattleTriggers
       pl[:armor].count { |e| e[:name]=='Vambraces of the Sadist' }.times { battle_trigger(owner,'Vambraces of the Sadist',Duel::CARDS[printed_name(ally)]['cost'],targets:[p[:hero][:id]]) }
     end
     case ally[:name]
+    when 'Erytheis' then battle_trigger(seat,ally[:name],targets:outland_targets(ally[:name],seat))
     when 'Masten Everspirit' then battle_trigger(seat,ally[:name],grave.key(grave.last)) unless dramla
     when 'Boneshanks' then battle_trigger(seat,ally[:name],targets:@players.flat_map { |pl| pl[:allies].map { |a| a[:id] } })
     when 'Arnold Flem' then battle_trigger(seat,ally[:name])
@@ -155,6 +159,7 @@ module BattleTriggers
       a=@attachments.find { |e| e[:id]==detail }
       remove_attachment(a) if a
     when 'holy reflection' then hero_damage(seat,[[find(detail[0]),detail[1]]]) if find(detail[0])
+    when '"He Who Has No Life"' then destroy_ally(find(detail)) if find(detail)
     when 'Barak the Shamed' then secret_number(seat,detail)
     when 'Spiritual Healing','Lord Grayson Shadowbreaker' then heal(find(detail),2) if find(detail)
     when 'Searing Totem' then ally_damage(seat,[[find(detail),1]]) if find(detail)
