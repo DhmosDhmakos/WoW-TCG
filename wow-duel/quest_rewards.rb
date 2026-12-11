@@ -143,6 +143,7 @@ module QuestRewards
       return
     when "One Draenei's Junk . . .", "To Serve Kum'isha"
       cards = p[:deck].pop(3).reverse
+      quest_revealed(seat,name,cards)
       @log << "#{name} reveals #{cards.join(', ')}."
       choices = cards.uniq.select do |card|
         data = Duel::CARDS.fetch(card)
@@ -191,6 +192,7 @@ module QuestRewards
       end
     when 'The Dying Balance'
       cards=p[:deck].pop(2).reverse
+      quest_revealed(seat,name,cards)
       @log << "#{name} reveals #{cards.join(', ')}."
       types=cards.map { |n| ability_card?(n) ? 'ability' : Duel::CARDS[n]['type'] }
       choices=types.uniq.size==2 ? cards.uniq : []
@@ -205,6 +207,7 @@ module QuestRewards
       return
     when 'The Green Hills of Stranglethorn','Belt of the Archmage'
       revealed = p[:deck].pop(3).reverse
+      quest_revealed(seat,name,revealed)
       @log << "#{name} reveals #{revealed.join(', ')}."
       take,rest = revealed.partition { |n| name=='Belt of the Archmage' ? ability_card?(n) : n==name }
       p[:hand].concat(take)
@@ -229,6 +232,7 @@ module QuestRewards
       return unless count
       cards = p[:deck].pop(count).reverse
       return if cards.empty?
+      quest_revealed(seat,name,cards)
       @log << "#{name} reveals #{cards.join(', ')}." unless ['It’s a Secret to Everybody','Eagle Eye'].include?(name)
       choices = cards.uniq.select { |c| !types || types.include?(Duel::CARDS[c]['type']) || (types.include?('ability') && ability_card?(c)) }
     end
@@ -287,6 +291,7 @@ module QuestRewards
     when 'The Missing Diplomat'
       unless choice=='finish search'
         p[:hand] << p[:deck].delete_at(p[:deck].index(choice))
+        quest_revealed(r[:seat],r[:name],[choice])
         @log << "#{r[:name]} reveals #{choice}."
       end
       p[:deck].shuffle!(random:@rng)

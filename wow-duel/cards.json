@@ -3767,7 +3767,8 @@
       "Restoration"
     ],
     "talent_heroes": [
-      "Moonshadow"
+      "Moonshadow",
+      "Cul Rendhoof"
     ]
   },
   "Devilsaur Leggings": {
@@ -5377,7 +5378,8 @@
       "Rogue"
     ],
     "talent_heroes": [
-      "Timmo Shadestep"
+      "Timmo Shadestep",
+      "Zomm Hopeslayer"
     ],
     "rarity": "Rare",
     "search_tags": [
@@ -7122,7 +7124,8 @@
       "Thangal",
       "Bulkas Wildhorn",
       "Morova of the Sands",
-      "Ona Skyshot"
+      "Ona Skyshot",
+      "Cul Rendhoof"
     ]
   },
   "Turn Aside": {
@@ -8061,7 +8064,8 @@
       "Timmo Shadestep",
       "Dizdemona",
       "Ruby Gemsparkle",
-      "Fillet, Kneecapper Extraordinaire"
+      "Fillet, Kneecapper Extraordinaire",
+      "Mazar"
     ]
   },
   "Marshal Reginald Windsor": {
@@ -8262,7 +8266,8 @@
       "Gorebelly",
       "Radak Doombringer",
       "Haruka Skycaller",
-      "Azarak Wolfsblood"
+      "Azarak Wolfsblood",
+      "Zomm Hopeslayer"
     ],
     "power": {
       "method": "pay",
@@ -8977,7 +8982,8 @@
       "Timmo Shadestep",
       "Dizdemona",
       "Ruby Gemsparkle",
-      "Fillet, Kneecapper Extraordinaire"
+      "Fillet, Kneecapper Extraordinaire",
+      "Mazar"
     ]
   },
   "The Relics of Wakening": {
@@ -9038,7 +9044,8 @@
       "Omedus the Punisher",
       "Kayleitha",
       "Morganis Blackvein",
-      "Pagatha Soulbinder"
+      "Pagatha Soulbinder",
+      "Exaura the Cryptkeeper"
     ]
   },
   "Hidden Enemies": {
@@ -9052,7 +9059,8 @@
       "Gorebelly",
       "Radak Doombringer",
       "Haruka Skycaller",
-      "Azarak Wolfsblood"
+      "Azarak Wolfsblood",
+      "Zomm Hopeslayer"
     ]
   },
   "Solanian's Belongings": {
@@ -9495,7 +9503,8 @@
       "Omedus the Punisher",
       "Kayleitha",
       "Morganis Blackvein",
-      "Pagatha Soulbinder"
+      "Pagatha Soulbinder",
+      "Exaura the Cryptkeeper"
     ],
     "hero_heal": true
   },
@@ -9631,7 +9640,8 @@
       "Thangal",
       "Bulkas Wildhorn",
       "Morova of the Sands",
-      "Ona Skyshot"
+      "Ona Skyshot",
+      "Cul Rendhoof"
     ]
   },
   "Field Repair Bot 74A": {
@@ -9744,7 +9754,8 @@
       "Timmo Shadestep",
       "Dizdemona",
       "Ruby Gemsparkle",
-      "Fillet, Kneecapper Extraordinaire"
+      "Fillet, Kneecapper Extraordinaire",
+      "Mazar"
     ]
   },
   "Lazy Peons": {
@@ -9758,7 +9769,8 @@
       "Gorebelly",
       "Radak Doombringer",
       "Haruka Skycaller",
-      "Azarak Wolfsblood"
+      "Azarak Wolfsblood",
+      "Zomm Hopeslayer"
     ]
   },
   "A New Plague": {
@@ -9773,7 +9785,8 @@
       "Omedus the Punisher",
       "Kayleitha",
       "Morganis Blackvein",
-      "Pagatha Soulbinder"
+      "Pagatha Soulbinder",
+      "Exaura the Cryptkeeper"
     ]
   },
   "Poison Water": {
@@ -9788,7 +9801,8 @@
       "Thangal",
       "Bulkas Wildhorn",
       "Morova of the Sands",
-      "Ona Skyshot"
+      "Ona Skyshot",
+      "Cul Rendhoof"
     ]
   },
   "Thwarting Kolkar Aggression": {
@@ -9870,7 +9884,8 @@
     "target": "none",
     "ability_tag": "Arcane Talent",
     "talent_heroes": [
-      "Ruby Gemsparkle"
+      "Ruby Gemsparkle",
+      "Exaura the Cryptkeeper"
     ]
   },
   "Mana Shield": {
@@ -10041,7 +10056,8 @@
     "target": "burn cost",
     "ability_tag": "Destruction Talent",
     "talent_heroes": [
-      "Pagatha Soulbinder"
+      "Pagatha Soulbinder",
+      "Mazar"
     ],
     "damage_school": "shadow"
   },
@@ -10070,7 +10086,8 @@
       "Timmo Shadestep",
       "Dizdemona",
       "Ruby Gemsparkle",
-      "Fillet, Kneecapper Extraordinaire"
+      "Fillet, Kneecapper Extraordinaire",
+      "Mazar"
     ]
   },
   "Berserking": {
@@ -10101,7 +10118,8 @@
       "Gorebelly",
       "Radak Doombringer",
       "Haruka Skycaller",
-      "Azarak Wolfsblood"
+      "Azarak Wolfsblood",
+      "Zomm Hopeslayer"
     ]
   },
   "Boat to Booty Bay": {
@@ -10212,7 +10230,8 @@
       "Omedus the Punisher",
       "Kayleitha",
       "Morganis Blackvein",
-      "Pagatha Soulbinder"
+      "Pagatha Soulbinder",
+      "Exaura the Cryptkeeper"
     ]
   },
   "Gamon": {
@@ -10449,7 +10468,8 @@
       "Thangal",
       "Bulkas Wildhorn",
       "Morova of the Sands",
-      "Ona Skyshot"
+      "Ona Skyshot",
+      "Cul Rendhoof"
     ]
   },
   "Wisp Token": {

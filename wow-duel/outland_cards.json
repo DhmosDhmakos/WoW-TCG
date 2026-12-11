@@ -1174,7 +1174,8 @@
     ],
     "ability_tag": "Assassination",
     "talent_heroes": [
-      "Timmo Shadestep"
+      "Timmo Shadestep",
+      "Zomm Hopeslayer"
     ],
     "combo": true,
     "damage_school": "melee"
@@ -2244,7 +2245,8 @@
       "Talent"
     ],
     "talent_heroes": [
-      "Pagatha Soulbinder"
+      "Pagatha Soulbinder",
+      "Mazar"
     ]
   },
   "Soulshatter": {
@@ -2705,5 +2707,861 @@
     "school": "Melee",
     "keywords": [],
     "outland_timing": "own start"
+  },
+  "Krenig Soulguard": {
+    "cost": 1,
+    "printing": "Outland-126C",
+    "rarity": "Common",
+    "image": "https://wowcards.info/scans/outland/en/126.jpg",
+    "faction": "Alliance",
+    "type": "ally",
+    "health": 2,
+    "attack": 1,
+    "school": "Holy",
+    "traits": "Dwarf Priest",
+    "keywords": []
+  },
+  "Narmak Doomratchet": {
+    "cost": 7,
+    "printing": "Outland-132R",
+    "rarity": "Rare",
+    "image": "https://wowcards.info/scans/outland/en/132.jpg",
+    "faction": "Alliance",
+    "type": "ally",
+    "health": 3,
+    "attack": 3,
+    "school": "Shadow",
+    "traits": "Gnome Warlock",
+    "keywords": [
+      "Elusive"
+    ],
+    "damage_school": "shadow"
+  },
+  "Prophet Velen": {
+    "cost": 9,
+    "printing": "Outland-138E",
+    "rarity": "Epic",
+    "image": "https://wowcards.info/scans/outland/en/138.jpg",
+    "faction": "Alliance",
+    "type": "ally",
+    "health": 8,
+    "attack": 7,
+    "school": "Nature",
+    "traits": "Draenei Shaman",
+    "keywords": [],
+    "damage_school": "nature"
+  },
+  "Gahrunt Foulfang": {
+    "cost": 3,
+    "printing": "Outland-160U",
+    "rarity": "Uncommon",
+    "image": "https://wowcards.info/scans/outland/en/160.jpg",
+    "faction": "Horde",
+    "type": "ally",
+    "health": 3,
+    "attack": 3,
+    "school": "Shadow",
+    "traits": "Orc Warlock",
+    "keywords": []
+  },
+  "Kiani De'nara": {
+    "cost": 7,
+    "printing": "Outland-169R",
+    "rarity": "Rare",
+    "image": "https://wowcards.info/scans/outland/en/169.jpg",
+    "faction": "Horde",
+    "type": "ally",
+    "health": 5,
+    "attack": 6,
+    "school": "Holy",
+    "traits": "Blood Elf Paladin",
+    "keywords": [],
+    "resource_payment": 4
+  },
+  "Lor'themar Theron": {
+    "cost": 9,
+    "printing": "Outland-171E",
+    "rarity": "Epic",
+    "image": "https://wowcards.info/scans/outland/en/171.jpg",
+    "faction": "Horde",
+    "type": "ally",
+    "health": 7,
+    "attack": 8,
+    "school": "Melee",
+    "traits": "Blood Elf Paladin",
+    "keywords": []
+  },
+  "Magistrix Maelnerana": {
+    "cost": 4,
+    "printing": "Outland-172U",
+    "rarity": "Uncommon",
+    "image": "https://wowcards.info/scans/outland/en/172.jpg",
+    "faction": "Horde",
+    "type": "ally",
+    "health": 3,
+    "attack": 4,
+    "school": "Arcane",
+    "traits": "Blood Elf Mage",
+    "keywords": [],
+    "resource_payment": 2
+  },
+  "Mustang Sally": {
+    "cost": 1,
+    "printing": "Outland-177C",
+    "rarity": "Common",
+    "image": "https://wowcards.info/scans/outland/en/177.jpg",
+    "faction": "Horde",
+    "type": "ally",
+    "health": 1,
+    "attack": 2,
+    "school": "Melee",
+    "traits": "Undead Rogue",
+    "keywords": []
+  },
+  "Nalonae": {
+    "cost": 2,
+    "printing": "Outland-180C",
+    "rarity": "Common",
+    "image": "https://wowcards.info/scans/outland/en/180.jpg",
+    "faction": "Horde",
+    "type": "ally",
+    "health": 2,
+    "attack": 2,
+    "school": "Holy",
+    "traits": "Blood Elf Priest",
+    "keywords": [],
+    "resource_payment": 1
+  },
+  "Vorden the Shadowbringer": {
+    "cost": 6,
+    "printing": "Outland-191R",
+    "rarity": "Rare",
+    "image": "https://wowcards.info/scans/outland/en/191.jpg",
+    "faction": "Horde",
+    "type": "ally",
+    "health": 3,
+    "attack": 3,
+    "school": "Shadow",
+    "traits": "Orc Warlock",
+    "keywords": [],
+    "outland_entry": true
+  },
+  "Spellbreaker's Buckler": {
+    "cost": 3,
+    "printing": "Outland-205R",
+    "rarity": "Rare",
+    "image": "https://wowcards.info/scans/outland/en/205.jpg",
+    "type": "armor",
+    "classes": [
+      "Paladin",
+      "Shaman"
+    ],
+    "slot": "Off-Hand",
+    "limit": 1,
+    "search_tags": [
+      "Armor",
+      "Shield"
+    ],
+    "defense": 2
+  },
+  "Elemental Focus Band": {
+    "cost": 4,
+    "printing": "Outland-212R",
+    "rarity": "Rare",
+    "image": "https://wowcards.info/scans/outland/en/212.jpg",
+    "type": "item",
+    "classes": [
+      "Druid",
+      "Mage",
+      "Priest",
+      "Shaman",
+      "Warlock"
+    ],
+    "slot": "Ring",
+    "limit": 2,
+    "search_tags": [
+      "Item"
+    ],
+    "damage_school": "fire"
+  },
+  "Serpentcrest Life-Staff": {
+    "cost": 2,
+    "printing": "Outland-218U",
+    "rarity": "Uncommon",
+    "image": "https://wowcards.info/scans/outland/en/218.jpg",
+    "type": "weapon",
+    "classes": [
+      "Druid",
+      "Priest",
+      "Shaman"
+    ],
+    "slot": "Melee",
+    "limit": 1,
+    "search_tags": [
+      "2H Weapon",
+      "Staff",
+      "Melee"
+    ],
+    "attack": 1,
+    "strike": 4,
+    "two_handed": true,
+    "hero_heal": true
+  },
+  "Warp Splinter's Thorn": {
+    "cost": 2,
+    "printing": "Outland-226U",
+    "rarity": "Uncommon",
+    "image": "https://wowcards.info/scans/outland/en/226.jpg",
+    "type": "weapon",
+    "classes": [
+      "Hunter",
+      "Rogue",
+      "Shaman",
+      "Warrior"
+    ],
+    "slot": "Melee",
+    "limit": 1,
+    "search_tags": [
+      "1H Weapon",
+      "Dagger",
+      "Melee"
+    ],
+    "attack": 2,
+    "strike": 2,
+    "two_handed": false,
+    "damage_school": "ranged"
+  },
+  "Kill Command": {
+    "cost": 2,
+    "printing": "Outland-30U",
+    "rarity": "Uncommon",
+    "image": "https://wowcards.info/scans/outland/en/30.jpg",
+    "type": "instant",
+    "target": "pet and ally",
+    "classes": [
+      "Hunter"
+    ],
+    "ability_tag": "Beast Mastery",
+    "effect": "kill command"
+  },
+  "Slow": {
+    "cost": 3,
+    "printing": "Outland-45R",
+    "rarity": "Rare",
+    "image": "https://wowcards.info/scans/outland/en/45.jpg",
+    "type": "ability",
+    "target": "hero",
+    "classes": [
+      "Mage"
+    ],
+    "ability_tag": "Arcane",
+    "search_tags": [
+      "Talent"
+    ],
+    "effect": "attach",
+    "talent_heroes": [
+      "Ruby Gemsparkle",
+      "Exaura the Cryptkeeper"
+    ]
+  },
+  "Righteous Defense": {
+    "cost": 1,
+    "printing": "Outland-52U",
+    "rarity": "Uncommon",
+    "image": "https://wowcards.info/scans/outland/en/52.jpg",
+    "type": "instant",
+    "target": "friendly defender",
+    "classes": [
+      "Paladin"
+    ],
+    "ability_tag": "Protection",
+    "effect": "righteous defense"
+  },
+  "Deadly Brew": {
+    "cost": 2,
+    "printing": "Outland-65U",
+    "rarity": "Uncommon",
+    "image": "https://wowcards.info/scans/outland/en/65.jpg",
+    "type": "ability",
+    "target": "none",
+    "classes": [
+      "Rogue"
+    ],
+    "ability_tag": "Assassination",
+    "effect": "deadly brew"
+  },
+  "Pick Pocket": {
+    "cost": 1,
+    "printing": "Outland-71C",
+    "rarity": "Common",
+    "image": "https://wowcards.info/scans/outland/en/71.jpg",
+    "type": "ability",
+    "target": "opponent",
+    "classes": [
+      "Rogue"
+    ],
+    "ability_tag": "Subtlety",
+    "effect": "pick pocket"
+  },
+  "Berserker Rage": {
+    "cost": 4,
+    "printing": "Outland-91R",
+    "rarity": "Rare",
+    "image": "https://wowcards.info/scans/outland/en/91.jpg",
+    "type": "ability",
+    "target": "none",
+    "classes": [
+      "Warrior"
+    ],
+    "ability_tag": "Fury",
+    "effect": "ongoing"
+  },
+  "Victory Rush": {
+    "cost": 2,
+    "printing": "Outland-99C",
+    "rarity": "Common",
+    "image": "https://wowcards.info/scans/outland/en/99.jpg",
+    "type": "instant",
+    "target": "victory target",
+    "classes": [
+      "Warrior"
+    ],
+    "ability_tag": "Fury",
+    "effect": "victory rush"
+  },
+  "Battle \"Preparations\"": {
+    "cost": 4,
+    "printing": "Outland-100U",
+    "rarity": "Uncommon",
+    "image": "https://wowcards.info/scans/outland/en/100.jpg",
+    "type": "ability",
+    "target": "none",
+    "effect": "preparations"
+  },
+  "Explosions!": {
+    "cost": 4,
+    "printing": "Outland-104C",
+    "rarity": "Common",
+    "image": "https://wowcards.info/scans/outland/en/104.jpg",
+    "type": "ability",
+    "target": "divide fire allies",
+    "effect": "divide",
+    "damage_school": "fire"
+  },
+  "Treasure Chest": {
+    "cost": 2,
+    "printing": "Outland-108U",
+    "rarity": "Uncommon",
+    "image": "https://wowcards.info/scans/outland/en/108.jpg",
+    "type": "ability",
+    "target": "none",
+    "effect": "treasure chest"
+  },
+  "Tree of Life": {
+    "cost": 3,
+    "printing": "Outland-26R",
+    "rarity": "Rare",
+    "image": "https://wowcards.info/scans/outland/en/26.jpg",
+    "type": "instant",
+    "target": "none",
+    "classes": [
+      "Druid"
+    ],
+    "ability_tag": "Restoration",
+    "search_tags": [
+      "Talent"
+    ],
+    "effect": "ongoing"
+  },
+  "Misdirection": {
+    "cost": 4,
+    "printing": "Outland-31R",
+    "rarity": "Rare",
+    "image": "https://wowcards.info/scans/outland/en/31.jpg",
+    "type": "ability",
+    "target": "none",
+    "classes": [
+      "Hunter"
+    ],
+    "ability_tag": "Survival",
+    "effect": "ongoing"
+  },
+  "Blessing of Divinity": {
+    "cost": 1,
+    "printing": "Outland-47C",
+    "rarity": "Common",
+    "image": "https://wowcards.info/scans/outland/en/47.jpg",
+    "type": "instant",
+    "target": "ally",
+    "classes": [
+      "Paladin"
+    ],
+    "ability_tag": "Protection",
+    "search_tags": [
+      "Blessing"
+    ],
+    "effect": "attach"
+  },
+  "Seal of Blood": {
+    "cost": 2,
+    "printing": "Outland-53R",
+    "rarity": "Rare",
+    "image": "https://wowcards.info/scans/outland/en/53.jpg",
+    "faction": "Horde",
+    "type": "ability",
+    "target": "none",
+    "classes": [
+      "Paladin"
+    ],
+    "ability_tag": "Retribution",
+    "effect": "ongoing"
+  },
+  "Seal of Vengeance": {
+    "cost": 2,
+    "printing": "Outland-54R",
+    "rarity": "Rare",
+    "image": "https://wowcards.info/scans/outland/en/54.jpg",
+    "faction": "Alliance",
+    "type": "ability",
+    "target": "none",
+    "classes": [
+      "Paladin"
+    ],
+    "ability_tag": "Retribution",
+    "effect": "ongoing"
+  },
+  "Anesthetic Poison": {
+    "cost": 1,
+    "printing": "Outland-64C",
+    "rarity": "Common",
+    "image": "https://wowcards.info/scans/outland/en/64.jpg",
+    "type": "instant",
+    "target": "poison victim",
+    "classes": [
+      "Rogue"
+    ],
+    "search_tags": [
+      "Poison"
+    ],
+    "effect": "attach"
+  },
+  "Envenom": {
+    "cost": 3,
+    "printing": "Outland-66R",
+    "rarity": "Rare",
+    "image": "https://wowcards.info/scans/outland/en/66.jpg",
+    "type": "instant",
+    "target": "finisher damage",
+    "classes": [
+      "Rogue"
+    ],
+    "ability_tag": "Assassination",
+    "search_tags": [
+      "Finishing Move"
+    ],
+    "effect": "envenom"
+  },
+  "Filthy Tricks": {
+    "cost": 6,
+    "printing": "Outland-67R",
+    "rarity": "Rare",
+    "image": "https://wowcards.info/scans/outland/en/67.jpg",
+    "type": "ability",
+    "target": "none",
+    "classes": [
+      "Rogue"
+    ],
+    "ability_tag": "Assassination",
+    "search_tags": [
+      "Combo"
+    ],
+    "effect": "ongoing"
+  },
+  "Garrote": {
+    "cost": 1,
+    "printing": "Outland-68U",
+    "rarity": "Uncommon",
+    "image": "https://wowcards.info/scans/outland/en/68.jpg",
+    "type": "instant",
+    "target": "character",
+    "classes": [
+      "Rogue"
+    ],
+    "ability_tag": "Assassination",
+    "effect": "attach"
+  },
+  "Earth Shield": {
+    "cost": 3,
+    "printing": "Outland-75R",
+    "rarity": "Rare",
+    "image": "https://wowcards.info/scans/outland/en/75.jpg",
+    "type": "instant",
+    "target": "none",
+    "classes": [
+      "Shaman"
+    ],
+    "ability_tag": "Restoration",
+    "search_tags": [
+      "Talent"
+    ],
+    "effect": "ongoing"
+  },
+  "Shamanistic Rage": {
+    "cost": 3,
+    "printing": "Outland-80R",
+    "rarity": "Rare",
+    "image": "https://wowcards.info/scans/outland/en/80.jpg",
+    "type": "ability",
+    "target": "none",
+    "classes": [
+      "Shaman"
+    ],
+    "ability_tag": "Enhancement",
+    "search_tags": [
+      "Talent"
+    ],
+    "effect": "ongoing"
+  },
+  "Death Coil": {
+    "cost": 1,
+    "printing": "Outland-83U",
+    "rarity": "Uncommon",
+    "image": "https://wowcards.info/scans/outland/en/83.jpg",
+    "type": "ability",
+    "target": "opposing ally",
+    "classes": [
+      "Warlock"
+    ],
+    "ability_tag": "Affliction",
+    "effect": "death coil"
+  },
+  "Jar Soul": {
+    "cost": 4,
+    "printing": "Outland-87C",
+    "rarity": "Common",
+    "image": "https://wowcards.info/scans/outland/en/87.jpg",
+    "type": "ability",
+    "target": "ally",
+    "classes": [
+      "Warlock"
+    ],
+    "ability_tag": "Destruction",
+    "effect": "jar soul"
+  },
+  "Unstable Affliction": {
+    "cost": 3,
+    "printing": "Outland-90R",
+    "rarity": "Rare",
+    "image": "https://wowcards.info/scans/outland/en/90.jpg",
+    "type": "ability",
+    "target": "character",
+    "classes": [
+      "Warlock"
+    ],
+    "ability_tag": "Affliction",
+    "search_tags": [
+      "Talent"
+    ],
+    "effect": "attach"
+  },
+  "Intervene": {
+    "cost": 1,
+    "printing": "Outland-94C",
+    "rarity": "Common",
+    "image": "https://wowcards.info/scans/outland/en/94.jpg",
+    "type": "instant",
+    "target": "friendly character",
+    "classes": [
+      "Warrior"
+    ],
+    "ability_tag": "Protection",
+    "effect": "intervene"
+  },
+  "Corpse Run": {
+    "cost": 7,
+    "printing": "Outland-102E",
+    "rarity": "Epic",
+    "image": "https://wowcards.info/scans/outland/en/102.jpg",
+    "type": "ability",
+    "target": "none",
+    "effect": "ongoing"
+  },
+  "Breanna Greenmother": {
+    "cost": 6,
+    "printing": "Outland-112R",
+    "rarity": "Rare",
+    "image": "https://wowcards.info/scans/outland/en/112.jpg",
+    "faction": "Alliance",
+    "type": "ally",
+    "health": 5,
+    "attack": 4,
+    "school": "Nature",
+    "traits": "Night Elf Druid",
+    "keywords": []
+  },
+  "Jubilee Arcspark": {
+    "cost": 3,
+    "printing": "Outland-125R",
+    "rarity": "Rare",
+    "image": "https://wowcards.info/scans/outland/en/125.jpg",
+    "faction": "Alliance",
+    "type": "ally",
+    "health": 3,
+    "attack": 3,
+    "school": "Arcane",
+    "traits": "Gnome Mage",
+    "keywords": [
+      "Untargetable"
+    ]
+  },
+  "Gor'gar": {
+    "cost": 6,
+    "printing": "Outland-162R",
+    "rarity": "Rare",
+    "image": "https://wowcards.info/scans/outland/en/162.jpg",
+    "faction": "Horde",
+    "type": "ally",
+    "health": 4,
+    "attack": 4,
+    "school": "Melee",
+    "traits": "Troll Shaman",
+    "keywords": []
+  },
+  "Najan Spiritbinder": {
+    "cost": 6,
+    "printing": "Outland-178C",
+    "rarity": "Common",
+    "image": "https://wowcards.info/scans/outland/en/178.jpg",
+    "faction": "Horde",
+    "type": "ally",
+    "health": 4,
+    "attack": 3,
+    "school": "Nature",
+    "traits": "Orc Shaman",
+    "keywords": [
+      "Ferocity"
+    ]
+  },
+  "Faith Healer's Boots": {
+    "cost": 4,
+    "printing": "Outland-197E",
+    "rarity": "Epic",
+    "image": "https://wowcards.info/scans/outland/en/197.jpg",
+    "type": "armor",
+    "classes": [
+      "Druid",
+      "Priest",
+      "Shaman"
+    ],
+    "slot": "Feet",
+    "limit": 1,
+    "search_tags": [
+      "Armor",
+      "Cloth"
+    ],
+    "defense": 0
+  },
+  "Freezing Trap": {
+    "cost": 4,
+    "printing": "Outland-29C",
+    "rarity": "Common",
+    "image": "https://wowcards.info/scans/outland/en/29.jpg",
+    "type": "instant",
+    "target": "trap attacker",
+    "classes": [
+      "Hunter"
+    ],
+    "ability_tag": "Survival",
+    "effect": "freezing trap",
+    "damage_school": "frost",
+    "instant": true,
+    "trap": true
+  },
+  "Readiness": {
+    "cost": 3,
+    "printing": "Outland-33R",
+    "rarity": "Rare",
+    "image": "https://wowcards.info/scans/outland/en/33.jpg",
+    "type": "ability",
+    "target": "none",
+    "classes": [
+      "Hunter"
+    ],
+    "ability_tag": "Survival",
+    "search_tags": [
+      "Talent"
+    ],
+    "effect": "readiness"
+  },
+  "Silencing Shot": {
+    "cost": 4,
+    "printing": "Outland-35R",
+    "rarity": "Rare",
+    "image": "https://wowcards.info/scans/outland/en/35.jpg",
+    "type": "instant",
+    "target": "character",
+    "classes": [
+      "Hunter"
+    ],
+    "ability_tag": "Marksmanship",
+    "search_tags": [
+      "Talent"
+    ],
+    "effect": "silencing shot",
+    "damage_school": "ranged"
+  },
+  "Dragon's Breath": {
+    "cost": 3,
+    "printing": "Outland-39R",
+    "rarity": "Rare",
+    "image": "https://wowcards.info/scans/outland/en/39.jpg",
+    "type": "instant",
+    "target": "divide fire",
+    "classes": [
+      "Mage"
+    ],
+    "ability_tag": "Fire",
+    "search_tags": [
+      "Talent"
+    ],
+    "effect": "divide",
+    "damage_school": "fire"
+  },
+  "Megamorph": {
+    "cost": 8,
+    "printing": "Outland-43R",
+    "rarity": "Rare",
+    "image": "https://wowcards.info/scans/outland/en/43.jpg",
+    "type": "ability",
+    "target": "allies set",
+    "classes": [
+      "Mage"
+    ],
+    "ability_tag": "Arcane",
+    "effect": "megamorph"
+  },
+  "Molten Armor": {
+    "cost": 2,
+    "printing": "Outland-44R",
+    "rarity": "Rare",
+    "image": "https://wowcards.info/scans/outland/en/44.jpg",
+    "type": "ability",
+    "target": "none",
+    "classes": [
+      "Mage"
+    ],
+    "ability_tag": "Fire",
+    "effect": "molten armor",
+    "damage_school": "fire"
+  },
+  "Pact of Shadow": {
+    "cost": 7,
+    "printing": "Outland-59R",
+    "rarity": "Rare",
+    "image": "https://wowcards.info/scans/outland/en/59.jpg",
+    "type": "ability",
+    "target": "none",
+    "classes": [
+      "Priest"
+    ],
+    "ability_tag": "Shadow",
+    "effect": "ongoing",
+    "damage_school": "shadow"
+  },
+  "Devastate": {
+    "cost": 2,
+    "printing": "Outland-92R",
+    "rarity": "Rare",
+    "image": "https://wowcards.info/scans/outland/en/92.jpg",
+    "type": "instant",
+    "target": "devastate pair",
+    "classes": [
+      "Warrior"
+    ],
+    "ability_tag": "Protection",
+    "search_tags": [
+      "Talent"
+    ],
+    "effect": "devastate",
+    "damage_school": "melee"
+  },
+  "Spell Reflection": {
+    "cost": 3,
+    "printing": "Outland-97U",
+    "rarity": "Uncommon",
+    "image": "https://wowcards.info/scans/outland/en/97.jpg",
+    "type": "instant",
+    "target": "spell reflection",
+    "classes": [
+      "Warrior"
+    ],
+    "ability_tag": "Protection",
+    "effect": "spell reflection",
+    "damage_school": "arcane"
+  },
+  "Greed Before Need": {
+    "cost": 5,
+    "printing": "Outland-107E",
+    "rarity": "Epic",
+    "image": "https://wowcards.info/scans/outland/en/107.jpg",
+    "type": "ability",
+    "target": "none",
+    "effect": "ongoing"
+  },
+  "Abacus of Violent Odds": {
+    "cost": 3,
+    "printing": "Outland-208E",
+    "rarity": "Epic",
+    "image": "https://wowcards.info/scans/outland/en/208.jpg",
+    "type": "item",
+    "classes": [
+      "Druid",
+      "Hunter",
+      "Paladin",
+      "Rogue",
+      "Shaman",
+      "Warrior"
+    ],
+    "slot": "Trinket",
+    "limit": 2,
+    "search_tags": [
+      "Item"
+    ],
+    "equipment_power": {
+      "cost": 0,
+      "method": "trigger",
+      "target": "none",
+      "effect": "abacus"
+    },
+    "effect": "abacus"
+  },
+  "Reaver of the Infinites": {
+    "cost": 6,
+    "printing": "Outland-217E",
+    "rarity": "Epic",
+    "image": "https://wowcards.info/scans/outland/en/217.jpg",
+    "type": "weapon",
+    "classes": [
+      "Hunter",
+      "Paladin",
+      "Warrior"
+    ],
+    "slot": "Melee",
+    "limit": 1,
+    "search_tags": [
+      "1H Weapon",
+      "Sword",
+      "Melee"
+    ],
+    "attack": 0,
+    "strike": 0,
+    "two_handed": true,
+    "effect": "infinite attack",
+    "equipment_power": {
+      "cost": 15,
+      "method": "activate",
+      "target": "none",
+      "effect": "infinite attack"
+    }
   }
 }

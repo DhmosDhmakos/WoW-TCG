@@ -129,6 +129,9 @@ module EquipmentPowers
   end
 
   def combat_amount(seat,source,amount)
+    if source==mine(seat)[:hero] && @combat&.first==source[:id]
+      amount+=portal_attachments(seat,'Berserker Rage').size*(source[:damage]/5)
+    end
     w = @striking[seat]
     if source.equal?(mine(seat)[:hero]) && w && Duel::CARDS[w[:name]]['slot']=='Ranged'
       ranged_damage(seat,amount)

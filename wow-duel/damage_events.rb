@@ -33,6 +33,7 @@ module DamageEvents
     return unless seat
     p = mine(seat)
     p[:hero_hit_ally_turn]=@turn if hero && (@combat_damage || @spell_combat) && !@players.any? { |pl| target.equal?(pl[:hero]) }
+    p[:fatal_combat_turn]=@turn if hero && (@combat_damage || @spell_combat) && @players.any? { |pl| pl[:allies].include?(target) } && target[:damage]>=target[:hp]
     ongoing_combat_damage(seat,other,target,hero) if @combat_damage
     battle_trigger(seat,'Vestia Abiectus') if @combat_damage && other&.dig(:name)=='Vestia Abiectus'
     portal_grave_trigger(seat,'Leeza, Tomb Robber') if @combat_damage && other&.dig(:name)=='Leeza, Tomb Robber'

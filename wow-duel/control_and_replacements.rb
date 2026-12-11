@@ -46,7 +46,7 @@ module ControlAndReplacements
     moves=[]
     p=mine
     p[:allies].each do |a|
-      if a[:name]=='Helwen' && a[:ready] && a[:can_activate]
+      if a[:name]=='Helwen' && a[:ready] && can_activate_now?(a)
         @players.each { |pl| pl[:allies].each { |target| moves << "charm|#{a[:id]}|#{target[:id]}" } }
       elsif a[:name]=='Kaal Soulreaper' && funds(@actor)>=7
         moves << "unleash souls|#{a[:id]}"
@@ -223,10 +223,15 @@ module ControlAndReplacements
       amount += 2*@attachments.count { |a| a[:owner]==owner && a[:name]=='Fel Armor' }
     end
     amount += 2*@attachments.count { |a| a[:host]==target[:id] && a[:name]=='Amplify Magic' } if amount.positive?
+    owner=@players.index { |pl| pl[:hero]==target || pl[:allies].include?(target) }
+    amount+=portal_attachments(owner,'Tree of Life').size if owner && amount>0
     before=target[:damage]
     super(target,amount)
     if target[:damage]<before && context
       seat=context[:seat]
+      if Duel::CARDS.dig(context[:name],'hero_heal') || %w[Thatia].include?(context[:name]) || ['Thatia Truthbringer','Boris Brightbeard','Grennan Stormspeaker','Seal of Light','Spiritual Healing','Sacred Duty'].include?(context[:name])
+        mine(seat)[:hero_healed_turn]=@turn
+      end
       if context[:ability] && context[:op]!='use ally'
         mine(seat)[:weapons].count { |w| w[:name]=='Benediction' }.times { battle_trigger(seat,'Naolin draw') }
       end
@@ -267,7 +272,7 @@ module ControlAndReplacements
           ally[:can_activate]=false
         end
       end
-      sheep=@attachments.any? { |a| a[:name]=='Polymorph' && a[:host]==ally[:id] }
+      sheep=@attachments.any? { |a| (a[:name]=='Polymorph' && a[:host]==ally[:id]) || (a[:name]=='Megamorph' && a[:hosts].include?(ally[:id])) }
       if sheep && !ally[:printed_name]
         ally[:printed_name]=ally[:name]
         ally[:name]='Sheep'

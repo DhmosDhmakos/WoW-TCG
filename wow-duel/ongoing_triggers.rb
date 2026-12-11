@@ -93,6 +93,18 @@ module OngoingTriggers
     events=talent_events(step,seat)+control_events(step,seat)+late_portal_events(step,seat)
     p=mine(seat)
     if seat==@active && step==:ready
+      Array(p.delete(:death_coils)).each_with_index { |data,i| events << {id:"coil#{i}",link:['battle trigger',seat,'death coil return',data]} }
+    end
+    if step==:end && p[:abacus_ready]
+      events << {id:'abacus',link:['battle trigger',seat,'abacus end',nil]}
+    end
+    if step==:end
+      Array(p.delete(:corpse_runs)).each_with_index { |data,i| events << {id:"corpse#{i}",link:['battle trigger',seat,'corpse return',data]} }
+      portal_attachments(seat,'Seal of Vengeance').each { |a| events << {id:a[:id],link:['battle trigger',seat,a[:name],nil]} }
+    elsif step==:ready && seat!=@active
+      portal_attachments(seat,'Misdirection').each { |a| events << {id:a[:id],link:['battle trigger',seat,a[:name],nil]} }
+    end
+    if seat==@active && step==:ready
       p[:grave].select { |n| n=='Wisp' }.each do |n|
         id=p[:grave].key(n)
         events << {id:id,link:['battle trigger',seat,'Wisp',id]}

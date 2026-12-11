@@ -4,7 +4,9 @@ require_relative 'set_checklist'
 class SetChecklistTest < Minitest::Test
   def test_reference_includes_pending_cards_and_playable_reprints
     rows=SetChecklist.rows
-    assert rows.any? { |row| row[:set]=='outland' && !row[:playable] }
+    outland=rows.select { |row| row[:set]=='outland' }
+    assert_equal (1..246).to_a,outland.map { |row| row[:number].to_i }
+    assert outland.all? { |row| row[:playable] }
     assert rows.any? { |row| row[:set]=='molten-core' && row[:name]=='Benediction' && row[:playable] }
     assert_operator rows.map { |row| row[:set] }.uniq.size, :>=, 90
 

@@ -53,6 +53,12 @@ class PracticeDuel < Duel
     when 'wounded hero' then mine(1)[:hero][:hero_combat_hit]={0=>@turn}
     end
     case card
+    when 'Kill Command' then resolve(['play',0,'Bloodclaw',nil])
+    when 'Victory Rush' then mine(0)[:fatal_combat_turn]=@turn
+    when 'Righteous Defense'
+      @combat=[foe[:id],mine(0)[:allies].first[:id]]
+      @active=1
+      @phase=:attack
     when 'Fizzle'
       @chain << ['play',1,'Wrath','H1',"L#{@revision}"]
     when 'Counterspell'
@@ -62,7 +68,7 @@ class PracticeDuel < Duel
       mine(0)[:allies].first[:ready]=false
     when 'Bestial Wrath','Dark Pact'
       resolve(['play',0,card=='Dark Pact' ? 'Grimdron' : 'Bloodclaw',nil])
-    when 'Deadly Poison','Crippling Poison'
+    when 'Deadly Poison','Crippling Poison','Anesthetic Poison'
       mine(1)[:hero][:hero_combat_hit]={0=>@turn}
     when 'Coup de Grâce','Backstab'
       mine(1)[:allies].first[:ready]=false

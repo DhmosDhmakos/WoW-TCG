@@ -58,7 +58,7 @@ module PortalPowers
     when 'Clarity of Thought' then [nil] if ready && hero[:damage]==0
     when 'Inner Focus' then [nil]
     when 'Lightwell'
-      field(seat).select { |c| c[:ready] && (c==hero || c[:can_activate]) && !c[:printed_name] }.map { |c| c[:id] }
+      field(seat).select { |c| c[:ready] && (c==hero || can_activate_now?(c)) && !c[:printed_name] }.map { |c| c[:id] }
     when 'Mortal Delights' then [nil] if funds_left>=1
     when 'Ritual Sacrifice' then expendable.product(spell_targets({'target'=>'character'},seat)).map { |pair| pair.join(':') }
     when 'Vigilance' then [nil] if ready && seat!=@active
@@ -67,7 +67,7 @@ module PortalPowers
     when '"Chipper" Ironbane'
       spell_targets({'target'=>'ability or equipment'},seat).select { |id| Duel::CARDS[portal_permanent(id)[:name]]['cost']<=funds_left } if expendable.include?(a[:id])
     when 'Gertha, The Old Crone'
-      expendable.product(spell_targets({'target'=>'ally'},seat)).map { |pair| pair.join(':') } if ready && a[:can_activate] && funds_left>=1
+      expendable.product(spell_targets({'target'=>'ally'},seat)).map { |pair| pair.join(':') } if ready && can_activate_now?(a) && funds_left>=1
     when 'Lynda Steele' then spell_targets({'target'=>'ally'},seat) if funds_left>=1
     when 'Dark Cleric Ismantal' then spell_targets({'target'=>'character'},seat) if seat==@active && funds_left>=4
     when 'Field Repair Bot 74A' then [nil] if hero[:ready] && funds_left>=1

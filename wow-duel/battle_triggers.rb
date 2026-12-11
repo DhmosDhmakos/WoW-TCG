@@ -66,6 +66,20 @@ module BattleTriggers
     @players.each_with_index do |pl,owner|
       pl[:armor].count { |e| e[:name]=='Vambraces of the Sadist' }.times { battle_trigger(owner,'Vambraces of the Sadist',Duel::CARDS[printed_name(ally)]['cost'],targets:[p[:hero][:id]]) }
     end
+    if !dramla && !Duel::CARDS[printed_name(ally)]['token']
+      owner=ally.fetch(:owner,seat)
+      key=grave.key(grave.last)
+      battle_trigger(owner,'Cul Rendhoof',key) if ally[:cul_turn]==@turn
+      battle_trigger(owner,"Gor'gar",key) if ally[:name]=="Gor'gar" && !ally[:ankh_used]
+      portal_attachments(seat,'Corpse Run').each { battle_trigger(seat,'Corpse Run',[owner,key]) } if seat==@active
+    end
+    if !dramla && !Duel::CARDS[printed_name(ally)]['token']
+      owner=ally.fetch(:owner,seat)
+      key=grave.key(grave.last)
+      battle_trigger(owner,'Cul Rendhoof',key) if ally[:cul_turn]==@turn
+      battle_trigger(owner,"Gor'gar",key) if ally[:name]=="Gor'gar" && !ally[:ankh_used]
+      portal_attachments(seat,'Corpse Run').each { battle_trigger(seat,'Corpse Run',[owner,key]) } if seat==@active
+    end
     case ally[:name]
     when 'Erytheis' then battle_trigger(seat,ally[:name],targets:outland_targets(ally[:name],seat))
     when 'Masten Everspirit' then battle_trigger(seat,ally[:name],grave.key(grave.last)) unless dramla
@@ -118,10 +132,10 @@ module BattleTriggers
     moves=talent_power_moves
     mine[:allies].each do |a|
       id=a[:id]
-      if a[:smash_turn]==@turn && a[:ready] && a[:can_activate]
+      if a[:smash_turn]==@turn && a[:ready] && can_activate_now?(a)
         @players.each { |p| p[:allies].each { |other| moves << "smash|#{id}|#{other[:id]}" } }
       end
-      if a[:name]=='Landro Longshot' && a[:ready] && a[:can_activate] && funds(@actor)>=1
+      if a[:name]=='Landro Longshot' && a[:ready] && can_activate_now?(a) && funds(@actor)>=1
         mine[:hand].uniq.each { |name| moves << "gamble|#{id}|#{name}" }
       elsif a[:name]=='Ophelia Barrows' && funds(@actor)>=1
         @players.each_with_index do |p,i|
