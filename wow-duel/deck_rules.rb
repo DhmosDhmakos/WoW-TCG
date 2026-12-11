@@ -12,7 +12,6 @@ module DeckRules
     return if hero=='Anduin Lothar' && WARRIOR_TALENTS.key?(name)
     allowed = card['talent_heroes']
     allowed = [card['required_hero']] if card['required_hero']
-    allowed = ['Ta’zo'] if name=='Pyroblast'
     "#{name} requires #{allowed.join(' or ')}" if allowed && !allowed.include?(hero)
   end
 

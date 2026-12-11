@@ -44,6 +44,11 @@ module OngoingTriggers
 
   def strike_triggers(seat,weapon)
     p = mine(seat)
+    weapon.delete(:stellaris_discount)
+    battle_trigger(seat,weapon[:name]) if weapon[:name]=='Sunfury Bow of the Phoenix'
+    if weapon[:name]=='Telescopic Sharprifle' && weapon[:sharprifle_turn]==@turn
+      battle_trigger(seat,'Telescopic Sharprifle')
+    end
     battle_trigger(seat,weapon[:name]) if weapon[:name]=='Thunderfury, Blessed Blade of the Windseeker'
     if p[:rapid_turn]==@turn && Duel::CARDS[weapon[:name]]['slot']=='Ranged'
       p[:rapid_fires].times { @chain << ['ongoing trigger',seat,'Rapid Fire',weapon[:id]] }
@@ -88,6 +93,18 @@ module OngoingTriggers
     events=talent_events(step,seat)+control_events(step,seat)+late_portal_events(step,seat)
     p=mine(seat)
     if seat==@active && step==:ready
+      Array(p.delete(:death_coils)).each_with_index { |data,i| events << {id:"coil#{i}",link:['battle trigger',seat,'death coil return',data]} }
+    end
+    if step==:end && p[:abacus_ready]
+      events << {id:'abacus',link:['battle trigger',seat,'abacus end',nil]}
+    end
+    if step==:end
+      Array(p.delete(:corpse_runs)).each_with_index { |data,i| events << {id:"corpse#{i}",link:['battle trigger',seat,'corpse return',data]} }
+      portal_attachments(seat,'Seal of Vengeance').each { |a| events << {id:a[:id],link:['battle trigger',seat,a[:name],nil]} }
+    elsif step==:ready && seat!=@active
+      portal_attachments(seat,'Misdirection').each { |a| events << {id:a[:id],link:['battle trigger',seat,a[:name],nil]} }
+    end
+    if seat==@active && step==:ready
       p[:grave].select { |n| n=='Wisp' }.each do |n|
         id=p[:grave].key(n)
         events << {id:id,link:['battle trigger',seat,'Wisp',id]}
@@ -105,6 +122,7 @@ module OngoingTriggers
       events << {id:a[:id],link:['ongoing trigger',seat,a[:name],a[:id]]} if due
     end
     equipment(mine(seat)).each do |e|
+      events << {id:e[:id],link:['battle trigger',seat,e[:name],nil]} if e[:name]=='Pauldrons of the Crimson Flight' && step==:end && seat==@active
       due=(step==:end && e[:name]=='Crown of Destruction') || (step==:ready && e[:name]=="Jin'do's Bag of Whammies")
       events << {id:e[:id],link:['ongoing trigger',seat,e[:name],@active]} if due
     end

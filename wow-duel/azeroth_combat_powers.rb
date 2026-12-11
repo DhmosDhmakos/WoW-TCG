@@ -9,7 +9,7 @@ module AzerothCombatPowers
     available = funds(@actor)
     moves = []
     p[:allies].each do |ally|
-      active = ally[:ready] && ally[:can_activate]
+      active = ally[:ready] && can_activate_now?(ally)
       choices = case ally[:name]
                 when 'Nightbloom' then active && available>=1 ? [nil] : []
                 when 'Gellrin of the Gallows' then %w[P1 P2]
@@ -40,7 +40,7 @@ module AzerothCombatPowers
     @attachments.each do |a|
       if a[:name]=='Blessing of Wisdom'
         host=field(@actor).find { |c| c[:id]==a[:host] }
-        moves << "invoke|#{a[:id]}" if host && !host[:printed_name] && host[:ready] && (host.equal?(p[:hero]) || host[:can_activate])
+        moves << "invoke|#{a[:id]}" if host && !host[:printed_name] && host[:ready] && (host.equal?(p[:hero]) || can_activate_now?(host))
       elsif ['Seal of Light','Seal of Wisdom'].include?(a[:name]) && a[:owner]==@actor && available>=1
         moves << "invoke|#{a[:id]}"
       end

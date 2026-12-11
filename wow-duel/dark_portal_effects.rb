@@ -24,7 +24,7 @@ module DarkPortalEffects
     when 'burn cost'
       spell_targets({'target'=>'character'},seat).product(resource_ids(seat)).map { |pair| pair.join('~') }
     when 'paid division','combo division','fury counters'
-      max=card['target']=='combo division' ? [5,p[:grave].count { |n| Duel::CARDS[n]['combo'] }].min : funds_left-play_cost(card)
+      max=card['target']=='combo division' ? [5,p[:grave].count { |n| grave_combo?(seat,n) }].min : funds_left-play_cost(card)
       max=0 if card['target']=='paid division' && spell_targets({'target'=>'ally'},seat).empty?
       (0..max).map(&:to_s)
     else super
@@ -53,9 +53,21 @@ module DarkPortalEffects
         key,n=entry.split('=')
         [find(key),n.to_i] if find(key) && !protected_target?(seat,key)
       end
+      unless packets.empty?
+        hero_damage(seat,packets)
+        packets.each { |unit,amount| unit[:no_powers]=@turn if name=="Dragon's Breath" && amount.positive? }
+      end
+      packets=id.to_s.split('~').filter_map do |entry|
+        key,n=entry.split('=')
+        [find(key),n.to_i] if find(key) && !protected_target?(seat,key)
+      end
       hero_damage(seat,packets) unless packets.empty?
     when 'shiv'
       hero_damage(seat,[[find(id),1]],combat_spell:true) if find(id)
+    when 'freezing trap'
+      @serial+=1
+      @attachments<<{id:"P#{@serial}",name:name,owner:seat,host:id}
+      end_combat if @combat&.first==id
     when 'frost trap'
       end_combat if @combat
       mine(1-seat)[:trapped]=@turn
@@ -238,6 +250,13 @@ module DarkPortalEffects
   def late_portal_damage(target,amount,seat,hero,attacker)
     victim=field(0).include?(target) ? 0 : 1
     pl=mine(victim)
+    if @combat_damage && target==pl[:hero]
+      portal_attachments(victim,'Earth Shield').each { |a| battle_trigger(victim,a[:name],a[:id]) }
+      battle_trigger(seat,'Najan Spiritbinder',targets:spell_targets({'target'=>'ability permanent'},seat)) if attacker&.dig(:name)=='Najan Spiritbinder'
+    end
+    if amount>0 && @resolving_card&.dig(:name)=='Garrote'
+      pl[:no_abilities]=@turn
+    end
     if target==pl[:hero]
       portal_attachments(victim,'Berserking').each { |a| battle_trigger(victim,'berserk counter',a[:id]) }
       if target[:damage]>=target[:hp]
@@ -261,6 +280,13 @@ module DarkPortalEffects
       portal_attachments(seat,'Blade Flurry').each do
         battle_trigger(seat,'Blade Flurry',amount,targets:characters.reject { |c| c==target }.map { |c| c[:id] })
       end
+    end
+    portal_attachments(seat,'Seal of Blood').each { battle_trigger(seat,'Seal of Blood',target[:id]) }
+    melee=Array(@strike_weapons&.dig(seat)).reject { |w| Duel::CARDS[w[:name]]['slot']=='Ranged' }
+    if melee.any? && p[:first_melee_strike]!=@turn
+      total=melee.sum { |w| Duel::CARDS[w[:name]]['strike'] }
+      portal_attachments(seat,'Shamanistic Rage').each { battle_trigger(seat,'Shamanistic Rage',total) }
+      p[:first_melee_strike]=@turn
     end
     weapon=@striking[seat]
     battle_trigger(seat,weapon[:name],weapon[:id]) if weapon[:name]=="Zin'rokh, Destroyer of Worlds"
@@ -396,6 +422,7 @@ module DarkPortalEffects
   end
 
   def dual_wield?(p)
+    return true if p[:weapons].any? { |w| ['Timeslicer',"Latro's Shifting Sword","Warp Splinter's Thorn"].include?(w[:name]) }
     @attachments.any? { |a| a[:owner]==@players.index(p) && a[:name]=='Dual Wield' }
   end
 

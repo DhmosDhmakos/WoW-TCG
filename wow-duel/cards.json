@@ -1198,6 +1198,10 @@
     "rarity": "Rare",
     "search_tags": [
       "Fire"
+    ],
+    "talent_heroes": [
+      "Ta’zo",
+      "Ozzati"
     ]
   },
   "Rend": {
@@ -3745,7 +3749,8 @@
       "Ranged"
     ],
     "talent_heroes": [
-      "Elendril"
+      "Elendril",
+      "Ona Skyshot"
     ]
   },
   "Nature’s Swiftness": {
@@ -3762,7 +3767,8 @@
       "Restoration"
     ],
     "talent_heroes": [
-      "Moonshadow"
+      "Moonshadow",
+      "Cul Rendhoof"
     ]
   },
   "Devilsaur Leggings": {
@@ -5372,7 +5378,8 @@
       "Rogue"
     ],
     "talent_heroes": [
-      "Timmo Shadestep"
+      "Timmo Shadestep",
+      "Zomm Hopeslayer"
     ],
     "rarity": "Rare",
     "search_tags": [
@@ -5534,7 +5541,8 @@
       "Warlock"
     ],
     "talent_heroes": [
-      "Dizdemona"
+      "Dizdemona",
+      "Harrigan Soulsunder"
     ],
     "rarity": "Rare",
     "search_tags": [
@@ -5570,7 +5578,8 @@
     ],
     "talent_heroes": [
       "Warrax",
-      "Blaine Roberts"
+      "Blaine Roberts",
+      "Indalamar"
     ],
     "rarity": "Rare",
     "search_tags": [
@@ -5769,7 +5778,8 @@
       "Paladin"
     ],
     "talent_heroes": [
-      "Graccus"
+      "Graccus",
+      "Nathadan"
     ],
     "rarity": "Rare",
     "search_tags": [
@@ -5801,7 +5811,8 @@
       "Priest"
     ],
     "talent_heroes": [
-      "Omedus the Punisher"
+      "Omedus the Punisher",
+      "Deacon Markus Hallow"
     ],
     "ongoing_slot": "Form",
     "rarity": "Rare",
@@ -7112,7 +7123,9 @@
       "Grennan Stormspeaker",
       "Thangal",
       "Bulkas Wildhorn",
-      "Morova of the Sands"
+      "Morova of the Sands",
+      "Ona Skyshot",
+      "Cul Rendhoof"
     ]
   },
   "Turn Aside": {
@@ -7319,7 +7332,9 @@
     "talent_heroes": [
       "Ta’zo",
       "Sen’zir Beastwalker",
-      "Mojo Mender Ja'nah"
+      "Mojo Mender Ja'nah",
+      "Indalamar",
+      "Mojo Shaper Ojo'mon"
     ]
   },
   "Aegis of the Blood God": {
@@ -7759,7 +7774,9 @@
       "Anduin Lothar",
       "Litori Frostburn",
       "Victoria Jaton",
-      "Zenith Shadowforce"
+      "Zenith Shadowforce",
+      "Deacon Markus Hallow",
+      "Thatia Truthbringer"
     ]
   },
   "Darnassus Sentinels": {
@@ -7908,7 +7925,8 @@
       "Boris Brightbeard",
       "Warrax",
       "Savin Lightguard",
-      "Grumpherys"
+      "Grumpherys",
+      "Rotun Daggerhand"
     ],
     "power": {
       "method": "pay",
@@ -7934,7 +7952,8 @@
       "Elendril",
       "Moonshadow",
       "Telrander",
-      "Nathressa Darkstrider"
+      "Nathressa Darkstrider",
+      "Yanna Dai'shalan"
     ],
     "power": {
       "method": "activate",
@@ -7970,7 +7989,10 @@
     "faction": "Alliance",
     "talent_heroes": [
       "Phadalus the Enlightened",
-      "Anchorite Kalinna"
+      "Anchorite Kalinna",
+      "Kana Nassis",
+      "Ozzati",
+      "Moala Stonebinder"
     ]
   },
   "Kallipssa": {
@@ -8041,7 +8063,9 @@
     "talent_heroes": [
       "Timmo Shadestep",
       "Dizdemona",
-      "Ruby Gemsparkle"
+      "Ruby Gemsparkle",
+      "Fillet, Kneecapper Extraordinaire",
+      "Mazar"
     ]
   },
   "Marshal Reginald Windsor": {
@@ -8109,7 +8133,9 @@
       "Anduin Lothar",
       "Litori Frostburn",
       "Victoria Jaton",
-      "Zenith Shadowforce"
+      "Zenith Shadowforce",
+      "Deacon Markus Hallow",
+      "Thatia Truthbringer"
     ],
     "power": {
       "method": "activate",
@@ -8240,7 +8266,8 @@
       "Gorebelly",
       "Radak Doombringer",
       "Haruka Skycaller",
-      "Azarak Wolfsblood"
+      "Azarak Wolfsblood",
+      "Zomm Hopeslayer"
     ],
     "power": {
       "method": "pay",
@@ -8348,7 +8375,8 @@
     "trigger": "own start",
     "trigger_effect": "mana tide",
     "talent_heroes": [
-      "Phadalus the Enlightened"
+      "Phadalus the Enlightened",
+      "Mojo Shaper Ojo'mon"
     ]
   },
   "Cat Form": {
@@ -8440,7 +8468,8 @@
     "target": "none",
     "ability_tag": "Survival Talent",
     "talent_heroes": [
-      "Azarak Wolfsblood"
+      "Azarak Wolfsblood",
+      "Kana Nassis"
     ]
   },
   "Point Blank": {
@@ -8651,7 +8680,8 @@
     "ability_tag": "Fury Talent",
     "talent_heroes": [
       "Bulkas Wildhorn",
-      "Anduin Lothar"
+      "Anduin Lothar",
+      "Fillet, Kneecapper Extraordinaire"
     ]
   },
   "Thunder Clap": {
@@ -8678,7 +8708,8 @@
       "Elendril",
       "Moonshadow",
       "Telrander",
-      "Nathressa Darkstrider"
+      "Nathressa Darkstrider",
+      "Yanna Dai'shalan"
     ],
     "faction": "Alliance"
   },
@@ -8691,7 +8722,10 @@
     "target": "none",
     "talent_heroes": [
       "Aleyah Dawnborn",
-      "Daspien Bladedancer"
+      "Daspien Bladedancer",
+      "Harrigan Soulsunder",
+      "Nathadan",
+      "Raesa Morningstar"
     ],
     "faction": "Horde"
   },
@@ -8901,7 +8935,8 @@
       "Elendril",
       "Moonshadow",
       "Telrander",
-      "Nathressa Darkstrider"
+      "Nathressa Darkstrider",
+      "Yanna Dai'shalan"
     ]
   },
   "Inoculation": {
@@ -8914,7 +8949,10 @@
     "faction": "Alliance",
     "both_modes_heroes": [
       "Phadalus the Enlightened",
-      "Anchorite Kalinna"
+      "Anchorite Kalinna",
+      "Kana Nassis",
+      "Ozzati",
+      "Moala Stonebinder"
     ]
   },
   "The Perfect Stout": {
@@ -8928,7 +8966,8 @@
       "Boris Brightbeard",
       "Warrax",
       "Savin Lightguard",
-      "Grumpherys"
+      "Grumpherys",
+      "Rotun Daggerhand"
     ]
   },
   "A Refugee's Quandary": {
@@ -8942,7 +8981,9 @@
     "both_modes_heroes": [
       "Timmo Shadestep",
       "Dizdemona",
-      "Ruby Gemsparkle"
+      "Ruby Gemsparkle",
+      "Fillet, Kneecapper Extraordinaire",
+      "Mazar"
     ]
   },
   "The Relics of Wakening": {
@@ -8957,7 +8998,8 @@
       "Elendril",
       "Moonshadow",
       "Telrander",
-      "Nathressa Darkstrider"
+      "Nathressa Darkstrider",
+      "Yanna Dai'shalan"
     ]
   },
   "Tundra MacGrann's Stolen Stash": {
@@ -8971,7 +9013,8 @@
       "Boris Brightbeard",
       "Warrax",
       "Savin Lightguard",
-      "Grumpherys"
+      "Grumpherys",
+      "Rotun Daggerhand"
     ]
   },
   "Felendren the Banished": {
@@ -8984,7 +9027,10 @@
     "faction": "Horde",
     "talent_heroes": [
       "Aleyah Dawnborn",
-      "Daspien Bladedancer"
+      "Daspien Bladedancer",
+      "Harrigan Soulsunder",
+      "Nathadan",
+      "Raesa Morningstar"
     ]
   },
   "The Haunted Mills": {
@@ -8998,7 +9044,8 @@
       "Omedus the Punisher",
       "Kayleitha",
       "Morganis Blackvein",
-      "Pagatha Soulbinder"
+      "Pagatha Soulbinder",
+      "Exaura the Cryptkeeper"
     ]
   },
   "Hidden Enemies": {
@@ -9012,7 +9059,8 @@
       "Gorebelly",
       "Radak Doombringer",
       "Haruka Skycaller",
-      "Azarak Wolfsblood"
+      "Azarak Wolfsblood",
+      "Zomm Hopeslayer"
     ]
   },
   "Solanian's Belongings": {
@@ -9024,7 +9072,10 @@
     "faction": "Horde",
     "both_modes_heroes": [
       "Aleyah Dawnborn",
-      "Daspien Bladedancer"
+      "Daspien Bladedancer",
+      "Harrigan Soulsunder",
+      "Nathadan",
+      "Raesa Morningstar"
     ]
   },
   "Zalazane": {
@@ -9038,7 +9089,9 @@
     "talent_heroes": [
       "Ta’zo",
       "Sen’zir Beastwalker",
-      "Mojo Mender Ja'nah"
+      "Mojo Mender Ja'nah",
+      "Indalamar",
+      "Mojo Shaper Ojo'mon"
     ]
   },
   "As the Crow Flies": {
@@ -9248,7 +9301,8 @@
     "target": "none",
     "ability_tag": "Discipline Talent",
     "talent_heroes": [
-      "Anchorite Kalinna"
+      "Anchorite Kalinna",
+      "Raesa Morningstar"
     ]
   },
   "Lightwell": {
@@ -9328,7 +9382,8 @@
     "target": "none",
     "ability_tag": "Enhancement Talent",
     "talent_heroes": [
-      "Haruka Skycaller"
+      "Haruka Skycaller",
+      "Moala Stonebinder"
     ]
   },
   "Mortal Delights": {
@@ -9414,7 +9469,10 @@
     "faction": "Alliance",
     "talent_heroes": [
       "Phadalus the Enlightened",
-      "Anchorite Kalinna"
+      "Anchorite Kalinna",
+      "Kana Nassis",
+      "Ozzati",
+      "Moala Stonebinder"
     ]
   },
   "Stoneform": {
@@ -9429,7 +9487,8 @@
       "Boris Brightbeard",
       "Warrax",
       "Savin Lightguard",
-      "Grumpherys"
+      "Grumpherys",
+      "Rotun Daggerhand"
     ]
   },
   "Cannibalize": {
@@ -9444,7 +9503,8 @@
       "Omedus the Punisher",
       "Kayleitha",
       "Morganis Blackvein",
-      "Pagatha Soulbinder"
+      "Pagatha Soulbinder",
+      "Exaura the Cryptkeeper"
     ],
     "hero_heal": true
   },
@@ -9558,7 +9618,10 @@
     "faction": "Horde",
     "talent_heroes": [
       "Aleyah Dawnborn",
-      "Daspien Bladedancer"
+      "Daspien Bladedancer",
+      "Harrigan Soulsunder",
+      "Nathadan",
+      "Raesa Morningstar"
     ]
   },
   "Stone Guard Rashun": {
@@ -9576,7 +9639,9 @@
       "Grennan Stormspeaker",
       "Thangal",
       "Bulkas Wildhorn",
-      "Morova of the Sands"
+      "Morova of the Sands",
+      "Ona Skyshot",
+      "Cul Rendhoof"
     ]
   },
   "Field Repair Bot 74A": {
@@ -9673,7 +9738,9 @@
       "Anduin Lothar",
       "Litori Frostburn",
       "Victoria Jaton",
-      "Zenith Shadowforce"
+      "Zenith Shadowforce",
+      "Deacon Markus Hallow",
+      "Thatia Truthbringer"
     ]
   },
   "Operation Recombobulation": {
@@ -9686,7 +9753,9 @@
     "talent_heroes": [
       "Timmo Shadestep",
       "Dizdemona",
-      "Ruby Gemsparkle"
+      "Ruby Gemsparkle",
+      "Fillet, Kneecapper Extraordinaire",
+      "Mazar"
     ]
   },
   "Lazy Peons": {
@@ -9700,7 +9769,8 @@
       "Gorebelly",
       "Radak Doombringer",
       "Haruka Skycaller",
-      "Azarak Wolfsblood"
+      "Azarak Wolfsblood",
+      "Zomm Hopeslayer"
     ]
   },
   "A New Plague": {
@@ -9715,7 +9785,8 @@
       "Omedus the Punisher",
       "Kayleitha",
       "Morganis Blackvein",
-      "Pagatha Soulbinder"
+      "Pagatha Soulbinder",
+      "Exaura the Cryptkeeper"
     ]
   },
   "Poison Water": {
@@ -9729,7 +9800,9 @@
       "Grennan Stormspeaker",
       "Thangal",
       "Bulkas Wildhorn",
-      "Morova of the Sands"
+      "Morova of the Sands",
+      "Ona Skyshot",
+      "Cul Rendhoof"
     ]
   },
   "Thwarting Kolkar Aggression": {
@@ -9743,7 +9816,9 @@
     "both_modes_heroes": [
       "Ta’zo",
       "Sen’zir Beastwalker",
-      "Mojo Mender Ja'nah"
+      "Mojo Mender Ja'nah",
+      "Indalamar",
+      "Mojo Shaper Ojo'mon"
     ]
   },
   "Alas, Andorhal": {
@@ -9767,7 +9842,8 @@
     "ability_tag": "Balance Talent",
     "form": "Moonkin",
     "talent_heroes": [
-      "Morova of the Sands"
+      "Morova of the Sands",
+      "Yanna Dai'shalan"
     ]
   },
   "Frost Trap": {
@@ -9808,7 +9884,8 @@
     "target": "none",
     "ability_tag": "Arcane Talent",
     "talent_heroes": [
-      "Ruby Gemsparkle"
+      "Ruby Gemsparkle",
+      "Exaura the Cryptkeeper"
     ]
   },
   "Mana Shield": {
@@ -9847,7 +9924,8 @@
     "target": "none",
     "ability_tag": "Holy Talent",
     "talent_heroes": [
-      "Aleyah Dawnborn"
+      "Aleyah Dawnborn",
+      "Thatia Truthbringer"
     ]
   },
   "Seal of Command": {
@@ -9904,7 +9982,8 @@
     "target": "none",
     "ability_tag": "Combat Talent",
     "talent_heroes": [
-      "Daspien Bladedancer"
+      "Daspien Bladedancer",
+      "Rotun Daggerhand"
     ],
     "damage_school": "melee"
   },
@@ -9977,7 +10056,8 @@
     "target": "burn cost",
     "ability_tag": "Destruction Talent",
     "talent_heroes": [
-      "Pagatha Soulbinder"
+      "Pagatha Soulbinder",
+      "Mazar"
     ],
     "damage_school": "shadow"
   },
@@ -10005,7 +10085,9 @@
     "talent_heroes": [
       "Timmo Shadestep",
       "Dizdemona",
-      "Ruby Gemsparkle"
+      "Ruby Gemsparkle",
+      "Fillet, Kneecapper Extraordinaire",
+      "Mazar"
     ]
   },
   "Berserking": {
@@ -10019,7 +10101,9 @@
     "talent_heroes": [
       "Ta’zo",
       "Sen’zir Beastwalker",
-      "Mojo Mender Ja'nah"
+      "Mojo Mender Ja'nah",
+      "Indalamar",
+      "Mojo Shaper Ojo'mon"
     ]
   },
   "Blood Fury": {
@@ -10034,7 +10118,8 @@
       "Gorebelly",
       "Radak Doombringer",
       "Haruka Skycaller",
-      "Azarak Wolfsblood"
+      "Azarak Wolfsblood",
+      "Zomm Hopeslayer"
     ]
   },
   "Boat to Booty Bay": {
@@ -10145,7 +10230,8 @@
       "Omedus the Punisher",
       "Kayleitha",
       "Morganis Blackvein",
-      "Pagatha Soulbinder"
+      "Pagatha Soulbinder",
+      "Exaura the Cryptkeeper"
     ]
   },
   "Gamon": {
@@ -10344,7 +10430,10 @@
     "faction": "Alliance",
     "talent_heroes": [
       "Phadalus the Enlightened",
-      "Anchorite Kalinna"
+      "Anchorite Kalinna",
+      "Kana Nassis",
+      "Ozzati",
+      "Moala Stonebinder"
     ]
   },
   "Wanted: \"Hogger\"": {
@@ -10361,7 +10450,9 @@
       "Anduin Lothar",
       "Litori Frostburn",
       "Victoria Jaton",
-      "Zenith Shadowforce"
+      "Zenith Shadowforce",
+      "Deacon Markus Hallow",
+      "Thatia Truthbringer"
     ]
   },
   "Rite of Vision": {
@@ -10376,7 +10467,9 @@
       "Grennan Stormspeaker",
       "Thangal",
       "Bulkas Wildhorn",
-      "Morova of the Sands"
+      "Morova of the Sands",
+      "Ona Skyshot",
+      "Cul Rendhoof"
     ]
   },
   "Wisp Token": {

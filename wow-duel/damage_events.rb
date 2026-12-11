@@ -32,6 +32,8 @@ module DamageEvents
     battle_damage_triggers(target,amount,other)
     return unless seat
     p = mine(seat)
+    p[:hero_hit_ally_turn]=@turn if hero && (@combat_damage || @spell_combat) && !@players.any? { |pl| target.equal?(pl[:hero]) }
+    p[:fatal_combat_turn]=@turn if hero && (@combat_damage || @spell_combat) && @players.any? { |pl| pl[:allies].include?(target) } && target[:damage]>=target[:hp]
     ongoing_combat_damage(seat,other,target,hero) if @combat_damage
     battle_trigger(seat,'Vestia Abiectus') if @combat_damage && other&.dig(:name)=='Vestia Abiectus'
     portal_grave_trigger(seat,'Leeza, Tomb Robber') if @combat_damage && other&.dig(:name)=='Leeza, Tomb Robber'
@@ -64,7 +66,12 @@ module DamageEvents
     if hero && p[:cold_blood]==@turn && !@players.any? { |pl| pl[:hero].equal?(target) }
       @chain << ['destroy damaged ally',seat,target[:id],nil]
     end
+    if @combat_damage && other&.dig(:name)=='Shadowfiend' && target.equal?(mine(1-seat)[:hero])
+      battle_trigger(seat,'Shadowfiend resource')
+    end
     return unless hero
+    (target[:fire_ability_hits] ||= {})[seat]=@turn if @damage_school=='fire' && @resolving_card&.dig(:ability)
+    portal_attachments(seat,'Prowl').each { |a| battle_trigger(seat,'return prowl',a[:id]) }
     p[:fire_turn]=@turn if @damage_school=='fire'
     @attachments.select { |a| a[:owner]==seat && ['Veil of Night','Vanish'].include?(a[:name]) }.each { |a| battle_trigger(seat,'expire attachment',a[:id]) }
     @attachments.select { |a| a[:name]=='Stealth' && a[:owner]==seat }.each do |a|
@@ -78,6 +85,11 @@ module DamageEvents
     heal(p[:hero],amount) if p[:weapons].any? { |w| w[:name]=='Wraith Scythe' }
     if !ally && p[:weapons].any? { |item| item[:name]=='Fang of the Crystal Spider' }
       @chain << ['fang restriction',seat,1-seat,nil]
+    end
+    portal_attachments(seat,'Rampage').each { |a| battle_trigger(seat,'Rampage',a[:id]) } if @striking[seat]
+    Array(@strike_weapons&.dig(seat)).each do |weapon|
+      name = weapon[:name]
+      battle_trigger(seat,name) if name=='Greatsword of Forlorn Visions' || (!ally && ['Sonic Spear','Sword of a Thousand Truths'].include?(name))
     end
     w = @striking[seat]
     return unless w

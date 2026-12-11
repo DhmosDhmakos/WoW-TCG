@@ -12,6 +12,7 @@ module TalentsAndTotems
   end
 
   def equipment_targetable?(item,seat)
+    return false if item[:name]=='Sky-Hunter Swift Boots'
     opponent=mine(1-seat)
     !opponent[:weapons].include?(item) || opponent[:armor].none? { |a| a[:name]=='Stronghold Gauntlets' }
   end
@@ -27,7 +28,7 @@ module TalentsAndTotems
     when 'own pet' then p[:allies].select { |a| Duel::CARDS[printed_name(a)]['pet'] && a[:indestructible]!=@turn }.map { |a| a[:id] }
     when 'pay X' then (0..budget-card['cost']).map(&:to_s)
     when 'finisher damage','finisher armor'
-      count=[5,p[:grave].count { |c| Duel::CARDS[c]['combo'] }].min
+      count=[5,p[:grave].count { |c| grave_combo?(seat,c) }].min
       if card['target']=='finisher damage'
         characters.flat_map { |c| (0..count).map { |n| "#{c[:id]}~#{n}" } }
       else
@@ -56,7 +57,7 @@ module TalentsAndTotems
       id=Duel::CARDS[pet[:name]]['cost'].to_s
       destroy_ally(pet)
     when 'Cold Snap' then cost+=id.to_i
-    when 'Eviscerate' then select_grave_cost(seat,id.split('~').last.to_i,'combo')
+    when 'Envenom','Eviscerate' then select_grave_cost(seat,id.split('~').last.to_i,'combo')
     when 'Expose Armor' then select_grave_cost(seat,id.split('~').size,'combo') unless id=='no targets'
     when 'Shield Bash'
       id,method=id.split('~')
@@ -73,7 +74,7 @@ module TalentsAndTotems
     grave=mine(seat)[:grave]
     keys=grave.filter_map do |c|
       card=Duel::CARDS[c]
-      grave.key(c) if type=='combo' ? card['combo'] : card['type']=='ally'
+      grave.key(c) if type=='combo' ? grave_combo?(seat,c) : card['type']=='ally'
     end
     if keys.size==count
       keys.each { |k| grave.exile(k) }
@@ -89,7 +90,7 @@ module TalentsAndTotems
     moves=[]
     p=mine
     if p[:grave].count { |c| Duel::CARDS[c]['type']=='ally' }>=3
-      p[:allies].select { |a| a[:name]=='Augustus Corpsemonger' && a[:ready] && a[:can_activate] }.each do |a|
+      p[:allies].select { |a| a[:name]=='Augustus Corpsemonger' && a[:ready] && can_activate_now?(a) }.each do |a|
         @players.each { |pl| pl[:allies].each { |target| moves << "consume allies|#{a[:id]}|#{target[:id]}" } }
       end
     end
