@@ -1,5 +1,7 @@
 $LOAD_PATH.unshift(File.join(__dir__, 'vendor', 'webrick', 'lib'))
 require 'webrick'
+require 'net/http'
+require 'uri'
 require_relative 'play'
 require_relative 'practice'
 require_relative 'multiplayer_tunnel'
@@ -147,6 +149,8 @@ if $PROGRAM_NAME == __FILE__
             '/menu.css'=>['ui/menu.css','text/css'], '/vellum.webp'=>['ui/vellum.webp','image/webp'], '/slate.webp'=>['ui/slate.webp','image/webp'], '/highlands.webp'=>['ui/highlands.webp','image/webp'],
             '/editor.css'=>['ui/editor.css','text/css'], '/editor.js'=>['ui/editor.js','text/javascript'],
             '/table.js' => ['ui/table.js','text/javascript']}
+  outland_scan_cache = {}
+  outland_scan_lock = Mutex.new
   server.mount_proc('/') do |req,res|
     res['Cache-Control'] = 'no-store'
     res['X-Content-Type-Options'] = 'nosniff'
@@ -177,6 +181,34 @@ if $PROGRAM_NAME == __FILE__
     elsif req.request_method == 'GET' && req.path == '/set.json'
       res['Content-Type'] = 'application/json'
       res.body = JSON.generate(Azeroth.rows.map { |row| row.merge(set: 'azeroth') } + DarkPortal.rows + SetChecklist.rows.select { |row| row[:set]=='outland' })
+    elsif req.request_method == 'GET' && %r{\A/scans/outland/(\d{1,3})\.jpg\z} =~ req.path
+      number = $1.to_i
+      if number.between?(1,246)
+        image = outland_scan_lock.synchronize { outland_scan_cache[number] }
+        unless image
+          begin
+            uri = URI("https://wowcards.info/scans/outland/en/#{number}.jpg")
+            response = Net::HTTP.start(uri.host, uri.port, use_ssl: true, open_timeout: 3, read_timeout: 8) do |http|
+              http.get(uri.request_uri)
+            end
+            image = response.body if response.is_a?(Net::HTTPSuccess) && response['content-type'].to_s.start_with?('image/jpeg')
+            outland_scan_lock.synchronize { outland_scan_cache[number] = image if image }
+          rescue StandardError
+            image = nil
+          end
+        end
+        if image
+          res['Content-Type'] = 'image/jpeg'
+          res['Cache-Control'] = 'private, max-age=86400'
+          res.body = image
+        else
+          res.status = 502
+          res.body = 'Card image is temporarily unavailable.'
+        end
+      else
+        res.status = 404
+        res.body = 'Card image not found.'
+      end
     elsif req.request_method == 'GET' && %r{\A/scans/(azeroth/\d{3}(?:-back)?|dark-portal/\d{3}(?:-back)?|other/[a-z0-9]+|illidan/2(?:-back)?|timewalkers/1(?:-back)?)\.jpg\z} =~ req.path && File.file?(path = File.join(__dir__, "scans", "#{$1}.jpg"))
       res['Content-Type'] = 'image/jpeg'
       res['Cache-Control'] = 'private, max-age=300'
