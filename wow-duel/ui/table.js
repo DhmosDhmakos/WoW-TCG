@@ -611,7 +611,8 @@ async function poll(){
 }
 async function init(){
   try{ [catalog,setCards]=await Promise.all(["/cards.json","/set.json"].map(async url=>(await fetch(url)).json())); scans=new Map(setCards.filter(c=>c.image).map(c=>[c.name,c.image]));
-    for(const [name,card] of Object.entries(catalog))if(card.image)scans.set(name,card.image);
+    for(const [name,card] of Object.entries(catalog))if(card.image && !scans.has(name))scans.set(name,card.image);
+    for(const card of setCards)if(card.set==="outland" && card.image)scans.set(card.name,card.image);
     await poll();setInterval(poll,1100); }
   catch(e){ errorLine.textContent=e.message; }
 }
