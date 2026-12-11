@@ -56,7 +56,7 @@ module SetChecklist
       name = playable_names.fetch(normalized(name), name)
       curated << {set: 'outland', number: format('%03d', number), name: name,
                   playable: Duel::CARDS.key?(name) || Duel::HEROES.include?(name),
-                  image: "https://wowcards.info/scans/outland/en/#{number}.jpg"}
+                  image: "/scans/outland/#{number}.jpg"}
     end
     cards=Duel::CARDS.reject { |_,card| card['token'] }
     names=(cards.keys+Duel::HEROES).to_h { |name| [normalized(name),name] }
