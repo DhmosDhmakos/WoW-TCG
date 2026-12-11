@@ -1,6 +1,6 @@
 "use strict";
 let menuPage="Play", savedDecks=[], preferredDeck="", editorData, editorRequest, editorGeneration=0;
-let draft, listMode="Pictures", query="", typeFilter="", costFilter="", setFilter="azeroth", factionFilter="", compatibleOnly=true;
+let draft, listMode="Pictures", query="", typeFilter="", costFilter="", setFilter="azeroth", factionFilter="", compatibleOnly=false;
 const draftKey=()=>"wow-duel.deck-draft."+state.seat;
 const starterHeroes={grennan:"Grennan Stormspeaker",graccus:"Graccus",elendril:"Elendril",warrax:"Warrax",tazo:"Ta’zo",moonshadow:"Moonshadow",omedus:"Omedus the Punisher",timmo:"Timmo Shadestep",radak:"Radak Doombringer"};
 
@@ -238,12 +238,18 @@ function buildEditor(root){
   };
   const reason=n=>editorData.restrictions[draft.hero]?.[n];
   function imageFor(n){
-    return scans.get(n) || ({"Anduin Lothar":"/scans/timewalkers/1.jpg","Blaine Roberts":"/scans/illidan/2.jpg"})[n];
+    return scans.get(n) || catalog[n]?.image || ({"Anduin Lothar":"/scans/timewalkers/1.jpg","Blaine Roberts":"/scans/illidan/2.jpg"})[n];
   }
   function artwork(n){
     const src=imageFor(n);
     if(!src)return el("div",n,"no-scan");
-    const img=el("img");img.src=src;img.alt=n;img.loading="lazy";img.decoding="async";return img;
+    const img=el("img");img.src=src;img.alt=n;img.loading="lazy";img.decoding="async";
+    img.onerror=()=>{
+      const fallback=catalog[n]?.image;
+      if(fallback && fallback!==img.src){img.onerror=null;img.src=fallback;return;}
+      img.replaceWith(el("div",n,"no-scan"));
+    };
+    return img;
   }
   function change(n,delta){
     const next=(draft.cards[n] || 0)+delta;
